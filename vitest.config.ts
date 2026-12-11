@@ -9,6 +9,27 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
     exclude: ['**/node_modules/**', '**/tests/e2e/**'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json-summary', 'lcov', 'html'],
+      reportsDirectory: './coverage',
+      exclude: [
+        '**/node_modules/**',
+        '**/tests/**',
+        '**/*.config.*',
+        '**/*.d.ts',
+        'scripts/**',
+        'sanity/**',
+        'app/studio/**',
+        'lib/sanity/schemas/**',
+      ],
+      thresholds: {
+        statements: 75,
+        branches: 69,
+        functions: 73,
+        lines: 78,
+      },
+    },
     alias: {
       '@': path.resolve(__dirname, './'),
       'server-only': path.resolve(__dirname, './vitest.server-only.ts'),
