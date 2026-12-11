@@ -5,6 +5,7 @@ import { Beer, Map, Compass, BookOpen, ArrowRight, Star, MapPin } from 'lucide-r
 import { contentService } from '@/lib/services/content.service';
 import { PageContainer } from '@/components/layout/page-container';
 import { BreweryCard } from '@/components/ui/brewery-card';
+import { LOGO_URL, OG_IMAGE_PATH, SITE_NAME, SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
   title: "Maryland Beer Atlas | Best MD Craft Breweries, Trails & Dog-Friendly Taprooms",
@@ -15,11 +16,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Maryland Beer Atlas | Discover Maryland Craft Breweries & Trails",
     description: "Your ultimate guide to Maryland's craft beer scene. Find dog-friendly breweries, explore curated trails, and map your next destination.",
-    url: "https://marylandbeeratlas.com",
-    siteName: "Maryland Beer Atlas",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&q=80&w=1200&h=630",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
         alt: "Maryland Craft Beer Brewery",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Maryland Beer Atlas | Best MD Craft Breweries & Trails",
     description: "Explore local microbreweries, map beer trails, and find dog-friendly taprooms in Maryland.",
-    images: ["https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&q=80&w=1200&h=630"],
+    images: [OG_IMAGE_PATH],
   }
 };
 
@@ -50,12 +51,12 @@ export default async function Home() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Maryland Beer Atlas",
-    "url": "https://marylandbeeratlas.com",
+    "name": SITE_NAME,
+    "url": SITE_URL,
     "description": "Your ultimate directory, interactive map, curated beer trails, and expert travel guides for exploring the Maryland craft beer scene.",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://marylandbeeratlas.com/breweries?search={search_term_string}",
+      "target": `${SITE_URL}/breweries?search={search_term_string}`,
       "query-input": "required name=search_term_string"
     }
   };
@@ -63,9 +64,9 @@ export default async function Home() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Maryland Beer Atlas",
-    "url": "https://marylandbeeratlas.com",
-    "logo": "https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&q=80&w=200",
+    "name": SITE_NAME,
+    "url": SITE_URL,
+    "logo": LOGO_URL,
     "sameAs": [
       "https://facebook.com/marylandbeeratlas",
       "https://instagram.com/marylandbeeratlas"

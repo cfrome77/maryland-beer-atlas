@@ -374,6 +374,61 @@ export const breweryReportSchema = z.object({
     .nullish(),
 });
 
+/**
+ * Zod Schema for public POST /api/recommendations request payloads.
+ *
+ * Every preference field is optional, but coordinates must be supplied together
+ * and unknown properties are rejected so callers cannot smuggle arbitrary data
+ * into the recommendation service.
+ */
+export const recommendationRequestSchema = z
+  .strictObject({
+    lat: z
+      .number({ message: 'Latitude must be a number' })
+      .min(-90, 'Latitude must be between -90 and 90')
+      .max(90, 'Latitude must be between -90 and 90')
+      .optional(),
+    lon: z
+      .number({ message: 'Longitude must be a number' })
+      .min(-180, 'Longitude must be between -180 and 180')
+      .max(180, 'Longitude must be between -180 and 180')
+      .optional(),
+    maxMiles: z
+      .number({ message: 'maxMiles must be a number' })
+      .positive('maxMiles must be greater than 0')
+      .max(500, 'maxMiles cannot exceed 500')
+      .optional(),
+    limit: z
+      .number({ message: 'limit must be a number' })
+      .int('limit must be an integer')
+      .min(1, 'limit must be at least 1')
+      .max(100, 'limit cannot exceed 100')
+      .optional(),
+    tags: z
+      .array(z.string().trim().min(1, 'Tags cannot contain empty values'))
+      .max(20, 'A maximum of 20 tags is allowed')
+      .optional(),
+    amenities: z
+      .array(z.string().trim().min(1, 'Amenities cannot contain empty values'))
+      .max(20, 'A maximum of 20 amenities is allowed')
+      .optional(),
+    foodRequired: z.boolean().optional(),
+    outdoorSeatingRequired: z.boolean().optional(),
+    dogFriendlyRequired: z.boolean().optional(),
+    familyFriendlyRequired: z.boolean().optional(),
+    breweryType: breweryTypeSchema.optional(),
+    beerStyles: z
+      .array(z.string().trim().min(1, 'Beer styles cannot contain empty values'))
+      .max(20, 'A maximum of 20 beer styles is allowed')
+      .optional(),
+    region: marylandRegionSchema.optional(),
+    includeTemporarilyClosed: z.boolean().optional(),
+  })
+  .refine((data) => (data.lat === undefined) === (data.lon === undefined), {
+    message: 'Both lat and lon must be provided together',
+    path: ['lat'],
+  });
+
 // ==========================================
 // 5. Derived Fields & Helpers
 // ==========================================
