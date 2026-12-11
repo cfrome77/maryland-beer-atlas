@@ -192,6 +192,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ### Embedded Sanity Studio
 The Sanity Studio is embedded directly within the Next.js App Router at `/studio`. When running locally, open `http://localhost:3000/studio` to log in, view content structures, test GROQ queries with the Vision tool, and publish edits.
 
+### Studio Access & Content Trust
+Sanity Studio access **must be restricted to trusted editors**. Portable Text is rendered to HTML and, although attribute values and legacy HTML strings are escaped and sanitized, that defense only prevents markup injection. Anyone who can publish content can still control the editorial copy and links shown on the site. Grant Studio access through Sanity project members with the least privilege required, and review new editor invitations regularly.
+
 ### Dataset Seeding (`scripts/seed-sanity.ts`)
 The repository includes an automated seed script that transforms canonical mock data into fully typed Sanity schema documents (`county`, `category`, `brewery`, `trail`, `guide`).
 
