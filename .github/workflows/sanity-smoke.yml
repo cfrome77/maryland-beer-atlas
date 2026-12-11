@@ -1,0 +1,38 @@
+name: Sanity Staging Integration Smoke Test
+
+on:
+  schedule:
+    # Run daily against the staging dataset.
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sanity-smoke:
+    name: Sanity Staging Smoke Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Execute Sanity Staging Integration Smoke Test
+        run: npm run test:integration
+        env:
+          SANITY_STAGING_PROJECT_ID: ${{ secrets.SANITY_STAGING_PROJECT_ID }}
+          SANITY_STAGING_DATASET: ${{ secrets.SANITY_STAGING_DATASET }}
+          SANITY_STAGING_API_TOKEN: ${{ secrets.SANITY_STAGING_API_TOKEN }}
+          SANITY_STAGING_MIN_BREWERIES: ${{ vars.SANITY_STAGING_MIN_BREWERIES }}
+          SANITY_STAGING_MIN_TRAILS: ${{ vars.SANITY_STAGING_MIN_TRAILS }}
+          SANITY_STAGING_MIN_GUIDES: ${{ vars.SANITY_STAGING_MIN_GUIDES }}

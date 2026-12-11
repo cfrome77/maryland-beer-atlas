@@ -142,6 +142,12 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Client & Server | Optional | `2026-03-01` | Sanity API version date (`YYYY-MM-DD`). |
 | `SANITY_API_WRITE_TOKEN` | Server Only | Required for Seeding | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding. |
 | `SANITY_API_READ_TOKEN` | Server Only | Optional | - | Optional read token for fetching draft documents or private datasets. |
+| `SANITY_STAGING_PROJECT_ID` | CI Secret | Optional | - | Staging Sanity project ID used by the integration smoke test. The test is skipped when this or `SANITY_STAGING_API_TOKEN` is missing. |
+| `SANITY_STAGING_DATASET` | CI Secret | Optional | `staging` | Staging dataset name queried by the integration smoke test. |
+| `SANITY_STAGING_API_TOKEN` | CI Secret | Optional | - | Read token for the staging dataset used by the integration smoke test. |
+| `SANITY_STAGING_MIN_BREWERIES` | CI Variable | Optional | `5` | Minimum brewery documents expected by the integration smoke test. |
+| `SANITY_STAGING_MIN_TRAILS` | CI Variable | Optional | `3` | Minimum trail documents expected by the integration smoke test. |
+| `SANITY_STAGING_MIN_GUIDES` | CI Variable | Optional | `4` | Minimum guide documents expected by the integration smoke test. |
 | `SANITY_REVALIDATE_SECRET` | Server Only | Optional | - | Secret token for authenticating Sanity On-Demand Webhook Revalidation (`/api/revalidate`). |
 
 > **Note on Map Keys**: No `NEXT_PUBLIC_MAPBOX_TOKEN`, `MAPTILER_KEY`, or proprietary map API keys are required! MapLibre GL JS renders keyless OpenStreetMap standard tiles directly.
@@ -296,7 +302,17 @@ Maryland Beer Atlas uses a comprehensive testing strategy combining Vitest for u
 npm test
 ```
 
-### 2. Playwright End-to-End (E2E) Testing
+### 2. Sanity Staging Integration Smoke Test
+The integration smoke test exercises the production Sanity code path instead of mock data. It fetches breweries, trails, and guides from a staging dataset, resolves them through the Sanity repositories, and validates every record with the same Zod schemas used at runtime. The test is skipped automatically when staging credentials are absent.
+
+```bash
+# Requires SANITY_STAGING_PROJECT_ID and SANITY_STAGING_API_TOKEN
+npm run test:integration
+```
+
+Set `SANITY_STAGING_DATASET` to choose the staging dataset (default `staging`). Expected document counts default to the `npm run seed:sanity:dev` subset and can be overridden with `SANITY_STAGING_MIN_BREWERIES`, `SANITY_STAGING_MIN_TRAILS`, and `SANITY_STAGING_MIN_GUIDES`. The scheduled `.github/workflows/sanity-smoke.yml` workflow runs this suite daily when the staging secrets are configured.
+
+### 3. Playwright End-to-End (E2E) Testing
 The Playwright E2E test suite validates critical interactive user flows across real browser instances in `tests/e2e`:
 - **ZIP Code Proximity Search (`tests/e2e/zip-code-search.spec.ts`)**: Validates ZIP code input, distance radius selection, active search callouts, validation error handling, and clearing filters across `/breweries` and `/map`.
 - **Beer Trail Filtering (`tests/e2e/trail-filtering.spec.ts`)**: Validates regional trail dropdown filtering on directory views, active trail layer toggling on the interactive map, and sequential itinerary stop navigation on `/trails` and `/trails/[slug]`.
@@ -316,12 +332,12 @@ npx playwright test --ui
 npx playwright test tests/e2e/zip-code-search.spec.ts
 ```
 
-### 3. Page Object Models & Helper Fixtures
+### 4. Page Object Models & Helper Fixtures
 E2E tests follow the Page Object Model (POM) pattern to maintain clean, robust test code:
 - `DirectoryPage` (`tests/e2e/pages/directory.page.ts`): Encapsulates search inputs, ZIP code proximity controls, filter dropdowns, and brewery card grid assertions.
 - `MapPage` (`tests/e2e/pages/map.page.ts`): Encapsulates map filter controls, trail layer toggling, matching brewery list buttons, map pins, popups, and sidebar inspector panel assertions.
 
-### 4. Code Quality & Build Checks
+### 5. Code Quality & Build Checks
 ```bash
 # Run ESLint linter
 npm run lint
