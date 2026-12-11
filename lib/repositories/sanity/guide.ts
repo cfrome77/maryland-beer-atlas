@@ -3,6 +3,9 @@ import { TravelGuide, Brewery } from '../../types';
 import { IGuideRepository } from '../interfaces';
 import { MockGuideRepository } from '../mock';
 import { sanityClient, isSanityConfigured } from '../../sanity/client';
+import { shouldAllowMockFallback } from '../../config';
+import { recordSuccessfulFetch } from '../../sanity/health';
+import { SanityUnavailableError } from './errors';
 import { validateTravelGuide, validateTravelGuideList } from '../../validations/schemas';
 import { mergeSanityEditorialWithCanonical } from './brewery';
 
@@ -238,6 +241,32 @@ export class SanityGuideRepository implements IGuideRepository {
     this.fallbackRepo = new MockGuideRepository();
   }
 
+  private async fetchOrFallback<T>(
+    fetch: () => Promise<T>,
+    fallback: () => Promise<T>
+  ): Promise<T> {
+    if (!isSanityConfigured()) {
+      if (shouldAllowMockFallback()) {
+        console.warn('[SanityGuideRepository] Sanity unconfigured. Falling back to MockGuideRepository.');
+        return fallback();
+      }
+      throw new SanityUnavailableError('SanityGuideRepository', 'Sanity is not configured');
+    }
+
+    try {
+      const result = await fetch();
+      recordSuccessfulFetch();
+      return result;
+    } catch (error) {
+      if (shouldAllowMockFallback()) {
+        console.warn('[SanityGuideRepository] Sanity fetch error, falling back to MockGuideRepository:', error);
+        return fallback();
+      }
+      console.error('[SanityGuideRepository] Sanity fetch error:', error);
+      throw new SanityUnavailableError('SanityGuideRepository', 'Sanity fetch failed', { cause: error });
+    }
+  }
+
   private mapGuideReferences(guideRecord: any): unknown {
     if (!guideRecord) return null;
     const stops = Array.isArray(guideRecord.recommendedStops)
@@ -269,39 +298,31 @@ export class SanityGuideRepository implements IGuideRepository {
   }
 
   async getAll(): Promise<TravelGuide[]> {
-    if (!isSanityConfigured()) {
-      console.warn('[SanityGuideRepository] Sanity unconfigured. Falling back to MockGuideRepository.');
-      return this.fallbackRepo.getAll();
-    }
-    try {
-      const results = await sanityClient.fetch<unknown[]>(
-        `*[_type == "guide"] { ${this.baseProjection} }`
-      );
-      if (!results || results.length === 0) return [];
-      const mapped = results.map((g) => this.mapGuideReferences(g)).filter(Boolean);
-      return validateTravelGuideList(mapped);
-    } catch (error) {
-      console.warn('[SanityGuideRepository] Sanity fetch error, falling back to MockGuideRepository:', error);
-      return this.fallbackRepo.getAll();
-    }
+    return this.fetchOrFallback(
+      async () => {
+        const results = await sanityClient.fetch<unknown[]>(
+          `*[_type == "guide"] { ${this.baseProjection} }`
+        );
+        if (!results || results.length === 0) return [];
+        const mapped = results.map((g) => this.mapGuideReferences(g)).filter(Boolean);
+        return validateTravelGuideList(mapped);
+      },
+      () => this.fallbackRepo.getAll()
+    );
   }
 
   async getBySlug(slug: string): Promise<TravelGuide | null> {
-    if (!isSanityConfigured()) {
-      console.warn('[SanityGuideRepository] Sanity unconfigured. Falling back to MockGuideRepository.');
-      return this.fallbackRepo.getBySlug(slug);
-    }
-    try {
-      const results = await sanityClient.fetch<unknown[]>(
-        `*[_type == "guide" && slug.current == $slug] { ${this.baseProjection} }`,
-        { slug }
-      );
-      if (!results || !results[0]) return null;
-      const mapped = this.mapGuideReferences(results[0]);
-      return mapped ? validateTravelGuide(mapped) : null;
-    } catch (error) {
-      console.warn('[SanityGuideRepository] Sanity fetch error, falling back to MockGuideRepository:', error);
-      return this.fallbackRepo.getBySlug(slug);
-    }
+    return this.fetchOrFallback(
+      async () => {
+        const results = await sanityClient.fetch<unknown[]>(
+          `*[_type == "guide" && slug.current == $slug] { ${this.baseProjection} }`,
+          { slug }
+        );
+        if (!results || !results[0]) return null;
+        const mapped = this.mapGuideReferences(results[0]);
+        return mapped ? validateTravelGuide(mapped) : null;
+      },
+      () => this.fallbackRepo.getBySlug(slug)
+    );
   }
 }
