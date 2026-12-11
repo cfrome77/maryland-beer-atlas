@@ -18,7 +18,43 @@ describe('Sanity Webhook On-Demand Revalidation API Route', () => {
   });
 
   afterEach(() => {
-    process.env.SANITY_REVALIDATE_SECRET = originalEnv;
+    vi.unstubAllEnvs();
+    if (originalEnv === undefined) {
+      delete process.env.SANITY_REVALIDATE_SECRET;
+    } else {
+      process.env.SANITY_REVALIDATE_SECRET = originalEnv;
+    }
+  });
+
+  it('fails closed in production when SANITY_REVALIDATE_SECRET is not configured', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+
+    const req = new NextRequest('http://localhost:3000/api/revalidate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ _type: 'brewery', slug: 'flying-dog-brewery' }),
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(503);
+    const json = await res.json();
+    expect(json.error).toContain('not configured');
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it('fails closed in production when the secret is configured but not provided', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    process.env.SANITY_REVALIDATE_SECRET = 'my-super-secret-token';
+
+    const req = new NextRequest('http://localhost:3000/api/revalidate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ _type: 'brewery', slug: 'flying-dog-brewery' }),
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(401);
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 
   it('rejects unauthorized requests when SANITY_REVALIDATE_SECRET is set and invalid secret is provided', async () => {
