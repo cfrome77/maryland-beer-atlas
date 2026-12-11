@@ -97,6 +97,60 @@ describe('SuggestEditModal Component', () => {
     });
   });
 
+  it('filters initial amenities to the master list and removes duplicates', () => {
+    render(
+      <SuggestEditModal
+        {...defaultProps}
+        initialAmenities={['Dog Friendly', 'Dog Friendly', 'Free Helicopter Rides', 'Live Music']}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /suggest an edit/i }));
+
+    expect(screen.getByText('2 selected')).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Dog Friendly' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Live Music' })).toBeChecked();
+    expect(screen.queryByRole('checkbox', { name: 'Free Helicopter Rides' })).not.toBeInTheDocument();
+  });
+
+  it('submits an empty selectedAmenities array when all amenities are unchecked', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: true, message: 'Thank you!' }),
+    });
+    global.fetch = mockFetch;
+
+    render(
+      <SuggestEditModal
+        {...defaultProps}
+        initialAmenities={['Dog Friendly', 'Outdoor Seating']}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /suggest an edit/i }));
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Dog Friendly' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Outdoor Seating' }));
+    expect(screen.getByText('0 selected')).toBeInTheDocument();
+
+    const detailsTextarea = screen.getByPlaceholderText(/e\.g\., Open 2 PM/i);
+    fireEvent.change(detailsTextarea, {
+      target: { value: 'These amenities are no longer offered at this location.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /submit suggestion/i }));
+
+    await waitFor(() => {
+      expect(mockFetch).toHaveBeenCalledWith(
+        '/api/reports',
+        expect.objectContaining({
+          method: 'POST',
+          body: expect.stringContaining('"selectedAmenities":[]'),
+        })
+      );
+    });
+  });
+
   it('renders preconfigured amenities checklist and supports toggling checkboxes', async () => {
     const mockFetch = vi.fn().mockResolvedValue({
       ok: true,

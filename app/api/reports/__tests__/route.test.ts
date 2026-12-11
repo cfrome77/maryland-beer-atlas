@@ -66,6 +66,29 @@ describe('POST /api/reports API Route', () => {
     expect(json.success).toBe(true);
   });
 
+  it('accepts an empty selectedAmenities array to clear amenities', async () => {
+    const clearAmenitiesBody = {
+      breweryId: 'heavy-seas-beer',
+      brewerySlug: 'heavy-seas-beer',
+      breweryName: 'Heavy Seas Beer',
+      reportType: 'amenity_or_beer_update',
+      details: 'These amenities are no longer offered.',
+      selectedAmenities: [],
+    };
+
+    const req = new NextRequest('http://localhost:3000/api/reports', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(clearAmenitiesBody),
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(200);
+
+    const json = await res.json();
+    expect(json.success).toBe(true);
+  });
+
   it('rejects reports with invalid amenity values not in preconfigured list', async () => {
     const invalidAmenitiesBody = {
       breweryId: 'heavy-seas-beer',

@@ -16,6 +16,13 @@ interface SuggestEditModalProps {
   className?: string;
 }
 
+function sanitizeAmenities(values: string[]): BreweryAmenity[] {
+  const valid = values.filter((value): value is BreweryAmenity =>
+    (BREWERY_AMENITIES as readonly string[]).includes(value)
+  );
+  return Array.from(new Set(valid));
+}
+
 const REPORT_TYPE_LABELS: Record<ReportType, { label: string; description: string }> = {
   hours_change: {
     label: 'Operating Hours Change',
@@ -51,11 +58,9 @@ export function SuggestEditModal({
 }: SuggestEditModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [reportType, setReportType] = useState<ReportType>('hours_change');
-  const [selectedAmenities, setSelectedAmenities] = useState<BreweryAmenity[]>(() => {
-    return initialAmenities.filter((a): a is BreweryAmenity =>
-      (BREWERY_AMENITIES as readonly string[]).includes(a)
-    );
-  });
+  const [selectedAmenities, setSelectedAmenities] = useState<BreweryAmenity[]>(() =>
+    sanitizeAmenities(initialAmenities)
+  );
   const [details, setDetails] = useState('');
   const [reporterName, setReporterName] = useState('');
   const [reporterEmail, setReporterEmail] = useState('');
@@ -69,11 +74,7 @@ export function SuggestEditModal({
 
   const resetForm = useCallback(() => {
     setReportType('hours_change');
-    setSelectedAmenities(
-      initialAmenities.filter((a): a is BreweryAmenity =>
-        (BREWERY_AMENITIES as readonly string[]).includes(a)
-      )
-    );
+    setSelectedAmenities(sanitizeAmenities(initialAmenities));
     setDetails('');
     setReporterName('');
     setReporterEmail('');
@@ -126,7 +127,7 @@ export function SuggestEditModal({
       breweryName,
       reportType,
       details,
-      selectedAmenities: selectedAmenities.length > 0 ? selectedAmenities : undefined,
+      selectedAmenities,
       reporterName: reporterName.trim() || undefined,
       reporterEmail: reporterEmail.trim() || undefined,
     };

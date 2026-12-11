@@ -81,6 +81,33 @@ describe('Brewery Report Zod Validation Schema', () => {
     }
   });
 
+  it('deduplicates selected amenities while preserving their order', () => {
+    const reportWithDuplicates = {
+      ...validReport,
+      selectedAmenities: ['Dog Friendly', 'Live Music', 'Dog Friendly', 'Outdoor Seating'],
+    };
+
+    const result = safeValidateBreweryReport(reportWithDuplicates);
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.selectedAmenities).toEqual(['Dog Friendly', 'Live Music', 'Outdoor Seating']);
+    }
+  });
+
+  it('accepts an explicitly empty selected amenities list', () => {
+    const reportWithNoAmenities = {
+      ...validReport,
+      reportType: 'amenity_or_beer_update' as const,
+      selectedAmenities: [],
+    };
+
+    const result = safeValidateBreweryReport(reportWithNoAmenities);
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.selectedAmenities).toEqual([]);
+    }
+  });
+
   it('rejects report containing amenities not in the preconfigured master list', () => {
     const reportWithInvalidAmenities = {
       ...validReport,
