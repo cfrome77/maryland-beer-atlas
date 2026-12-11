@@ -111,8 +111,10 @@ Maryland Beer Atlas is built with a **dual-mode repository architecture** that o
 ### 2. Sanity CMS Mode (`USE_MOCK_DATA=false`)
 - **How it works**: Uses `SanityBreweryRepository`, `SanityTrailRepository`, and `SanityGuideRepository` to query Sanity CMS via GROQ.
 - **Editorial Layer Merging**: `mergeSanityEditorialWithCanonical` merges Sanity CMS editorial fields (descriptions, highlights, atmosphere, editorial recommendations) with canonical domain facts without duplicating facts.
-- **Graceful Error Fallback**: If Sanity is unconfigured, network requests fail, or schema definitions are missing, the Sanity repositories automatically catch the error and fall back to mock data, ensuring the application remains functional.
-- **Build-Time Resilience**: If `NEXT_PUBLIC_SANITY_PROJECT_ID` is unconfigured during dynamic build evaluation, `lib/sanity/client.ts` falls back to `placeholder-project-id` to prevent Next.js build evaluation crashes.
+- **Production Fails Loud**: In `NODE_ENV=production`, the Sanity repositories rethrow configuration and fetch errors instead of returning mock records. The root `app/error.tsx` boundary shows a maintenance/error state so users never see placeholder breweries, trails, or guides.
+- **Development/Test Fallback**: Outside production, or when `USE_MOCK_DATA=true` is explicitly set, the repositories fall back to mock data with a console warning so local development works without credentials.
+- **Startup Validation**: `instrumentation.ts` calls `assertProductionConfig()` at server startup. A production deployment without `NEXT_PUBLIC_SANITY_PROJECT_ID` (and without an explicit `USE_MOCK_DATA=true` opt-in) fails immediately instead of serving fake content.
+- **Health Check**: `GET /api/health` reports configuration validity, the active dataset, record counts, and the last successful Sanity fetch timestamp. It returns HTTP 503 when the app is unhealthy.
 
 ### 3. Development vs. Production Differences
 
@@ -121,7 +123,8 @@ Maryland Beer Atlas is built with a **dual-mode repository architecture** that o
 | **Default Sanity Dataset** | `development` | `production` |
 | **Sanity CDN Caching** | Disabled (`useCdn: false`) for instant CMS edit previews | Enabled (`useCdn: true`) for maximum edge performance |
 | **Incremental Static Regeneration (ISR)** | Page re-renders on every request | Pages pre-rendered with `revalidate = 60` seconds |
-| **Sanity Project ID Fallback** | `placeholder-project-id` with warning notice | Safe fallback prevents build compilation failures |
+| **Unconfigured Sanity Behavior** | Falls back to mock data with a warning | Startup validation fails; repositories rethrow instead of serving mock data |
+| **Sanity Project ID Fallback** | `placeholder-project-id` only as a build-evaluation shim | Real `NEXT_PUBLIC_SANITY_PROJECT_ID` required unless `USE_MOCK_DATA=true` is explicit |
 | **Data Quality Audits** | Optional CLI audit | Mandatory pre-release gate (`npm run audit:breweries -- --strict`) |
 
 ---
@@ -136,13 +139,15 @@ cp .env.example .env.local
 
 | Variable | Environment | Required? | Default | Description |
 |---|---|---|---|---|
-| `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | Required for CMS | `placeholder-project-id` | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). |
-| `NEXT_PUBLIC_SANITY_DATASET` | Client & Server | Optional | `development` (dev) / `production` (prod) | Sanity dataset name (`development` or `production`). |
+| `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. This is the only supported way to serve mock data in production. |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | **Required in production** (unless `USE_MOCK_DATA=true`) | - | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). Placeholder values are rejected. |
+| `NEXT_PUBLIC_SANITY_DATASET` | Client & Server | Recommended in production | `development` (dev) / `production` (prod) | Sanity dataset name (`development` or `production`). |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Client & Server | Optional | `2026-03-01` | Sanity API version date (`YYYY-MM-DD`). |
 | `SANITY_API_WRITE_TOKEN` | Server Only | Required for Seeding | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding. |
 | `SANITY_API_READ_TOKEN` | Server Only | Optional | - | Optional read token for fetching draft documents or private datasets. |
 | `SANITY_REVALIDATE_SECRET` | Server Only | Optional | - | Secret token for authenticating Sanity On-Demand Webhook Revalidation (`/api/revalidate`). |
+
+> **Production requirement**: With `NODE_ENV=production` and `USE_MOCK_DATA=false`, the app validates configuration at startup. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or still a placeholder, startup fails and `GET /api/health` returns HTTP 503. The app will not silently serve mock breweries, trails, or guides.
 
 > **Note on Map Keys**: No `NEXT_PUBLIC_MAPBOX_TOKEN`, `MAPTILER_KEY`, or proprietary map API keys are required! MapLibre GL JS renders keyless OpenStreetMap standard tiles directly.
 
