@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
+import { captureException } from '@/lib/monitoring/error';
 
 export async function POST(req: NextRequest) {
   const secretEnv = process.env.SANITY_REVALIDATE_SECRET;
@@ -62,7 +63,7 @@ export async function POST(req: NextRequest) {
       paths: Array.from(revalidatedPaths),
     });
   } catch (err) {
-    console.error('[On-Demand Revalidation Error]', err);
+    captureException(err, { route: '/api/revalidate', tags: { method: 'POST' } });
     return NextResponse.json({ error: 'Failed to revalidate path' }, { status: 500 });
   }
 }

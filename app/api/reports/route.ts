@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { safeValidateBreweryReport } from '@/lib/validations/schemas';
+import { captureException } from '@/lib/monitoring/error';
 
 export async function POST(req: NextRequest) {
   try {
@@ -50,8 +51,7 @@ export async function POST(req: NextRequest) {
       { status: 200 }
     );
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : String(err);
-    console.error('[Brewery Report Submission Error]', message);
+    captureException(err, { route: '/api/reports', tags: { method: 'POST' } });
     return NextResponse.json(
       { error: 'Failed to process feedback submission' },
       { status: 500 }

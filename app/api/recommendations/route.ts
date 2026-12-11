@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { recommendationService } from '@/lib/services/recommendation.service';
+import { captureException } from '@/lib/monitoring/error';
 
 export async function POST(req: Request) {
   try {
@@ -46,6 +47,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ recommendations: recs });
   } catch (err: unknown) {
+    captureException(err, { route: '/api/recommendations', tags: { method: 'POST' } });
     const message = err instanceof Error ? err.message : String(err);
     return NextResponse.json({ error: message }, { status: 500 });
   }

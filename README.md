@@ -143,6 +143,9 @@ cp .env.example .env.local
 | `SANITY_API_WRITE_TOKEN` | Server Only | Required for Seeding | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding. |
 | `SANITY_API_READ_TOKEN` | Server Only | Optional | - | Optional read token for fetching draft documents or private datasets. |
 | `SANITY_REVALIDATE_SECRET` | Server Only | Optional | - | Secret token for authenticating Sanity On-Demand Webhook Revalidation (`/api/revalidate`). |
+| `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & Server | Optional | - | Sentry DSN for error monitoring. Reporting is disabled when blank. |
+| `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Optional | - | Sentry organization, project, and auth token used to upload source maps during builds. |
+| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Optional | - | Plausible domain for cookieless analytics. Analytics and the consent banner are disabled when blank. |
 
 > **Note on Map Keys**: No `NEXT_PUBLIC_MAPBOX_TOKEN`, `MAPTILER_KEY`, or proprietary map API keys are required! MapLibre GL JS renders keyless OpenStreetMap standard tiles directly.
 
@@ -283,6 +286,27 @@ To prevent visual jitter or displacement during zoom, pan, or hover interactions
 ### Map Fallback Handling
 - **WebGL2 Context Check**: Component mounts synchronously test WebGL2 support. If WebGL2 is disabled or unsupported, a styled fallback banner (`AlertTriangle`) displays hardware acceleration troubleshooting steps.
 - **Invalid Coordinates**: Locations with invalid coordinates (`NaN` or out-of-bounds) render fallback card UIs with plain-text addresses and direct Google Maps / Apple Maps directions links (`lib/utils/directions.ts`).
+
+---
+
+## Observability & Uptime Monitoring
+
+### Error monitoring
+Errors are reported to [Sentry](https://sentry.io) from `app/error.tsx`, `app/global-error.tsx`, and all API route error handlers. Set `NEXT_PUBLIC_SENTRY_DSN` (client) and `SENTRY_DSN` (server) to enable reporting. When no DSN is configured, monitoring is a no-op and the app keeps running normally.
+
+Sentry is configured with `sendDefaultPii: false`, session replay disabled, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
+
+### Analytics and consent
+The site supports cookieless analytics through Plausible. Set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to the production domain to enable it. The analytics script is only loaded after the visitor accepts the consent banner; the choice is stored in local storage. Declining keeps analytics off. The [Privacy Policy](/privacy) documents this behavior.
+
+### Health endpoint
+`GET /api/health` returns `200` with `{"status":"ok"}` when the app is running and its content source is configured. Add `?deep=1` to verify that the content repository returns records. A misconfigured production deployment (no mock mode and no Sanity project) returns `503`.
+
+### Uptime alerting
+`.github/workflows/uptime.yml` probes `/api/health` every 15 minutes. On failure it opens or updates a GitHub issue labeled `uptime-alert`, optionally posts to a webhook, and closes the issue automatically after recovery.
+
+- Set the repository variable `HEALTHCHECK_URL` to override the default `https://marylandbeeratlas.com/api/health`.
+- Set the repository secret `UPTIME_ALERT_WEBHOOK_URL` to also send Slack-compatible (`text`) or Discord-compatible (`content`) alerts.
 
 ---
 

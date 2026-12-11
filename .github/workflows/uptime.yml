@@ -1,0 +1,85 @@
+name: Uptime monitoring
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime-monitoring
+  cancel-in-progress: false
+
+env:
+  HEALTHCHECK_URL: ${{ vars.HEALTHCHECK_URL || 'https://marylandbeeratlas.com/api/health' }}
+  UPTIME_ALERT_WEBHOOK_URL: ${{ secrets.UPTIME_ALERT_WEBHOOK_URL }}
+
+jobs:
+  healthcheck:
+    name: Check /api/health
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Probe health endpoint
+        id: health
+        run: |
+          set -u
+
+          body_file="$(mktemp)"
+          status="$(curl -sS -L --max-time 20 --retry 2 --retry-delay 5 -o "$body_file" -w '%{http_code}' "$HEALTHCHECK_URL" || echo '000')"
+
+          echo "Health check URL: $HEALTHCHECK_URL"
+          echo "HTTP status: $status"
+          echo "Response body:"
+          cat "$body_file" || true
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+          if [ "$status" != "200" ] || ! grep -q '"status"[[:space:]]*:[[:space:]]*"ok"' "$body_file"; then
+            echo "healthy=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          echo "healthy=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update uptime alert issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+
+          title="🚨 Uptime alert: $HEALTHCHECK_URL is failing"
+          body="$(printf 'The automated uptime check failed at %s.\n\n- URL: %s\n- Workflow run: %s/%s/actions/runs/%s\n\nThe endpoint did not return HTTP 200 with `{"status":"ok"}`.' "$(date -u +%FT%TZ)" "$HEALTHCHECK_URL" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+
+          gh label create uptime-alert --color B60205 --description "Automated uptime alert" --force >/dev/null 2>&1 || true
+
+          existing="$(gh issue list --label uptime-alert --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body" --label uptime-alert
+          fi
+
+      - name: Send optional webhook alert
+        if: failure() && env.UPTIME_ALERT_WEBHOOK_URL != ''
+        run: |
+          set -eu
+
+          payload="$(printf '{"text":"🚨 Maryland Beer Atlas health check failed: %s","content":"🚨 Maryland Beer Atlas health check failed: %s"}' "$HEALTHCHECK_URL" "$HEALTHCHECK_URL")"
+          curl -fsS -X POST -H 'Content-Type: application/json' -d "$payload" "$UPTIME_ALERT_WEBHOOK_URL"
+
+      - name: Close uptime alerts after recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+
+          issues="$(gh issue list --label uptime-alert --state open --json number --jq '.[].number' 2>/dev/null || true)"
+          for number in $issues; do
+            gh issue comment "$number" --body "✅ Health check recovered at $(date -u +%FT%TZ)."
+            gh issue close "$number"
+          done

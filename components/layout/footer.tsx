@@ -100,8 +100,14 @@ export function Footer() {
 
         {/* Copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-          <div>
-            &copy; {currentYear} Maryland Beer Atlas. All rights reserved.
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <span>&copy; {currentYear} Maryland Beer Atlas. All rights reserved.</span>
+            <Link
+              href="/privacy"
+              className="hover:text-amber-400 transition-colors focus-visible:outline-2 focus-visible:outline-amber-500 rounded px-1"
+            >
+              Privacy Policy
+            </Link>
           </div>
           <div className="flex items-center space-x-1.5 font-medium">
             <span>Made with</span>

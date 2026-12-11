@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { contentService } from '@/lib/services/content.service';
 import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
 import { validatePostalCode } from '@/lib/utils/geocoding';
+import { captureException } from '@/lib/monitoring/error';
 
 export async function GET(req: NextRequest) {
   try {
@@ -108,6 +109,7 @@ export async function GET(req: NextRequest) {
       breweries: results,
     });
   } catch (err: unknown) {
+    captureException(err, { route: '/api/breweries', tags: { method: 'GET' } });
     const message = err instanceof Error ? err.message : String(err);
     return NextResponse.json({ error: message }, { status: 500 });
   }
