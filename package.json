@@ -2,12 +2,18 @@
   "name": "maryland-beer-atlas",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.9.0",
+    "npm": ">=10.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:e2e": "playwright test",
     "seed:sanity": "tsx -r ./scripts/setup-env.js scripts/seed-sanity.ts",
     "seed:sanity:dev": "tsx -r ./scripts/setup-env.js scripts/seed-sanity.ts --dev",
