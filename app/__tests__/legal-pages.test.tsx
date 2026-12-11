@@ -1,0 +1,136 @@
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import sitemap from '../sitemap';
+import { Footer } from '@/components/layout/footer';
+import PrivacyPolicyPage, { metadata as privacyMetadata } from '../privacy/page';
+import TermsOfUsePage, { metadata as termsMetadata } from '../terms/page';
+import AboutPage, { metadata as aboutMetadata } from '../about/page';
+import ContactPage, { metadata as contactMetadata } from '../contact/page';
+import TrailsDirectoryPage from '../trails/page';
+import {
+  DATA_ACCURACY_DISCLAIMER,
+  LEGAL_LINKS,
+  RESPONSIBLE_DRINKING_NOTICE,
+  SITE_CONTACT_EMAIL,
+  SITE_PRIVACY_EMAIL,
+} from '@/lib/constants/legal';
+
+const LEGAL_ROUTES = ['/about', '/contact', '/privacy', '/terms'];
+
+describe('Legal and trust pages', () => {
+  it('includes every legal page in the sitemap', async () => {
+    const urls = (await sitemap()).map((entry) => entry.url);
+
+    for (const route of LEGAL_ROUTES) {
+      expect(urls).toContain(`https://marylandbeeratlas.com${route}`);
+    }
+  });
+
+  it('exports canonical metadata for each legal page', () => {
+    expect(privacyMetadata.alternates?.canonical).toBe('/privacy');
+    expect(termsMetadata.alternates?.canonical).toBe('/terms');
+    expect(aboutMetadata.alternates?.canonical).toBe('/about');
+    expect(contactMetadata.alternates?.canonical).toBe('/contact');
+
+    expect(privacyMetadata.title).toContain('Privacy Policy');
+    expect(termsMetadata.title).toContain('Terms of Use');
+    expect(aboutMetadata.title).toContain('About');
+    expect(contactMetadata.title).toContain('Contact');
+  });
+
+  it('links to every legal page from the footer', () => {
+    render(<Footer />);
+
+    for (const link of LEGAL_LINKS) {
+      const links = screen.getAllByRole('link', { name: link.label });
+      expect(links.some((anchor) => anchor.getAttribute('href') === link.href)).toBe(true);
+    }
+  });
+
+  it('shows responsible-drinking and data-accuracy notices in the footer', () => {
+    render(<Footer />);
+
+    expect(
+      screen.getByText(/Please drink responsibly/i)
+    ).toHaveTextContent(RESPONSIBLE_DRINKING_NOTICE);
+    expect(
+      screen.getByText(/Hours, availability, and operational status can change/i)
+    ).toHaveTextContent(DATA_ACCURACY_DISCLAIMER);
+  });
+
+  it('covers geolocation, submitted PII, third parties, retention, and MODPA rights', () => {
+    render(<PrivacyPolicyPage />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Privacy Policy/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/browser&apos;s geolocation|browser's geolocation/i)).toBeInTheDocument();
+    expect(screen.getByText(/reporter name and email address/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Sanity/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/OpenStreetMap/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/Maryland Online Data Privacy Act/i).length
+    ).toBeGreaterThan(0);
+    expect(screen.getByText(/Data retention/i)).toBeInTheDocument();
+    expect(screen.getByText(/do not sell personal information/i)).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('link', { name: SITE_PRIVACY_EMAIL })[0]
+    ).toHaveAttribute('href', `mailto:${SITE_PRIVACY_EMAIL}`);
+  });
+
+  it('renders terms with eligibility, responsible drinking, and accuracy disclaimers', () => {
+    render(<TermsOfUsePage />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Terms of Use/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/at least 21 years old/i)).toBeInTheDocument();
+    expect(screen.getByText(/Informational purpose and data accuracy/i)).toBeInTheDocument();
+    expect(screen.getByText(/Responsible drinking/i)).toBeInTheDocument();
+    expect(screen.getByText(/Governing law/i)).toBeInTheDocument();
+  });
+
+  it('renders an about page with mission and independence details', () => {
+    render(<AboutPage />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /About Maryland Beer Atlas/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Our mission/i)).toBeInTheDocument();
+    expect(screen.getByText(/Independence and editorial policy/i)).toBeInTheDocument();
+    expect(screen.getByLabelText('Data accuracy disclaimer')).toBeInTheDocument();
+  });
+
+  it('renders contact methods for general questions, privacy requests, and corrections', () => {
+    render(<ContactPage />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Contact Maryland Beer Atlas/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: new RegExp(SITE_CONTACT_EMAIL) })
+    ).toHaveAttribute('href', `mailto:${SITE_CONTACT_EMAIL}`);
+    expect(
+      screen.getByRole('link', { name: new RegExp(SITE_PRIVACY_EMAIL) })
+    ).toHaveAttribute('href', `mailto:${SITE_PRIVACY_EMAIL}`);
+    expect(
+      screen.getByRole('link', { name: /github.com\/marylandbeeratlas/i })
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/marylandbeeratlas/maryland-beer-atlas'
+    );
+  });
+
+  it('shows the responsible-drinking and data-accuracy notices on trail pages', async () => {
+    const page = await TrailsDirectoryPage();
+    render(page);
+
+    expect(screen.getByLabelText('Responsible drinking notice')).toHaveTextContent(
+      RESPONSIBLE_DRINKING_NOTICE
+    );
+    expect(screen.getByLabelText('Data accuracy disclaimer')).toHaveTextContent(
+      DATA_ACCURACY_DISCLAIMER
+    );
+  });
+});
