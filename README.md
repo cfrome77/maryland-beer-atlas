@@ -156,8 +156,8 @@ cp .env.example .env.local
 ## Local Development Setup
 
 ### 1. Prerequisites
-- Node.js 18.x or higher
-- npm 9.x or higher
+- Node.js 20.9 or higher (use `nvm use` to pick up the pinned version in `.nvmrc`)
+- npm 10.x or higher
 
 ### 2. Installation
 ```bash

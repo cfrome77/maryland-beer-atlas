@@ -2,8 +2,32 @@ import { NextRequest, NextResponse } from 'next/server';
 import { contentService } from '@/lib/services/content.service';
 import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
 import { validatePostalCode } from '@/lib/utils/geocoding';
+import {
+  NO_STORE_CACHE_CONTROL,
+  PUBLIC_API_CACHE_CONTROL,
+} from '@/lib/utils/cache-headers';
+import { toPublicBreweries } from '@/lib/utils/public-brewery';
+import {
+  RATE_LIMITS,
+  checkRequestRateLimit,
+  rateLimitExceededResponse,
+} from '@/lib/utils/rate-limit';
 
 export async function GET(req: NextRequest) {
+  const rateLimit = checkRequestRateLimit(req, 'breweries', RATE_LIMITS.publicGet);
+  if (!rateLimit.allowed) {
+    return rateLimitExceededResponse(rateLimit);
+  }
+
+  const respond = (body: unknown, status = 200) =>
+    NextResponse.json(body, {
+      status,
+      headers: {
+        'Cache-Control': status >= 400 ? NO_STORE_CACHE_CONTROL : PUBLIC_API_CACHE_CONTROL,
+        ...rateLimit.headers,
+      },
+    });
+
   try {
     const { searchParams } = new URL(req.url);
 
@@ -31,9 +55,9 @@ export async function GET(req: NextRequest) {
     } else if (unitInput === 'miles' || unitInput === 'mile') {
       radiusUnit = 'miles';
     } else {
-      return NextResponse.json(
+      return respond(
         { error: "Invalid unit parameter. Must be 'miles' or 'km'." },
-        { status: 400 }
+        400
       );
     }
 
@@ -41,9 +65,9 @@ export async function GET(req: NextRequest) {
     if (radiusInput !== null && radiusInput !== '') {
       parsedRadius = parseFloat(radiusInput);
       if (isNaN(parsedRadius) || parsedRadius <= 0) {
-        return NextResponse.json(
+        return respond(
           { error: 'Radius must be a positive numerical value.' },
-          { status: 400 }
+          400
         );
       }
     }
@@ -54,7 +78,7 @@ export async function GET(req: NextRequest) {
     if (postalCodeInput.trim() !== '') {
       const valResult = validatePostalCode(postalCodeInput);
       if (!valResult.isValid) {
-        return NextResponse.json({ error: valResult.error }, { status: 400 });
+        return respond({ error: valResult.error }, 400);
       }
 
       resolvedPostalCode = valResult.postalCode;
@@ -91,7 +115,7 @@ export async function GET(req: NextRequest) {
 
     const results = limit ? filtered.slice(0, limit) : filtered;
 
-    return NextResponse.json({
+    return respond({
       total: filtered.length,
       count: results.length,
       query: {
@@ -105,10 +129,10 @@ export async function GET(req: NextRequest) {
         type: type || null,
         status: status || null,
       },
-      breweries: results,
+      breweries: toPublicBreweries(results),
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
-    return NextResponse.json({ error: message }, { status: 500 });
+    return respond({ error: message }, 500);
   }
 }
