@@ -368,7 +368,10 @@ export const breweryReportSchema = z.object({
     })
     .nullish(),
   reporterName: z.string().trim().max(100).nullish(),
-  selectedAmenities: z.array(breweryAmenitySchema).nullish(),
+  selectedAmenities: z
+    .array(breweryAmenitySchema)
+    .transform((amenities) => Array.from(new Set(amenities)))
+    .nullish(),
 });
 
 // ==========================================
