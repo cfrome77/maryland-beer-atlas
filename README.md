@@ -20,7 +20,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
 ## Key Features
 
 1. **Interactive Maryland Beer Map (`/map`)**:
-   - Built on MapLibre GL JS v6 with keyless OpenStreetMap standard raster tiles.
+   - Built on MapLibre GL JS v6 with raster tiles from a configurable production provider (Stadia Maps by default).
    - Multi-select facet filtering by Region, County, Brewery Type, and Amenities in a responsive grid.
    - Dense area marker clustering (`clusterBreweries`) and taproom popups.
    - Real-time browser geolocation positioning (`navigator.geolocation`) with proximity distance calculations.
@@ -143,8 +143,11 @@ cp .env.example .env.local
 | `SANITY_API_WRITE_TOKEN` | Server Only | Required for Seeding | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding. |
 | `SANITY_API_READ_TOKEN` | Server Only | Optional | - | Optional read token for fetching draft documents or private datasets. |
 | `SANITY_REVALIDATE_SECRET` | Server Only | Optional | - | Secret token for authenticating Sanity On-Demand Webhook Revalidation (`/api/revalidate`). |
+| `NEXT_PUBLIC_MAP_TILE_URL` | Client & Server | Optional | `https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png` | Raster tile URL template for MapLibre GL JS. Must include `{z}/{x}/{y}`. Override this to switch providers (MapTiler, Stadia Maps, Protomaps, or self-hosted). |
+| `NEXT_PUBLIC_MAP_TILE_KEY` | Client & Server | Required in production | - | API key for the tile provider. Stadia Maps permits keyless requests from localhost for development, but production deployments must set a key. Appended as `api_key` or substituted for a `{key}` placeholder in the URL. |
+| `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & Server | Optional | `© Stadia Maps © OpenMapTiles © OpenStreetMap contributors` | Attribution text rendered in the MapLibre attribution control. Keep the `© OpenStreetMap contributors` credit required by the provider. |
 
-> **Note on Map Keys**: No `NEXT_PUBLIC_MAPBOX_TOKEN`, `MAPTILER_KEY`, or proprietary map API keys are required! MapLibre GL JS renders keyless OpenStreetMap standard tiles directly.
+> **Note on Map Tiles**: The app no longer loads tiles from `tile.openstreetmap.org`, whose usage policy does not permit public consumer apps at scale. Tile requests go to the provider configured by `NEXT_PUBLIC_MAP_TILE_URL` (Stadia Maps by default), with `© OpenStreetMap contributors` attribution preserved.
 
 ---
 
@@ -271,7 +274,8 @@ npm run audit:breweries -- --json
 
 ### Map Engine & Tile Provider
 - **Library**: MapLibre GL JS (`maplibre-gl` v6).
-- **Tiles**: OpenStreetMap standard raster tiles (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`).
+- **Tiles**: Production raster provider, Stadia Maps by default (`https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png`). The tile URL, API key, and attribution are resolved centrally in `lib/utils/map-tiles.ts` from `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_TILE_KEY`, and `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION`. Both `MapView` and `BreweryDetailMap` consume `createMapStyle()` so neither component hardcodes a tile server.
+- **Attribution**: `© OpenStreetMap contributors` is always retained; the default attribution also credits Stadia Maps and OpenMapTiles.
 - **Global Stylesheet**: `@import "maplibre-gl/dist/maplibre-gl.css";` loaded in `app/globals.css`.
 
 ### Marker Pin Stability Rules
