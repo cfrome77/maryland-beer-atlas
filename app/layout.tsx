@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, THEME_COLOR } from "@/lib/seo/brand";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,12 +16,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://marylandbeeratlas.com"),
-  title: "Maryland Beer Atlas | Discover Maryland Craft Breweries & Trails",
-  description: "Your comprehensive directory, interactive map, curated beer trails, and expert travel guides for exploring the Maryland craft beer scene.",
+  metadataBase: new URL(SITE_URL),
+  title: `${SITE_NAME} | Discover Maryland Craft Breweries & Trails`,
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
