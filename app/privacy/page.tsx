@@ -72,14 +72,35 @@ export default function PrivacyPolicyPage() {
           as IP address, browser type, device information, referring page, requested URL,
           and timestamps. We use these logs to operate, secure, and troubleshoot the site.
         </p>
+
+        <h3 className="font-semibold text-zinc-800 dark:text-zinc-200">
+          Error and diagnostics data
+        </h3>
+        <p>
+          When something breaks, we use Sentry to capture the error message, stack trace,
+          the page you were on, your browser and device type, and a timestamp. We configure
+          Sentry without session replay and with user information, cookies, request headers,
+          request bodies, and URL query parameters disabled. Error reports are used only to
+          find and fix reliability problems.
+        </p>
       </LegalSection>
 
       <LegalSection title="Cookies, analytics, and tracking">
         <p>
-          We do not currently set cookies and do not use third-party analytics, advertising
-          pixels, or cross-site tracking technologies. If we add analytics or consent-based
-          tools in the future, we will update this policy and provide any consent controls
-          required by law before those tools load.
+          We do not use advertising cookies, advertising pixels, or cross-site tracking
+          technologies. We use Plausible, a privacy-friendly analytics service, to
+          understand which pages are useful. Plausible does not use cookies, does not build
+          cross-site profiles, and does not collect personal information. Analytics loads
+          only after you choose &quot;Accept analytics&quot; in the consent banner. If you
+          decline, analytics stays off and the site works normally.
+        </p>
+        <p>
+          Your choice is stored in your browser&apos;s local storage under the key{' '}
+          <code className="rounded bg-zinc-200 px-1 py-0.5 text-xs dark:bg-zinc-800">
+            mba-analytics-consent
+          </code>
+          . You can change your choice at any time by clearing that value in your browser
+          settings; the consent banner will appear again on your next visit.
         </p>
       </LegalSection>
 
@@ -103,6 +124,16 @@ export default function PrivacyPolicyPage() {
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Sanity</strong>{' '}
             hosts our content management system and delivers images from its CDN.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Sentry</strong>{' '}
+            captures error reports so we can diagnose and fix broken pages.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
+              Plausible
+            </strong>{' '}
+            provides cookieless, aggregate analytics after you grant consent.
           </li>
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Unsplash</strong>{' '}
@@ -153,6 +184,10 @@ export default function PrivacyPolicyPage() {
           <li>
             General server logs are kept for up to 90 days unless a longer period is needed
             for security, legal, or operational reasons.
+          </li>
+          <li>
+            Error reports and aggregate analytics are retained according to Sentry&apos;s and
+            Plausible&apos;s standard retention periods and are not used for advertising.
           </li>
           <li>
             Emails you send us are kept while we handle your request and for up to 12

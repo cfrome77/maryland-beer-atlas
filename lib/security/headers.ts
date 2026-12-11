@@ -30,15 +30,42 @@ const SANITY_IMAGE_SOURCES = [
   'https://*.sanity-cdn.com',
 ];
 
+function getOrigin(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+
+  try {
+    return new URL(value).origin;
+  } catch {
+    return undefined;
+  }
+}
+
+const ANALYTICS_ORIGIN =
+  getOrigin(process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL) ?? 'https://plausible.io';
+
+const SENTRY_CONNECT_SOURCES = [
+  'https://*.ingest.sentry.io',
+  'https://*.ingest.us.sentry.io',
+  getOrigin(process.env.NEXT_PUBLIC_SENTRY_DSN),
+  getOrigin(process.env.SENTRY_DSN),
+].filter((origin): origin is string => Boolean(origin));
+
 export function buildContentSecurityPolicy({
   isProduction = false,
   allowEval = false,
 }: CspOptions = {}): string {
-  const scriptSources = ["'self'", "'unsafe-inline'", ...SANITY_SCRIPT_SOURCES];
+  const scriptSources = [
+    "'self'",
+    "'unsafe-inline'",
+    ANALYTICS_ORIGIN,
+    ...SANITY_SCRIPT_SOURCES,
+  ];
   if (allowEval || !isProduction) scriptSources.push("'unsafe-eval'");
 
   const connectSources = [
     "'self'",
+    ANALYTICS_ORIGIN,
+    ...SENTRY_CONNECT_SOURCES,
     ...SANITY_CONNECT_SOURCES,
     'https://tile.openstreetmap.org',
   ];

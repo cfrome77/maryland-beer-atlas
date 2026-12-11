@@ -1,4 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+const { mockCaptureException } = vi.hoisted(() => ({
+  mockCaptureException: vi.fn(),
+}));
+
+vi.mock('@/lib/monitoring/error', () => ({
+  captureException: mockCaptureException,
+}));
+
 import { GET } from '../route';
 import { sanityClient } from '@/lib/sanity/client';
 import { resetSanityHealthState } from '@/lib/sanity/health';
@@ -11,6 +20,7 @@ function setNodeEnv(value: string) {
 
 describe('GET /api/health', () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     process.env = { ...originalEnv };
     delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
     setNodeEnv('development');
@@ -63,5 +73,9 @@ describe('GET /api/health', () => {
     expect(json.status).toBe('unhealthy');
     expect(json.config.sanityConfigured).toBe(true);
     expect(json.error).toMatch(/Sanity fetch failed/);
+    expect(mockCaptureException).toHaveBeenCalledWith(
+      expect.any(Error),
+      expect.objectContaining({ route: '/api/health' })
+    );
   });
 });
