@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Clock, Code2, Flag, Mail, ShieldCheck } from 'lucide-react';
+import { SITE_URL } from '@/lib/seo/brand';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
 import {
   SITE_CONTACT_EMAIL,
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     description:
       'Get in touch about brewery corrections, trail suggestions, general questions, or privacy requests.',
     type: 'website',
-    url: 'https://marylandbeeratlas.com/contact',
+    url: `${SITE_URL}/contact`,
   },
 };
 

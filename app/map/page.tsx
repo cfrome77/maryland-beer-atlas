@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { contentService } from '@/lib/services/content.service';
 import { InteractiveMapContent } from '@/components/ui/interactive-map-content';
+import { SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
   title: "Interactive Maryland Beer Map | Locate MD Craft Breweries",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     title: "Interactive Maryland Beer Map | Locate MD Craft Breweries",
     description: "Map and locate Maryland's craft breweries geographically. Plan routes and filter by region with our interactive map.",
     type: "website",
-    url: "https://marylandbeeratlas.com/map",
+    url: `${SITE_URL}/map`,
   }
 };
 

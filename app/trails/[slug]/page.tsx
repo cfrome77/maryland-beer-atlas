@@ -7,6 +7,7 @@ import { ArrowLeft, Compass, MapPin, Star, Beer as BeerIcon, Map as MapIcon, Clo
 import { contentService } from '@/lib/services/content.service';
 import { safeValidateBeerTrail } from '@/lib/validations/schemas';
 import { formatSanityOgImageUrl } from '@/lib/utils/og-image';
+import { SITE_URL } from '@/lib/seo/brand';
 
 export const revalidate = 60;
 
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: TrailDetailPageProps): Promis
       title: `${trail.name} | Curated Maryland Beer Trail`,
       description: trail.description,
       type: 'article',
-      url: `https://marylandbeeratlas.com/trails/${slug}`,
+      url: `${SITE_URL}/trails/${slug}`,
       images: [
         {
           url: ogImageUrl,

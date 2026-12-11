@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { contentService } from "@/lib/services/content.service";
 import { safeValidateBrewery } from "@/lib/validations/schemas";
 import { isBreweryOpenNow } from "@/lib/utils/hours";
+import { SITE_HOST } from "@/lib/seo/brand";
 
 export const alt = "Maryland Beer Atlas - Brewery Details";
 export const size = {
@@ -353,7 +354,7 @@ export default async function BreweryOgImage({ params }: BreweryOgImageProps) {
               letterSpacing: "0.02em",
             }}
           >
-            marylandbeeratlas.com
+            {SITE_HOST}
           </div>
         </div>
       </div>

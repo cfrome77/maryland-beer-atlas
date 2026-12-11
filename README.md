@@ -139,6 +139,7 @@ cp .env.example .env.local
 
 | Variable | Environment | Required? | Default | Description |
 |---|---|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Client & Server | Optional | `https://marylandbeeratlas.com` | Canonical public origin for the site. Changing it updates canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs, and JSON-LD structured data. |
 | `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. This is the only supported way to serve mock data in production. |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | **Required in production** (unless `USE_MOCK_DATA=true`) | - | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). Placeholder values are rejected. |
 | `NEXT_PUBLIC_SANITY_DATASET` | Client & Server | Recommended in production | `development` (dev) / `production` (prod) | Sanity dataset name (`development` or `production`). |
@@ -236,7 +237,7 @@ npm run seed:sanity:dev -- --dry-run
 #### 3. On-Demand Cache Revalidation (`/api/revalidate`)
 To instantly revalidate static site pages when content is published in Sanity Studio (without waiting for the 60s ISR background window):
 1. In [Sanity Manage](https://manage.sanity.io), navigate to **API** -> **Webhooks**.
-2. Add a new Webhook targeting `https://marylandbeeratlas.com/api/revalidate`.
+2. Add a new Webhook targeting `<NEXT_PUBLIC_SITE_URL>/api/revalidate` (for example, `https://marylandbeeratlas.com/api/revalidate`).
 3. Set Custom Header: `x-revalidate-secret: your_configured_secret_token`.
 4. Set Projection: `{ "_type": _type, "slug": slug.current }`.
 
