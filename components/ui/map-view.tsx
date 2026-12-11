@@ -8,6 +8,7 @@ import { AlertTriangle } from 'lucide-react';
 import { isBreweryOpenNow, getMarylandDateComponents, formatPeriods } from '@/lib/utils/hours';
 import { getDataFreshnessInfo } from '@/lib/utils/freshness';
 import { getDirectionsUrls } from '@/lib/utils/directions';
+import { createMapStyle } from '@/lib/utils/map-tiles';
 
 interface MapViewProps {
   breweries: Brewery[];
@@ -154,29 +155,7 @@ export default function MapView({
     if (!webglSupported) return;
     if (!mapContainerRef.current) return;
 
-    // Use open keyless OpenStreetMap standard raster style as default.
-    const mapStyle = {
-      version: 8 as const,
-      sources: {
-        'osm-tiles': {
-          type: 'raster' as const,
-          tiles: [
-            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          ],
-          tileSize: 256,
-          attribution: '© OpenStreetMap contributors',
-        },
-      },
-      layers: [
-        {
-          id: 'osm-tiles-layer',
-          type: 'raster' as const,
-          source: 'osm-tiles',
-          minzoom: 0,
-          maxzoom: 19,
-        },
-      ],
-    };
+    const mapStyle = createMapStyle();
 
     let map: maplibregl.Map;
     try {

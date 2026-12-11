@@ -6,6 +6,7 @@ import { ArrowLeft, Tag, Dog, Beer, Utensils, Factory, Trees } from 'lucide-reac
 import { contentService } from '@/lib/services/content.service';
 import { PageContainer } from '@/components/layout/page-container';
 import { formatSanityOgImageUrl } from '@/lib/utils/og-image';
+import { SITE_URL } from '@/lib/seo/brand';
 
 export const revalidate = 60;
 
@@ -110,7 +111,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     openGraph: {
       title: `${data.title} (${data.breweries.length}) | Maryland Beer Atlas`,
       description: data.desc,
-      url: `https://marylandbeeratlas.com/breweries/category/${slug}`,
+      url: `${SITE_URL}/breweries/category/${slug}`,
       type: 'website',
       images: [
         {
@@ -152,7 +153,7 @@ export default async function CategoryLandingPage({ params }: CategoryPageProps)
         name: brewery.name,
         description: brewery.description,
         image: brewery.image,
-        url: `https://marylandbeeratlas.com/breweries/${brewery.slug}`,
+        url: `${SITE_URL}/breweries/${brewery.slug}`,
         address: {
           '@type': 'PostalAddress',
           streetAddress: brewery.address,

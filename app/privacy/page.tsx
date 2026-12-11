@@ -1,185 +1,276 @@
+import React from 'react';
 import type { Metadata } from 'next';
-import { PageContainer } from '@/components/layout/page-container';
+import Link from 'next/link';
+import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
+import { SITE_PRIVACY_EMAIL } from '@/lib/constants/legal';
+import { SITE_HOST, SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Maryland Beer Atlas',
   description:
-    'How Maryland Beer Atlas handles error reports, privacy-friendly analytics, geolocation, and the information you submit through Suggest an Edit.',
+    'How Maryland Beer Atlas collects, uses, and protects information, including browser geolocation and brewery report submissions, and your rights under the Maryland Online Data Privacy Act.',
   alternates: {
     canonical: '/privacy',
   },
+  openGraph: {
+    title: 'Privacy Policy | Maryland Beer Atlas',
+    description:
+      'Learn what information Maryland Beer Atlas collects, how it is used, which third parties are involved, and your privacy rights under Maryland law.',
+    type: 'website',
+    url: `${SITE_URL}/privacy`,
+  },
 };
 
-const LAST_UPDATED = 'December 11, 2026';
-
-export default function PrivacyPage() {
+export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-zinc-50 dark:bg-zinc-900">
-      <PageContainer size="narrow">
-        <article className="prose prose-zinc dark:prose-invert max-w-none">
-          <header className="mb-10">
-            <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-              Privacy
-            </span>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 md:text-4xl">
-              Privacy Policy
-            </h1>
-            <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
-              Last updated: {LAST_UPDATED}
-            </p>
-          </header>
+    <LegalPageLayout
+      title="Privacy Policy"
+      description="How we handle your information when you explore Maryland breweries, trails, and travel guides."
+    >
+      <LegalSection title="Overview">
+        <p>
+          Maryland Beer Atlas (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates
+          {SITE_HOST}. This policy explains what information we collect, why we
+          collect it, who we share it with, how long we keep it, and the rights you have
+          under the Maryland Online Data Privacy Act (MODPA) and other applicable law.
+        </p>
+        <p>
+          We keep the site intentionally lightweight. We do not sell personal information,
+          and we do not use it for targeted advertising or profiling.
+        </p>
+      </LegalSection>
 
-          <div className="space-y-8 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                What this policy covers
-              </h2>
-              <p className="mt-3">
-                Maryland Beer Atlas is a directory and travel guide for Maryland craft breweries.
-                This policy explains what information the site collects, why we collect it, and the
-                choices you have. We keep data collection to the minimum needed to run and improve
-                the site.
-              </p>
-            </section>
+      <LegalSection title="Information we collect">
+        <h3 className="font-semibold text-zinc-800 dark:text-zinc-200">
+          Location information
+        </h3>
+        <p>
+          The map and recommendation tools can use your browser&apos;s geolocation. Your
+          precise location is requested only after you choose the &quot;Find Nearby
+          (GPS)&quot; option and grant permission in your browser. We use the coordinates
+          to calculate nearby breweries and return recommendations for that request. We do
+          not store your coordinates in a database, and we do not track your location in
+          the background. You can deny or revoke location permission at any time in your
+          browser settings and still use the rest of the site.
+        </p>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Information you provide
-              </h2>
-              <p className="mt-3">
-                When you use Suggest an Edit, you can send a correction along with an optional name
-                and email address. We use that information only to review and follow up on the
-                suggestion. Do not include sensitive personal information in a suggestion.
-              </p>
-              <p className="mt-3">
-                We do not require an account, and we do not sell personal information.
-              </p>
-            </section>
+        <h3 className="font-semibold text-zinc-800 dark:text-zinc-200">
+          Information you submit
+        </h3>
+        <p>
+          Brewery pages include a &quot;Suggest an Edit / Report Info&quot; form. If you
+          use it, you may provide a reporter name and email address, along with details
+          about the correction. Both fields are optional. We use this information to review
+          and verify your report and, if needed, to follow up with you.
+        </p>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Error monitoring
-              </h2>
-              <p className="mt-3">
-                We use Sentry to capture unexpected errors so we can find and fix broken pages. An
-                error report may include the error message and stack trace, the page you were on,
-                your browser and device type, and a timestamp. We configure Sentry without session
-                replay and without intentionally sending personal information. Error reports are
-                used for debugging and reliability only.
-              </p>
-            </section>
+        <h3 className="font-semibold text-zinc-800 dark:text-zinc-200">
+          Technical and server log information
+        </h3>
+        <p>
+          Like most websites, our hosting infrastructure records standard request data such
+          as IP address, browser type, device information, referring page, requested URL,
+          and timestamps. We use these logs to operate, secure, and troubleshoot the site.
+        </p>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Analytics and consent
-              </h2>
-              <p className="mt-3">
-                We use Plausible, a privacy-friendly analytics service, to understand which pages
-                are useful. Plausible does not use cookies, does not build cross-site profiles, and
-                does not collect personal information. We only load analytics after you choose
-                &ldquo;Accept analytics&rdquo; in the consent banner. If you decline, analytics
-                stays off and the site works normally.
-              </p>
-              <p className="mt-3">
-                Your choice is stored in your browser&apos;s local storage under the key{' '}
-                <code className="rounded bg-zinc-200 px-1 py-0.5 text-xs dark:bg-zinc-800">
-                  mba-analytics-consent
-                </code>
-                . You can change your choice at any time by clearing that value in your browser
-                settings; the consent banner will appear again on your next visit.
-              </p>
-            </section>
+        <h3 className="font-semibold text-zinc-800 dark:text-zinc-200">
+          Error and diagnostics data
+        </h3>
+        <p>
+          When something breaks, we use Sentry to capture the error message, stack trace,
+          the page you were on, your browser and device type, and a timestamp. We configure
+          Sentry without session replay and with user information, cookies, request headers,
+          request bodies, and URL query parameters disabled. Error reports are used only to
+          find and fix reliability problems.
+        </p>
+      </LegalSection>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Cookies and local storage
-              </h2>
-              <p className="mt-3">
-                The site does not use advertising or cross-site tracking cookies. We use local
-                storage only to remember your analytics consent choice. Third-party services that
-                deliver content, such as Sanity for editorial images and OpenStreetMap for map
-                tiles, may receive your IP address and basic request information as part of normal
-                web delivery.
-              </p>
-            </section>
+      <LegalSection title="Cookies, analytics, and tracking">
+        <p>
+          We do not use advertising cookies, advertising pixels, or cross-site tracking
+          technologies. We use Plausible, a privacy-friendly analytics service, to
+          understand which pages are useful. Plausible does not use cookies, does not build
+          cross-site profiles, and does not collect personal information. Analytics loads
+          only after you choose &quot;Accept analytics&quot; in the consent banner. If you
+          decline, analytics stays off and the site works normally.
+        </p>
+        <p>
+          Your choice is stored in your browser&apos;s local storage under the key{' '}
+          <code className="rounded bg-zinc-200 px-1 py-0.5 text-xs dark:bg-zinc-800">
+            mba-analytics-consent
+          </code>
+          . You can change your choice at any time by clearing that value in your browser
+          settings; the consent banner will appear again on your next visit.
+        </p>
+      </LegalSection>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Location information
-              </h2>
-              <p className="mt-3">
-                The map and recommendation features can request your browser location so we can
-                show nearby breweries. Location is used in your browser to calculate distances and
-                is not stored by us. You can deny the browser permission and still browse the full
-                directory.
-              </p>
-            </section>
+      <LegalSection title="How we use information">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Provide brewery recommendations based on a location you choose to share.</li>
+          <li>Review, verify, and act on brewery corrections you submit.</li>
+          <li>Operate, maintain, secure, and improve the site.</li>
+          <li>Respond to questions, privacy requests, and legal obligations.</li>
+          <li>Detect abuse, fraud, and security incidents.</li>
+        </ul>
+      </LegalSection>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Service providers
-              </h2>
-              <p className="mt-3">
-                We rely on service providers for hosting, content management, error monitoring,
-                analytics, and map tiles. These providers process data on our behalf under their
-                own terms and privacy policies. We do not authorize them to use your information
-                for advertising.
-              </p>
-            </section>
+      <LegalSection title="Third parties and service providers">
+        <p>
+          We rely on a small number of providers to run the site. They may process limited
+          technical information, such as your IP address or requested content, to deliver
+          their services:
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Sanity</strong>{' '}
+            hosts our content management system and delivers images from its CDN.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Sentry</strong>{' '}
+            captures error reports so we can diagnose and fix broken pages.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
+              Plausible
+            </strong>{' '}
+            provides cookieless, aggregate analytics after you grant consent.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Unsplash</strong>{' '}
+            serves some brewery and editorial photography.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
+              OpenStreetMap
+            </strong>{' '}
+            provides map tiles for the interactive maps. Tile requests are sent to
+            OpenStreetMap tile servers.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
+              GitHub
+            </strong>{' '}
+            hosts the project source code if you follow our repository link.
+          </li>
+        </ul>
+        <p>
+          Google Fonts are downloaded and self-hosted at build time through Next.js font
+          optimization, so visiting the site does not send font requests to Google. Each
+          provider handles data under its own privacy policy. We do not authorize providers
+          to sell your information or use it for their own targeted advertising.
+        </p>
+      </LegalSection>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Retention and security
-              </h2>
-              <p className="mt-3">
-                Suggestion reports are kept only as long as needed to review and apply the
-                correction. Error reports and aggregate analytics are retained according to the
-                service providers&apos; standard retention periods. We use reasonable technical
-                safeguards, but no website can guarantee absolute security.
-              </p>
-            </section>
+      <LegalSection title="How we share information">
+        <p>
+          We do not sell, rent, or trade personal information. We do not share personal
+          information for cross-context behavioral advertising. We may share information
+          with the service providers listed above, when required by law, or when necessary
+          to protect our rights, users, or the public.
+        </p>
+      </LegalSection>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Your rights
-              </h2>
-              <p className="mt-3">
-                Depending on where you live, you may have the right to access, correct, or delete
-                personal information we hold about you, or to opt out of certain processing. To
-                make a request, email{' '}
-                <a
-                  href="mailto:privacy@marylandbeeratlas.com"
-                  className="font-semibold text-emerald-800 underline underline-offset-2 dark:text-amber-400"
-                >
-                  privacy@marylandbeeratlas.com
-                </a>
-                . We will respond within the time required by applicable law, including the
-                Maryland Online Data Privacy Act where it applies.
-              </p>
-            </section>
+      <LegalSection title="Data retention">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            Geolocation coordinates are used for the current recommendation request and are
+            not retained by us in a database.
+          </li>
+          <li>
+            Report submissions and related server logs are kept for up to 12 months for
+            editorial review, verification, and abuse prevention, then deleted or
+            de-identified.
+          </li>
+          <li>
+            General server logs are kept for up to 90 days unless a longer period is needed
+            for security, legal, or operational reasons.
+          </li>
+          <li>
+            Error reports and aggregate analytics are retained according to Sentry&apos;s and
+            Plausible&apos;s standard retention periods and are not used for advertising.
+          </li>
+          <li>
+            Emails you send us are kept while we handle your request and for up to 12
+            months afterward.
+          </li>
+        </ul>
+      </LegalSection>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Children
-              </h2>
-              <p className="mt-3">
-                The site is intended for adults of legal drinking age. We do not knowingly collect
-                personal information from children.
-              </p>
-            </section>
+      <LegalSection title="Your Maryland privacy rights">
+        <p>
+          Under the Maryland Online Data Privacy Act, Maryland residents have the right to:
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Confirm whether we process their personal data and access that data.</li>
+          <li>Correct inaccurate personal data.</li>
+          <li>Delete personal data they provided or that we obtained about them.</li>
+          <li>Obtain a portable copy of their personal data.</li>
+          <li>
+            Opt out of the sale of personal data, targeted advertising, or profiling in
+            furtherance of decisions that produce legal or similarly significant effects.
+          </li>
+          <li>Not be discriminated against for exercising these rights.</li>
+        </ul>
+        <p>
+          We do not sell personal data and do not conduct targeted advertising or profiling
+          as defined by MODPA, so there is currently nothing to opt out of. To exercise any
+          other right, email{' '}
+          <a
+            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            href={`mailto:${SITE_PRIVACY_EMAIL}`}
+          >
+            {SITE_PRIVACY_EMAIL}
+          </a>
+          . We may ask for information needed to verify your identity before acting on a
+          request. You may use an authorized agent where Maryland law allows. If we deny a
+          request, you may appeal by replying to our decision.
+        </p>
+      </LegalSection>
 
-            <section>
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Changes to this policy
-              </h2>
-              <p className="mt-3">
-                We may update this policy as the site changes. The date at the top of the page
-                shows when it was last revised.
-              </p>
-            </section>
-          </div>
-        </article>
-      </PageContainer>
-    </div>
+      <LegalSection title="Children's privacy">
+        <p>
+          The site is intended for adults of legal drinking age and is not directed to
+          children. We do not knowingly collect personal information from children under
+          13. If you believe a child has provided information to us, contact us and we will
+          delete it.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Security">
+        <p>
+          We use reasonable administrative and technical safeguards to protect information.
+          No method of transmission or storage is completely secure, so we cannot guarantee
+          absolute security.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Changes to this policy">
+        <p>
+          We may update this policy as the site or the law changes. When we do, we will
+          revise the &quot;Last updated&quot; date above. Material changes will be
+          highlighted on the site.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Contact us">
+        <p>
+          Questions about this policy or your personal information? Email{' '}
+          <a
+            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            href={`mailto:${SITE_PRIVACY_EMAIL}`}
+          >
+            {SITE_PRIVACY_EMAIL}
+          </a>{' '}
+          or visit our{' '}
+          <Link
+            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            href="/contact"
+          >
+            contact page
+          </Link>
+          .
+        </p>
+      </LegalSection>
+    </LegalPageLayout>
   );
 }

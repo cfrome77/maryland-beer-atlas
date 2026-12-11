@@ -1,16 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-const { mockGetAll, mockCaptureException } = vi.hoisted(() => ({
-  mockGetAll: vi.fn(),
+const { mockCaptureException } = vi.hoisted(() => ({
   mockCaptureException: vi.fn(),
-}));
-
-vi.mock('@/lib/services/content.service', () => ({
-  contentService: {
-    breweries: {
-      getAll: mockGetAll,
-    },
-  },
 }));
 
 vi.mock('@/lib/monitoring/error', () => ({
@@ -18,87 +9,73 @@ vi.mock('@/lib/monitoring/error', () => ({
 }));
 
 import { GET } from '../route';
+import { sanityClient } from '@/lib/sanity/client';
+import { resetSanityHealthState } from '@/lib/sanity/health';
+
+const originalEnv = { ...process.env };
+
+function setNodeEnv(value: string) {
+  (process.env as Record<string, string | undefined>).NODE_ENV = value;
+}
 
 describe('GET /api/health', () => {
-  const originalMockMode = process.env.USE_MOCK_DATA;
-  const originalProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-
   beforeEach(() => {
     vi.clearAllMocks();
-    process.env.USE_MOCK_DATA = 'true';
+    process.env = { ...originalEnv };
     delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-    mockGetAll.mockResolvedValue([{ slug: 'test-brewery' }]);
+    setNodeEnv('development');
+    process.env.USE_MOCK_DATA = 'true';
+    resetSanityHealthState();
   });
 
   afterEach(() => {
-    process.env.USE_MOCK_DATA = originalMockMode;
-    if (originalProjectId === undefined) {
-      delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-    } else {
-      process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = originalProjectId;
-    }
+    vi.restoreAllMocks();
+    process.env = originalEnv;
   });
 
-  it('returns a healthy liveness payload with cache prevention headers', async () => {
-    const res = await GET(new Request('http://localhost:3000/api/health'));
+  it('reports healthy with record counts when mock data is explicitly enabled', async () => {
+    const res = await GET();
+    const json = await res.json();
 
     expect(res.status).toBe(200);
-    expect(res.headers.get('cache-control')).toContain('no-store');
-    expect(res.headers.get('x-health-status')).toBe('ok');
-
-    const json = await res.json();
-    expect(json.status).toBe('ok');
-    expect(json.checks.app).toBe('ok');
-    expect(json.checks.dataSource).toBe('mock');
-    expect(json.checks.content).toBe('skipped');
-    expect(typeof json.timestamp).toBe('string');
-    expect(typeof json.uptimeSeconds).toBe('number');
+    expect(json.status).toBe('healthy');
+    expect(json.config.mockData).toBe(true);
+    expect(json.records.breweries).toBeGreaterThan(0);
+    expect(json.records.trails).toBeGreaterThan(0);
+    expect(json.records.guides).toBeGreaterThan(0);
   });
 
-  it('returns 503 when production has no usable content source', async () => {
+  it('reports unhealthy in production when Sanity is unconfigured', async () => {
+    setNodeEnv('production');
     process.env.USE_MOCK_DATA = 'false';
 
-    const res = await GET(new Request('http://localhost:3000/api/health'));
+    const res = await GET();
+    const json = await res.json();
 
     expect(res.status).toBe(503);
-    const json = await res.json();
-    expect(json.status).toBe('error');
-    expect(json.checks.dataSource).toBe('unconfigured');
+    expect(json.status).toBe('unhealthy');
+    expect(json.config.production).toBe(true);
+    expect(json.config.sanityConfigured).toBe(false);
+    expect(json.records).toEqual({ breweries: 0, trails: 0, guides: 0 });
+    expect(json.error).toMatch(/NEXT_PUBLIC_SANITY_PROJECT_ID/);
   });
 
-  it('performs a deep content check when requested', async () => {
-    const res = await GET(new Request('http://localhost:3000/api/health?deep=1'));
+  it('reports unhealthy when the configured Sanity backend fails', async () => {
+    setNodeEnv('production');
+    process.env.USE_MOCK_DATA = 'false';
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = 'test-sanity-project';
+    vi.spyOn(sanityClient, 'fetch').mockRejectedValue(new Error('Sanity outage'));
 
-    expect(res.status).toBe(200);
-    expect(mockGetAll).toHaveBeenCalledTimes(1);
-
+    const res = await GET();
     const json = await res.json();
-    expect(json.checks.content).toBe('ok');
-  });
-
-  it('returns 503 and reports the failure when the deep content check throws', async () => {
-    const failure = new Error('Sanity unavailable');
-    mockGetAll.mockRejectedValueOnce(failure);
-
-    const res = await GET(new Request('http://localhost:3000/api/health?deep=1'));
 
     expect(res.status).toBe(503);
-    const json = await res.json();
-    expect(json.status).toBe('error');
-    expect(json.checks.content).toBe('error');
+    expect(json.status).toBe('unhealthy');
+    expect(json.config.sanityConfigured).toBe(true);
+    expect(json.error).toMatch(/Sanity fetch failed/);
     expect(mockCaptureException).toHaveBeenCalledWith(
-      failure,
+      expect.any(Error),
       expect.objectContaining({ route: '/api/health' })
     );
-  });
-
-  it('returns 503 when the deep content check finds no records', async () => {
-    mockGetAll.mockResolvedValueOnce([]);
-
-    const res = await GET(new Request('http://localhost:3000/api/health?deep=1'));
-
-    expect(res.status).toBe(503);
-    const json = await res.json();
-    expect(json.checks.content).toBe('empty');
   });
 });

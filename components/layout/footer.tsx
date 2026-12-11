@@ -1,5 +1,10 @@
 import Link from 'next/link';
-import { Beer, Heart, MapPin } from 'lucide-react';
+import { AlertTriangle, Beer, Heart, MapPin, ShieldCheck } from 'lucide-react';
+import {
+  DATA_ACCURACY_DISCLAIMER,
+  LEGAL_LINKS,
+  RESPONSIBLE_DRINKING_NOTICE,
+} from '@/lib/constants/legal';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,7 +18,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
 
           {/* Brand Info */}
-          <div className="md:col-span-5 space-y-5">
+          <div className="md:col-span-4 space-y-5">
             <Link
               href="/"
               className="flex items-center space-x-2.5 text-zinc-50 group focus-visible:outline-2 focus-visible:outline-amber-500 rounded-lg w-fit"
@@ -36,7 +41,7 @@ export function Footer() {
           </div>
 
           {/* Core Navigation Links */}
-          <div className="md:col-span-3 space-y-4">
+          <div className="md:col-span-2 space-y-4">
             <h3 className="text-xs font-bold text-zinc-50 uppercase tracking-widest border-l-2 border-amber-500 pl-2.5">
               Explore Atlas
             </h3>
@@ -93,6 +98,40 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Legal & Trust Links */}
+          <div className="md:col-span-2 space-y-4">
+            <h3 className="text-xs font-bold text-zinc-50 uppercase tracking-widest border-l-2 border-amber-500 pl-2.5">
+              Legal &amp; Trust
+            </h3>
+            <ul className="space-y-2 text-sm font-medium">
+              {LEGAL_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-zinc-400 hover:text-amber-400 transition-colors focus-visible:outline-2 focus-visible:outline-amber-500 rounded px-1 -mx-1 py-0.5"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </div>
+
+        {/* Safety & Accuracy Notices */}
+        <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-500/10 p-4 text-xs text-amber-200">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+            <p className="leading-relaxed">{RESPONSIBLE_DRINKING_NOTICE}</p>
+          </div>
+          <div className="flex items-start gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 text-xs text-zinc-400">
+            <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+            <p className="leading-relaxed">
+              <strong className="font-semibold text-zinc-200">Data accuracy:</strong>{' '}
+              {DATA_ACCURACY_DISCLAIMER}
+            </p>
+          </div>
         </div>
 
         {/* Divider */}
@@ -100,15 +139,16 @@ export function Footer() {
 
         {/* Copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <span>&copy; {currentYear} Maryland Beer Atlas. All rights reserved.</span>
-            <Link
-              href="/privacy"
-              className="hover:text-amber-400 transition-colors focus-visible:outline-2 focus-visible:outline-amber-500 rounded px-1"
-            >
-              Privacy Policy
-            </Link>
+          <div>
+            &copy; {currentYear} Maryland Beer Atlas. All rights reserved.
           </div>
+          <nav aria-label="Legal and trust" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-medium">
+            {LEGAL_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="hover:text-amber-400 transition-colors">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
           <div className="flex items-center space-x-1.5 font-medium">
             <span>Made with</span>
             <Heart className="w-3.5 h-3.5 text-rose-500 fill-current animate-pulse" />

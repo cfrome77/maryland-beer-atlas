@@ -1,10 +1,9 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/seo/brand';
 import { contentService } from '@/lib/services/content.service';
 import { CATEGORY_MAP } from '@/app/breweries/category/[slug]/page';
 import { slugifyCounty } from '@/app/breweries/county/[slug]/page';
 import { getOperationalCategory } from '@/lib/utils/hours';
-
-const BASE_URL = 'https://marylandbeeratlas.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [breweries, trails, guides] = await Promise.all([
@@ -23,37 +22,55 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Core static pages
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: BASE_URL,
+      url: SITE_URL,
       lastModified: now,
       changeFrequency: 'daily',
       priority: 1.0,
     },
     {
-      url: `${BASE_URL}/breweries`,
+      url: `${SITE_URL}/breweries`,
       lastModified: now,
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/map`,
+      url: `${SITE_URL}/map`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/trails`,
+      url: `${SITE_URL}/trails`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/guides`,
+      url: `${SITE_URL}/guides`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/privacy`,
+      url: `${SITE_URL}/about`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.4,
+    },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/terms`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.3,
@@ -62,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Active brewery detail routes
   const breweryRoutes: MetadataRoute.Sitemap = activeBreweries.map((b) => ({
-    url: `${BASE_URL}/breweries/${b.slug}`,
+    url: `${SITE_URL}/breweries/${b.slug}`,
     lastModified: b.lastVerified ? new Date(b.lastVerified) : now,
     changeFrequency: 'weekly',
     priority: 0.8,
@@ -71,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // County routes for active breweries
   const uniqueCounties = Array.from(new Set(activeBreweries.map((b) => b.county)));
   const countyRoutes: MetadataRoute.Sitemap = uniqueCounties.map((county) => ({
-    url: `${BASE_URL}/breweries/county/${slugifyCounty(county)}`,
+    url: `${SITE_URL}/breweries/county/${slugifyCounty(county)}`,
     lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.7,
@@ -79,7 +96,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Category / Amenity routes
   const categoryRoutes: MetadataRoute.Sitemap = Object.keys(CATEGORY_MAP).map((categorySlug) => ({
-    url: `${BASE_URL}/breweries/category/${categorySlug}`,
+    url: `${SITE_URL}/breweries/category/${categorySlug}`,
     lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.7,
@@ -87,7 +104,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Beer trail routes
   const trailRoutes: MetadataRoute.Sitemap = trails.map((t) => ({
-    url: `${BASE_URL}/trails/${t.slug}`,
+    url: `${SITE_URL}/trails/${t.slug}`,
     lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.7,
@@ -97,7 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const guideRoutes: MetadataRoute.Sitemap = guides
     .filter((g) => !g.seo?.noIndex)
     .map((g) => ({
-      url: `${BASE_URL}/guides/${g.slug}`,
+      url: `${SITE_URL}/guides/${g.slug}`,
       lastModified: g.publishDate ? new Date(g.publishDate) : now,
       changeFrequency: 'monthly',
       priority: 0.7,

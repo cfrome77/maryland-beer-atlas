@@ -20,7 +20,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
 ## Key Features
 
 1. **Interactive Maryland Beer Map (`/map`)**:
-   - Built on MapLibre GL JS v6 with keyless OpenStreetMap standard raster tiles.
+   - Built on MapLibre GL JS v6 with raster tiles from a configurable production provider (Stadia Maps by default).
    - Multi-select facet filtering by Region, County, Brewery Type, and Amenities in a responsive grid.
    - Dense area marker clustering (`clusterBreweries`) and taproom popups.
    - Real-time browser geolocation positioning (`navigator.geolocation`) with proximity distance calculations.
@@ -111,8 +111,10 @@ Maryland Beer Atlas is built with a **dual-mode repository architecture** that o
 ### 2. Sanity CMS Mode (`USE_MOCK_DATA=false`)
 - **How it works**: Uses `SanityBreweryRepository`, `SanityTrailRepository`, and `SanityGuideRepository` to query Sanity CMS via GROQ.
 - **Editorial Layer Merging**: `mergeSanityEditorialWithCanonical` merges Sanity CMS editorial fields (descriptions, highlights, atmosphere, editorial recommendations) with canonical domain facts without duplicating facts.
-- **Graceful Error Fallback**: If Sanity is unconfigured, network requests fail, or schema definitions are missing, the Sanity repositories automatically catch the error and fall back to mock data, ensuring the application remains functional.
-- **Build-Time Resilience**: If `NEXT_PUBLIC_SANITY_PROJECT_ID` is unconfigured during dynamic build evaluation, `lib/sanity/client.ts` falls back to `placeholder-project-id` to prevent Next.js build evaluation crashes.
+- **Production Fails Loud**: In `NODE_ENV=production`, the Sanity repositories rethrow configuration and fetch errors instead of returning mock records. The root `app/error.tsx` boundary shows a maintenance/error state so users never see placeholder breweries, trails, or guides.
+- **Development/Test Fallback**: Outside production, or when `USE_MOCK_DATA=true` is explicitly set, the repositories fall back to mock data with a console warning so local development works without credentials.
+- **Startup Validation**: `instrumentation.ts` calls `assertProductionConfig()` at server startup. A production deployment without `NEXT_PUBLIC_SANITY_PROJECT_ID` (and without an explicit `USE_MOCK_DATA=true` opt-in) fails immediately instead of serving fake content.
+- **Health Check**: `GET /api/health` reports configuration validity, the active dataset, record counts, and the last successful Sanity fetch timestamp. It returns HTTP 503 when the app is unhealthy.
 
 ### 3. Development vs. Production Differences
 
@@ -121,7 +123,8 @@ Maryland Beer Atlas is built with a **dual-mode repository architecture** that o
 | **Default Sanity Dataset** | `development` | `production` |
 | **Sanity CDN Caching** | Disabled (`useCdn: false`) for instant CMS edit previews | Enabled (`useCdn: true`) for maximum edge performance |
 | **Incremental Static Regeneration (ISR)** | Page re-renders on every request | Pages pre-rendered with `revalidate = 60` seconds |
-| **Sanity Project ID Fallback** | `placeholder-project-id` with warning notice | Safe fallback prevents build compilation failures |
+| **Unconfigured Sanity Behavior** | Falls back to mock data with a warning | Startup validation fails; repositories rethrow instead of serving mock data |
+| **Sanity Project ID Fallback** | `placeholder-project-id` only as a build-evaluation shim | Real `NEXT_PUBLIC_SANITY_PROJECT_ID` required unless `USE_MOCK_DATA=true` is explicit |
 | **Data Quality Audits** | Optional CLI audit | Mandatory pre-release gate (`npm run audit:breweries -- --strict`) |
 
 ---
@@ -136,26 +139,38 @@ cp .env.example .env.local
 
 | Variable | Environment | Required? | Default | Description |
 |---|---|---|---|---|
-| `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | Required for CMS | `placeholder-project-id` | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). |
-| `NEXT_PUBLIC_SANITY_DATASET` | Client & Server | Optional | `development` (dev) / `production` (prod) | Sanity dataset name (`development` or `production`). |
+| `NEXT_PUBLIC_SITE_URL` | Client & Server | Optional | `https://marylandbeeratlas.com` | Canonical public origin for the site. Changing it updates canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs, and JSON-LD structured data. |
+| `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. This is the only supported way to serve mock data in production. |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | **Required in production** (unless `USE_MOCK_DATA=true`) | - | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). Placeholder values are rejected. |
+| `NEXT_PUBLIC_SANITY_DATASET` | Client & Server | Recommended in production | `development` (dev) / `production` (prod) | Sanity dataset name (`development` or `production`). |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Client & Server | Optional | `2026-03-01` | Sanity API version date (`YYYY-MM-DD`). |
 | `SANITY_API_WRITE_TOKEN` | Server Only | Required for Seeding | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding. |
 | `SANITY_API_READ_TOKEN` | Server Only | Optional | - | Optional read token for fetching draft documents or private datasets. |
+| `SANITY_STAGING_PROJECT_ID` | CI Secret | Optional | - | Staging Sanity project ID used by the integration smoke test. The test is skipped when this or `SANITY_STAGING_API_TOKEN` is missing. |
+| `SANITY_STAGING_DATASET` | CI Secret | Optional | `staging` | Staging dataset name queried by the integration smoke test. |
+| `SANITY_STAGING_API_TOKEN` | CI Secret | Optional | - | Read token for the staging dataset used by the integration smoke test. |
+| `SANITY_STAGING_MIN_BREWERIES` | CI Variable | Optional | `5` | Minimum brewery documents expected by the integration smoke test. |
+| `SANITY_STAGING_MIN_TRAILS` | CI Variable | Optional | `3` | Minimum trail documents expected by the integration smoke test. |
+| `SANITY_STAGING_MIN_GUIDES` | CI Variable | Optional | `4` | Minimum guide documents expected by the integration smoke test. |
 | `SANITY_REVALIDATE_SECRET` | Server Only | Optional | - | Secret token for authenticating Sanity On-Demand Webhook Revalidation (`/api/revalidate`). |
+| `NEXT_PUBLIC_MAP_TILE_URL` | Client & Server | Optional | `https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png` | Raster tile URL template for MapLibre GL JS. Must include `{z}/{x}/{y}`. Override this to switch providers (MapTiler, Stadia Maps, Protomaps, or self-hosted). |
+| `NEXT_PUBLIC_MAP_TILE_KEY` | Client & Server | Required in production | - | API key for the tile provider. Stadia Maps permits keyless requests from localhost for development, but production deployments must set a key. Appended as `api_key` or substituted for a `{key}` placeholder in the URL. |
+| `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & Server | Optional | `© Stadia Maps © OpenMapTiles © OpenStreetMap contributors` | Attribution text rendered in the MapLibre attribution control. Keep the `© OpenStreetMap contributors` credit required by the provider. |
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & Server | Optional | - | Sentry DSN for error monitoring. Reporting is disabled when blank. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Optional | - | Sentry organization, project, and auth token used to upload source maps during builds. |
 | `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Optional | - | Plausible domain for cookieless analytics. Analytics and the consent banner are disabled when blank. |
 
-> **Note on Map Keys**: No `NEXT_PUBLIC_MAPBOX_TOKEN`, `MAPTILER_KEY`, or proprietary map API keys are required! MapLibre GL JS renders keyless OpenStreetMap standard tiles directly.
+> **Production requirement**: With `NODE_ENV=production` and `USE_MOCK_DATA=false`, the app validates configuration at startup. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or still a placeholder, startup fails and `GET /api/health` returns HTTP 503. The app will not silently serve mock breweries, trails, or guides.
+
+> **Note on Map Tiles**: The app no longer loads tiles from `tile.openstreetmap.org`, whose usage policy does not permit public consumer apps at scale. Tile requests go to the provider configured by `NEXT_PUBLIC_MAP_TILE_URL` (Stadia Maps by default), with `© OpenStreetMap contributors` attribution preserved.
 
 ---
 
 ## Local Development Setup
 
 ### 1. Prerequisites
-- Node.js 18.x or higher
-- npm 9.x or higher
+- Node.js 20.9 or higher (use `nvm use` to pick up the pinned version in `.nvmrc`)
+- npm 10.x or higher
 
 ### 2. Installation
 ```bash
@@ -195,6 +210,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ### Embedded Sanity Studio
 The Sanity Studio is embedded directly within the Next.js App Router at `/studio`. When running locally, open `http://localhost:3000/studio` to log in, view content structures, test GROQ queries with the Vision tool, and publish edits.
 
+### Studio Access & Content Trust
+Sanity Studio access **must be restricted to trusted editors**. Portable Text is rendered to HTML and, although attribute values and legacy HTML strings are escaped and sanitized, that defense only prevents markup injection. Anyone who can publish content can still control the editorial copy and links shown on the site. Grant Studio access through Sanity project members with the least privilege required, and review new editor invitations regularly.
+
 ### Dataset Seeding (`scripts/seed-sanity.ts`)
 The repository includes an automated seed script that transforms canonical mock data into fully typed Sanity schema documents (`county`, `category`, `brewery`, `trail`, `guide`).
 
@@ -222,7 +240,7 @@ npm run seed:sanity:dev -- --dry-run
 #### 3. On-Demand Cache Revalidation (`/api/revalidate`)
 To instantly revalidate static site pages when content is published in Sanity Studio (without waiting for the 60s ISR background window):
 1. In [Sanity Manage](https://manage.sanity.io), navigate to **API** -> **Webhooks**.
-2. Add a new Webhook targeting `https://marylandbeeratlas.com/api/revalidate`.
+2. Add a new Webhook targeting `<NEXT_PUBLIC_SITE_URL>/api/revalidate` (for example, `https://marylandbeeratlas.com/api/revalidate`).
 3. Set Custom Header: `x-revalidate-secret: your_configured_secret_token`.
 4. Set Projection: `{ "_type": _type, "slug": slug.current }`.
 
@@ -274,7 +292,8 @@ npm run audit:breweries -- --json
 
 ### Map Engine & Tile Provider
 - **Library**: MapLibre GL JS (`maplibre-gl` v6).
-- **Tiles**: OpenStreetMap standard raster tiles (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`).
+- **Tiles**: Production raster provider, Stadia Maps by default (`https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png`). The tile URL, API key, and attribution are resolved centrally in `lib/utils/map-tiles.ts` from `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_TILE_KEY`, and `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION`. Both `MapView` and `BreweryDetailMap` consume `createMapStyle()` so neither component hardcodes a tile server.
+- **Attribution**: `© OpenStreetMap contributors` is always retained; the default attribution also credits Stadia Maps and OpenMapTiles.
 - **Global Stylesheet**: `@import "maplibre-gl/dist/maplibre-gl.css";` loaded in `app/globals.css`.
 
 ### Marker Pin Stability Rules
@@ -294,13 +313,13 @@ To prevent visual jitter or displacement during zoom, pan, or hover interactions
 ### Error monitoring
 Errors are reported to [Sentry](https://sentry.io) from `app/error.tsx`, `app/global-error.tsx`, and all API route error handlers. Set `NEXT_PUBLIC_SENTRY_DSN` (client) and `SENTRY_DSN` (server) to enable reporting. When no DSN is configured, monitoring is a no-op and the app keeps running normally.
 
-Sentry is configured with `sendDefaultPii: false`, session replay disabled, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
+Sentry is configured with minimized `dataCollection` (user info, cookies, headers, bodies, and query params disabled), no session replay, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
 
 ### Analytics and consent
 The site supports cookieless analytics through Plausible. Set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to the production domain to enable it. The analytics script is only loaded after the visitor accepts the consent banner; the choice is stored in local storage. Declining keeps analytics off. The [Privacy Policy](/privacy) documents this behavior.
 
 ### Health endpoint
-`GET /api/health` returns `200` with `{"status":"ok"}` when the app is running and its content source is configured. Add `?deep=1` to verify that the content repository returns records. A misconfigured production deployment (no mock mode and no Sanity project) returns `503`.
+`GET /api/health` returns `200` with `{"status":"healthy"}` when the app is running and its content source is configured. A misconfigured production deployment returns `503`.
 
 ### Uptime alerting
 `.github/workflows/uptime.yml` probes `/api/health` every 15 minutes. On failure it opens or updates a GitHub issue labeled `uptime-alert`, optionally posts to a webhook, and closes the issue automatically after recovery.
@@ -320,7 +339,17 @@ Maryland Beer Atlas uses a comprehensive testing strategy combining Vitest for u
 npm test
 ```
 
-### 2. Playwright End-to-End (E2E) Testing
+### 2. Sanity Staging Integration Smoke Test
+The integration smoke test exercises the production Sanity code path instead of mock data. It fetches breweries, trails, and guides from a staging dataset, resolves them through the Sanity repositories, and validates every record with the same Zod schemas used at runtime. The test is skipped automatically when staging credentials are absent.
+
+```bash
+# Requires SANITY_STAGING_PROJECT_ID and SANITY_STAGING_API_TOKEN
+npm run test:integration
+```
+
+Set `SANITY_STAGING_DATASET` to choose the staging dataset (default `staging`). Expected document counts default to the `npm run seed:sanity:dev` subset and can be overridden with `SANITY_STAGING_MIN_BREWERIES`, `SANITY_STAGING_MIN_TRAILS`, and `SANITY_STAGING_MIN_GUIDES`. The scheduled `.github/workflows/sanity-smoke.yml` workflow runs this suite daily when the staging secrets are configured.
+
+### 3. Playwright End-to-End (E2E) Testing
 The Playwright E2E test suite validates critical interactive user flows across real browser instances in `tests/e2e`:
 - **ZIP Code Proximity Search (`tests/e2e/zip-code-search.spec.ts`)**: Validates ZIP code input, distance radius selection, active search callouts, validation error handling, and clearing filters across `/breweries` and `/map`.
 - **Beer Trail Filtering (`tests/e2e/trail-filtering.spec.ts`)**: Validates regional trail dropdown filtering on directory views, active trail layer toggling on the interactive map, and sequential itinerary stop navigation on `/trails` and `/trails/[slug]`.
@@ -340,12 +369,12 @@ npx playwright test --ui
 npx playwright test tests/e2e/zip-code-search.spec.ts
 ```
 
-### 3. Page Object Models & Helper Fixtures
+### 4. Page Object Models & Helper Fixtures
 E2E tests follow the Page Object Model (POM) pattern to maintain clean, robust test code:
 - `DirectoryPage` (`tests/e2e/pages/directory.page.ts`): Encapsulates search inputs, ZIP code proximity controls, filter dropdowns, and brewery card grid assertions.
 - `MapPage` (`tests/e2e/pages/map.page.ts`): Encapsulates map filter controls, trail layer toggling, matching brewery list buttons, map pins, popups, and sidebar inspector panel assertions.
 
-### 4. Code Quality & Build Checks
+### 5. Code Quality & Build Checks
 ```bash
 # Run ESLint linter
 npm run lint

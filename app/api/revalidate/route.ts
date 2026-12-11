@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
+import { timingSafeEqual } from 'node:crypto';
 import { captureException } from '@/lib/monitoring/error';
+
+function secretsMatch(provided: string, expected: string): boolean {
+  const providedBuffer = Buffer.from(provided);
+  const expectedBuffer = Buffer.from(expected);
+  if (providedBuffer.length !== expectedBuffer.length) return false;
+  return timingSafeEqual(providedBuffer, expectedBuffer);
+}
 
 export async function POST(req: NextRequest) {
   const secretEnv = process.env.SANITY_REVALIDATE_SECRET;
@@ -11,7 +19,12 @@ export async function POST(req: NextRequest) {
 
   const providedSecret = headerSecret || searchSecret || bearerSecret;
 
-  if (secretEnv && providedSecret !== secretEnv) {
+  if (!secretEnv) {
+    if (process.env.NODE_ENV === 'production') {
+      console.error('[On-Demand Revalidation] SANITY_REVALIDATE_SECRET is not configured; refusing request.');
+      return NextResponse.json({ error: 'Revalidation is not configured' }, { status: 503 });
+    }
+  } else if (!providedSecret || !secretsMatch(providedSecret, secretEnv)) {
     return NextResponse.json({ error: 'Unauthorized: Invalid revalidation secret token' }, { status: 401 });
   }
 

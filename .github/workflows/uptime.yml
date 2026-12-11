@@ -37,7 +37,7 @@ jobs:
           cat "$body_file" || true
           echo "status=$status" >> "$GITHUB_OUTPUT"
 
-          if [ "$status" != "200" ] || ! grep -q '"status"[[:space:]]*:[[:space:]]*"ok"' "$body_file"; then
+          if [ "$status" != "200" ] || ! grep -Eq '"status"[[:space:]]*:[[:space:]]*"(ok|healthy)"' "$body_file"; then
             echo "healthy=false" >> "$GITHUB_OUTPUT"
             exit 1
           fi
@@ -52,7 +52,7 @@ jobs:
           set -eu
 
           title="🚨 Uptime alert: $HEALTHCHECK_URL is failing"
-          body="$(printf 'The automated uptime check failed at %s.\n\n- URL: %s\n- Workflow run: %s/%s/actions/runs/%s\n\nThe endpoint did not return HTTP 200 with `{"status":"ok"}`.' "$(date -u +%FT%TZ)" "$HEALTHCHECK_URL" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+          body="$(printf 'The automated uptime check failed at %s.\n\n- URL: %s\n- Workflow run: %s/%s/actions/runs/%s\n\nThe endpoint did not return HTTP 200 with a healthy status.' "$(date -u +%FT%TZ)" "$HEALTHCHECK_URL" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
 
           gh label create uptime-alert --color B60205 --description "Automated uptime alert" --force >/dev/null 2>&1 || true
 
