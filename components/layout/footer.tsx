@@ -29,7 +29,7 @@ export function Footer() {
             <p className="text-sm text-zinc-400 max-w-md leading-relaxed font-normal">
               Establishing the ultimate curated guide to Maryland&apos;s vibrant craft beer community. Explore beautiful farm breweries, historic taprooms, and dynamic beer trails across our state.
             </p>
-            <div className="flex items-center gap-2 text-xs text-zinc-500">
+            <div className="flex items-center gap-2 text-xs text-zinc-400">
               <MapPin className="w-3.5 h-3.5 text-amber-500" />
               <span>Mapping local craft beer across Maryland</span>
             </div>
@@ -71,7 +71,7 @@ export function Footer() {
             </h3>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-medium text-zinc-400">
               <div className="space-y-1.5">
-                <span className="block font-bold text-[10px] text-zinc-500 uppercase tracking-wider">Counties</span>
+                <span className="block font-bold text-[10px] text-zinc-400 uppercase tracking-wider">Counties</span>
                 <ul className="space-y-1">
                   <li><Link href="/breweries/county/frederick" className="hover:text-amber-400 transition-colors">Frederick</Link></li>
                   <li><Link href="/breweries/county/baltimore-city" className="hover:text-amber-400 transition-colors">Baltimore City</Link></li>
@@ -81,7 +81,7 @@ export function Footer() {
                 </ul>
               </div>
               <div className="space-y-1.5">
-                <span className="block font-bold text-[10px] text-zinc-500 uppercase tracking-wider">Categories</span>
+                <span className="block font-bold text-[10px] text-zinc-400 uppercase tracking-wider">Categories</span>
                 <ul className="space-y-1">
                   <li><Link href="/breweries/category/dog-friendly" className="hover:text-amber-400 transition-colors">🐕 Dog-Friendly</Link></li>
                   <li><Link href="/breweries/category/microbrewery" className="hover:text-amber-400 transition-colors">Microbreweries</Link></li>
@@ -99,7 +99,7 @@ export function Footer() {
         <div className="border-t border-zinc-800 my-10" />
 
         {/* Copyright */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <div>
             &copy; {currentYear} Maryland Beer Atlas. All rights reserved.
           </div>

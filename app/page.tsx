@@ -174,56 +174,56 @@ export default async function Home() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {/* Feature 1 */}
             <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-850 hover:shadow-md transition-shadow space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
                 <Beer className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold">Brewery Directory</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed font-normal">
                 Filter and browse Maryland breweries by region, size, and amenities like outdoor seating and food trucks.
               </p>
-              <Link href="/breweries" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer">
+              <Link href="/breweries" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">
                 View Directory <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             {/* Feature 2 */}
             <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-850 hover:shadow-md transition-shadow space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
                 <Map className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold">Interactive Map</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed font-normal">
                 Locate breweries on our interactive map. Plan your route, select regions, and view exact geographical detail.
               </p>
-              <Link href="/map" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer">
+              <Link href="/map" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">
                 View Map <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             {/* Feature 3 */}
             <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-850 hover:shadow-md transition-shadow space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
                 <Compass className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold">Beer Trails</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed font-normal">
                 Explore curated beer trails offering scenic drives, rustic farm roads, and stellar itineraries for day trips.
               </p>
-              <Link href="/trails" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer">
+              <Link href="/trails" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">
                 View Trails <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             {/* Feature 4 */}
             <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-850 hover:shadow-md transition-shadow space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
                 <BookOpen className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold">Travel Guides</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed font-normal">
                 Read local insider tips, hotel suggestions, historic landmarks, and craft dining pairing ideas.
               </p>
-              <Link href="/guides" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer">
+              <Link href="/guides" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">
                 View Guides <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -236,10 +236,10 @@ export default async function Home() {
         <PageContainer size="default" className="py-0 md:py-0">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Handpicked Selection</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Handpicked Selection</span>
               <h2 className="text-3xl font-extrabold tracking-tight mt-1">Featured Breweries</h2>
             </div>
-            <Link href="/breweries" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline mt-4 sm:mt-0 cursor-pointer">
+            <Link href="/breweries" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline mt-4 sm:mt-0 cursor-pointer">
               See All Breweries <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -271,7 +271,7 @@ export default async function Home() {
                   href={`/breweries?region=${encodeURIComponent(region)}`}
                   className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-950/20 border border-zinc-200 dark:border-zinc-850 hover:border-amber-300 dark:hover:border-amber-900 transition-all text-center group flex flex-col justify-between cursor-pointer"
                 >
-                  <span className="font-bold text-lg text-zinc-900 dark:text-zinc-50 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                  <span className="font-bold text-lg text-zinc-900 dark:text-zinc-50 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
                     {region}
                   </span>
                   <span className="text-xs text-zinc-500 dark:text-zinc-400 mt-2 font-medium">

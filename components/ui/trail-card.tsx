@@ -45,7 +45,7 @@ export function TrailCard({ trail }: TrailCardProps) {
       <CardContent className="p-8 flex-1 flex flex-col justify-between gap-6">
         <div className="space-y-4">
           {/* Quick stats (Distance & Duration & Difficulty) */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
             <span className="flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
               {trail.distance}
@@ -56,7 +56,7 @@ export function TrailCard({ trail }: TrailCardProps) {
               {trail.duration}
             </span>
             <span className="text-zinc-300 dark:text-zinc-700">•</span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold text-[10px]">
+            <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20 font-bold text-[10px]">
               {trail.difficulty}
             </span>
           </div>
@@ -72,7 +72,7 @@ export function TrailCard({ trail }: TrailCardProps) {
           {/* Nearby Attractions Preview */}
           {trail.nearbyAttractions && trail.nearbyAttractions.length > 0 && (
             <div className="text-xs text-zinc-500 dark:text-zinc-400 space-y-1">
-              <span className="font-bold uppercase tracking-wider text-[10px] text-zinc-400">Nearby Attractions:</span>
+              <span className="font-bold uppercase tracking-wider text-[10px] text-zinc-600 dark:text-zinc-400">Nearby Attractions:</span>
               <p className="line-clamp-1">{trail.nearbyAttractions.join(' • ')}</p>
             </div>
           )}
@@ -97,7 +97,7 @@ export function TrailCard({ trail }: TrailCardProps) {
           <Link
             href={`/trails/${trail.slug}`}
             className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-850 dark:bg-zinc-850 dark:hover:bg-zinc-800 text-white font-bold transition-all inline-flex items-center gap-1.5 border border-zinc-800 shadow-sm"
-            aria-label={`Explore ${trail.name} itinerary`}
+            aria-label={`Explore Itinerary for ${trail.name}`}
           >
             Explore Itinerary
             <ArrowRight className="w-4 h-4 text-amber-500 group-hover:translate-x-0.5 transition-transform" />

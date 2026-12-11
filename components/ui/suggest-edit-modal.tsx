@@ -71,6 +71,13 @@ export function SuggestEditModal({
 
   const modalRef = useRef<HTMLDivElement>(null);
   const firstInputRef = useRef<HTMLSelectElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+
+  const openModal = useCallback(() => {
+    previouslyFocusedRef.current = triggerRef.current;
+    setIsOpen(true);
+  }, []);
 
   const resetForm = useCallback(() => {
     setReportType('hours_change');
@@ -107,15 +114,49 @@ export function SuggestEditModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, closeModal]);
 
-  // Focus management on open
+  // Focus management on open/close: focus the first field and restore the trigger
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      setTimeout(() => firstInputRef.current?.focus(), 100);
-    } else {
-      document.body.style.overflow = '';
+      const timer = setTimeout(() => firstInputRef.current?.focus(), 100);
+      return () => clearTimeout(timer);
+    }
+
+    document.body.style.overflow = '';
+    const previous = previouslyFocusedRef.current;
+    previouslyFocusedRef.current = null;
+    if (previous) {
+      const timer = setTimeout(() => previous.focus(), 0);
+      return () => clearTimeout(timer);
     }
   }, [isOpen]);
+
+  // Keep keyboard focus inside the modal while it is open
+  const handleModalKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'Tab' || !modalRef.current) return;
+
+    const focusable = Array.from(
+      modalRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => el.getAttribute('aria-hidden') !== 'true');
+
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+
+    if (e.shiftKey) {
+      if (active === first || !modalRef.current.contains(active)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (active === last || !modalRef.current.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -189,7 +230,8 @@ export function SuggestEditModal({
     <>
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        ref={triggerRef}
+        onClick={openModal}
         className={getButtonStyles()}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
@@ -204,9 +246,11 @@ export function SuggestEditModal({
           onClick={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
+          onKeyDown={handleModalKeyDown}
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-report-title"
+          aria-describedby="modal-report-description"
         >
           <div
             ref={modalRef}
@@ -225,7 +269,7 @@ export function SuggestEditModal({
                   >
                     Suggest an Edit
                   </h3>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  <p id="modal-report-description" className="text-xs text-zinc-500 dark:text-zinc-400">
                     Reporting update for <strong className="text-zinc-700 dark:text-zinc-300">{breweryName}</strong>
                   </p>
                 </div>

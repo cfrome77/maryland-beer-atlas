@@ -41,6 +41,23 @@ function escapeHtml(str?: string | null): string {
     .replace(/'/g, '&#39;');
 }
 
+export function makeMarkerKeyboardOperable(
+  el: HTMLElement,
+  label: string,
+  afterActivate?: () => void
+): void {
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('aria-label', label);
+  el.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+      event.preventDefault();
+      el.click();
+      afterActivate?.();
+    }
+  });
+}
+
 export function clusterBreweries(breweries: Brewery[], zoom: number): BreweryCluster[] {
   const valid = breweries.filter(
     (b) =>
@@ -315,7 +332,10 @@ export default function MapView({
 
         const el = document.createElement('div');
         el.className = 'cursor-pointer group';
-        el.setAttribute('aria-label', `${count} breweries in this area. Click to zoom in.`);
+        makeMarkerKeyboardOperable(
+          el,
+          `${count} breweries in this area. Press Enter to zoom in.`
+        );
         el.innerHTML = `
           <div class="relative flex items-center justify-center ${clusterClasses.dimensions} rounded-full ${clusterClasses.bgGradient} text-zinc-950 ${clusterClasses.textSize} ${clusterClasses.ringColor} shadow-lg shadow-amber-500/25 transition-all duration-200 group-hover:scale-110">
             <span class="z-10">${count}</span>
@@ -497,6 +517,16 @@ export default function MapView({
         const popup = new maplibregl.Popup({ offset: 15, closeButton: true })
           .setDOMContent(popupContent);
 
+        makeMarkerKeyboardOperable(el, `View details for ${brewery.name}`, () => {
+          setTimeout(() => {
+            popup
+              .getElement?.()
+              ?.querySelector<HTMLElement>('button, a[href], [tabindex="0"]')
+              ?.focus();
+          }, 100);
+        });
+        el.setAttribute('aria-haspopup', 'dialog');
+
         const marker = new maplibregl.Marker({ element: el })
           .setLngLat([brewery.coordinates.lng, brewery.coordinates.lat])
           .setPopup(popup)
@@ -651,7 +681,12 @@ export default function MapView({
 
   return (
     <div className={`${positionClass} w-full h-full min-h-[450px] rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-xl ${className}`}>
-      <div ref={mapContainerRef} className="absolute inset-0 w-full h-full" />
+      <div
+        ref={mapContainerRef}
+        role="region"
+        aria-label="Interactive brewery map"
+        className="absolute inset-0 w-full h-full"
+      />
 
       {/* Mini Legends card on the map */}
       <div className="absolute bottom-4 left-4 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-lg text-[10px] space-y-2 z-10 pointer-events-auto max-w-[200px]">
