@@ -1,7 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { safeValidateBreweryReport } from '@/lib/validations/schemas';
+import { NO_STORE_CACHE_CONTROL } from '@/lib/utils/cache-headers';
+import {
+  RATE_LIMITS,
+  checkRequestRateLimit,
+  rateLimitExceededResponse,
+} from '@/lib/utils/rate-limit';
 
 export async function POST(req: NextRequest) {
+  const rateLimit = checkRequestRateLimit(req, 'reports', RATE_LIMITS.publicPost);
+  if (!rateLimit.allowed) {
+    return rateLimitExceededResponse(rateLimit);
+  }
+
+  const responseHeaders = {
+    'Cache-Control': NO_STORE_CACHE_CONTROL,
+    ...rateLimit.headers,
+  };
+
   try {
     let body: unknown;
     try {
@@ -9,7 +25,7 @@ export async function POST(req: NextRequest) {
     } catch {
       return NextResponse.json(
         { error: 'Invalid JSON request payload' },
-        { status: 400 }
+        { status: 400, headers: responseHeaders }
       );
     }
 
@@ -22,7 +38,7 @@ export async function POST(req: NextRequest) {
           details: validation.formattedError,
           issues: validation.error.issues,
         },
-        { status: 400 }
+        { status: 400, headers: responseHeaders }
       );
     }
 
@@ -47,14 +63,14 @@ export async function POST(req: NextRequest) {
         message: 'Thank you! Your suggestion has been received and queued for editorial review.',
         reportId: `rpt_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
       },
-      { status: 200 }
+      { status: 200, headers: responseHeaders }
     );
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
     console.error('[Brewery Report Submission Error]', message);
     return NextResponse.json(
       { error: 'Failed to process feedback submission' },
-      { status: 500 }
+      { status: 500, headers: responseHeaders }
     );
   }
 }
