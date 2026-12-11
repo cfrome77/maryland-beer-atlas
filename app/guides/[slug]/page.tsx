@@ -17,6 +17,7 @@ import {
 import { contentService } from '@/lib/services/content.service';
 import { safeValidateTravelGuide } from '@/lib/validations/schemas';
 import { formatSanityOgImageUrl } from '@/lib/utils/og-image';
+import { LOGO_URL, SITE_NAME } from '@/lib/seo/brand';
 
 export const revalidate = 60;
 
@@ -122,10 +123,10 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Maryland Beer Atlas',
+      name: SITE_NAME,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&q=80&w=200',
+        url: LOGO_URL,
       },
     },
     keywords: (guide.seo?.keywords || guide.categories || []).join(', '),
