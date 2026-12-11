@@ -29,7 +29,7 @@
     "@base-ui/react": "^1.6.0",
     "@sanity/client": "^7.26.2",
     "@sanity/image-url": "^2.1.1",
-    "@sanity/vision": "^5.31.2",
+    "@sanity/vision": "^7.0.0",
     "@vercel/og": "^1.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
