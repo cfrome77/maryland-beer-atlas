@@ -1,0 +1,67 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { GET } from '../route';
+import { sanityClient } from '@/lib/sanity/client';
+import { resetSanityHealthState } from '@/lib/sanity/health';
+
+const originalEnv = { ...process.env };
+
+function setNodeEnv(value: string) {
+  (process.env as Record<string, string | undefined>).NODE_ENV = value;
+}
+
+describe('GET /api/health', () => {
+  beforeEach(() => {
+    process.env = { ...originalEnv };
+    delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    setNodeEnv('development');
+    process.env.USE_MOCK_DATA = 'true';
+    resetSanityHealthState();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    process.env = originalEnv;
+  });
+
+  it('reports healthy with record counts when mock data is explicitly enabled', async () => {
+    const res = await GET();
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.status).toBe('healthy');
+    expect(json.config.mockData).toBe(true);
+    expect(json.records.breweries).toBeGreaterThan(0);
+    expect(json.records.trails).toBeGreaterThan(0);
+    expect(json.records.guides).toBeGreaterThan(0);
+  });
+
+  it('reports unhealthy in production when Sanity is unconfigured', async () => {
+    setNodeEnv('production');
+    process.env.USE_MOCK_DATA = 'false';
+
+    const res = await GET();
+    const json = await res.json();
+
+    expect(res.status).toBe(503);
+    expect(json.status).toBe('unhealthy');
+    expect(json.config.production).toBe(true);
+    expect(json.config.sanityConfigured).toBe(false);
+    expect(json.records).toEqual({ breweries: 0, trails: 0, guides: 0 });
+    expect(json.error).toMatch(/NEXT_PUBLIC_SANITY_PROJECT_ID/);
+  });
+
+  it('reports unhealthy when the configured Sanity backend fails', async () => {
+    setNodeEnv('production');
+    process.env.USE_MOCK_DATA = 'false';
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = 'test-sanity-project';
+    vi.spyOn(sanityClient, 'fetch').mockRejectedValue(new Error('Sanity outage'));
+
+    const res = await GET();
+    const json = await res.json();
+
+    expect(res.status).toBe(503);
+    expect(json.status).toBe('unhealthy');
+    expect(json.config.sanityConfigured).toBe(true);
+    expect(json.error).toMatch(/Sanity fetch failed/);
+  });
+});
