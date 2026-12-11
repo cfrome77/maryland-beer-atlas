@@ -3,6 +3,9 @@ import { Brewery } from '../../types';
 import { IBreweryRepository, MapBreweryMarker } from '../interfaces';
 import { MockBreweryRepository } from '../mock';
 import { sanityClient, isSanityConfigured } from '../../sanity/client';
+import { shouldAllowMockFallback } from '../../config';
+import { recordSuccessfulFetch } from '../../sanity/health';
+import { SanityUnavailableError } from './errors';
 import { normalizeAndValidateBrewery, normalizeAndValidateBreweryList } from '../../validations/schemas';
 
 /**
@@ -137,102 +140,108 @@ export class SanityBreweryRepository implements IBreweryRepository {
     );
   }
 
-  async getAll(): Promise<Brewery[]> {
+  private async fetchOrFallback<T>(
+    fetch: () => Promise<T>,
+    fallback: () => Promise<T>
+  ): Promise<T> {
     if (!isSanityConfigured()) {
-      console.warn('[SanityBreweryRepository] Sanity unconfigured. Falling back to MockBreweryRepository.');
-      return this.fallbackRepo.getAll();
+      if (shouldAllowMockFallback()) {
+        console.warn('[SanityBreweryRepository] Sanity unconfigured. Falling back to MockBreweryRepository.');
+        return fallback();
+      }
+      throw new SanityUnavailableError('SanityBreweryRepository', 'Sanity is not configured');
     }
+
     try {
-      const results = await sanityClient.fetch<unknown[]>(ALL_BREWERIES_QUERY);
-      if (!results || results.length === 0) return [];
-      const merged = results
-        .map((item) => mergeSanityEditorialWithCanonical(item, this.canonicalBreweries))
-        .filter((item): item is Brewery => item !== null);
-      return normalizeAndValidateBreweryList(merged);
+      const result = await fetch();
+      recordSuccessfulFetch();
+      return result;
     } catch (error) {
-      console.warn('[SanityBreweryRepository] Sanity fetch error, falling back to MockBreweryRepository:', error);
-      return this.fallbackRepo.getAll();
+      if (shouldAllowMockFallback()) {
+        console.warn('[SanityBreweryRepository] Sanity fetch error, falling back to MockBreweryRepository:', error);
+        return fallback();
+      }
+      console.error('[SanityBreweryRepository] Sanity fetch error:', error);
+      throw new SanityUnavailableError('SanityBreweryRepository', 'Sanity fetch failed', { cause: error });
     }
+  }
+
+  async getAll(): Promise<Brewery[]> {
+    return this.fetchOrFallback(
+      async () => {
+        const results = await sanityClient.fetch<unknown[]>(ALL_BREWERIES_QUERY);
+        if (!results || results.length === 0) return [];
+        const merged = results
+          .map((item) => mergeSanityEditorialWithCanonical(item, this.canonicalBreweries))
+          .filter((item): item is Brewery => item !== null);
+        return normalizeAndValidateBreweryList(merged);
+      },
+      () => this.fallbackRepo.getAll()
+    );
   }
 
   async getMapBreweries(): Promise<MapBreweryMarker[]> {
-    if (!isSanityConfigured()) {
-      console.warn('[SanityBreweryRepository] Sanity unconfigured. Falling back to MockBreweryRepository.');
-      return this.fallbackRepo.getMapBreweries();
-    }
-    try {
-      const results = await sanityClient.fetch<unknown[]>(MAP_BREWERIES_QUERY);
-      if (!results || results.length === 0) return [];
-      return results.map((item: any) => {
-        const canonical = this.canonicalBreweries.find(
-          (b) => (item.breweryId && b.id === item.breweryId) || (item.id && b.id === item.id) || (item.slug && b.slug === item.slug)
-        );
-        return {
-          id: item.id || canonical?.id,
-          breweryId: item.breweryId || canonical?.id,
-          slug: item.slug || canonical?.slug,
-          name: item.name || canonical?.name,
-          latitude: item.latitude ?? canonical?.coordinates?.lat,
-          longitude: item.longitude ?? canonical?.coordinates?.lng,
-          postalCode: item.postalCode || canonical?.zipCode,
-          featured: item.featured ?? canonical?.featured,
-          amenities: item.amenities || canonical?.amenities || [],
-          image: item.image || canonical?.image,
-        };
-      });
-    } catch (error) {
-      console.warn('[SanityBreweryRepository] Sanity fetch error, falling back to MockBreweryRepository:', error);
-      return this.fallbackRepo.getMapBreweries();
-    }
+    return this.fetchOrFallback<MapBreweryMarker[]>(
+      async () => {
+        const results = await sanityClient.fetch<unknown[]>(MAP_BREWERIES_QUERY);
+        if (!results || results.length === 0) return [];
+        return results.map((item: any) => {
+          const canonical = this.canonicalBreweries.find(
+            (b) => (item.breweryId && b.id === item.breweryId) || (item.id && b.id === item.id) || (item.slug && b.slug === item.slug)
+          );
+          return {
+            id: item.id || canonical?.id,
+            breweryId: item.breweryId || canonical?.id,
+            slug: item.slug || canonical?.slug,
+            name: item.name || canonical?.name,
+            latitude: item.latitude ?? canonical?.coordinates?.lat,
+            longitude: item.longitude ?? canonical?.coordinates?.lng,
+            postalCode: item.postalCode || canonical?.zipCode,
+            featured: item.featured ?? canonical?.featured,
+            amenities: item.amenities || canonical?.amenities || [],
+            image: item.image || canonical?.image,
+          };
+        });
+      },
+      () => this.fallbackRepo.getMapBreweries()
+    );
   }
 
   async getBySlug(slug: string): Promise<Brewery | null> {
-    if (!isSanityConfigured()) {
-      console.warn('[SanityBreweryRepository] Sanity unconfigured. Falling back to MockBreweryRepository.');
-      return this.fallbackRepo.getBySlug(slug);
-    }
-    try {
-      const results = await sanityClient.fetch<unknown[]>(BREWERY_BY_SLUG_QUERY, { slug });
-      if (!results || !results[0]) return null;
-      const merged = mergeSanityEditorialWithCanonical(results[0], this.canonicalBreweries);
-      return merged ? normalizeAndValidateBrewery(merged) : null;
-    } catch (error) {
-      console.warn('[SanityBreweryRepository] Sanity fetch error, falling back to MockBreweryRepository:', error);
-      return this.fallbackRepo.getBySlug(slug);
-    }
+    return this.fetchOrFallback(
+      async () => {
+        const results = await sanityClient.fetch<unknown[]>(BREWERY_BY_SLUG_QUERY, { slug });
+        if (!results || !results[0]) return null;
+        const merged = mergeSanityEditorialWithCanonical(results[0], this.canonicalBreweries);
+        return merged ? normalizeAndValidateBrewery(merged) : null;
+      },
+      () => this.fallbackRepo.getBySlug(slug)
+    );
   }
 
   async getById(id: string): Promise<Brewery | null> {
-    if (!isSanityConfigured()) {
-      console.warn('[SanityBreweryRepository] Sanity unconfigured. Falling back to MockBreweryRepository.');
-      return this.fallbackRepo.getById(id);
-    }
-    try {
-      const results = await sanityClient.fetch<unknown[]>(BREWERY_BY_ID_QUERY, { id });
-      if (!results || !results[0]) return null;
-      const merged = mergeSanityEditorialWithCanonical(results[0], this.canonicalBreweries);
-      return merged ? normalizeAndValidateBrewery(merged) : null;
-    } catch (error) {
-      console.warn('[SanityBreweryRepository] Sanity fetch error, falling back to MockBreweryRepository:', error);
-      return this.fallbackRepo.getById(id);
-    }
+    return this.fetchOrFallback(
+      async () => {
+        const results = await sanityClient.fetch<unknown[]>(BREWERY_BY_ID_QUERY, { id });
+        if (!results || !results[0]) return null;
+        const merged = mergeSanityEditorialWithCanonical(results[0], this.canonicalBreweries);
+        return merged ? normalizeAndValidateBrewery(merged) : null;
+      },
+      () => this.fallbackRepo.getById(id)
+    );
   }
 
   async getFeatured(): Promise<Brewery[]> {
-    if (!isSanityConfigured()) {
-      console.warn('[SanityBreweryRepository] Sanity unconfigured. Falling back to MockBreweryRepository.');
-      return this.fallbackRepo.getFeatured();
-    }
-    try {
-      const results = await sanityClient.fetch<unknown[]>(FEATURED_BREWERIES_QUERY);
-      if (!results || results.length === 0) return [];
-      const merged = results
-        .map((item) => mergeSanityEditorialWithCanonical(item, this.canonicalBreweries))
-        .filter((item): item is Brewery => item !== null);
-      return normalizeAndValidateBreweryList(merged);
-    } catch (error) {
-      console.warn('[SanityBreweryRepository] Sanity fetch error, falling back to MockBreweryRepository:', error);
-      return this.fallbackRepo.getFeatured();
-    }
+    return this.fetchOrFallback(
+      async () => {
+        const results = await sanityClient.fetch<unknown[]>(FEATURED_BREWERIES_QUERY);
+        if (!results || results.length === 0) return [];
+        const merged = results
+          .map((item) => mergeSanityEditorialWithCanonical(item, this.canonicalBreweries))
+          .filter((item): item is Brewery => item !== null);
+        return normalizeAndValidateBreweryList(merged);
+      },
+      () => this.fallbackRepo.getFeatured()
+    );
   }
 }

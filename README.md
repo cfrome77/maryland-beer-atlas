@@ -20,7 +20,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
 ## Key Features
 
 1. **Interactive Maryland Beer Map (`/map`)**:
-   - Built on MapLibre GL JS v6 with keyless OpenStreetMap standard raster tiles.
+   - Built on MapLibre GL JS v6 with raster tiles from a configurable production provider (Stadia Maps by default).
    - Multi-select facet filtering by Region, County, Brewery Type, and Amenities in a responsive grid.
    - Dense area marker clustering (`clusterBreweries`) and taproom popups.
    - Real-time browser geolocation positioning (`navigator.geolocation`) with proximity distance calculations.
@@ -111,8 +111,10 @@ Maryland Beer Atlas is built with a **dual-mode repository architecture** that o
 ### 2. Sanity CMS Mode (`USE_MOCK_DATA=false`)
 - **How it works**: Uses `SanityBreweryRepository`, `SanityTrailRepository`, and `SanityGuideRepository` to query Sanity CMS via GROQ.
 - **Editorial Layer Merging**: `mergeSanityEditorialWithCanonical` merges Sanity CMS editorial fields (descriptions, highlights, atmosphere, editorial recommendations) with canonical domain facts without duplicating facts.
-- **Graceful Error Fallback**: If Sanity is unconfigured, network requests fail, or schema definitions are missing, the Sanity repositories automatically catch the error and fall back to mock data, ensuring the application remains functional.
-- **Build-Time Resilience**: If `NEXT_PUBLIC_SANITY_PROJECT_ID` is unconfigured during dynamic build evaluation, `lib/sanity/client.ts` falls back to `placeholder-project-id` to prevent Next.js build evaluation crashes.
+- **Production Fails Loud**: In `NODE_ENV=production`, the Sanity repositories rethrow configuration and fetch errors instead of returning mock records. The root `app/error.tsx` boundary shows a maintenance/error state so users never see placeholder breweries, trails, or guides.
+- **Development/Test Fallback**: Outside production, or when `USE_MOCK_DATA=true` is explicitly set, the repositories fall back to mock data with a console warning so local development works without credentials.
+- **Startup Validation**: `instrumentation.ts` calls `assertProductionConfig()` at server startup. A production deployment without `NEXT_PUBLIC_SANITY_PROJECT_ID` (and without an explicit `USE_MOCK_DATA=true` opt-in) fails immediately instead of serving fake content.
+- **Health Check**: `GET /api/health` reports configuration validity, the active dataset, record counts, and the last successful Sanity fetch timestamp. It returns HTTP 503 when the app is unhealthy.
 
 ### 3. Development vs. Production Differences
 
@@ -121,7 +123,8 @@ Maryland Beer Atlas is built with a **dual-mode repository architecture** that o
 | **Default Sanity Dataset** | `development` | `production` |
 | **Sanity CDN Caching** | Disabled (`useCdn: false`) for instant CMS edit previews | Enabled (`useCdn: true`) for maximum edge performance |
 | **Incremental Static Regeneration (ISR)** | Page re-renders on every request | Pages pre-rendered with `revalidate = 60` seconds |
-| **Sanity Project ID Fallback** | `placeholder-project-id` with warning notice | Safe fallback prevents build compilation failures |
+| **Unconfigured Sanity Behavior** | Falls back to mock data with a warning | Startup validation fails; repositories rethrow instead of serving mock data |
+| **Sanity Project ID Fallback** | `placeholder-project-id` only as a build-evaluation shim | Real `NEXT_PUBLIC_SANITY_PROJECT_ID` required unless `USE_MOCK_DATA=true` is explicit |
 | **Data Quality Audits** | Optional CLI audit | Mandatory pre-release gate (`npm run audit:breweries -- --strict`) |
 
 ---
@@ -136,23 +139,28 @@ cp .env.example .env.local
 
 | Variable | Environment | Required? | Default | Description |
 |---|---|---|---|---|
-| `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | Required for CMS | `placeholder-project-id` | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). |
-| `NEXT_PUBLIC_SANITY_DATASET` | Client & Server | Optional | `development` (dev) / `production` (prod) | Sanity dataset name (`development` or `production`). |
+| `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. This is the only supported way to serve mock data in production. |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | **Required in production** (unless `USE_MOCK_DATA=true`) | - | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). Placeholder values are rejected. |
+| `NEXT_PUBLIC_SANITY_DATASET` | Client & Server | Recommended in production | `development` (dev) / `production` (prod) | Sanity dataset name (`development` or `production`). |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Client & Server | Optional | `2026-03-01` | Sanity API version date (`YYYY-MM-DD`). |
 | `SANITY_API_WRITE_TOKEN` | Server Only | Required for Seeding | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding. |
 | `SANITY_API_READ_TOKEN` | Server Only | Optional | - | Optional read token for fetching draft documents or private datasets. |
 | `SANITY_REVALIDATE_SECRET` | Server Only | Optional | - | Secret token for authenticating Sanity On-Demand Webhook Revalidation (`/api/revalidate`). |
+| `NEXT_PUBLIC_MAP_TILE_URL` | Client & Server | Optional | `https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png` | Raster tile URL template for MapLibre GL JS. Must include `{z}/{x}/{y}`. Override this to switch providers (MapTiler, Stadia Maps, Protomaps, or self-hosted). |
+| `NEXT_PUBLIC_MAP_TILE_KEY` | Client & Server | Required in production | - | API key for the tile provider. Stadia Maps permits keyless requests from localhost for development, but production deployments must set a key. Appended as `api_key` or substituted for a `{key}` placeholder in the URL. |
+| `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & Server | Optional | `© Stadia Maps © OpenMapTiles © OpenStreetMap contributors` | Attribution text rendered in the MapLibre attribution control. Keep the `© OpenStreetMap contributors` credit required by the provider. |
 
-> **Note on Map Keys**: No `NEXT_PUBLIC_MAPBOX_TOKEN`, `MAPTILER_KEY`, or proprietary map API keys are required! MapLibre GL JS renders keyless OpenStreetMap standard tiles directly.
+> **Production requirement**: With `NODE_ENV=production` and `USE_MOCK_DATA=false`, the app validates configuration at startup. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or still a placeholder, startup fails and `GET /api/health` returns HTTP 503. The app will not silently serve mock breweries, trails, or guides.
+
+> **Note on Map Tiles**: The app no longer loads tiles from `tile.openstreetmap.org`, whose usage policy does not permit public consumer apps at scale. Tile requests go to the provider configured by `NEXT_PUBLIC_MAP_TILE_URL` (Stadia Maps by default), with `© OpenStreetMap contributors` attribution preserved.
 
 ---
 
 ## Local Development Setup
 
 ### 1. Prerequisites
-- Node.js 18.x or higher
-- npm 9.x or higher
+- Node.js 20.9 or higher (use `nvm use` to pick up the pinned version in `.nvmrc`)
+- npm 10.x or higher
 
 ### 2. Installation
 ```bash
@@ -271,7 +279,8 @@ npm run audit:breweries -- --json
 
 ### Map Engine & Tile Provider
 - **Library**: MapLibre GL JS (`maplibre-gl` v6).
-- **Tiles**: OpenStreetMap standard raster tiles (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`).
+- **Tiles**: Production raster provider, Stadia Maps by default (`https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png`). The tile URL, API key, and attribution are resolved centrally in `lib/utils/map-tiles.ts` from `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_TILE_KEY`, and `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION`. Both `MapView` and `BreweryDetailMap` consume `createMapStyle()` so neither component hardcodes a tile server.
+- **Attribution**: `© OpenStreetMap contributors` is always retained; the default attribution also credits Stadia Maps and OpenMapTiles.
 - **Global Stylesheet**: `@import "maplibre-gl/dist/maplibre-gl.css";` loaded in `app/globals.css`.
 
 ### Marker Pin Stability Rules
