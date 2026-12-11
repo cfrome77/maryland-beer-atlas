@@ -5,6 +5,7 @@ import { PageContainer } from '@/components/layout/page-container';
 import { PageHeader } from '@/components/ui/page-header';
 import { TrailCard } from '@/components/ui/trail-card';
 import { LoadingGrid } from '@/components/ui/loading-state';
+import { DataAccuracyNotice, ResponsibleDrinkingNotice } from '@/components/ui/trust-notices';
 
 export const metadata: Metadata = {
   title: "Maryland Beer Trails | Curated Craft Beer Itineraries & Road Trips",
@@ -39,6 +40,10 @@ export default async function TrailsDirectoryPage() {
 
       {/* PageContainer and Trail Listing Grid */}
       <PageContainer size="default">
+        <div className="mb-8 space-y-3">
+          <ResponsibleDrinkingNotice />
+          <DataAccuracyNotice />
+        </div>
         <Suspense fallback={<LoadingGrid count={2} type="trail" className="grid-cols-1 md:grid-cols-2" />}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {trails.map((trail) => (
