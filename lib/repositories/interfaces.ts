@@ -1,4 +1,4 @@
-import { Brewery, BeerTrail, TravelGuide } from '../types';
+import { Brewery, BeerTrail, TravelGuide, BreweryReport, StoredBreweryReport } from '../types';
 
 export interface MapBreweryMarker {
   id: string;
@@ -30,4 +30,16 @@ export interface ITrailRepository {
 export interface IGuideRepository {
   getAll(): Promise<TravelGuide[]>;
   getBySlug(slug: string): Promise<TravelGuide | null>;
+}
+
+export interface BreweryReportSubmissionMetadata {
+  submittedAt?: string;
+}
+
+export interface IBreweryReportRepository {
+  create(
+    report: BreweryReport,
+    metadata?: BreweryReportSubmissionMetadata
+  ): Promise<StoredBreweryReport>;
+  getAll?(): Promise<StoredBreweryReport[]>;
 }

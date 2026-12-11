@@ -22,6 +22,7 @@ import {
   guideGalleryItemSchema,
   reportTypeSchema,
   breweryReportSchema,
+  breweryReportStatusSchema,
   breweryAmenitySchema,
 } from './validations/schemas';
 
@@ -60,7 +61,13 @@ export type GuideSeo = z.infer<typeof guideSeoSchema>;
 export type GuideGalleryItem = z.infer<typeof guideGalleryItemSchema>;
 
 export type ReportType = z.infer<typeof reportTypeSchema>;
+export type BreweryReportStatus = z.infer<typeof breweryReportStatusSchema>;
 export type BreweryReport = z.infer<typeof breweryReportSchema>;
+export type StoredBreweryReport = BreweryReport & {
+  id: string;
+  status: BreweryReportStatus;
+  submittedAt: string;
+};
 
 export type Brewery = z.infer<typeof brewerySchema>;
 export type TrailStop = z.infer<typeof trailStopSchema>;

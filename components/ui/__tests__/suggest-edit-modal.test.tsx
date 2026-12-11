@@ -205,4 +205,87 @@ describe('SuggestEditModal Component', () => {
       );
     });
   });
+
+  it('includes the anti-spam honeypot field in the submission payload', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ success: true, message: 'Thank you!' }),
+    });
+    global.fetch = mockFetch;
+
+    render(<SuggestEditModal {...defaultProps} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /suggest an edit/i }));
+
+    const detailsTextarea = screen.getByPlaceholderText(/e\.g\., Open 2 PM/i);
+    fireEvent.change(detailsTextarea, {
+      target: { value: 'The patio now has new heaters.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /submit suggestion/i }));
+
+    await waitFor(() => {
+      expect(mockFetch).toHaveBeenCalledWith(
+        '/api/reports',
+        expect.objectContaining({
+          body: expect.stringContaining('"website":""'),
+        })
+      );
+    });
+  });
+
+  it('surfaces rate-limit failures instead of showing success', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+      json: async () => ({ error: 'Too many suggestions submitted. Please try again later.' }),
+    });
+    global.fetch = mockFetch;
+
+    render(<SuggestEditModal {...defaultProps} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /suggest an edit/i }));
+
+    const detailsTextarea = screen.getByPlaceholderText(/e\.g\., Open 2 PM/i);
+    fireEvent.change(detailsTextarea, {
+      target: { value: 'The patio now has new heaters.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /submit suggestion/i }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Too many suggestions submitted. Please try again later.')
+      ).toBeInTheDocument();
+      expect(screen.queryByText('Suggestion Received!')).not.toBeInTheDocument();
+    });
+  });
+
+  it('does not show success when the server omits a success flag', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'Something happened' }),
+    });
+    global.fetch = mockFetch;
+
+    render(<SuggestEditModal {...defaultProps} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /suggest an edit/i }));
+
+    const detailsTextarea = screen.getByPlaceholderText(/e\.g\., Open 2 PM/i);
+    fireEvent.change(detailsTextarea, {
+      target: { value: 'The patio now has new heaters.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /submit suggestion/i }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Failed to submit report. Please try again.')
+      ).toBeInTheDocument();
+      expect(screen.queryByText('Suggestion Received!')).not.toBeInTheDocument();
+    });
+  });
 });

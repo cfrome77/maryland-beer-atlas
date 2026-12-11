@@ -131,6 +131,12 @@ export const reportTypeSchema = z.enum([
   'other',
 ]);
 
+export const breweryReportStatusSchema = z.enum([
+  'new',
+  'triaged',
+  'resolved',
+]);
+
 // ==========================================
 // 3. Sub-object & Helper Schemas
 // ==========================================
