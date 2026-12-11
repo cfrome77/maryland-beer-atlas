@@ -1,0 +1,89 @@
+name: Release Quality Gate
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: Sanity dataset to audit
+        required: true
+        default: production
+        type: choice
+        options:
+          - production
+          - development
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-quality-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  strict-data-audit:
+    name: Strict Production Data Audit
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Run Strict Data Quality Audit Against Production Dataset
+        run: npm run audit:breweries -- --strict --json
+        env:
+          NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID || secrets.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+          NEXT_PUBLIC_SANITY_DATASET: ${{ inputs.dataset || 'production' }}
+          NEXT_PUBLIC_SANITY_API_VERSION: ${{ vars.SANITY_API_VERSION || '2026-03-01' }}
+          SANITY_API_TOKEN: ${{ secrets.SANITY_API_TOKEN }}
+
+  dependency-audit:
+    name: Production Dependency Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Fail on Known High or Critical Vulnerabilities
+        run: npm audit --omit=dev --audit-level=high
+
+  build:
+    name: Production Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Test Next.js Production Build
+        run: USE_MOCK_DATA=true npm run build

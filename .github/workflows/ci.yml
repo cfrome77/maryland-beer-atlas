@@ -6,10 +6,18 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test-and-audit:
-    name: Build, Test & Data Quality Audit
+  static-analysis:
+    name: Typecheck & Lint
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout Code Repository
@@ -30,17 +38,130 @@ jobs:
       - name: Execute ESLint Code Linting
         run: npm run lint
 
-      - name: Execute Vitest Test Suite
-        run: npm test
+      - name: Report Dependency Vulnerabilities
+        # Existing advisories are tracked by Dependabot; the release pipeline blocks on them.
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high
 
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps chromium
+  unit-tests:
+    name: Unit Tests & Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Execute Vitest Test Suite with Coverage Thresholds
+        run: npm run test:coverage
+
+      - name: Upload Coverage Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  e2e-tests:
+    name: E2E Tests (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # WebKit is configured in playwright.config.ts for local use but is not
+        # gated in CI because headless WebKit is unreliable with MapLibre GL.
+        browser: [chromium, firefox]
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
 
       - name: Execute Playwright E2E Test Suite
-        run: USE_MOCK_DATA=true npm run test:e2e
+        run: USE_MOCK_DATA=true npm run test:e2e -- --project=${{ matrix.browser }}
+
+      - name: Upload Playwright Report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  accessibility:
+    name: Accessibility Audit (axe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Execute axe Accessibility Audit
+        run: USE_MOCK_DATA=true npm run test:a11y
+
+      - name: Upload Playwright Report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-a11y
+          path: playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  build:
+    name: Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
 
       - name: Test Next.js Production Build
         run: USE_MOCK_DATA=true npm run build
-
-      - name: Execute Dataset Quality Audit
-        run: npm run audit:data
