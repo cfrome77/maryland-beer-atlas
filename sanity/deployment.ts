@@ -1,4 +1,11 @@
 import { dataset, projectId, apiVersion } from './env';
+import { SITE_URL } from '../lib/seo/brand';
+
+function siteOrigins(url: string): string[] {
+  const { protocol, hostname } = new URL(url);
+  const bareHostname = hostname.replace(/^www\./, '');
+  return [`${protocol}//${bareHostname}`, `${protocol}//www.${bareHostname}`];
+}
 
 /**
  * Expected CORS origins required for Sanity Studio and client API requests
@@ -7,8 +14,7 @@ import { dataset, projectId, apiVersion } from './env';
 export const ALLOWED_CORS_ORIGINS = [
   'http://localhost:3000',
   'http://127.0.0.1:3000',
-  'https://marylandbeeratlas.com',
-  'https://www.marylandbeeratlas.com',
+  ...siteOrigins(SITE_URL),
 ];
 
 /**

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Beer, Compass, MapPin, ShieldCheck } from 'lucide-react';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
 import { DataAccuracyNotice } from '@/components/ui/trust-notices';
+import { SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
   title: 'About Maryland Beer Atlas | Independent Craft Beer Guide',
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     description:
       'An independent guide to Maryland craft breweries, curated beer trails, and travel itineraries.',
     type: 'website',
-    url: 'https://marylandbeeratlas.com/about',
+    url: `${SITE_URL}/about`,
   },
 };
 

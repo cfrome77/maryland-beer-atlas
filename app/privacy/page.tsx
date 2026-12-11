@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
 import { SITE_PRIVACY_EMAIL } from '@/lib/constants/legal';
+import { SITE_HOST, SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Maryland Beer Atlas',
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     description:
       'Learn what information Maryland Beer Atlas collects, how it is used, which third parties are involved, and your privacy rights under Maryland law.',
     type: 'website',
-    url: 'https://marylandbeeratlas.com/privacy',
+    url: `${SITE_URL}/privacy`,
   },
 };
 
@@ -29,7 +30,7 @@ export default function PrivacyPolicyPage() {
       <LegalSection title="Overview">
         <p>
           Maryland Beer Atlas (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates
-          marylandbeeratlas.com. This policy explains what information we collect, why we
+          {SITE_HOST}. This policy explains what information we collect, why we
           collect it, who we share it with, how long we keep it, and the rights you have
           under the Maryland Online Data Privacy Act (MODPA) and other applicable law.
         </p>
