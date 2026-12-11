@@ -557,9 +557,9 @@ export default async function BreweryDetailPage({
                             <span
                               className={`p-1.5 rounded-lg shrink-0 ${
                                 isBeer
-                                  ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                                  ? "bg-amber-500/15 text-amber-800 dark:text-amber-400"
                                   : isFood
-                                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                                    ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
                                     : isTiming
                                       ? "bg-blue-500/15 text-blue-600 dark:text-blue-400"
                                       : "bg-purple-500/15 text-purple-600 dark:text-purple-400"
@@ -572,7 +572,7 @@ export default async function BreweryDetailPage({
                                 <Lightbulb className="w-4 h-4" />
                               )}
                             </span>
-                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
+                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                               {rec.category === "beer"
                                 ? "Must-Try Draft"
                                 : rec.category === "food"
@@ -600,7 +600,7 @@ export default async function BreweryDetailPage({
             {/* Live Tap List CTA */}
             <section className="p-6 rounded-3xl bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-zinc-900/10 dark:from-amber-500/10 dark:to-zinc-950 border border-amber-500/20 space-y-4 shadow-sm">
               <div className="flex flex-col md:flex-row items-start gap-4">
-                <div className="p-3 rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0">
+                <div className="p-3 rounded-2xl bg-amber-500/20 text-amber-800 dark:text-amber-400 shrink-0">
                   <BeerIcon className="w-6 h-6 fill-current" />
                 </div>
                 <div className="space-y-1">
@@ -708,7 +708,7 @@ export default async function BreweryDetailPage({
                   </span>
                   <Link
                     href={`/breweries/county/${countySlug}`}
-                    className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+                    className="font-bold text-emerald-800 dark:text-emerald-300 hover:underline"
                   >
                     {brewery.county} County
                   </Link>
@@ -721,7 +721,7 @@ export default async function BreweryDetailPage({
                     </span>
                     <a
                       href={`tel:${brewery.phone.replace(/\D/g, "")}`}
-                      className="font-bold text-amber-600 dark:text-amber-400 hover:underline"
+                      className="font-bold text-amber-800 dark:text-amber-400 hover:underline"
                     >
                       {brewery.phone}
                     </a>
@@ -737,7 +737,7 @@ export default async function BreweryDetailPage({
                       href={brewery.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-bold text-amber-600 dark:text-amber-400 hover:underline truncate max-w-[140px]"
+                      className="font-bold text-amber-800 dark:text-amber-400 hover:underline truncate max-w-[140px]"
                     >
                       Official Link
                     </a>
@@ -800,7 +800,7 @@ export default async function BreweryDetailPage({
                   {brewery.holidayExceptions &&
                     brewery.holidayExceptions.length > 0 && (
                       <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-1.5">
-                        <span className="block text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
+                        <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
                           Upcoming Holiday Schedule
                         </span>
                         {brewery.holidayExceptions.map((ex, exIdx) => (
@@ -846,7 +846,7 @@ export default async function BreweryDetailPage({
             >
               <div className="flex items-center gap-2.5">
                 {freshness.freshnessCategory === "fresh" && (
-                  <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <ShieldCheck className="w-5 h-5 text-emerald-800 dark:text-emerald-300 shrink-0" />
                 )}
                 {(freshness.freshnessCategory === "stale" ||
                   freshness.freshnessCategory === "outdated") && (
@@ -854,7 +854,7 @@ export default async function BreweryDetailPage({
                     className={`w-5 h-5 shrink-0 ${
                       freshness.freshnessCategory === "outdated"
                         ? "text-rose-600 dark:text-rose-400"
-                        : "text-amber-600 dark:text-amber-400"
+                        : "text-amber-800 dark:text-amber-400"
                     }`}
                   />
                 )}
@@ -939,7 +939,7 @@ export default async function BreweryDetailPage({
               {/* Field Verifications */}
               {brewery.verification && (
                 <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
-                  <span className="block text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
+                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
                     Field-Level Verification
                   </span>
                   <div className="grid grid-cols-2 gap-2 text-xs">
@@ -999,7 +999,7 @@ export default async function BreweryDetailPage({
                     </div>
                   </div>
 
-                  <div className="text-[10px] text-zinc-500 dark:text-zinc-400 pt-1.5 space-y-1 bg-zinc-500/5 p-2 rounded-xl border border-zinc-200/50 dark:border-zinc-800/50 mt-1">
+                  <div className="text-[10px] text-zinc-600 dark:text-zinc-400 pt-1.5 space-y-1 bg-zinc-500/5 p-2 rounded-xl border border-zinc-200/50 dark:border-zinc-800/50 mt-1">
                     <div className="flex justify-between">
                       <span>Confidence Level:</span>
                       <span className="font-semibold text-zinc-700 dark:text-zinc-300">
@@ -1013,7 +1013,7 @@ export default async function BreweryDetailPage({
                           href={brewery.verification.general.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-amber-600 dark:text-amber-400 hover:underline truncate max-w-[120px]"
+                          className="text-amber-800 dark:text-amber-400 hover:underline truncate max-w-[120px]"
                         >
                           Official Link
                         </a>
@@ -1023,7 +1023,7 @@ export default async function BreweryDetailPage({
                 </div>
               )}
 
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed pt-1 flex gap-1.5 items-start border-t border-zinc-200 dark:border-zinc-800">
+              <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1 flex gap-1.5 items-start border-t border-zinc-200 dark:border-zinc-800">
                 <Info className="w-3.5 h-3.5 text-zinc-400 shrink-0 mt-0.5" />
                 <span>
                   Hours and operational details are re-verified regularly

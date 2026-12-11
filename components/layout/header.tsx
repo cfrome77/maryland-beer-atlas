@@ -44,7 +44,7 @@ export function Header() {
             <Beer className="w-5 h-5 fill-current" />
           </div>
           <span className="font-extrabold text-lg tracking-tight">
-            Maryland <span className="text-amber-600 dark:text-amber-500">Beer Atlas</span>
+            Maryland <span className="text-amber-700 dark:text-amber-400">Beer Atlas</span>
           </span>
         </Link>
 

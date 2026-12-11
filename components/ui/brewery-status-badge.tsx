@@ -49,7 +49,7 @@ export function BreweryStatusBadge({
         <span className={`rounded-full bg-emerald-500 animate-pulse shrink-0 ${dotSizes}`} aria-hidden="true" />
         <span>Open Now</span>
         {showDetail && openStatus.nextChange && (
-          <span className="font-medium text-emerald-700/80 dark:text-emerald-300/80">
+          <span className="font-medium text-emerald-800 dark:text-emerald-300">
             • {openStatus.nextChange}
           </span>
         )}

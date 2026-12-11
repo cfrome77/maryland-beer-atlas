@@ -110,7 +110,7 @@ function MultiSelectDropdown({ label, options, selectedValues, onChange, placeho
       onKeyDown={handleKeyDown}
       className="relative flex-1 min-w-0 w-full space-y-1.5"
     >
-      <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">{label}</span>
+      <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">{label}</span>
       <button
         ref={buttonRef}
         type="button"
@@ -123,7 +123,7 @@ function MultiSelectDropdown({ label, options, selectedValues, onChange, placeho
       >
         <span className="truncate">
           {selectedValues.length === 0 ? (
-            <span className="text-zinc-400 dark:text-zinc-500 font-normal">{placeholder}</span>
+            <span className="text-zinc-600 dark:text-zinc-400 font-normal">{placeholder}</span>
           ) : (
             <span className="flex items-center gap-1.5">
               <span className="bg-amber-500 text-zinc-950 font-bold px-1.5 py-0.5 rounded text-[10px] leading-none shrink-0">
@@ -177,7 +177,7 @@ function MultiSelectDropdown({ label, options, selectedValues, onChange, placeho
                 onClick={() => handleToggleOption(option)}
                 className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs cursor-pointer select-none transition-colors outline-none focus-visible:bg-zinc-100 dark:focus-visible:bg-zinc-800 focus-visible:ring-1 focus-visible:ring-amber-500 ${
                   isChecked
-                    ? 'bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold'
+                    ? 'bg-amber-500/10 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold'
                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-medium'
                 }`}
               >
@@ -365,7 +365,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
               {(searchQuery || selectedStatus || selectedRegions.length > 0 || selectedTypes.length > 0 || selectedCounties.length > 0 || selectedAmenities.length > 0 || selectedBeerStyles.length > 0 || activeTrailId || userLocation || radiusPostalCode || selectedSort !== 'name-asc') && (
                 <button
                   onClick={handleClearAllFilters}
-                  className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   Clear All Filters
                 </button>
@@ -377,7 +377,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                 {/* Search Input */}
                 <div className="sm:col-span-12 lg:col-span-4 space-y-1">
-                  <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Search Map</span>
+                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Search Map</span>
                   <div className="relative">
                     <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 w-4 h-4 pointer-events-none" />
                     <input
@@ -403,7 +403,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
 
                 {/* Status / Open Now Filter Dropdown */}
                 <div className="sm:col-span-6 lg:col-span-3 space-y-1">
-                  <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Status</span>
+                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Status</span>
                   <div className="relative">
                     <select
                       value={selectedStatus}
@@ -423,7 +423,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
 
                 {/* Sort By Dropdown & Near Me button */}
                 <div className="sm:col-span-6 lg:col-span-5 space-y-1">
-                  <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Sort & Geolocation</span>
+                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Sort & Geolocation</span>
                   <div className="flex gap-2 min-w-0">
                     <div className="relative flex-1 min-w-0">
                       <select
@@ -454,7 +454,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                       <button
                         type="button"
                         onClick={handleClearUserLocation}
-                        aria-label="Clear user location"
+                        aria-label="Near Me: clear user location"
                         title="Clear location"
                         className="px-3 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shrink-0 hover:bg-amber-600 transition-colors cursor-pointer min-h-[42px]"
                       >
@@ -467,7 +467,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                         type="button"
                         onClick={handleGetUserLocation}
                         disabled={isLocating}
-                        aria-label="Use my location to find nearby breweries"
+                        aria-label="Near Me: use my location to find nearby breweries"
                         title="Use my location"
                         className="px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 hover:bg-zinc-100 dark:hover:bg-zinc-850 text-zinc-700 dark:text-zinc-300 font-semibold text-xs flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer disabled:opacity-50 min-h-[42px]"
                       >
@@ -487,7 +487,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
               <div className="pt-2 border-t border-zinc-100 dark:border-zinc-850">
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                   <div className="sm:col-span-7 space-y-1">
-                    <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">ZIP Code Proximity</span>
+                    <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">ZIP Code Proximity</span>
                     <div className="relative">
                       <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-amber-500 w-4 h-4 pointer-events-none" />
                       <input
@@ -513,7 +513,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                   </div>
 
                   <div className="sm:col-span-5 space-y-1">
-                    <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Distance Radius</span>
+                    <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Distance Radius</span>
                     <div className="relative">
                       <select
                         value={radiusMiles}
@@ -647,7 +647,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                 <div className="pt-3 border-t border-zinc-100 dark:border-zinc-850 space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex-1 min-w-0">
-                      <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1.5">
+                      <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                         Regional Beer Trail Curation
                       </span>
                       <div className="relative">
@@ -679,7 +679,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                     </div>
 
                     <div className="shrink-0 pt-1 sm:pt-0">
-                      <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1.5">
+                      <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                         Quick Trail Layer
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -763,7 +763,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                         <div className="flex items-center gap-1.5 justify-between">
                           <span className="font-bold text-sm truncate">{brewery.name}</span>
                           {distanceMiles !== null && distanceMiles !== Infinity && (
-                            <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded flex items-center gap-0.5 shrink-0">
+                            <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded flex items-center gap-0.5 shrink-0">
                               <Navigation className="w-2.5 h-2.5 fill-current shrink-0" />
                               {distanceMiles.toFixed(1)} mi
                             </span>
@@ -832,7 +832,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                           : null;
                       if (dist === null || dist === Infinity) return null;
                       return (
-                        <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0">
+                        <span className="text-[11px] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0">
                           <Navigation className="w-3 h-3 fill-current shrink-0" />
                           {dist.toFixed(1)} miles away
                         </span>
@@ -848,11 +848,11 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                 {/* Status & Data Freshness Summary Block */}
                 <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-850 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Operational Status</span>
+                    <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Operational Status</span>
                     <BreweryStatusBadge brewery={selectedBrewery} size="sm" showDetail={true} />
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-200/50 dark:border-zinc-800">
-                    <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Data Freshness</span>
+                    <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Data Freshness</span>
                     <BreweryFreshnessBadge brewery={selectedBrewery} size="sm" />
                   </div>
                   {(() => {
@@ -943,7 +943,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
             </div>
             <Link
               href="/guides"
-              className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1 shrink-0"
+              className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline inline-flex items-center gap-1 shrink-0"
             >
               All Guides &rarr;
             </Link>
@@ -967,7 +967,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                       />
                     </div>
                     <div className="space-y-1 min-w-0">
-                      <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">{guide.region} Region</span>
+                      <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">{guide.region} Region</span>
                       <h4 className="font-bold text-sm text-zinc-900 dark:text-zinc-50 group-hover:text-amber-500 transition-colors line-clamp-1 leading-snug">
                         {guide.title}
                       </h4>
