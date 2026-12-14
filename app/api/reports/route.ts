@@ -6,6 +6,7 @@ import {
   checkRequestRateLimit,
   rateLimitExceededResponse,
 } from '@/lib/utils/rate-limit';
+import { captureException } from '@/lib/monitoring/error';
 
 export async function POST(req: NextRequest) {
   const rateLimit = checkRequestRateLimit(req, 'reports', RATE_LIMITS.publicPost);
@@ -66,8 +67,7 @@ export async function POST(req: NextRequest) {
       { status: 200, headers: responseHeaders }
     );
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : String(err);
-    console.error('[Brewery Report Submission Error]', message);
+    captureException(err, { route: '/api/reports', tags: { method: 'POST' } });
     return NextResponse.json(
       { error: 'Failed to process feedback submission' },
       { status: 500, headers: responseHeaders }

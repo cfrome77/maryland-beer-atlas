@@ -55,6 +55,15 @@ describe('HTTP security headers', () => {
     expect(directives['object-src']).toEqual(["'none'"]);
   });
 
+  it('allows configured analytics and error monitoring origins', () => {
+    const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
+
+    expect(directives['script-src']).toContain('https://plausible.io');
+    expect(directives['connect-src']).toContain('https://plausible.io');
+    expect(directives['connect-src']).toContain('https://*.ingest.sentry.io');
+    expect(directives['connect-src']).toContain('https://*.ingest.us.sentry.io');
+  });
+
   it('keeps unsafe-eval out of non-studio routes in production', () => {
     const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
 

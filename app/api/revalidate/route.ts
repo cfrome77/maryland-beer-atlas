@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { timingSafeEqual } from 'node:crypto';
+import { captureException } from '@/lib/monitoring/error';
 
 function secretsMatch(provided: string, expected: string): boolean {
   const providedBuffer = Buffer.from(provided);
@@ -75,7 +76,7 @@ export async function POST(req: NextRequest) {
       paths: Array.from(revalidatedPaths),
     });
   } catch (err) {
-    console.error('[On-Demand Revalidation Error]', err);
+    captureException(err, { route: '/api/revalidate', tags: { method: 'POST' } });
     return NextResponse.json({ error: 'Failed to revalidate path' }, { status: 500 });
   }
 }
