@@ -485,7 +485,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* Search Input */}
           <div className="lg:col-span-4 space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               Search Breweries
             </span>
             <div className="relative">
@@ -513,7 +513,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* ZIP Code Proximity & Distance Selector */}
           <div className="lg:col-span-4 space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               ZIP Code Radius Proximity
             </span>
             <div className="grid grid-cols-12 gap-2">
@@ -560,7 +560,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* Regional Beer Trail / Filter Presets Selector */}
           <div className="lg:col-span-4 space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               {trails.length > 0 ? 'Regional Trail Itinerary' : 'Popular Preset Filter'}
             </span>
             <div className="relative">
@@ -627,7 +627,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
               <button
                 type="button"
                 onClick={() => setRadiusPostalCode('')}
-                className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 Clear ZIP Filter <X className="w-3.5 h-3.5" />
               </button>
@@ -640,7 +640,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* Region */}
           <div className="space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               Region
             </span>
             <div className="relative">
@@ -663,7 +663,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* County */}
           <div className="space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               County
             </span>
             <div className="relative">
@@ -686,7 +686,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* Brewery Type */}
           <div className="space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               Brewery Type
             </span>
             <div className="relative">
@@ -709,7 +709,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* Operational Status */}
           <div className="space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               Operational Status
             </span>
             <div className="relative">
@@ -731,7 +731,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* Beer Style */}
           <div className="space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               Beer Style
             </span>
             <div className="relative">
@@ -754,7 +754,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* Amenity */}
           <div className="space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               Taproom Amenities
             </span>
             <div className="relative">
@@ -777,7 +777,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
 
           {/* Sort By */}
           <div className="space-y-1.5">
-            <span className="block text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               Sort Results
             </span>
             <div className="relative">
@@ -805,7 +805,6 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
             <button
               onClick={resetFilters}
               title="Reset Filters"
-              aria-label="Reset all filters"
               className="w-full py-2.5 sm:py-3 inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-850 text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 min-h-[44px] cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
@@ -824,7 +823,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
             Showing <span className="font-bold text-zinc-800 dark:text-zinc-200">{filteredBreweries.length}</span> of {breweries.length} breweries
           </div>
           {(searchQuery || selectedRegion || selectedType || selectedCounty || selectedAmenity || selectedStatus || selectedBeerStyle || selectedQuickGuide || radiusPostalCode || selectedTrail) && (
-            <span className="text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1">
+            <span className="text-amber-700 dark:text-amber-400 font-semibold flex items-center gap-1">
               <Filter className="w-3 h-3 fill-current" />
               Active filters applied
             </span>
@@ -877,7 +876,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
                   href={`/breweries/county/${slug}`}
                   className="p-3.5 rounded-xl bg-white dark:bg-zinc-950 hover:bg-amber-50 dark:hover:bg-amber-950/20 border border-zinc-200 dark:border-zinc-850 hover:border-amber-400 transition-all"
                 >
-                  <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors line-clamp-1">
+                  <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-1">
                     {county}
                   </span>
                   <span className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1 font-medium">
@@ -906,7 +905,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
                 <div className="p-2 rounded-lg bg-amber-500/10 text-amber-500">
                   <Dog className="w-4 h-4" />
                 </div>
-                <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400">
+                <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400">
                   Dog-Friendly
                 </span>
               </div>
@@ -931,7 +930,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <div className="p-2 rounded-lg bg-amber-500/10 text-amber-500">{icon}</div>
-                    <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400">
+                    <span className="font-bold text-xs text-zinc-900 dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400">
                       {type}
                     </span>
                   </div>
@@ -950,7 +949,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
         <div className="mt-16 pt-12 border-t border-zinc-200 dark:border-zinc-850 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
             <div className="space-y-1">
-              <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Inspirational Trips</span>
+              <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest">Inspirational Trips</span>
               <h3 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
                 <BookOpen className="w-6 h-6 text-emerald-600 dark:text-emerald-500" />
                 Featured Guides & Collections
@@ -961,7 +960,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
             </div>
             <Link
               href="/guides"
-              className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1.5 shrink-0"
+              className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1.5 shrink-0"
             >
               Explore All Guides
               <ArrowRight className="w-4 h-4" />
@@ -985,7 +984,7 @@ function BreweriesDirectoryContent({ breweries, guides = [], trails = [], recomm
                     />
                   </div>
                   <div className="space-y-1.5 min-w-0">
-                    <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full uppercase tracking-wider">{guide.region} Region</span>
+                    <span className="text-[9px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full uppercase tracking-wider">{guide.region} Region</span>
                     <h4 className="font-extrabold text-sm md:text-base text-zinc-900 dark:text-zinc-50 group-hover:text-amber-500 transition-colors line-clamp-1 leading-snug">
                       {guide.title}
                     </h4>

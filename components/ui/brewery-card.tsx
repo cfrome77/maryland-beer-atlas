@@ -73,8 +73,8 @@ export function BreweryCard({ brewery }: BreweryCardProps) {
             <BreweryDirectionsAction brewery={brewery} variant="compact" size="sm" label="Directions" />
             <Link
               href={`/breweries/${brewery.slug}`}
-              className="font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors inline-flex items-center gap-1 shrink-0"
-              aria-label={`View ${brewery.name} details`}
+              className="font-bold text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors inline-flex items-center gap-1 shrink-0"
+              aria-label={`View Taproom details for ${brewery.name}`}
             >
               View Taproom
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />

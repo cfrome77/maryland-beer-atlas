@@ -205,4 +205,58 @@ describe('SuggestEditModal Component', () => {
       );
     });
   });
+
+  describe('accessibility: focus management', () => {
+    const focusableSelector =
+      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    it('focuses the first field when opened', async () => {
+      render(<SuggestEditModal {...defaultProps} />);
+      fireEvent.click(screen.getByRole('button', { name: /suggest an edit/i }));
+
+      const select = screen.getByLabelText(/category of update/i);
+      await waitFor(() => expect(select).toHaveFocus());
+    });
+
+    it('traps Tab focus within the modal and wraps in both directions', async () => {
+      render(<SuggestEditModal {...defaultProps} />);
+      fireEvent.click(screen.getByRole('button', { name: /suggest an edit/i }));
+
+      const dialog = screen.getByRole('dialog');
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      last.focus();
+      fireEvent.keyDown(dialog, { key: 'Tab' });
+      expect(first).toHaveFocus();
+
+      fireEvent.keyDown(dialog, { key: 'Tab', shiftKey: true });
+      expect(last).toHaveFocus();
+    });
+
+    it('returns focus to the trigger when closed with the close button', async () => {
+      render(<SuggestEditModal {...defaultProps} />);
+      const trigger = screen.getByRole('button', { name: /suggest an edit/i });
+      fireEvent.click(trigger);
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: /close modal/i }));
+
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      await waitFor(() => expect(trigger).toHaveFocus());
+    });
+
+    it('returns focus to the trigger when closed with Escape', async () => {
+      render(<SuggestEditModal {...defaultProps} />);
+      const trigger = screen.getByRole('button', { name: /suggest an edit/i });
+      fireEvent.click(trigger);
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+      fireEvent.keyDown(window, { key: 'Escape' });
+
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      await waitFor(() => expect(trigger).toHaveFocus());
+    });
+  });
 });
