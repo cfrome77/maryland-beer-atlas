@@ -1,4 +1,5 @@
 import { urlFor } from "@/sanity/lib/image";
+import { OG_IMAGE_URL } from "@/lib/seo/brand";
 
 export interface OgImageOptions {
   width?: number;
@@ -7,8 +8,7 @@ export interface OgImageOptions {
   quality?: number;
 }
 
-export const DEFAULT_OG_IMAGE =
-  "https://marylandbeeratlas.com/images/brewery-placeholder.svg";
+export const DEFAULT_OG_IMAGE = OG_IMAGE_URL;
 
 /**
  * Transforms a Sanity image asset reference, Sanity CDN URL, or standard HTTP image URL

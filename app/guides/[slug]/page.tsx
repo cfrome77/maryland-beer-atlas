@@ -17,6 +17,7 @@ import {
 import { contentService } from '@/lib/services/content.service';
 import { safeValidateTravelGuide } from '@/lib/validations/schemas';
 import { formatSanityOgImageUrl } from '@/lib/utils/og-image';
+import { LOGO_URL, SITE_NAME, SITE_URL } from '@/lib/seo/brand';
 
 export const revalidate = 60;
 
@@ -70,7 +71,7 @@ export async function generateMetadata({ params }: GuideDetailPageProps): Promis
       title,
       description,
       type: 'article',
-      url: `https://marylandbeeratlas.com/guides/${slug}`,
+      url: `${SITE_URL}/guides/${slug}`,
       images: [
         {
           url: ogImageUrl,
@@ -122,10 +123,10 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Maryland Beer Atlas',
+      name: SITE_NAME,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&q=80&w=200',
+        url: LOGO_URL,
       },
     },
     keywords: (guide.seo?.keywords || guide.categories || []).join(', '),
@@ -136,7 +137,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
     })),
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://marylandbeeratlas.com/guides/${slug}`,
+      '@id': `${SITE_URL}/guides/${slug}`,
     },
   };
 

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { BookOpen } from 'lucide-react';
 import { contentService } from '@/lib/services/content.service';
 import { GuidesDirectoryContent } from '@/components/ui/guides-directory-content';
+import { SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
   title: 'Maryland Beer Travel Guides & Editorial Articles | Maryland Beer Atlas',
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     description:
       'Expertly curated travel guides exploring Maryland’s craft beer regions, complete with canonical brewery stop suggestions, trails, and regional tips.',
     type: 'website',
-    url: 'https://marylandbeeratlas.com/guides',
+    url: `${SITE_URL}/guides`,
   },
 };
 

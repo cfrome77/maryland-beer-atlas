@@ -6,6 +6,7 @@ import { ArrowLeft, MapPin } from 'lucide-react';
 import { contentService } from '@/lib/services/content.service';
 import { PageContainer } from '@/components/layout/page-container';
 import { formatSanityOgImageUrl } from '@/lib/utils/og-image';
+import { SITE_URL } from '@/lib/seo/brand';
 
 export const revalidate = 60;
 
@@ -78,7 +79,7 @@ export async function generateMetadata({ params }: CountyPageProps): Promise<Met
     openGraph: {
       title: `Best Breweries in ${data.countyName} County MD | Maryland Beer Atlas`,
       description: `Discover ${countText} in ${data.countyName} County, Maryland. Check hours, dog-friendly outdoor seating, and directions.`,
-      url: `https://marylandbeeratlas.com/breweries/county/${slug}`,
+      url: `${SITE_URL}/breweries/county/${slug}`,
       type: 'website',
       images: [
         {
@@ -120,7 +121,7 @@ export default async function CountyLandingPage({ params }: CountyPageProps) {
         name: brewery.name,
         description: brewery.description,
         image: brewery.image,
-        url: `https://marylandbeeratlas.com/breweries/${brewery.slug}`,
+        url: `${SITE_URL}/breweries/${brewery.slug}`,
         address: {
           '@type': 'PostalAddress',
           streetAddress: brewery.address,

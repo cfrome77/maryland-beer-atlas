@@ -26,6 +26,7 @@ import {
 import { contentService } from "@/lib/services/content.service";
 import { safeValidateBrewery } from "@/lib/validations/schemas";
 import { formatSanityOgImageUrl } from "@/lib/utils/og-image";
+import { SITE_URL } from "@/lib/seo/brand";
 
 export const revalidate = 60;
 
@@ -98,7 +99,7 @@ export async function generateMetadata({
       description: brewery.description,
       type: "website",
       siteName: "Maryland Beer Atlas",
-      url: `https://marylandbeeratlas.com/breweries/${slug}`,
+      url: `${SITE_URL}/breweries/${slug}`,
       images: [
         {
           url: ogImageUrl,
