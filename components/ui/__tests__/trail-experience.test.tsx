@@ -53,6 +53,10 @@ describe('Beer Trail Planning & Map Experience', () => {
     // Header & Title
     expect(screen.getByRole('heading', { level: 1, name: /Frederick City Beer Trail/i })).toBeInTheDocument();
 
+    // Safety & data accuracy notices
+    expect(screen.getByLabelText('Responsible drinking notice')).toBeInTheDocument();
+    expect(screen.getByLabelText('Data accuracy disclaimer')).toBeInTheDocument();
+
     // Key Trip Metrics
     expect(screen.getByText(/Trip Overview & Key Details/i)).toBeInTheDocument();
     expect(screen.getAllByText(/4.5 miles/i).length).toBeGreaterThan(0);
@@ -135,7 +139,7 @@ describe('Beer Trail Planning & Map Experience', () => {
     render(<TrailCard trail={sampleTrail} />);
 
     expect(screen.getByText(/Test Trail with Closed Stop/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Explore Test Trail with Closed Stop itinerary/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Explore Itinerary for Test Trail with Closed Stop/i })).toHaveAttribute(
       'href',
       '/trails/test-closed-trail'
     );

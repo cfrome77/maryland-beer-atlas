@@ -7,6 +7,7 @@ import { ArrowLeft, Compass, MapPin, Star, Beer as BeerIcon, Map as MapIcon, Clo
 import { contentService } from '@/lib/services/content.service';
 import { safeValidateBeerTrail } from '@/lib/validations/schemas';
 import { formatSanityOgImageUrl } from '@/lib/utils/og-image';
+import { SITE_URL } from '@/lib/seo/brand';
 
 export const revalidate = 60;
 
@@ -20,6 +21,7 @@ import { Brewery, TrailStop } from '@/lib/types';
 import { BreweryDirectionsAction } from '@/components/ui/brewery-directions-action';
 import { TrailMapView } from '@/components/ui/trail-map-view';
 import { BreweryStatusBadge, BreweryFreshnessBadge } from '@/components/ui/brewery-status-badge';
+import { DataAccuracyNotice, ResponsibleDrinkingNotice } from '@/components/ui/trust-notices';
 import { getNearbyBreweriesForTrail } from '@/lib/utils/geocoding';
 
 interface TrailDetailPageProps {
@@ -56,7 +58,7 @@ export async function generateMetadata({ params }: TrailDetailPageProps): Promis
       title: `${trail.name} | Curated Maryland Beer Trail`,
       description: trail.description,
       type: 'article',
-      url: `https://marylandbeeratlas.com/trails/${slug}`,
+      url: `${SITE_URL}/trails/${slug}`,
       images: [
         {
           url: ogImageUrl,
@@ -294,6 +296,11 @@ export default async function TrailDetailPage({ params }: TrailDetailPageProps) 
           <ArrowLeft className="w-4 h-4" />
           Back to Beer Trails
         </Link>
+
+        <div className="mb-8 space-y-3">
+          <ResponsibleDrinkingNotice />
+          <DataAccuracyNotice />
+        </div>
 
         {/* Trail Banner */}
         <div className="bg-white dark:bg-zinc-950 rounded-3xl border border-zinc-200 dark:border-zinc-850 overflow-hidden shadow-sm mb-10">

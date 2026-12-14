@@ -4,7 +4,7 @@ import { POST, createReportsHandler, MAX_REPORT_PAYLOAD_BYTES } from '../route';
 import { ReportService, resetMockReportStore } from '@/lib/services/report.service';
 import { inMemoryBreweryReportRepository } from '@/lib/repositories/memory/breweryReport';
 import { IBreweryReportRepository } from '@/lib/repositories/interfaces';
-import { resetRateLimits } from '@/lib/utils/rate-limit';
+import { RATE_LIMITS, resetRateLimits } from '@/lib/utils/rate-limit';
 
 const validBody = {
   breweryId: 'heavy-seas-beer',
@@ -32,8 +32,6 @@ describe('POST /api/reports API Route', () => {
     resetRateLimits();
     resetMockReportStore();
     process.env.USE_MOCK_DATA = 'true';
-    process.env.REPORT_RATE_LIMIT_MAX = '5';
-    process.env.REPORT_RATE_LIMIT_WINDOW_MS = '600000';
   });
 
   afterEach(() => {
@@ -147,7 +145,7 @@ describe('POST /api/reports API Route', () => {
   });
 
   it('throttles repeated submissions and logs the rate-limit hit', async () => {
-    for (let attempt = 0; attempt < 5; attempt += 1) {
+    for (let attempt = 0; attempt < RATE_LIMITS.publicPost.limit; attempt += 1) {
       const res = await POST(makeRequest(validBody));
       expect(res.status).toBe(200);
     }
@@ -160,11 +158,11 @@ describe('POST /api/reports API Route', () => {
     expect(throttled.headers.get('X-RateLimit-Remaining')).toBe('0');
     expect(warnSpy).toHaveBeenCalledWith(
       '[Brewery Report Rate Limited]',
-      expect.objectContaining({ limit: 5 })
+      expect.objectContaining({ limit: RATE_LIMITS.publicPost.limit })
     );
 
     const stored = await inMemoryBreweryReportRepository.getAll();
-    expect(stored).toHaveLength(5);
+    expect(stored).toHaveLength(RATE_LIMITS.publicPost.limit);
   });
 
   it('does not report success when persistence fails', async () => {

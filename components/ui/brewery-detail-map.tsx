@@ -5,6 +5,7 @@ import * as maplibregl from 'maplibre-gl';
 import { Brewery, BreweryOperatingStatus } from '@/lib/types';
 import { MapPin, Navigation, ExternalLink, AlertTriangle } from 'lucide-react';
 import { getDirectionsUrls, hasValidCoordinates } from '@/lib/utils/directions';
+import { createMapStyle } from '@/lib/utils/map-tiles';
 
 interface BreweryDetailMapProps {
   brewery: Brewery;
@@ -45,28 +46,7 @@ export default function BreweryDetailMap({ brewery, className = '' }: BreweryDet
   useEffect(() => {
     if (!webglSupported || !validCoords || !mapContainerRef.current) return;
 
-    const mapStyle = {
-      version: 8 as const,
-      sources: {
-        'osm-tiles': {
-          type: 'raster' as const,
-          tiles: [
-            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          ],
-          tileSize: 256,
-          attribution: '© OpenStreetMap contributors',
-        },
-      },
-      layers: [
-        {
-          id: 'osm-tiles-layer',
-          type: 'raster' as const,
-          source: 'osm-tiles',
-          minzoom: 0,
-          maxzoom: 19,
-        },
-      ],
-    };
+    const mapStyle = createMapStyle();
 
     let map: maplibregl.Map;
     try {

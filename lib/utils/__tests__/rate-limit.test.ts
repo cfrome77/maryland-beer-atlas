@@ -5,7 +5,7 @@ import {
   resetRateLimits,
 } from '../rate-limit';
 
-describe('Sliding-window rate limiter', () => {
+describe('Rate limiter', () => {
   const config = { limit: 2, windowMs: 1000 };
 
   beforeEach(() => {

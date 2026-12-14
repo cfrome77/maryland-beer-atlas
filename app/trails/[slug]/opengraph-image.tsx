@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { contentService } from "@/lib/services/content.service";
 import { safeValidateBeerTrail } from "@/lib/validations/schemas";
+import { SITE_HOST } from "@/lib/seo/brand";
 
 export const alt = "Maryland Beer Atlas - Curated Beer Trail Guide";
 export const size = {
@@ -347,7 +348,7 @@ export default async function TrailOgImage({ params }: TrailOgImageProps) {
                 letterSpacing: "0.02em",
               }}
             >
-              marylandbeeratlas.com
+              {SITE_HOST}
             </div>
           </div>
         </div>
