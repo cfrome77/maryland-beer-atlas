@@ -12,6 +12,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
 - [Local Development Setup](#local-development-setup)
 - [Sanity CMS Studio & Seeding Workflow](#sanity-cms-studio--seeding-workflow)
 - [Data Quality & Pre-Release Auditing](#data-quality--pre-release-auditing)
+- [Data Verification Cadence & Refresh Runbook](#data-verification-cadence--refresh-runbook)
 - [Map Engine & Spatial Architecture](#map-engine--spatial-architecture)
 - [Testing & Quality Assurance](#testing--quality-assurance)
 
@@ -237,6 +238,8 @@ npm run seed:sanity:prod
 npm run seed:sanity:dev -- --dry-run
 ```
 
+The seed is additive and safe to re-run. Every document is staged with `createIfNotExists`, so an existing document is never replaced and editorial fields edited in Sanity Studio are preserved. Use the Studio to change existing content; the seed only creates missing baseline documents.
+
 #### 3. On-Demand Cache Revalidation (`/api/revalidate`)
 To instantly revalidate static site pages when content is published in Sanity Studio (without waiting for the 60s ISR background window):
 1. In [Sanity Manage](https://manage.sanity.io), navigate to **API** -> **Webhooks**.
@@ -285,6 +288,20 @@ npm run audit:breweries -- --strict
 # Output structured JSON report for CI/CD pipelines
 npm run audit:breweries -- --json
 ```
+
+---
+
+## Data Verification Cadence & Refresh Runbook
+
+Operating status is re-checked every 30 days, operating hours every 90 days, and amenities every 180 days. The Data Operations Lead (repository maintainer) owns the schedule, with an on-call maintainer as backup. The cadence is defined in `lib/constants/data-verification.ts` and documented in [`docs/data-operations.md`](docs/data-operations.md).
+
+Before a release, run the freshness gate:
+
+```bash
+npm run verify:freshness
+```
+
+It checks the canonical `lastVerified` and `verification.*.checkedAt` dates against the cadence and exits non-zero when a record is due. Refresh the dates after actually checking the source, then rerun the gate. The full before-launch and post-launch checklist, including backup and recovery steps, is in [`docs/data-operations.md`](docs/data-operations.md).
 
 ---
 
