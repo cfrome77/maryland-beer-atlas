@@ -22,6 +22,7 @@ import { BreweryDirectionsAction } from '@/components/ui/brewery-directions-acti
 import { TrailMapView } from '@/components/ui/trail-map-view';
 import { BreweryStatusBadge, BreweryFreshnessBadge } from '@/components/ui/brewery-status-badge';
 import { DataAccuracyNotice, ResponsibleDrinkingNotice } from '@/components/ui/trust-notices';
+import { SaveItineraryButton } from '@/components/pwa/save-itinerary-button';
 import { getNearbyBreweriesForTrail } from '@/lib/utils/geocoding';
 
 interface TrailDetailPageProps {
@@ -288,14 +289,20 @@ export default async function TrailDetailPage({ params }: TrailDetailPageProps) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(trailSchema) }}
       />
       <div className="container mx-auto px-4 max-w-5xl">
-        {/* Back Button */}
-        <Link
-          href="/trails"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-600 dark:text-zinc-400 hover:text-amber-500 transition-colors mb-8 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Beer Trails
-        </Link>
+        {/* Back Button & Offline Save */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/trails"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-600 dark:text-zinc-400 hover:text-amber-500 transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Beer Trails
+          </Link>
+          <SaveItineraryButton
+            trailSlug={trail.slug}
+            brewerySlugs={trail.breweries.map((brewery) => brewery.slug)}
+          />
+        </div>
 
         <div className="mb-8 space-y-3">
           <ResponsibleDrinkingNotice />

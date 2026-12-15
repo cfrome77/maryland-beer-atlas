@@ -15,6 +15,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
 - [Data Verification Cadence & Refresh Runbook](#data-verification-cadence--refresh-runbook)
 - [Deployment & Launch Runbook](#deployment--launch-runbook)
 - [Map Engine & Spatial Architecture](#map-engine--spatial-architecture)
+- [Offline PWA & Service Worker](#offline-pwa--service-worker)
 - [Testing & Quality Assurance](#testing--quality-assurance)
 
 ---
@@ -66,6 +67,11 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
 
 8. **Embedded Sanity Studio (`/studio`)**:
    - Integrated Sanity Studio accessible directly at `/studio` for visual content editing, Vision GROQ querying, and schema management.
+
+9. **Offline PWA Mode**:
+   - Installable manifest with a root-scoped service worker (`public/sw.js`) that keeps brewery hours, addresses, trail itineraries, and recently viewed map tiles available without a signal.
+   - "Save trail for offline" control on every itinerary page caches the trail plus its brewery stop pages.
+   - Offline fallback page and connectivity banner keep degraded states explicit.
 
 ---
 
@@ -357,6 +363,46 @@ The site supports cookieless analytics through Plausible. Set `NEXT_PUBLIC_ANALY
 
 - Set the repository variable `HEALTHCHECK_URL` to override the default `https://marylandbeeratlas.com/api/health`.
 - Set the repository secret `UPTIME_ALERT_WEBHOOK_URL` to also send Slack-compatible (`text`) or Discord-compatible (`content`) alerts.
+
+---
+
+## Offline PWA & Service Worker
+
+Craft beer trips often leave reliable mobile coverage behind. The app registers a root-scoped service worker (`public/sw.js`) from `ServiceWorkerRegistration` in the root layout. Registration is enabled automatically in production; development and E2E runs must opt in with `NEXT_PUBLIC_ENABLE_SERVICE_WORKER=true` so hot reloading is not cached.
+
+### Cache strategy
+
+| Request | Strategy | Cache |
+| --- | --- | --- |
+| App shell pages (`/`, `/breweries`, `/trails`, `/guides`, `/map`, `/offline`) | Precached during install | `maryland-beer-atlas-precache-*` |
+| Navigations and Next.js RSC payloads | Network first, cached page fallback, then `/offline` | `maryland-beer-atlas-pages-*` |
+| `/api/breweries` (Sanity-backed metadata) | Precached once, then network first with cached JSON fallback | `maryland-beer-atlas-api-*` |
+| `/_next/static/*`, CSS, fonts, icons | Stale-while-revalidate | `maryland-beer-atlas-assets-*` |
+| `/_next/image`, local images | Stale-while-revalidate | `maryland-beer-atlas-images-*` |
+| Sanity CDN images | Stale-while-revalidate | `maryland-beer-atlas-images-*` |
+| OpenStreetMap / Stadia map tiles | Cache first | `maryland-beer-atlas-tiles-*` |
+
+Every HTML response is parsed for same-origin `/_next`, `/icons`, and `/images` references, which are cached alongside the page so a full offline reload can still load its styles, fonts, and client chunks. Cache writes are capped per cache and old `CACHE_VERSION` caches are deleted during activation.
+
+### Saving an itinerary
+
+Trail detail pages render a "Save trail for offline" button (`components/pwa/save-itinerary-button.tsx`). It posts a `CACHE_URLS` message to the active worker, which fetches and stores the trail page plus every brewery stop page, then replies over a `MessageChannel` when the save completes. The worker also exposes `SKIP_WAITING` for update activation.
+
+### Offline UX
+
+A small pre-paint script sets `data-connection` on `<html>` from `navigator.onLine` and keeps it current on `online`/`offline` events. CSS reveals the `OfflineIndicator` banner from that attribute, so the banner also works on cached pages that never hydrate. Unvisited pages fall back to `/offline`, which links to the cached brewery, trail, and map sections. Cached API requests that were never seen return `503` with `{ "offline": true }`.
+
+### Verifying offline behavior
+
+```bash
+# Enable the worker while developing
+NEXT_PUBLIC_ENABLE_SERVICE_WORKER=true USE_MOCK_DATA=true npm run dev
+
+# Playwright mobile-viewport offline suite (network interception)
+USE_MOCK_DATA=true npm run test:e2e -- --project=chromium --grep @offline
+```
+
+The E2E suite waits for `navigator.serviceWorker.ready`, warms the runtime caches, switches the browser context offline with `context.setOffline(true)`, and verifies that saved trail, brewery, and offline fallback pages still render.
 
 ---
 

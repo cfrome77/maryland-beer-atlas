@@ -27,7 +27,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'USE_MOCK_DATA=true npm run dev',
+    command: 'USE_MOCK_DATA=true NEXT_PUBLIC_ENABLE_SERVICE_WORKER=true npm run dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
