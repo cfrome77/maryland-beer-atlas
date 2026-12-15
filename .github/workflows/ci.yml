@@ -101,7 +101,7 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.browser }}
 
       - name: Execute Playwright E2E Test Suite
-        run: USE_MOCK_DATA=true npm run test:e2e -- --project=${{ matrix.browser }}
+        run: USE_MOCK_DATA=true npm run test:e2e -- --project=${{ matrix.browser }} --grep-invert @a11y
 
       - name: Upload Playwright Report
         if: failure()

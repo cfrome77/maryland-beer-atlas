@@ -8,6 +8,7 @@ import {
   checkRequestRateLimit,
   rateLimitExceededResponse,
 } from '@/lib/utils/rate-limit';
+import { captureException } from '@/lib/monitoring/error';
 
 export async function POST(req: Request) {
   const rateLimit = checkRequestRateLimit(req, 'recommendations', RATE_LIMITS.publicPost);
@@ -87,8 +88,7 @@ export async function POST(req: Request) {
       { status: 200, headers: responseHeaders }
     );
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : String(err);
-    console.error('[Recommendations API Error]', message);
+    captureException(err, { route: '/api/recommendations', tags: { method: 'POST' } });
     return NextResponse.json(
       { error: 'Failed to generate recommendations' },
       { status: 500, headers: responseHeaders }

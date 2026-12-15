@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSanityConfigStatus, validateConfig } from '@/lib/config';
 import { contentService } from '@/lib/services/content.service';
 import { getLastSuccessfulFetchAt } from '@/lib/sanity/health';
+import { captureException } from '@/lib/monitoring/error';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,7 +27,13 @@ export async function GET() {
         lastSuccessfulFetchAt: getLastSuccessfulFetchAt(),
         error: validation.errors.join('; '),
       },
-      { status: 503 }
+      {
+        status: 503,
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+          'X-Health-Status': 'unhealthy',
+        },
+      }
     );
   }
 
@@ -41,14 +48,23 @@ export async function GET() {
     records.trails = trails.length;
     records.guides = guides.length;
 
-    return NextResponse.json({
-      status: 'healthy',
-      timestamp: new Date().toISOString(),
-      config,
-      records,
-      lastSuccessfulFetchAt: getLastSuccessfulFetchAt(),
-    });
+    return NextResponse.json(
+      {
+        status: 'healthy',
+        timestamp: new Date().toISOString(),
+        config,
+        records,
+        lastSuccessfulFetchAt: getLastSuccessfulFetchAt(),
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+          'X-Health-Status': 'healthy',
+        },
+      }
+    );
   } catch (error) {
+    captureException(error, { route: '/api/health', tags: { check: 'content' } });
     const message = error instanceof Error ? error.message : String(error);
 
     return NextResponse.json(
@@ -60,7 +76,13 @@ export async function GET() {
         lastSuccessfulFetchAt: getLastSuccessfulFetchAt(),
         error: message,
       },
-      { status: 503 }
+      {
+        status: 503,
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+          'X-Health-Status': 'unhealthy',
+        },
+      }
     );
   }
 }

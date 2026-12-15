@@ -5,6 +5,7 @@ import { recommendationService } from '@/lib/services/recommendation.service';
 import { PageContainer } from '@/components/layout/page-container';
 import { PageHeader } from '@/components/ui/page-header';
 import { BreweriesDirectoryContainer } from '@/components/ui/breweries-directory-content';
+import { SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
   title: "Maryland Brewery Directory | Find Local MD Craft Breweries",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     title: "Maryland Brewery Directory | Find Local MD Craft Breweries",
     description: "Complete database of Maryland's craft breweries. Filter by county, region, amenities (like dog friendly), or type to map out your next visit.",
     type: "website",
-    url: "https://marylandbeeratlas.com/breweries",
+    url: `${SITE_URL}/breweries`,
   }
 };
 
