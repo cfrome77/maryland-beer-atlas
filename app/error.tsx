@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { PageContainer } from '@/components/layout/page-container';
 import { AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { captureException } from '@/lib/monitoring/error';
 
 interface ErrorProps {
   error: Error & { digest?: string };
@@ -13,8 +14,10 @@ interface ErrorProps {
 
 export default function ErrorPage({ error, reset }: ErrorProps) {
   useEffect(() => {
-    // Log the error to an error reporting service
-    console.error('Application Error:', error);
+    captureException(error, {
+      route: 'app/error-boundary',
+      extra: { digest: error.digest },
+    });
   }, [error]);
 
   const isContentOutage = /sanity|config|content/i.test(error?.message || '');
@@ -28,11 +31,16 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
         <h1 className="text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-zinc-50 tracking-tight">
           {isContentOutage ? 'Content temporarily unavailable' : 'Something went wrong'}
         </h1>
-        <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mt-2 mb-8">
+        <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mt-2 mb-6">
           {isContentOutage
             ? "We're having trouble loading brewery, trail, and guide data right now. Please try again in a few minutes. We're showing an honest error instead of placeholder content."
-            : 'An unexpected error occurred while loading this page. Our team has been notified.'}
+            : 'An unexpected error occurred while loading this page. The error has been logged so our team can investigate.'}
         </p>
+        {error.digest && (
+          <p className="text-xs font-mono text-zinc-500 dark:text-zinc-500 mb-6">
+            Reference: {error.digest}
+          </p>
+        )}
         <div className="flex gap-4">
           <Button
             onClick={() => reset()}

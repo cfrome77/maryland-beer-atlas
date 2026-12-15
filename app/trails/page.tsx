@@ -5,6 +5,7 @@ import { PageContainer } from '@/components/layout/page-container';
 import { PageHeader } from '@/components/ui/page-header';
 import { TrailCard } from '@/components/ui/trail-card';
 import { LoadingGrid } from '@/components/ui/loading-state';
+import { SITE_URL } from '@/lib/seo/brand';
 import { DataAccuracyNotice, ResponsibleDrinkingNotice } from '@/components/ui/trust-notices';
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     title: "Maryland Beer Trails | Curated Craft Beer Itineraries",
     description: "Plan your ultimate self-guided Maryland beer road trip. Curated itineraries pairing beautiful scenic drives, historic streets, and scenic views with great craft beers.",
     type: "website",
-    url: "https://marylandbeeratlas.com/trails",
+    url: `${SITE_URL}/trails`,
   }
 };
 
