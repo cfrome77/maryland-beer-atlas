@@ -9,6 +9,27 @@ export interface SeedOptions {
   limit?: number;
 }
 
+export interface SeedTransaction {
+  createIfNotExists: (document: any) => unknown;
+}
+
+/**
+ * Stages baseline documents without replacing existing records.
+ *
+ * `createIfNotExists` keeps the seed idempotent and protects editorial fields
+ * (descriptions, highlights, atmosphere, recommendations, curated notes, and
+ * images) that editors may have changed in Sanity Studio after the first run.
+ */
+export function stageSeedDocuments(
+  transaction: SeedTransaction,
+  documents: any[]
+): number {
+  for (const doc of documents) {
+    transaction.createIfNotExists(doc);
+  }
+  return documents.length;
+}
+
 export function slugify(text: string): string {
   return text
     .toLowerCase()
@@ -355,12 +376,11 @@ export async function seedSanityDataset(options: SeedOptions = {}) {
   const client = getSanityWriteClient();
   const transaction = client.transaction();
 
-  for (const doc of documents) {
-    transaction.createOrReplace(doc);
-  }
+  stageSeedDocuments(transaction, documents);
 
   const result = await transaction.commit();
   console.log(`Successfully committed baseline Sanity documents in ${effectiveMode} mode. Transaction ID: ${result.transactionId}`);
+  console.log('Existing documents were left untouched; only missing documents were created.');
 
   return {
     success: true,
