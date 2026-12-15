@@ -13,6 +13,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
 - [Sanity CMS Studio & Seeding Workflow](#sanity-cms-studio--seeding-workflow)
 - [Data Quality & Pre-Release Auditing](#data-quality--pre-release-auditing)
 - [Data Verification Cadence & Refresh Runbook](#data-verification-cadence--refresh-runbook)
+- [Deployment & Launch Runbook](#deployment--launch-runbook)
 - [Map Engine & Spatial Architecture](#map-engine--spatial-architecture)
 - [Testing & Quality Assurance](#testing--quality-assurance)
 
@@ -302,6 +303,19 @@ npm run verify:freshness
 ```
 
 It checks the canonical `lastVerified` and `verification.*.checkedAt` dates against the cadence and exits non-zero when a record is due. Refresh the dates after actually checking the source, then rerun the gate. The full before-launch and post-launch checklist, including backup and recovery steps, is in [`docs/data-operations.md`](docs/data-operations.md).
+
+---
+
+## Deployment & Launch Runbook
+
+The production deployment procedure is documented in [`docs/deployment.md`](docs/deployment.md). It covers:
+
+- Production domain and DNS, including the permanent `www` → apex redirect.
+- Every `NEXT_PUBLIC_*` and server-only environment variable, including which values are baked in at build time.
+- Sanity CORS origins (`sanity/deployment.ts`), the revalidation webhook, and dataset setup.
+- Host configuration for a Node server or Vercel, including the `/api/health` check.
+- The pre-deploy checks, go-live checklist (data seeded, health check green, legal pages live), and rollback procedure.
+- The external-link audit that enforces `rel="noopener noreferrer"` on every `target="_blank"` anchor.
 
 ---
 

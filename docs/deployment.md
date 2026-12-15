@@ -1,0 +1,441 @@
+# Deployment & Launch Runbook
+
+This runbook is the operational procedure for taking Maryland Beer Atlas from a
+green `main` branch to a healthy production deployment. It covers the production
+domain, DNS, the `www` ↔ apex redirect, environment variables, Sanity CORS
+origins, host configuration, the go-live checklist, and rollback.
+
+Related documents:
+
+- [Data operations runbook](./data-operations.md): verification cadence, seeding, backup, and recovery.
+- [README](../README.md): architecture, local setup, and environment variable reference.
+- [`.env.example`](../.env.example): canonical list of environment variables.
+
+## 1. Production topology
+
+| Component | Production configuration |
+|---|---|
+| Application | Next.js 16 App Router, React 19, Node.js 22.21+ (`package.json` `engines`, `.nvmrc`) |
+| Package manager | npm 10+ |
+| Content | Sanity CMS, dataset `production`; the Studio is embedded at `/studio` |
+| Canonical origin | `https://marylandbeeratlas.com` (apex) |
+| Redirected origin | `https://www.marylandbeeratlas.com` → apex, permanent redirect |
+| Health endpoint | `GET /api/health` |
+| Build output | Standard Next.js server (`next build` + `next start`) |
+
+The app is stateless. It does not need a database or persistent disk: canonical
+brewery facts live in the repository and editorial content lives in Sanity. The
+public API rate limiter is in-memory and scoped to one server process
+(`lib/utils/rate-limit.ts`), so a multi-instance deployment enforces limits per
+instance.
+
+## 2. Production domain and DNS
+
+The canonical host is the apex domain. `NEXT_PUBLIC_SITE_URL` must match it
+because it drives canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs,
+JSON-LD, and the expected Sanity CORS origins.
+
+1. Point the apex record at the host:
+
+   | Type | Name | Value |
+   |---|---|---|
+   | `A` / `ALIAS` / `ANAME` | `@` | Host-provided apex target or IPv4 address |
+   | `CNAME` | `www` | Host-provided `www` target |
+
+   Use `ALIAS`/`ANAME` when the host requires it; do not use a bare `CNAME` on
+   the apex unless the DNS provider supports flattening.
+
+2. Issue or attach a TLS certificate that covers **both**
+   `marylandbeeratlas.com` and `www.marylandbeeratlas.com`.
+
+3. Set the production environment variable:
+
+   ```bash
+   NEXT_PUBLIC_SITE_URL=https://marylandbeeratlas.com
+   ```
+
+   Do not include a trailing slash. `lib/seo/brand.ts` normalizes the value to
+   its origin, but the canonical value should already be clean.
+
+4. Verify DNS and TLS:
+
+   ```bash
+   dig +short marylandbeeratlas.com
+   dig +short www.marylandbeeratlas.com
+   curl -sI https://marylandbeeratlas.com | head -n 1
+   openssl s_client -connect marylandbeeratlas.com:443 \
+     -servername marylandbeeratlas.com </dev/null 2>/dev/null \
+     | openssl x509 -noout -subject -issuer -dates
+   ```
+
+## 3. `www` ↔ apex redirect
+
+Production serves one canonical origin, the apex. Requests to `www` must return
+a **permanent** redirect (308) to the same path and query string on the apex.
+This keeps HSTS, cookies, canonical URLs, and analytics consistent.
+
+### Host or CDN configuration (preferred)
+
+Configure the redirect at the host or CDN so it happens before the Next.js
+application. Examples:
+
+**Vercel** — add both domains under **Project → Settings → Domains**, then set
+`www.marylandbeeratlas.com` to redirect to `marylandbeeratlas.com`. Vercel
+preserves the path and issues a permanent redirect.
+
+If the project uses repository-managed redirects, this `vercel.json` snippet is
+equivalent:
+
+```json
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.marylandbeeratlas.com" }],
+      "destination": "https://marylandbeeratlas.com/:path*",
+      "permanent": true
+    }
+  ]
+}
+```
+
+**Nginx** — add a `www` server block:
+
+```nginx
+server {
+  listen 443 ssl;
+  server_name www.marylandbeeratlas.com;
+  return 308 https://marylandbeeratlas.com$request_uri;
+}
+```
+
+Do not configure the reverse redirect (apex → `www`) as well. One canonical
+direction only.
+
+### Verify
+
+```bash
+curl -sI https://www.marylandbeeratlas.com/breweries | grep -Ei '^(HTTP|location)'
+# Expect: HTTP/... 308 and Location: https://marylandbeeratlas.com/breweries
+
+curl -sI https://marylandbeeratlas.com/breweries | head -n 1
+# Expect: HTTP/... 200
+```
+
+## 4. Environment variables
+
+`NEXT_PUBLIC_*` values are inlined into the client bundle at **build time**. Set
+or change them before `npm run build`, then redeploy. Server-only values are read
+at **runtime**, but changing them still requires a restart or redeploy.
+
+### Required in production
+
+| Variable | Scope | Value / notes |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Client & server | `https://marylandbeeratlas.com` |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & server | Real Sanity project ID. Placeholder values fail startup validation. |
+| `NEXT_PUBLIC_SANITY_DATASET` | Client & server | `production` |
+| `USE_MOCK_DATA` | Server | `false`. Never enable mock data for the public production site. |
+| `NEXT_PUBLIC_MAP_TILE_KEY` | Client & server | Production tile provider key. Stadia Maps only allows keyless requests from localhost. |
+
+### Optional or feature-specific
+
+| Variable | Scope | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Client & server | Defaults to `2026-03-01`. |
+| `SANITY_API_READ_TOKEN` | Server only | Required only for private datasets or draft previews. |
+| `SANITY_API_WRITE_TOKEN` | Server only / CLI | Used by seeding and report writes. Keep secret; do not expose to the client. |
+| `SANITY_API_TOKEN` | Server only / CI | Alias recognized by the Sanity client and seed scripts. The release workflow uses it for audits. |
+| `SANITY_REVALIDATE_SECRET` | Server only | Shared secret for `POST /api/revalidate`. Production returns 503 when unset. |
+| `NEXT_PUBLIC_MAP_TILE_URL` | Client & server | Defaults to Stadia Maps `alidade_smooth` raster tiles. Must include `{z}/{x}/{y}`. |
+| `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & server | Keep `© OpenStreetMap contributors`. |
+| `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & server | Enables Sentry reporting. Leave blank to disable. |
+| `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Uploads source maps during the build. |
+| `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` | Client & server | `0`–`1`, defaults to `0`. |
+| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Enables Plausible analytics after visitor consent. Leave blank to disable. |
+| `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | Client | Defaults to `https://plausible.io/js/script.js`. |
+
+### CI-only staging variables
+
+These are used by `npm run test:integration` and the scheduled
+`Sanity Staging Integration Smoke Test` workflow. Do not set them on the
+production application host.
+
+| Variable | Notes |
+|---|---|
+| `SANITY_STAGING_PROJECT_ID` | Staging project ID. |
+| `SANITY_STAGING_DATASET` | Defaults to `staging`. |
+| `SANITY_STAGING_API_TOKEN` | Read token for the staging dataset. |
+| `SANITY_STAGING_MIN_BREWERIES` | Defaults to `5`. |
+| `SANITY_STAGING_MIN_TRAILS` | Defaults to `3`. |
+| `SANITY_STAGING_MIN_GUIDES` | Defaults to `4`. |
+
+### GitHub repository configuration
+
+| Name | Type | Purpose |
+|---|---|---|
+| `HEALTHCHECK_URL` | Repository variable | Overrides the default `https://marylandbeeratlas.com/api/health` in `.github/workflows/uptime.yml`. |
+| `UPTIME_ALERT_WEBHOOK_URL` | Repository secret | Optional Slack- or Discord-compatible alert webhook. |
+
+Store secrets in the host's encrypted environment settings, never in the
+repository. The production startup check in `instrumentation.ts` calls
+`assertProductionConfig()`; a missing or placeholder Sanity project ID aborts
+startup instead of serving mock content.
+
+## 5. Sanity CORS origins
+
+Sanity Studio and client API requests need explicit CORS origins. The expected
+origins are defined in [`sanity/deployment.ts`](../sanity/deployment.ts) and
+derived from `NEXT_PUBLIC_SITE_URL`:
+
+- `http://localhost:3000`
+- `http://127.0.0.1:3000`
+- `https://marylandbeeratlas.com`
+- `https://www.marylandbeeratlas.com`
+
+In **Sanity Manage → Project → API → CORS origins**:
+
+1. Add `https://marylandbeeratlas.com` and allow credentials so editors can sign
+   in to the embedded Studio at `/studio`.
+2. Add `https://www.marylandbeeratlas.com` and allow credentials. The `www`
+   host redirects to the apex, but keeping the origin registered prevents
+   failures during redirect and preview testing.
+3. Add `http://localhost:3000` and `http://127.0.0.1:3000` for local development
+   only. Remove any stale preview or old custom-domain origins.
+4. Confirm the dataset in Sanity is named `production` and that the production
+   read token (if the dataset is private) is set as `SANITY_API_READ_TOKEN`.
+
+If the production domain changes, update `NEXT_PUBLIC_SITE_URL`, update the CORS
+origins in Sanity Manage, and rerun the configuration tests:
+
+```bash
+npx vitest run lib/sanity/schemas/__tests__/sanity-config-and-seeding.test.ts
+```
+
+### On-demand revalidation webhook
+
+In **Sanity Manage → Project → API → Webhooks**, create a webhook:
+
+- URL: `https://marylandbeeratlas.com/api/revalidate`
+- Method: `POST`
+- Header: `x-revalidate-secret: <SANITY_REVALIDATE_SECRET>`
+- Projection: `{ "_type": _type, "slug": slug.current }`
+
+Then verify the endpoint rejects unauthenticated calls:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' -X POST \
+  https://marylandbeeratlas.com/api/revalidate
+# Expect: 401 when SANITY_REVALIDATE_SECRET is configured
+```
+
+## 6. Host configuration
+
+### Any Node host
+
+1. Use Node.js 22.21 or newer and npm 10 or newer.
+2. Set all required environment variables before building.
+3. Install and build:
+
+   ```bash
+   npm ci
+   npm run build
+   ```
+
+4. Start the server:
+
+   ```bash
+   npm start
+   ```
+
+   `next start` listens on `PORT` (default `3000`). Configure the host to route
+   public traffic to that port.
+
+5. Configure the platform health check to `GET /api/health` and expect HTTP 200
+   with `"status":"healthy"`.
+6. Forward `X-Forwarded-Proto: https` (or the host equivalent) and terminate TLS
+   at the load balancer or reverse proxy. The app sets HSTS, CSP, and the other
+   hardening headers in `next.config.ts`.
+7. Do not cache `/api/health`; the route already sends `Cache-Control: no-store`.
+
+A minimal systemd unit for a self-managed host:
+
+```ini
+[Unit]
+Description=Maryland Beer Atlas
+After=network.target
+
+[Service]
+Type=simple
+User=marylandbeer
+WorkingDirectory=/srv/maryland-beer-atlas
+EnvironmentFile=/etc/maryland-beer-atlas.env
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### Vercel
+
+1. Import the GitHub repository as a Next.js project.
+2. Select Node.js 22.x.
+3. Install command: `npm ci`. Build command: `npm run build`.
+4. Add every variable from section 4 to the Production environment.
+5. Add both custom domains and configure `www` to redirect to the apex
+   (section 3).
+6. Deploy. Vercel provides instant rollback to any previous deployment.
+
+## 7. Release procedure
+
+Run these steps from a clean `main` checkout.
+
+### Pre-deploy checks
+
+```bash
+npm ci
+npx tsc --noEmit
+npm run lint
+npm run test
+USE_MOCK_DATA=true npm run build
+```
+
+The CI pipeline (`.github/workflows/ci.yml`) runs the same typecheck, lint, unit
+test, E2E, accessibility, and build jobs. Do not deploy a red `main`.
+
+### Prepare production content
+
+Follow [`docs/data-operations.md`](./data-operations.md) for the full data
+procedure. At minimum:
+
+```bash
+npm run verify:freshness
+npm run audit:data -- --strict
+npm run sanity:export production-backup.tar.gz
+npm run seed:sanity:prod
+```
+
+The seed is additive (`createIfNotExists`) and never overwrites existing
+editorial content.
+
+### Deploy and verify
+
+1. Deploy the built application or promote the new deployment.
+2. Confirm the health endpoint:
+
+   ```bash
+   curl -fsS https://marylandbeeratlas.com/api/health | jq .
+   ```
+
+   Expect HTTP 200, `"status":"healthy"`, `"mockData":false`,
+   `"sanityConfigured":true`, and non-zero brewery, trail, and guide counts.
+
+3. Smoke-test the primary routes:
+
+   ```bash
+   for path in / /breweries /map /trails /guides /studio; do
+     printf '%s ' "$path"
+     curl -s -o /dev/null -w '%{http_code}\n' "https://marylandbeeratlas.com$path"
+   done
+   ```
+
+4. Confirm `robots.txt` and `sitemap.xml` use the apex origin:
+
+   ```bash
+   curl -fsS https://marylandbeeratlas.com/robots.txt
+   curl -fsS https://marylandbeeratlas.com/sitemap.xml | head
+   ```
+
+## 8. Go-live checklist
+
+Copy this checklist into the release notes and check every item.
+
+- [ ] `main` is green in CI: typecheck, lint, unit tests, E2E, accessibility, build.
+- [ ] Production DNS resolves for the apex and `www`.
+- [ ] TLS certificate is valid for both `marylandbeeratlas.com` and `www.marylandbeeratlas.com`.
+- [ ] `https://www.marylandbeeratlas.com/<path>` returns a permanent redirect to the apex and preserves the path.
+- [ ] All required environment variables are set; no placeholder Sanity project ID remains.
+- [ ] `USE_MOCK_DATA` is `false`.
+- [ ] Production Sanity dataset is seeded and contains the expected breweries, trails, and guides.
+- [ ] `npm run verify:freshness` and `npm run audit:data -- --strict` pass.
+- [ ] Sanity CORS origins include the apex and `www` hosts; stale origins are removed.
+- [ ] Sanity revalidation webhook points at `/api/revalidate` with the configured secret.
+- [ ] `GET /api/health` returns HTTP 200 with `"status":"healthy"` and non-zero record counts.
+- [ ] The uptime workflow has `HEALTHCHECK_URL` set (or uses the default) and is running.
+- [ ] Legal pages are live and return HTTP 200: `/about`, `/contact`, `/privacy`, `/terms`.
+- [ ] Footer links to About, Contact, Privacy Policy, and Terms of Use work.
+- [ ] `robots.txt` and `sitemap.xml` reference the apex origin and disallow `/api/` and `/studio`.
+- [ ] Map tiles load in production with `NEXT_PUBLIC_MAP_TILE_KEY` and retain OpenStreetMap attribution.
+- [ ] Sentry and Plausible are either intentionally configured or intentionally disabled.
+- [ ] The external-link audit passes (no `target="_blank"` without `rel="noopener noreferrer"`):
+
+  ```bash
+  npx vitest run tests/external-links.test.ts
+  ```
+
+- [ ] A rollback target (previous deployment or previous commit) is recorded.
+
+## 9. Rollback
+
+Choose the smallest rollback that fixes the problem.
+
+### Application rollback
+
+- **Vercel**: open **Deployments**, select the last known-good deployment, and
+  promote it to Production.
+- **Self-managed host**: redeploy the previous commit or image, then restart the
+  service and confirm `/api/health`.
+
+Because `NEXT_PUBLIC_*` values are baked into the build, reverting an environment
+variable also requires a rebuild or redeploy.
+
+### Content rollback
+
+- Revert the specific documents in Sanity Studio, then trigger `/api/revalidate`
+  or wait for the 60-second ISR window.
+- For a bad seed or bulk edit, restore the export taken before the change:
+
+  ```bash
+  npm run sanity:import production-backup.tar.gz production
+  ```
+
+  Review the import prompt carefully. The export is the recovery point; take a
+  fresh export before any destructive content operation.
+
+### Configuration rollback
+
+1. Revert the changed environment variable in the host settings.
+2. Redeploy so build-time values are regenerated.
+3. Re-run the health check and the smoke-test routes.
+
+### After any rollback
+
+```bash
+curl -fsS https://marylandbeeratlas.com/api/health | jq .
+```
+
+Confirm HTTP 200, `"status":"healthy"`, and expected record counts. The uptime
+workflow closes open `uptime-alert` issues automatically after recovery.
+
+## 10. External link audit
+
+Every anchor that opens a new tab must include both `noopener` and `noreferrer`
+in `rel`. The regression test in `tests/external-links.test.ts` scans `app/`,
+`components/`, `lib/`, `sanity/`, and `scripts/` for `target="_blank"` anchors and
+fails when `rel="noopener noreferrer"` is missing.
+
+Run it locally with:
+
+```bash
+npx vitest run tests/external-links.test.ts
+```
+
+To inspect the links manually:
+
+```bash
+grep -rn -A3 'target="_blank"' app components lib sanity scripts
+```

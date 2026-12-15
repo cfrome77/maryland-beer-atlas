@@ -12,6 +12,7 @@ describe('Sanity Studio Deployment & CORS Configuration', () => {
   it('should export allowed CORS origins for studio and API clients', () => {
     expect(ALLOWED_CORS_ORIGINS).toContain('http://localhost:3000');
     expect(ALLOWED_CORS_ORIGINS).toContain('https://marylandbeeratlas.com');
+    expect(ALLOWED_CORS_ORIGINS).toContain('https://www.marylandbeeratlas.com');
   });
 
   it('should validate studio deployment configuration', () => {
