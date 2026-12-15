@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=20.9.0",
+    "node": ">=22.21.0",
     "npm": ">=10.0.0"
   },
   "scripts": {
