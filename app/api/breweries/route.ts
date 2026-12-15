@@ -12,6 +12,7 @@ import {
   checkRequestRateLimit,
   rateLimitExceededResponse,
 } from '@/lib/utils/rate-limit';
+import { captureException } from '@/lib/monitoring/error';
 
 export async function GET(req: NextRequest) {
   const rateLimit = checkRequestRateLimit(req, 'breweries', RATE_LIMITS.publicGet);
@@ -132,6 +133,7 @@ export async function GET(req: NextRequest) {
       breweries: toPublicBreweries(results),
     });
   } catch (err: unknown) {
+    captureException(err, { route: '/api/breweries', tags: { method: 'GET' } });
     const message = err instanceof Error ? err.message : String(err);
     return respond({ error: message }, 500);
   }

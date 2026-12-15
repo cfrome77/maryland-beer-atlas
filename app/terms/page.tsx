@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
 import { SITE_CONTACT_EMAIL } from '@/lib/constants/legal';
+import { SITE_HOST, SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
   title: 'Terms of Use | Maryland Beer Atlas',
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     description:
       'Read the terms governing use of Maryland Beer Atlas, including user submissions, data accuracy, and responsible drinking.',
     type: 'website',
-    url: 'https://marylandbeeratlas.com/terms',
+    url: `${SITE_URL}/terms`,
   },
 };
 
@@ -28,7 +29,7 @@ export default function TermsOfUsePage() {
     >
       <LegalSection title="Acceptance of these terms">
         <p>
-          By accessing or using marylandbeeratlas.com (the &quot;Site&quot;), you agree to
+          By accessing or using {SITE_HOST} (the &quot;Site&quot;), you agree to
           these Terms of Use. If you do not agree, do not use the Site.
         </p>
       </LegalSection>

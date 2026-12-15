@@ -12,6 +12,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
 - [Local Development Setup](#local-development-setup)
 - [Sanity CMS Studio & Seeding Workflow](#sanity-cms-studio--seeding-workflow)
 - [Data Quality & Pre-Release Auditing](#data-quality--pre-release-auditing)
+- [Data Verification Cadence & Refresh Runbook](#data-verification-cadence--refresh-runbook)
 - [Map Engine & Spatial Architecture](#map-engine--spatial-architecture)
 - [Testing & Quality Assurance](#testing--quality-assurance)
 
@@ -139,6 +140,7 @@ cp .env.example .env.local
 
 | Variable | Environment | Required? | Default | Description |
 |---|---|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Client & Server | Optional | `https://marylandbeeratlas.com` | Canonical public origin for the site. Changing it updates canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs, and JSON-LD structured data. |
 | `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. This is the only supported way to serve mock data in production. |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | **Required in production** (unless `USE_MOCK_DATA=true`) | - | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). Placeholder values are rejected. |
 | `NEXT_PUBLIC_SANITY_DATASET` | Client & Server | Recommended in production | `development` (dev) / `production` (prod) | Sanity dataset name (`development` or `production`). |
@@ -155,6 +157,9 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_MAP_TILE_URL` | Client & Server | Optional | `https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png` | Raster tile URL template for MapLibre GL JS. Must include `{z}/{x}/{y}`. Override this to switch providers (MapTiler, Stadia Maps, Protomaps, or self-hosted). |
 | `NEXT_PUBLIC_MAP_TILE_KEY` | Client & Server | Required in production | - | API key for the tile provider. Stadia Maps permits keyless requests from localhost for development, but production deployments must set a key. Appended as `api_key` or substituted for a `{key}` placeholder in the URL. |
 | `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & Server | Optional | `© Stadia Maps © OpenMapTiles © OpenStreetMap contributors` | Attribution text rendered in the MapLibre attribution control. Keep the `© OpenStreetMap contributors` credit required by the provider. |
+| `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & Server | Optional | - | Sentry DSN for error monitoring. Reporting is disabled when blank. |
+| `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Optional | - | Sentry organization, project, and auth token used to upload source maps during builds. |
+| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Optional | - | Plausible domain for cookieless analytics. Analytics and the consent banner are disabled when blank. |
 
 > **Production requirement**: With `NODE_ENV=production` and `USE_MOCK_DATA=false`, the app validates configuration at startup. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or still a placeholder, startup fails and `GET /api/health` returns HTTP 503. The app will not silently serve mock breweries, trails, or guides.
 
@@ -233,10 +238,12 @@ npm run seed:sanity:prod
 npm run seed:sanity:dev -- --dry-run
 ```
 
+The seed is additive and safe to re-run. Every document is staged with `createIfNotExists`, so an existing document is never replaced and editorial fields edited in Sanity Studio are preserved. Use the Studio to change existing content; the seed only creates missing baseline documents.
+
 #### 3. On-Demand Cache Revalidation (`/api/revalidate`)
 To instantly revalidate static site pages when content is published in Sanity Studio (without waiting for the 60s ISR background window):
 1. In [Sanity Manage](https://manage.sanity.io), navigate to **API** -> **Webhooks**.
-2. Add a new Webhook targeting `https://marylandbeeratlas.com/api/revalidate`.
+2. Add a new Webhook targeting `<NEXT_PUBLIC_SITE_URL>/api/revalidate` (for example, `https://marylandbeeratlas.com/api/revalidate`).
 3. Set Custom Header: `x-revalidate-secret: your_configured_secret_token`.
 4. Set Projection: `{ "_type": _type, "slug": slug.current }`.
 
@@ -284,6 +291,20 @@ npm run audit:breweries -- --json
 
 ---
 
+## Data Verification Cadence & Refresh Runbook
+
+Operating status is re-checked every 30 days, operating hours every 90 days, and amenities every 180 days. The Data Operations Lead (repository maintainer) owns the schedule, with an on-call maintainer as backup. The cadence is defined in `lib/constants/data-verification.ts` and documented in [`docs/data-operations.md`](docs/data-operations.md).
+
+Before a release, run the freshness gate:
+
+```bash
+npm run verify:freshness
+```
+
+It checks the canonical `lastVerified` and `verification.*.checkedAt` dates against the cadence and exits non-zero when a record is due. Refresh the dates after actually checking the source, then rerun the gate. The full before-launch and post-launch checklist, including backup and recovery steps, is in [`docs/data-operations.md`](docs/data-operations.md).
+
+---
+
 ## Map Engine & Spatial Architecture
 
 ### Map Engine & Tile Provider
@@ -301,6 +322,27 @@ To prevent visual jitter or displacement during zoom, pan, or hover interactions
 ### Map Fallback Handling
 - **WebGL2 Context Check**: Component mounts synchronously test WebGL2 support. If WebGL2 is disabled or unsupported, a styled fallback banner (`AlertTriangle`) displays hardware acceleration troubleshooting steps.
 - **Invalid Coordinates**: Locations with invalid coordinates (`NaN` or out-of-bounds) render fallback card UIs with plain-text addresses and direct Google Maps / Apple Maps directions links (`lib/utils/directions.ts`).
+
+---
+
+## Observability & Uptime Monitoring
+
+### Error monitoring
+Errors are reported to [Sentry](https://sentry.io) from `app/error.tsx`, `app/global-error.tsx`, and all API route error handlers. Set `NEXT_PUBLIC_SENTRY_DSN` (client) and `SENTRY_DSN` (server) to enable reporting. When no DSN is configured, monitoring is a no-op and the app keeps running normally.
+
+Sentry is configured with minimized `dataCollection` (user info, cookies, headers, bodies, and query params disabled), no session replay, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
+
+### Analytics and consent
+The site supports cookieless analytics through Plausible. Set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to the production domain to enable it. The analytics script is only loaded after the visitor accepts the consent banner; the choice is stored in local storage. Declining keeps analytics off. The [Privacy Policy](/privacy) documents this behavior.
+
+### Health endpoint
+`GET /api/health` returns `200` with `{"status":"healthy"}` when the app is running and its content source is configured. A misconfigured production deployment returns `503`.
+
+### Uptime alerting
+`.github/workflows/uptime.yml` probes `/api/health` every 15 minutes. On failure it opens or updates a GitHub issue labeled `uptime-alert`, optionally posts to a webhook, and closes the issue automatically after recovery.
+
+- Set the repository variable `HEALTHCHECK_URL` to override the default `https://marylandbeeratlas.com/api/health`.
+- Set the repository secret `UPTIME_ALERT_WEBHOOK_URL` to also send Slack-compatible (`text`) or Discord-compatible (`content`) alerts.
 
 ---
 
