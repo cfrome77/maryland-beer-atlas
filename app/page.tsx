@@ -272,7 +272,7 @@ export default async function Home() {
                   href={`/breweries?region=${encodeURIComponent(region)}`}
                   className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-950/20 border border-zinc-200 dark:border-zinc-850 hover:border-amber-300 dark:hover:border-amber-900 transition-all text-center group flex flex-col justify-between cursor-pointer"
                 >
-                  <span className="font-bold text-lg text-zinc-900 dark:text-zinc-50 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
+                  <span className="font-bold text-sm lg:text-lg text-zinc-900 dark:text-zinc-50 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors break-words">
                     {region}
                   </span>
                   <span className="text-xs text-zinc-500 dark:text-zinc-400 mt-2 font-medium">

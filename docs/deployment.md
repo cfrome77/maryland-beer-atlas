@@ -147,7 +147,7 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | `SANITY_API_WRITE_TOKEN` | Server only / CLI | Used by seeding and report writes. Keep secret; do not expose to the client. |
 | `SANITY_API_TOKEN` | Server only / CI | Alias recognized by the Sanity client and seed scripts. The release workflow uses it for audits. |
 | `SANITY_REVALIDATE_SECRET` | Server only | Shared secret for `POST /api/revalidate`. Production returns 503 when unset. |
-| `NEXT_PUBLIC_MAP_TILE_URL` | Client & server | Defaults to Stadia Maps `alidade_smooth` raster tiles. Must include `{z}/{x}/{y}`. |
+| `NEXT_PUBLIC_MAP_TILE_URL` | Client & server | Defaults to Stadia Maps `alidade_smooth` raster tiles. Must include `{z}/{x}/{y}`. The CSP allows this URL's origin for map tiles. |
 | `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & server | Keep `© OpenStreetMap contributors`. |
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & server | Enables Sentry reporting. Leave blank to disable. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Uploads source maps during the build. |

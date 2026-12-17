@@ -331,6 +331,8 @@ The production deployment procedure is documented in [`docs/deployment.md`](docs
 - **Library**: MapLibre GL JS (`maplibre-gl` v6).
 - **Tiles**: Production raster provider, Stadia Maps by default (`https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png`). The tile URL, API key, and attribution are resolved centrally in `lib/utils/map-tiles.ts` from `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_TILE_KEY`, and `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION`. Both `MapView` and `BreweryDetailMap` consume `createMapStyle()` so neither component hardcodes a tile server.
 - **Attribution**: `© OpenStreetMap contributors` is always retained; the default attribution also credits Stadia Maps and OpenMapTiles.
+- **Worker asset**: MapLibre's web worker is served from `public/maplibre-gl-worker.mjs`. `scripts/copy-maplibre-worker.mjs` copies it from the installed `maplibre-gl` package during `npm run dev` and `npm run build`, and `lib/utils/map-worker.ts` points MapLibre at it so the worker URL does not depend on the bundler resolving `import.meta.url`.
+- **Content Security Policy**: `lib/security/headers.ts` derives the tile origin from `NEXT_PUBLIC_MAP_TILE_URL` and allows it in both `img-src` and `connect-src`, so switching providers only requires updating that variable.
 - **Global Stylesheet**: `@import "maplibre-gl/dist/maplibre-gl.css";` loaded in `app/globals.css`.
 
 ### Marker Pin Stability Rules

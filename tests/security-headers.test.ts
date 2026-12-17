@@ -1,9 +1,13 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import nextConfig from '../next.config';
 import {
   buildContentSecurityPolicy,
   buildSecurityHeaders,
 } from '../lib/security/headers';
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 function parseCsp(policy: string): Record<string, string[]> {
   return Object.fromEntries(
@@ -42,17 +46,26 @@ describe('HTTP security headers', () => {
     expect(headers['Strict-Transport-Security']).toContain('includeSubDomains');
   });
 
-  it('allows MapLibre workers/blob and OpenStreetMap tiles in the CSP', () => {
+  it('allows MapLibre workers/blob and the configured tile provider in the CSP', () => {
     const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
 
     expect(directives['worker-src']).toContain("'self'");
     expect(directives['worker-src']).toContain('blob:');
     expect(directives['child-src']).toContain('blob:');
     expect(directives['img-src']).toContain('blob:');
-    expect(directives['img-src']).toContain('https://tile.openstreetmap.org');
-    expect(directives['connect-src']).toContain('https://tile.openstreetmap.org');
+    expect(directives['img-src']).toContain('https://tiles.stadiamaps.com');
+    expect(directives['connect-src']).toContain('https://tiles.stadiamaps.com');
     expect(directives['frame-ancestors']).toEqual(["'none'"]);
     expect(directives['object-src']).toEqual(["'none'"]);
+  });
+
+  it('allows the origin of a custom tile provider in the CSP', () => {
+    vi.stubEnv('NEXT_PUBLIC_MAP_TILE_URL', 'https://tiles.example.com/{z}/{x}/{y}.png');
+
+    const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
+
+    expect(directives['img-src']).toContain('https://tiles.example.com');
+    expect(directives['connect-src']).toContain('https://tiles.example.com');
   });
 
   it('allows configured analytics and error monitoring origins', () => {

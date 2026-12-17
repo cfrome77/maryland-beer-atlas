@@ -100,7 +100,7 @@ export function BreweryDirectionsAction({
 
   if (preferredApp === 'both') {
     return (
-      <div className={`flex items-center gap-1.5 ${className}`}>
+      <div className={`flex flex-wrap items-center gap-1.5 ${className}`}>
         <a
           href={directions.googleMapsUrl}
           target="_blank"

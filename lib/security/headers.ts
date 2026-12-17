@@ -1,3 +1,5 @@
+import { getMapTileConfig } from '../utils/map-tiles';
+
 export interface SecurityHeader {
   key: string;
   value: string;
@@ -62,12 +64,15 @@ export function buildContentSecurityPolicy({
   ];
   if (allowEval || !isProduction) scriptSources.push("'unsafe-eval'");
 
+  const mapTileOrigin = getOrigin(getMapTileConfig().tileUrl);
+  const mapTileSources = mapTileOrigin ? [mapTileOrigin] : [];
+
   const connectSources = [
     "'self'",
     ANALYTICS_ORIGIN,
     ...SENTRY_CONNECT_SOURCES,
     ...SANITY_CONNECT_SOURCES,
-    'https://tile.openstreetmap.org',
+    ...mapTileSources,
   ];
   if (!isProduction) connectSources.push('ws:', 'wss:');
 
@@ -80,7 +85,7 @@ export function buildContentSecurityPolicy({
       'data:',
       'blob:',
       'https://images.unsplash.com',
-      'https://tile.openstreetmap.org',
+      ...mapTileSources,
       ...SANITY_IMAGE_SOURCES,
     ],
     'font-src': [
