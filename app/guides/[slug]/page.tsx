@@ -33,6 +33,7 @@ import { getNearbyBreweriesForGuide } from '@/lib/utils/geocoding';
 import { BreweryDirectionsAction } from '@/components/ui/brewery-directions-action';
 import { AddToTripButton } from '@/components/trip/add-to-trip-button';
 import { toTripWaypoint } from '@/lib/trip/trip';
+import { formatCountyLabel } from '@/lib/utils/county';
 
 interface GuideDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -180,7 +181,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                 <GuideTypeBadge type={guide.guideType} />
                 {guide.county && (
                   <span className="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-900/90 text-zinc-200 border border-zinc-700 backdrop-blur-sm">
-                    {guide.county} County
+                    {formatCountyLabel(guide.county)}
                   </span>
                 )}
               </div>

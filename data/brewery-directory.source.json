@@ -1,0 +1,5203 @@
+[
+  {
+    "id": "1623-brewing",
+    "slug": "1623-brewing",
+    "name": "1623 Brewing",
+    "type": "Brewpub",
+    "address": "5975 Exchange Dr Suite H-L",
+    "city": "Eldersburg",
+    "county": "Carroll",
+    "zipCode": "21784",
+    "phone": "443-218-1410",
+    "website": "https://1623brewing.com",
+    "lat": 39.416402,
+    "lng": -76.977357,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "1812-brewery",
+    "slug": "1812-brewery",
+    "name": "1812 Brewery",
+    "type": "Microbrewery",
+    "address": "13006 Mason Road NE",
+    "city": "Cumberland",
+    "county": "Allegany",
+    "zipCode": "21502",
+    "phone": "301-338-2490",
+    "website": "http://1812brewery.com/",
+    "lat": 39.702148,
+    "lng": -78.700853,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://1812brewery.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "5th-company-brewing",
+    "slug": "5th-company-brewing",
+    "name": "5th Company Brewing",
+    "type": "Brewpub",
+    "address": "325 Front Street",
+    "city": "Perryville",
+    "county": "Cecil",
+    "zipCode": "21903",
+    "phone": "410-618-2046",
+    "website": "http://www.5thcompanybrewing.com/",
+    "lat": 39.558161,
+    "lng": -76.076991,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "7-locks-brewing",
+    "slug": "7-locks-brewing",
+    "name": "7 Locks Brewing",
+    "type": "Microbrewery",
+    "address": "12227 Wilkins Ave",
+    "city": "Rockville",
+    "county": "Montgomery",
+    "zipCode": "20852",
+    "phone": "301-841-7123",
+    "website": "http://www.7locksbrewing.com",
+    "lat": 39.056124,
+    "lng": -77.110342,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.7locksbrewing.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "antietam-brewery",
+    "slug": "antietam-brewery",
+    "name": "Antietam Brewery",
+    "type": "Microbrewery",
+    "address": "140 Western Maryland Pkwy",
+    "city": "Hagerstown",
+    "county": "Washington",
+    "zipCode": "21740",
+    "phone": "301-791-5915",
+    "website": "http://www.antietambrewery.com",
+    "lat": 39.639784,
+    "lng": -77.760977,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.antietambrewery.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "attaboy-beer",
+    "slug": "attaboy-beer",
+    "name": "Attaboy Beer",
+    "type": "Microbrewery",
+    "address": "400 Sagner Ave Ste 400",
+    "city": "Frederick",
+    "county": "Frederick",
+    "zipCode": "21701",
+    "phone": "301-338-8229",
+    "website": "http://www.attaboybeer.com/",
+    "lat": 39.412116,
+    "lng": -77.402445,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "bc-brewing",
+    "slug": "b-c-brewing",
+    "name": "B.C. Brewing",
+    "type": "Microbrewery",
+    "address": "10950 Gilroy Rd Ste F",
+    "city": "Hunt Valley",
+    "county": "Baltimore County",
+    "zipCode": "21031",
+    "phone": "443-391-3847",
+    "website": "http://www.bcbrewerymd.com",
+    "lat": 39.482791,
+    "lng": -76.662302,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "babycat-brewery",
+    "slug": "babycat-brewery",
+    "name": "BabyCat Brewery",
+    "type": "Microbrewery",
+    "address": "4850 Rugby Ave",
+    "city": "Bethesda",
+    "county": "Montgomery",
+    "zipCode": "20814",
+    "phone": "301-686-8211",
+    "website": "https://babycatbrewery.com",
+    "lat": 38.991017,
+    "lng": -77.098178,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://babycatbrewery.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "battery-island-brewing-company",
+    "slug": "battery-island-brewing-company",
+    "name": "Battery Island Brewing Company",
+    "type": "Microbrewery",
+    "address": "101A N Washington St",
+    "city": "Havre de Grace",
+    "county": "Harford",
+    "zipCode": "21078",
+    "phone": "443-417-0534",
+    "website": "https://batteryislandbrewing.com/",
+    "lat": 39.547944,
+    "lng": -76.089657,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "berlin-beer-company",
+    "slug": "berlin-beer-company",
+    "name": "Berlin Beer Company",
+    "type": "Microbrewery",
+    "address": "115 Broad St",
+    "city": "Berlin",
+    "county": "Worcester",
+    "zipCode": "21811",
+    "phone": "443-836-5199",
+    "website": "https://www.berlinbeerco.com",
+    "lat": 38.326084,
+    "lng": -75.222262,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.berlinbeerco.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "big-truck-farm-brewery",
+    "slug": "big-truck-farm-brewery",
+    "name": "Big Truck Farm Brewery",
+    "type": "Farm Brewery",
+    "address": "19919 Cameron Mill Road",
+    "city": "Parkton",
+    "county": "Baltimore County",
+    "zipCode": "21120",
+    "phone": "443-934-4231",
+    "website": "http://www.bigtruckfarms.com",
+    "lat": 39.671074,
+    "lng": -76.660355,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "black-flag-brewing-company",
+    "slug": "black-flag-brewing-company",
+    "name": "Black Flag Brewing Company",
+    "type": "Microbrewery",
+    "address": "9315 Snowden River Pkwy",
+    "city": "Columbia",
+    "county": "Howard",
+    "zipCode": "21046",
+    "phone": "443-864-5139",
+    "website": "http://www.blackflagbrewingco.com",
+    "lat": 39.192524,
+    "lng": -76.810364,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "black-locust-hops-and-farm-brewery",
+    "slug": "black-locust-hops-and-farm-brewery",
+    "name": "Black Locust Hops and Farm Brewery",
+    "type": "Farm Brewery",
+    "address": "21305 Heathcote Rd",
+    "city": "Freeland",
+    "county": "Baltimore County",
+    "zipCode": "21053",
+    "phone": "410-302-1415",
+    "website": "http://www.blacklocusthops.com/",
+    "lat": 39.708937,
+    "lng": -76.664755,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.blacklocusthops.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "brewers-alley",
+    "slug": "brewers-alley-restaurant-brewery",
+    "name": "Brewer's Alley Restaurant & Brewery",
+    "type": "Brewpub",
+    "address": "124 N Market St",
+    "city": "Frederick",
+    "county": "Frederick",
+    "zipCode": "21701",
+    "phone": "301-631-0089",
+    "website": "http://www.brewers-alley.com",
+    "lat": 39.416073,
+    "lng": -77.410455,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:30"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:30"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:30"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:30"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "01:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "01:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:30"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.brewers-alley.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "brewery-fire",
+    "slug": "brewery-fire",
+    "name": "Brewery Fire",
+    "type": "Microbrewery",
+    "address": "4337 Old Taneytown Road, Suite B",
+    "city": "Taneytown",
+    "county": "Carroll",
+    "zipCode": "21787",
+    "phone": "410-390-9016",
+    "website": "http://www.breweryfire.com/",
+    "lat": 39.64673,
+    "lng": -77.155309,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "brookeville-beer-farm",
+    "slug": "brookeville-beer-farm",
+    "name": "Brookeville Beer Farm",
+    "type": "Farm Brewery",
+    "address": "20315 Georgia Ave",
+    "city": "Brookeville",
+    "county": "Montgomery",
+    "zipCode": "20833",
+    "phone": "301-260-1000",
+    "website": "http://www.brookevillebeerfarm.com",
+    "lat": 39.178089,
+    "lng": -77.057925,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "bull-and-goat-brewery",
+    "slug": "bull-and-goat-brewery",
+    "name": "Bull & Goat Brewery",
+    "type": "Microbrewery",
+    "address": "204 Banjo Ln",
+    "city": "Centreville",
+    "county": "Queen Anne's",
+    "zipCode": "21617",
+    "phone": "",
+    "website": "http://www.bullandgoatbrewery.com",
+    "lat": 39.045172,
+    "lng": -76.062715,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": true,
+        "periods": []
+      }
+    ],
+    "hoursSource": "http://www.bullandgoatbrewery.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "burnish-beer-company",
+    "slug": "burnish-beer-company",
+    "name": "Burnish Beer Company",
+    "type": "Brewpub",
+    "address": "2305 Northwood Dr., Suite E",
+    "city": "Salisbury",
+    "county": "Wicomico",
+    "zipCode": "21801",
+    "phone": "443-978-7320",
+    "website": "http://www.burnishbeerco.com/",
+    "lat": 38.408398,
+    "lng": -75.575943,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "10:00",
+            "closes": "22:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "checkerspot-brewing",
+    "slug": "checkerspot-brewing",
+    "name": "Checkerspot Brewing",
+    "type": "Brewpub",
+    "address": "1421 Ridgely St.",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21230",
+    "phone": "443-388-9198",
+    "website": "http://www.checkerspotbrewing.com",
+    "lat": 39.275747,
+    "lng": -76.626918,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.checkerspotbrewing.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "chesepiooc-real-ale-brewery",
+    "slug": "chesepiooc-real-ale-brewery",
+    "name": "Chesepiooc Real Ale Brewery",
+    "type": "Microbrewery",
+    "address": "2408 Crofton Blvd",
+    "city": "Crofton",
+    "county": "Anne Arundel",
+    "zipCode": "21114",
+    "phone": "410-630-1579",
+    "website": "http://www.brewcrab.com",
+    "lat": 39.016872,
+    "lng": -76.698047,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "crooked-crab-brewing-company",
+    "slug": "crooked-crab-brewing-company",
+    "name": "Crooked Crab Brewing Company",
+    "type": "Microbrewery",
+    "address": "8251 Telegraph Road, Suite E",
+    "city": "Odenton",
+    "county": "Anne Arundel",
+    "zipCode": "21113",
+    "phone": "443-569-9187",
+    "website": "http://www.cookedcrabbrewing.com",
+    "lat": 39.097292,
+    "lng": -76.694824,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "cult-classic-brewing",
+    "slug": "cult-classic-brewing",
+    "name": "Cult Classic Brewing",
+    "type": "Microbrewery",
+    "address": "1169 Shopping Center Drive",
+    "city": "Stevensville",
+    "county": "Queen Anne's",
+    "zipCode": "21666",
+    "phone": "410-980-8097",
+    "website": "http://www.cultclassicbrewing.com",
+    "lat": 38.975701,
+    "lng": -76.297885,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "cypress-roots-brewing-company",
+    "slug": "cypress-roots-brewing-company",
+    "name": "Cypress Roots Brewing Company",
+    "type": "Microbrewery",
+    "address": "148 Market Street",
+    "city": "Pocomoke City",
+    "county": "Worcester",
+    "zipCode": "21851",
+    "phone": "",
+    "website": "https://www.cypressrootsbrewing.com/",
+    "lat": 38.07507,
+    "lng": -75.568421,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "denizens-brewing",
+    "slug": "denizens-brewing",
+    "name": "Denizens Brewing",
+    "type": "Brewpub",
+    "address": "4550 Van Buren Street",
+    "city": "Riverdale Park",
+    "county": "Prince George's",
+    "zipCode": "20737",
+    "phone": "301-557-9818",
+    "website": "http://www.denizensbrewingco.com",
+    "lat": 38.969805,
+    "lng": -76.936587,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.denizensbrewingco.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "diamondback-brewing-company",
+    "slug": "diamondback-brewing-company",
+    "name": "Diamondback Brewing Company",
+    "type": "Microbrewery",
+    "address": "1215 E Fort Ave",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21230",
+    "phone": "443-400-0033",
+    "website": "https://www.diamondbackbeer.com",
+    "lat": 39.268751,
+    "lng": -76.597402,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "dig-deep-brewing-co",
+    "slug": "dig-deep-brewing-co",
+    "name": "Dig Deep Brewing Co.",
+    "type": "Microbrewery",
+    "address": "2 Howard Street, Suite B",
+    "city": "Cumberland",
+    "county": "Allegany",
+    "zipCode": "21502",
+    "phone": "301-338-1013",
+    "website": "https://www.facebook.com/Digdeepbrewing/",
+    "lat": 39.648424,
+    "lng": -78.761817,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "double-groove-brewing",
+    "slug": "double-groove-brewing",
+    "name": "Double Groove Brewing",
+    "type": "Microbrewery",
+    "address": "1659 Robin Circle, Suite D",
+    "city": "Forest Hill",
+    "county": "Harford",
+    "zipCode": "21050",
+    "phone": "443-371-2354",
+    "website": "http://www.doublegroovebrewing.com/",
+    "lat": 39.568627,
+    "lng": -76.358559,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.doublegroovebrewing.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "duclaw-brewing-company",
+    "slug": "duclaw-brewing-company",
+    "name": "DuClaw Brewing Company",
+    "type": "Production",
+    "address": "8901 Yellow Brick Rd Ste B",
+    "city": "Baltimore",
+    "county": "Baltimore County",
+    "zipCode": "21237",
+    "phone": "443-559-9900",
+    "website": "https://www.duclaw.com",
+    "lat": 39.280595,
+    "lng": -76.594377,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "eastern-shore-brewing",
+    "slug": "eastern-shore-brewing",
+    "name": "Eastern Shore Brewing",
+    "type": "Microbrewery",
+    "address": "605 S Talbot St",
+    "city": "Saint Michaels",
+    "county": "Talbot",
+    "zipCode": "21663",
+    "phone": "410-714-1999",
+    "website": "http://www.easternshorebrewing.com",
+    "lat": 38.781136,
+    "lng": -76.221994,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "eden-town-brewing-company",
+    "slug": "eden-town-brewing-company",
+    "name": "Eden Town Brewing Company",
+    "type": "Microbrewery",
+    "address": "108 N. 8th Street",
+    "city": "Denton",
+    "county": "Caroline",
+    "zipCode": "21629",
+    "phone": "443-448-7506",
+    "website": "https://www.edentownbrewing.com/",
+    "lat": 38.885025,
+    "lng": -75.82267,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "elk-river-brewing",
+    "slug": "elk-river-brewing",
+    "name": "Elk River Brewing",
+    "type": "Microbrewery",
+    "address": "112 East Main Street",
+    "city": "Elkton",
+    "county": "Cecil",
+    "zipCode": "21921",
+    "phone": "443-207-8454",
+    "website": "https://www.elkriverbrewing.com/",
+    "lat": 39.607805,
+    "lng": -75.829369,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": true,
+        "periods": []
+      }
+    ],
+    "hoursSource": "https://www.elkriverbrewing.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "everyday-saint-brewhouse",
+    "slug": "everyday-saint-brewhouse",
+    "name": "Everyday Saint Brewhouse",
+    "type": "Microbrewery",
+    "address": "22760 Washington St",
+    "city": "Leonardtown",
+    "county": "St. Mary's",
+    "zipCode": "20650",
+    "phone": "",
+    "website": "https://www.everydaysaintbrewhouse.com",
+    "lat": 38.291914,
+    "lng": -76.635533,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": true,
+        "periods": []
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "evolution-craft-brewing",
+    "slug": "evolution-craft-brewing-company",
+    "name": "Evolution Craft Brewing Company",
+    "type": "Production",
+    "address": "201 E Vine St",
+    "city": "Salisbury",
+    "county": "Wicomico",
+    "zipCode": "21804",
+    "phone": "443-260-2337",
+    "website": "http://www.evolutioncraftbrewing.com/",
+    "lat": 38.360471,
+    "lng": -75.595628,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "falling-branch-brewery",
+    "slug": "falling-branch-brewery",
+    "name": "Falling Branch Brewery",
+    "type": "Farm Brewery",
+    "address": "825 Highland Rd",
+    "city": "Street",
+    "county": "Harford",
+    "zipCode": "21154",
+    "phone": "",
+    "website": "http://fallingbranchbeer.com",
+    "lat": 39.66665,
+    "lng": -76.370817,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "farmacy-brewing",
+    "slug": "farmacy-brewing",
+    "name": "Farmacy Brewing",
+    "type": "Microbrewery",
+    "address": "3100 Black Rock Rd",
+    "city": "Reisterstown",
+    "county": "Baltimore County",
+    "zipCode": "21136",
+    "phone": "",
+    "website": "http://www.farmacybrewing.com/",
+    "lat": 39.551433,
+    "lng": -76.753232,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.farmacybrewing.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "flood-zone-brewery",
+    "slug": "flood-zone-brewery",
+    "name": "Flood Zone Brewery",
+    "type": "Microbrewery",
+    "address": "50 North Main Street",
+    "city": "Union Bridge",
+    "county": "Carroll",
+    "zipCode": "21791",
+    "phone": "443-937-6170",
+    "website": "http://www.floodzonebrewery.com/",
+    "lat": 39.571931,
+    "lng": -77.175889,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "forward-brewing",
+    "slug": "forward-brewing",
+    "name": "Forward Brewing",
+    "type": "Brewpub",
+    "address": "418 Fourth Street",
+    "city": "Annapolis",
+    "county": "Anne Arundel",
+    "zipCode": "21403",
+    "phone": "443-221-7277",
+    "website": "https://www.forwardeastport.com",
+    "lat": 38.970991,
+    "lng": -76.482159,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "freys-brewing-company",
+    "slug": "freys-brewing-company",
+    "name": "Frey's Brewing Company",
+    "type": "Microbrewery",
+    "address": "8601 Mapleville Rd",
+    "city": "Mount Airy",
+    "county": "Frederick",
+    "zipCode": "21771",
+    "phone": "301-639-7146",
+    "website": "http://www.freysbrewing.com",
+    "lat": 39.470699,
+    "lng": -77.203461,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "frisco-tap-house",
+    "slug": "frisco-tap-house-push-brewery",
+    "name": "Frisco Tap House & Push Brewery",
+    "type": "Brewpub",
+    "address": "6695 Dobbin Rd",
+    "city": "Columbia",
+    "county": "Howard",
+    "zipCode": "21045",
+    "phone": "410-312-4907",
+    "website": "http://www.friscogrille.com",
+    "lat": 39.186057,
+    "lng": -76.825225,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "guilford-hall-brewery",
+    "slug": "guilford-hall-brewery",
+    "name": "Guilford Hall Brewery",
+    "type": "Brewpub",
+    "address": "1611 Guilford Avenue",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21202",
+    "phone": "410-305-9953",
+    "website": "http://www.guilfordhall.com/",
+    "lat": 39.308303,
+    "lng": -76.612064,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "guinness-open-gate-brewery-and-barrel-house",
+    "slug": "guinness-open-gate-brewery-and-barrel-house",
+    "name": "Guinness Open Gate Brewery & Barrel House",
+    "type": "Brewpub",
+    "address": "5001 Washington Blvd",
+    "city": "Halethorpe",
+    "county": "Baltimore County",
+    "zipCode": "21227",
+    "phone": "443-575-6893",
+    "website": "https://www.guinnessbrewerybaltimore.com/",
+    "lat": 39.222265,
+    "lng": -76.698439,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "hopkins-farm-brewery",
+    "slug": "hopkins-farm-brewery",
+    "name": "Hopkins Farm Brewery",
+    "type": "Farm Brewery",
+    "address": "3833 Rider Lane",
+    "city": "Havre de Grace",
+    "county": "Harford",
+    "zipCode": "21078",
+    "phone": "410-914-5727",
+    "website": "http://www.hopkinsfarmbrewery.com/",
+    "lat": 39.570405,
+    "lng": -76.180626,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "17:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "independent-brewing-company",
+    "slug": "independent-brewing-company",
+    "name": "Independent Brewing Company",
+    "type": "Microbrewery",
+    "address": "418 N Main St",
+    "city": "Bel Air",
+    "county": "Harford",
+    "zipCode": "21014",
+    "phone": "410-937-0108",
+    "website": "https://www.independentbrew.com/",
+    "lat": 39.539861,
+    "lng": -76.356478,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "inverness-brewing",
+    "slug": "inverness-brewing",
+    "name": "Inverness Brewing",
+    "type": "Microbrewery",
+    "address": "16200 Markoe Road",
+    "city": "Monkton",
+    "county": "Baltimore County",
+    "zipCode": "21111",
+    "phone": "443-829-2142",
+    "website": "http://www.invernessbrewing.com/",
+    "lat": 39.568539,
+    "lng": -76.57718,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.invernessbrewing.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "jailbreak-brewing-company",
+    "slug": "jailbreak-brewing-company",
+    "name": "Jailbreak Brewing Company",
+    "type": "Microbrewery",
+    "address": "9445 Washington Blvd N Ste F",
+    "city": "Laurel",
+    "county": "Howard",
+    "zipCode": "20723",
+    "phone": "443-345-9699",
+    "website": "http://www.jailbreakbrewing.com",
+    "lat": 39.123964,
+    "lng": -76.8233,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.jailbreakbrewing.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "johanssons-dining-house",
+    "slug": "johanssons-dining-house",
+    "name": "Johanssons Dining House",
+    "type": "Brewpub",
+    "address": "4 W Main St",
+    "city": "Westminster",
+    "county": "Carroll",
+    "zipCode": "21157",
+    "phone": "410-876-0101",
+    "website": "http://www.johanssonsdininghouse.com",
+    "lat": 39.57539,
+    "lng": -76.995931,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "key-brewing-co",
+    "slug": "key-brewing-co",
+    "name": "Key Brewing Co.",
+    "type": "Microbrewery",
+    "address": "1 N Haven St",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21224",
+    "phone": "410-477-2337",
+    "website": "http://www.keybrewing.com",
+    "lat": 39.292972,
+    "lng": -76.562202,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.keybrewing.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "landmade-brewery",
+    "slug": "landmade-brewery",
+    "name": "Landmade Brewery",
+    "type": "Farm Brewery",
+    "address": "19130 Jerusalem Road",
+    "city": "Poolesville",
+    "county": "Montgomery",
+    "zipCode": "20837",
+    "phone": "301-685-7139",
+    "website": "https://www.landmadebeer.com/",
+    "lat": 39.166038,
+    "lng": -77.398949,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "liquid-intrusion-brewing-company",
+    "slug": "liquid-intrusion-brewing-company",
+    "name": "Liquid Intrusion Brewing Company",
+    "type": "Microbrewery",
+    "address": "15216 General Lafayette Blvd",
+    "city": "Brandywine",
+    "county": "Prince George's",
+    "zipCode": "20613",
+    "phone": "240-476-3822",
+    "website": "https://www.libcobeer.com",
+    "lat": 38.680293,
+    "lng": -76.879511,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "liquidity-aleworks",
+    "slug": "liquidity-aleworks",
+    "name": "Liquidity Aleworks",
+    "type": "Microbrewery",
+    "address": "8 North Main Street",
+    "city": "Mount Airy",
+    "county": "Carroll",
+    "zipCode": "21771",
+    "phone": "301-703-1165",
+    "website": "http://www.liquidityaleworks.com/",
+    "lat": 39.377486,
+    "lng": -77.154185,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "locust-post-brewery",
+    "slug": "locust-post-brewery",
+    "name": "Locust Post Brewery",
+    "type": "Microbrewery",
+    "address": "31706 Old Adams Road",
+    "city": "Little Orleans",
+    "county": "Allegany",
+    "zipCode": "21766",
+    "phone": "301-697-3519",
+    "website": "http://www.locustpostbrewery.com/",
+    "lat": 39.703205,
+    "lng": -78.38974,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "lone-oak-farm-brewing-company",
+    "slug": "lone-oak-farm-brewing-company",
+    "name": "Lone Oak Farm Brewing Company",
+    "type": "Farm Brewery",
+    "address": "5000 Olney Laytonsville Rd",
+    "city": "Olney",
+    "county": "Montgomery",
+    "zipCode": "20832",
+    "phone": "240-261-4967",
+    "website": "https://loneoakbrewingco.com/",
+    "lat": 39.176506,
+    "lng": -77.101776,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "m8-beer",
+    "slug": "m8-beer",
+    "name": "M8 Beer",
+    "type": "Microbrewery",
+    "address": "1399 S Sharp St",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21230",
+    "phone": "",
+    "website": "https://www.m8beer.com",
+    "lat": 39.274457,
+    "lng": -76.620401,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "manor-hill-brewing",
+    "slug": "manor-hill-brewing",
+    "name": "Manor Hill Brewing",
+    "type": "Microbrewery",
+    "address": "4411 Manor Ln",
+    "city": "Ellicott City",
+    "county": "Howard",
+    "zipCode": "21042",
+    "phone": "410-997-7771",
+    "website": "http://www.manorhillbrewing.com",
+    "lat": 39.250241,
+    "lng": -76.884996,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:30"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:30"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:30"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "market-street-public-house",
+    "slug": "market-street-public-house",
+    "name": "Market Street Public House",
+    "type": "Brewpub",
+    "address": "200 Market St",
+    "city": "Denton",
+    "county": "Caroline",
+    "zipCode": "21629",
+    "phone": "410-479-4720",
+    "website": "http://www.marketstreet.pub",
+    "lat": 38.886037,
+    "lng": -75.831804,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.marketstreet.pub",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "midnight-run-brewing",
+    "slug": "midnight-run-brewing",
+    "name": "Midnight Run Brewing",
+    "type": "Microbrewery",
+    "address": "912 North East Street",
+    "city": "Frederick",
+    "county": "Frederick",
+    "zipCode": "21701",
+    "phone": "240-651-1424",
+    "website": "http://www.midnightrunbrew.com/",
+    "lat": 39.42677,
+    "lng": -77.402699,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "milkhouse-brewery-at-stillpoint-farm",
+    "slug": "milkhouse-brewery-at-stillpoint-farm",
+    "name": "Milkhouse Brewery at Stillpoint Farm",
+    "type": "Farm Brewery",
+    "address": "8253 Dollyhyde Rd",
+    "city": "Mount Airy",
+    "county": "Frederick",
+    "zipCode": "21771",
+    "phone": "240-401-1517",
+    "website": "http://www.milkhousebrewery.com",
+    "lat": 39.459294,
+    "lng": -77.22469,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.milkhousebrewery.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ministry-of-brewing",
+    "slug": "ministry-of-brewing",
+    "name": "Ministry of Brewing",
+    "type": "Microbrewery",
+    "address": "1900 East Lombard Street",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21231",
+    "phone": "410-624-5623",
+    "website": "https://ministryofbrewing.com/",
+    "lat": 39.29069,
+    "lng": -76.590082,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "00:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "mobtown-brewing-co",
+    "slug": "mobtown-brewing-co",
+    "name": "Mobtown Brewing Co",
+    "type": "Microbrewery",
+    "address": "4015 Foster Ave #400",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21224",
+    "phone": "667-309-3653",
+    "website": "http://www.mobtownbrewing.com/",
+    "lat": 39.28385,
+    "lng": -76.5625,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.mobtownbrewing.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "monument-city-brewing-co",
+    "slug": "monument-city-brewing-co",
+    "name": "Monument City Brewing Co",
+    "type": "Microbrewery",
+    "address": "1 N Haven St Ste A",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21224",
+    "phone": "410-599-3008",
+    "website": "http://www.monumentcitybrewing.com",
+    "lat": 39.292567,
+    "lng": -76.562127,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.monumentcitybrewing.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "mullys-brewery",
+    "slug": "mullys-brewery",
+    "name": "Mully's Brewery",
+    "type": "Microbrewery",
+    "address": "141 Schooner Ln Ste 15",
+    "city": "Prince Frederick",
+    "county": "Calvert",
+    "zipCode": "20678",
+    "phone": "443-968-9426",
+    "website": "http://www.mullysbrewery.com",
+    "lat": 38.510429,
+    "lng": -76.647814,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "mystique-barrel-brewing",
+    "slug": "mystique-barrel-brewing-lager-house",
+    "name": "Mystique Barrel Brewing and Lager House",
+    "type": "Brewpub",
+    "address": "912 Washington Blvd",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21230",
+    "phone": "516-375-4633",
+    "website": "https://mystiquebarrelbrewing.com/",
+    "lat": 39.283118,
+    "lng": -76.631484,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "nepenthe-brewing-company",
+    "slug": "nepenthe-brewing-company",
+    "name": "Nepenthe Brewing Company",
+    "type": "Brewpub",
+    "address": "3626 Falls Rd",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21211",
+    "phone": "443-438-4846",
+    "website": "https://www.nepenthebrewingco.com/",
+    "lat": 39.331394,
+    "lng": -76.635368,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "notch-8-brewery",
+    "slug": "notch-8-brewery",
+    "name": "Notch 8 Brewery",
+    "type": "Brewpub",
+    "address": "10150 Junction Dr",
+    "city": "Annapolis Junction",
+    "county": "Anne Arundel",
+    "zipCode": "20701",
+    "phone": "301-960-3333",
+    "website": "https://www.notch8brewery.com",
+    "lat": 39.124639,
+    "lng": -76.793854,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "olde-mother-brewing-co",
+    "slug": "olde-mother-brewing-co",
+    "name": "Olde Mother Brewing Co.",
+    "type": "Microbrewery",
+    "address": "526 N Market St.",
+    "city": "Frederick",
+    "county": "Frederick",
+    "zipCode": "21701",
+    "phone": "301-624-1700",
+    "website": "http://OldeMother.com",
+    "lat": 39.40928,
+    "lng": -77.391214,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "oliver-brewing-co",
+    "slug": "oliver-brewing-co",
+    "name": "Oliver Brewing Co.",
+    "type": "Microbrewery",
+    "address": "4216 Shannon Dr",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21213",
+    "phone": "410-483-3302",
+    "website": "http://www.oliverbrewingco.com",
+    "lat": 39.314883,
+    "lng": -76.553179,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "patriot-acres-farm-brewery",
+    "slug": "patriot-acres-farm-brewery",
+    "name": "Patriot Acres Farm Brewery",
+    "type": "Farm Brewery",
+    "address": "1621 Millington Rd",
+    "city": "Sudlersville",
+    "county": "Queen Anne's",
+    "zipCode": "21668",
+    "phone": "410-708-5424",
+    "website": "http://www.patriotacresfarmbrewery.com",
+    "lat": 39.222283,
+    "lng": -75.867361,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.patriotacresfarmbrewery.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "pherm-brewing",
+    "slug": "pherm-brewing",
+    "name": "Pherm Brewing",
+    "type": "Microbrewery",
+    "address": "1041 MD-3",
+    "city": "Gambrills",
+    "county": "Anne Arundel",
+    "zipCode": "21054",
+    "phone": "443-302-2535",
+    "website": "http://phermbrewing.com/",
+    "lat": 39.027608,
+    "lng": -76.685576,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "pickett-brewing-company",
+    "slug": "pickett-brewing-company",
+    "name": "Pickett Brewing Company",
+    "type": "Microbrewery",
+    "address": "1130 South Paca Street",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21230",
+    "phone": "443-438-6058",
+    "website": "https://pickettbrewingco.com/",
+    "lat": 39.278812,
+    "lng": -76.627809,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "17:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://pickettbrewingco.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "pipe-the-side-brewing-company",
+    "slug": "pipe-the-side-brewing-company",
+    "name": "Pipe the Side Brewing Company",
+    "type": "Microbrewery",
+    "address": "721 Hanover Pike, Suite 147",
+    "city": "Hampstead",
+    "county": "Carroll",
+    "zipCode": "21074",
+    "phone": "443-639-2980",
+    "website": "http://www.pipethesidebrewingcompany.com/",
+    "lat": 39.593685,
+    "lng": -76.843584,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.pipethesidebrewingcompany.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "pooles-island-brewing-company",
+    "slug": "pooles-island-brewing-company",
+    "name": "Pooles Island Brewing Company",
+    "type": "Microbrewery",
+    "address": "11695 Crossroads Circle",
+    "city": "Middle River",
+    "county": "Baltimore County",
+    "zipCode": "21220",
+    "phone": "410-630-9164",
+    "website": "https://www.poolesbrewing.com/",
+    "lat": 39.352561,
+    "lng": -76.400825,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.poolesbrewing.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "pratt-street-ale-house",
+    "slug": "pratt-street-ale-house",
+    "name": "Pratt Street Ale House",
+    "type": "Brewpub",
+    "address": "206 W Pratt St",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21201",
+    "phone": "410-244-8900",
+    "website": "http://www.oliverales.com",
+    "lat": 39.286591,
+    "lng": -76.618154,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "prospect-point-brewing",
+    "slug": "prospect-point-brewing",
+    "name": "Prospect Point Brewing",
+    "type": "Microbrewery",
+    "address": "5500A Jefferson Pike",
+    "city": "Frederick",
+    "county": "Frederick",
+    "zipCode": "21703",
+    "phone": "240-490-8943",
+    "website": "http://prospectpointbrewing.com/",
+    "lat": 39.386584,
+    "lng": -77.476992,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-dog-brewing",
+    "slug": "pub-dog-brewing-company",
+    "name": "Pub Dog Brewing Company",
+    "type": "Microbrewery",
+    "address": "1203 New Windsor Rd",
+    "city": "Westminster",
+    "county": "Carroll",
+    "zipCode": "21158",
+    "phone": "410-848-3993",
+    "website": "http://www.pubdog.com",
+    "lat": 39.550452,
+    "lng": -77.052298,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "rak-brewing",
+    "slug": "rak-brewing",
+    "name": "RAK Brewing",
+    "type": "Microbrewery",
+    "address": "400 Sagner Ave Suite 200",
+    "city": "Frederick",
+    "county": "Frederick",
+    "zipCode": "21701",
+    "phone": "240-446-9034",
+    "website": "https://rakbrewing.com/",
+    "lat": 39.412217,
+    "lng": -77.40337,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://rakbrewing.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "rar-brewing",
+    "slug": "rar-brewing",
+    "name": "RAR Brewing",
+    "type": "Microbrewery",
+    "address": "504 Poplar St",
+    "city": "Cambridge",
+    "county": "Dorchester",
+    "zipCode": "21613",
+    "phone": "410-725-7922",
+    "website": "http://www.rarbrewing.com",
+    "lat": 38.570229,
+    "lng": -76.077455,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "reckless-shepherd-brewing-company",
+    "slug": "reckless-shepherd-brewing-company",
+    "name": "Reckless Shepherd Brewing Company",
+    "type": "Brewpub",
+    "address": "8895 McGaw Road",
+    "city": "Columbia",
+    "county": "Howard",
+    "zipCode": "21045",
+    "phone": "410-312-4907",
+    "website": "https://recklessshepherd.com/",
+    "lat": 39.187729,
+    "lng": -76.821059,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "red-shedman-farm-brewery",
+    "slug": "red-shedman-farm-brewery",
+    "name": "Red Shedman Farm Brewery",
+    "type": "Farm Brewery",
+    "address": "13601 Glissans Mill Rd",
+    "city": "Mount Airy",
+    "county": "Frederick",
+    "zipCode": "21771",
+    "phone": "301-831-5889",
+    "website": "http://www.redshedman.com",
+    "lat": 39.422899,
+    "lng": -77.1925,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Friday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.redshedman.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "rock-hall-brewing-company",
+    "slug": "rock-hall-brewing-company",
+    "name": "Rock Hall Brewing Company",
+    "type": "Microbrewery",
+    "address": "5781 Main St",
+    "city": "Rock Hall",
+    "county": "Kent",
+    "zipCode": "21661",
+    "phone": "",
+    "website": "https://www.facebook.com/p/Rock-Hall-Brewing-Company-61576721901171/",
+    "lat": 39.137657,
+    "lng": -76.234808,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "rockwell-brewery",
+    "slug": "rockwell-brewery",
+    "name": "Rockwell Brewery",
+    "type": "Microbrewery",
+    "address": "880 N East St Unit 201",
+    "city": "Frederick",
+    "county": "Frederick",
+    "zipCode": "21701",
+    "phone": "301-732-4880",
+    "website": "http://www.rockwellbrewery.com",
+    "lat": 39.440182,
+    "lng": -77.380882,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "rubber-soul-brewing",
+    "slug": "rubber-soul-brewing",
+    "name": "Rubber Soul Brewing",
+    "type": "Microbrewery",
+    "address": "1930 Northwood Dr",
+    "city": "Salisbury",
+    "county": "Wicomico",
+    "zipCode": "21801",
+    "phone": "443-304-7685",
+    "website": "http://www.rubbersoulbrewing.com",
+    "lat": 38.391097,
+    "lng": -75.584188,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ruddy-duck-brewery-and-grill",
+    "slug": "ruddy-duck-brewery-and-grill",
+    "name": "Ruddy Duck Brewery and Grill",
+    "type": "Brewpub",
+    "address": "13200 Dowell Rd",
+    "city": "Dowell",
+    "county": "Calvert",
+    "zipCode": "20629",
+    "phone": "410-394-3825",
+    "website": "http://www.ruddyduckbrewery.com",
+    "lat": 38.350501,
+    "lng": -76.45795,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ruhlman-brewing-company",
+    "slug": "ruhlman-brewing-company",
+    "name": "Ruhlman Brewing Company",
+    "type": "Microbrewery",
+    "address": "2300 Harvey Gummel Road",
+    "city": "Hampstead",
+    "county": "Carroll",
+    "zipCode": "21074",
+    "phone": "410-259-4166",
+    "website": "https://www.facebook.com/ourales",
+    "lat": 39.637371,
+    "lng": -76.908516,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "saints-row-brewing",
+    "slug": "saints-row-brewing",
+    "name": "Saints Row Brewing",
+    "type": "Microbrewery",
+    "address": "15 Fulks Corner Avenue, Suite 101-102",
+    "city": "Gaithersburg",
+    "county": "Montgomery",
+    "zipCode": "20877",
+    "phone": "",
+    "website": "http://www.saintsrowbeer.com",
+    "lat": 39.093617,
+    "lng": -77.134018,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.saintsrowbeer.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "sandbox-brewhouse",
+    "slug": "sandbox-brewhouse",
+    "name": "Sandbox Brewhouse",
+    "type": "Microbrewery",
+    "address": "880 N East St #201",
+    "city": "Frederick",
+    "county": "Frederick",
+    "zipCode": "21701",
+    "phone": "301-664-2618",
+    "website": "http://sandboxbrewhouse.com/",
+    "lat": 39.424873,
+    "lng": -77.40282,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "sapwood-cellars",
+    "slug": "sapwood-cellars",
+    "name": "Sapwood Cellars",
+    "type": "Brewpub",
+    "address": "8980 MD-108, Suite MNO",
+    "city": "Columbia",
+    "county": "Howard",
+    "zipCode": "21045",
+    "phone": "443-542-9304",
+    "website": "https://sapwoodcellars.com/",
+    "lat": 39.229395,
+    "lng": -76.823077,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://sapwoodcellars.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "silver-branch-brewing",
+    "slug": "silver-branch-brewing",
+    "name": "Silver Branch Brewing",
+    "type": "Brewpub",
+    "address": "8401 Colesville Rd #150",
+    "city": "Silver Spring",
+    "county": "Montgomery",
+    "zipCode": "20910",
+    "phone": "301-288-1112",
+    "website": "https://www.silverbranchbrewing.com/",
+    "lat": 38.99499,
+    "lng": -77.031295,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Friday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "21:30"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "sinepuxent-brewing-company",
+    "slug": "sinepuxent-brewing-company",
+    "name": "Sinepuxent Brewing Company",
+    "type": "Microbrewery",
+    "address": "8816 Stephen Decatur Highway",
+    "city": "Berlin",
+    "county": "Worcester",
+    "zipCode": "21811",
+    "phone": "443-513-3038",
+    "website": "https://www.sinbrewing.com/",
+    "lat": 38.302502,
+    "lng": -75.139801,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "slate-farm-brewery",
+    "slug": "slate-farm-brewery",
+    "name": "Slate Farm Brewery",
+    "type": "Farm Brewery",
+    "address": "2128 Whiteford Rd",
+    "city": "Whiteford",
+    "county": "Harford",
+    "zipCode": "21160",
+    "phone": "410-231-3317",
+    "website": "http://www.slatefarmbrewery.com/",
+    "lat": 39.703689,
+    "lng": -76.336975,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "smoketown-brewing",
+    "slug": "smoketown-brewing",
+    "name": "Smoketown Brewing",
+    "type": "Microbrewery",
+    "address": "223 W Potomac St",
+    "city": "Brunswick",
+    "county": "Frederick",
+    "zipCode": "21716",
+    "phone": "301-834-4828",
+    "website": "http://www.smoketownbrewing.com",
+    "lat": 39.313651,
+    "lng": -77.630293,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "steinhardt-brewing-company",
+    "slug": "steinhardt-brewing-company",
+    "name": "Steinhardt Brewing Company",
+    "type": "Microbrewery",
+    "address": "340 East Patrick St, Suite 100-102",
+    "city": "Frederick",
+    "county": "Frederick",
+    "zipCode": "21701",
+    "phone": "",
+    "website": "http://www.steinhardtbrewing.com",
+    "lat": 39.391045,
+    "lng": -77.512519,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.steinhardtbrewing.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "stone-silo-brewery",
+    "slug": "stone-silo-brewery",
+    "name": "Stone Silo Brewery",
+    "type": "Microbrewery",
+    "address": "28800 Kemptown Road",
+    "city": "Damascus",
+    "county": "Montgomery",
+    "zipCode": "20872",
+    "phone": "301-256-3118",
+    "website": "http://stonesilobrewery.com/",
+    "lat": 39.32792,
+    "lng": -77.21319,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://stonesilobrewery.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "tall-tales-brewing-co-llc",
+    "slug": "tall-tales-brewing-co-llc",
+    "name": "Tall Tales Brewing Co. LLC",
+    "type": "Brewpub",
+    "address": "6929 Heron Grove Ct Ste 102",
+    "city": "Parsonsburg",
+    "county": "Wicomico",
+    "zipCode": "21849",
+    "phone": "410-543-2739",
+    "website": "http://www.talltalesbrew.com",
+    "lat": 38.381949,
+    "lng": -75.47313,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "ten-eyck-brewing-company",
+    "slug": "ten-eyck-brewing-company",
+    "name": "Ten Eyck Brewing Company",
+    "type": "Microbrewery",
+    "address": "205 Grange Hall Road",
+    "city": "Queenstown",
+    "county": "Queen Anne's",
+    "zipCode": "21658",
+    "phone": "813-477-7249",
+    "website": "http://teneyckbrewing.com/",
+    "lat": 38.956215,
+    "lng": -76.077209,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://teneyckbrewing.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "the-brewers-art",
+    "slug": "the-brewers-art",
+    "name": "The Brewer's Art",
+    "type": "Brewpub",
+    "address": "1106 N Charles St",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21201",
+    "phone": "",
+    "website": "http://www.thebrewersart.com",
+    "lat": 39.303716,
+    "lng": -76.614607,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "thick-n-thin-brewing-co",
+    "slug": "thick-n-thin-brewing-co",
+    "name": "Thick n Thin Brewing Co.",
+    "type": "Microbrewery",
+    "address": "18330 Sparks Dr. Suite 301-303",
+    "city": "Hagerstown",
+    "county": "Washington",
+    "zipCode": "21740",
+    "phone": "240-366-4147",
+    "website": "https://thickandthinbrewery.com/",
+    "lat": 39.601363,
+    "lng": -77.733827,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://thickandthinbrewery.com/",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "third-hill-brewing-co",
+    "slug": "third-hill-brewing-co",
+    "name": "Third Hill Brewing Co.",
+    "type": "Brewpub",
+    "address": "8216 Georgia Ave",
+    "city": "Silver Spring",
+    "county": "Montgomery",
+    "zipCode": "20910",
+    "phone": "301-755-2090",
+    "website": "https://www.thirdhillbrewing.com/",
+    "lat": 38.992136,
+    "lng": -77.026963,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "unauthorized-brewery",
+    "slug": "unauthorized-brewery",
+    "name": "Unauthorized Brewery",
+    "type": "Microbrewery",
+    "address": "9132 Bay Avenue",
+    "city": "North Beach",
+    "county": "Calvert",
+    "zipCode": "20714",
+    "phone": "",
+    "website": "https://unauthorizedbrewing.com/",
+    "lat": 38.708433,
+    "lng": -76.531402,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "upper-stem-brewery",
+    "slug": "upper-stem-brewery",
+    "name": "Upper Stem Brewery",
+    "type": "Microbrewery",
+    "address": "20150 Leitersburg Pike",
+    "city": "Hagerstown",
+    "county": "Washington",
+    "zipCode": "21742",
+    "phone": "301-848-9527",
+    "website": "http://www.upperstembrewery.com/",
+    "lat": 39.685615,
+    "lng": -77.668518,
+    "member": true,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "waredaca-brewing-company",
+    "slug": "waredaca-brewing-company",
+    "name": "Waredaca Brewing Company",
+    "type": "Farm Brewery",
+    "address": "4017 Damascus Rd",
+    "city": "Laytonsville",
+    "county": "Montgomery",
+    "zipCode": "20882",
+    "phone": "240-432-2255",
+    "website": "http://www.waredacabrewing.com",
+    "lat": 39.225068,
+    "lng": -77.07484,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.waredacabrewing.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "watchtower-brewing",
+    "slug": "watchtower-brewing",
+    "name": "Watchtower Brewing",
+    "type": "Microbrewery",
+    "address": "22 Howard St",
+    "city": "Aberdeen",
+    "county": "Harford",
+    "zipCode": "21001",
+    "phone": "410-487-0000",
+    "website": "https://www.watchtowerbrewing.com",
+    "lat": 39.510726,
+    "lng": -76.163917,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.watchtowerbrewing.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "waverly-brewing-company",
+    "slug": "waverly-brewing-company",
+    "name": "Waverly Brewing Company",
+    "type": "Microbrewery",
+    "address": "1625-C Union Ave",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21211",
+    "phone": "443-438-5765",
+    "website": "http://www.waverlybrewingcompany.com",
+    "lat": 39.331376,
+    "lng": -76.641365,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "white-marsh-brewing",
+    "slug": "white-marsh-brewing-company",
+    "name": "White Marsh Brewing Company (Red Brick Station)",
+    "type": "Brewpub",
+    "address": "8149 Honeygo Blvd Ste A",
+    "city": "Baltimore",
+    "county": "Baltimore County",
+    "zipCode": "21236",
+    "phone": "410-931-7827",
+    "website": "http://www.redbrickstation.com",
+    "lat": 39.371424,
+    "lng": -76.464362,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "wico-street-beer-company",
+    "slug": "wico-street-beer-company",
+    "name": "Wico Street Beer Company",
+    "type": "Microbrewery",
+    "address": "1100 Wicomico St",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21230",
+    "phone": "443-465-1290",
+    "website": "http://www.wicostreetbeerco.com/",
+    "lat": 39.279295,
+    "lng": -76.629711,
+    "member": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.openstreetmap.org",
+    "verifiedAt": "2026-12-17"
+  }
+]

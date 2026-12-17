@@ -38,6 +38,7 @@ export async function generateStaticParams() {
 }
 import { getDataFreshnessInfo } from "@/lib/utils/freshness";
 import { isBreweryOpenNow } from "@/lib/utils/hours";
+import { formatCountyLabel } from '@/lib/utils/county';
 import { BreweryStatusBadge } from "@/components/ui/brewery-status-badge";
 import { BreweryDirectionsAction } from "@/components/ui/brewery-directions-action";
 import { AddToTripButton } from "@/components/trip/add-to-trip-button";
@@ -91,7 +92,7 @@ export async function generateMetadata({
 
   return {
     title: `${brewery.name} | ${brewery.city}, MD Craft Brewery Details`,
-    description: `Visit ${brewery.name} in ${brewery.city}, MD (${brewery.county} County). ${dogFriendlyText}${stylesText}View hours, amenities, interactive map, and editorial guide.`,
+    description: `Visit ${brewery.name} in ${brewery.city}, MD (${formatCountyLabel(brewery.county)}). ${dogFriendlyText}${stylesText}View hours, amenities, interactive map, and editorial guide.`,
     alternates: {
       canonical: `/breweries/${slug}`,
     },
@@ -227,7 +228,7 @@ export default async function BreweryDetailPage({
               href={`/breweries/county/${countySlug}`}
               className="hover:underline"
             >
-              {brewery.county} County
+              {formatCountyLabel(brewery.county)}
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="font-semibold text-zinc-800 dark:text-zinc-200 truncate max-w-[180px]">
@@ -270,7 +271,7 @@ export default async function BreweryDetailPage({
                   href={`/breweries/county/${countySlug}`}
                   className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/25 text-emerald-300 hover:bg-emerald-500/40 backdrop-blur-md border border-emerald-500/30 transition-colors shrink-0"
                 >
-                  {brewery.county} County
+                  {formatCountyLabel(brewery.county)}
                 </Link>
               </div>
 
@@ -679,7 +680,7 @@ export default async function BreweryDetailPage({
                     href={`/breweries/county/${countySlug}`}
                     className="font-bold text-emerald-800 dark:text-emerald-300 hover:underline"
                   >
-                    {brewery.county} County
+                    {formatCountyLabel(brewery.county)}
                   </Link>
                 </div>
 

@@ -1,0 +1,132 @@
+# Adding and Refreshing Brewery Directory Data
+
+This runbook explains how to add a brewery, correct a record, and refresh the statewide directory before publishing.
+
+## Where the data lives
+
+| File | Purpose | Edit by hand? |
+|---|---|---|
+| [`data/brewery-directory.source.json`](../data/brewery-directory.source.json) | Compact source records for the statewide directory. One object per brewery. | Yes |
+| [`lib/data/breweries/directory.ts`](../lib/data/breweries/directory.ts) | Generated `Brewery[]` consumed by the mock repositories and the Sanity seed. | No. Regenerate it. |
+| [`lib/data/mock-data.ts`](../lib/data/mock-data.ts) | Twelve flagship records with editorial detail (hours, amenities, beer styles, images) plus trails and guides. | Yes, for editorial work |
+| [`lib/validations/schemas.ts`](../lib/validations/schemas.ts) | Zod schema that every record must pass at read time. | Only when the data model changes |
+
+The app combines both sources:
+
+```ts
+export const mockBreweries: Brewery[] = [...curatedBreweries, ...directoryBreweries];
+```
+
+## Source hierarchy
+
+Use the strongest source available, and record which one you used.
+
+1. **Maryland Brewers Association member directory** — <https://marylandbeer.org/members/>. Best signal that a brewery is currently operating and licensed in Maryland. Member pages list the county.
+2. **Official brewery website** — best source for address, phone, hours, and current status. Check the visit or hours page, not just the home page.
+3. **Open Brewery DB** — <https://www.openbrewerydb.org/>. Good for addresses, phone numbers, coordinates, and brewery type. Treat `closed` and `planning` entries as exclusions unless you confirm otherwise.
+4. **OpenStreetMap / Overpass** — good for coordinates and `opening_hours`, weaker for status. An OSM record alone is not proof that a brewery is open.
+5. **Google Business Profile, Chamber of Commerce, local news** — use to resolve conflicts. Do not copy hours from aggregators without checking the brewery's own site.
+
+Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract-only brands without a taproom, or breweries that are permanently closed. Seasonal taprooms are welcome; note the season in `statusNotes`.
+
+## Add a brewery
+
+1. Add one object to `data/brewery-directory.source.json`:
+
+   ```json
+   {
+     "id": "example-brewing",
+     "slug": "example-brewing",
+     "name": "Example Brewing",
+     "type": "Microbrewery",
+     "address": "123 Main St",
+     "city": "Annapolis",
+     "county": "Anne Arundel",
+     "zipCode": "21401",
+     "phone": "410-555-0100",
+     "website": "https://examplebrewing.com",
+     "lat": 38.9784,
+     "lng": -76.4922,
+     "member": true,
+     "hours": [],
+     "verifiedAt": "2026-12-17"
+   }
+   ```
+
+2. Set `verifiedAt` to the date you actually checked the record. The generator copies it into `lastVerified` and each `verification.*.checkedAt` field. If you omit it, the generator uses today's date, which is only correct for a brand-new record you just verified.
+3. Keep `id` and `slug` unique and lowercase. Use the brewery name without a trailing `brewery` or `brewing` when the result stays readable (`flying-dog`, not `flying-dog-brewery-inc`).
+4. Set `member` to `true` only when the brewery appears in the current Maryland Brewers Association member directory. This controls the verification badge and the source note.
+5. Add hours only when you have a source. Use 24-hour `HH:MM` values:
+
+   ```json
+   "hours": [
+     { "day": "Thursday", "isClosed": false, "periods": [{ "opens": "16:00", "closes": "21:00" }] },
+     { "day": "Friday", "isClosed": false, "periods": [{ "opens": "12:00", "closes": "22:00" }] },
+     { "day": "Monday", "isClosed": true, "periods": [] }
+   ]
+   ```
+
+   Omit `hours` entirely when the schedule is unknown. An empty array is better than guessed hours.
+
+6. Regenerate the TypeScript file:
+
+   ```bash
+   npm run data:breweries
+   ```
+
+   The generator validates required fields, ZIP format, coordinates, brewery type, county-to-region mapping, and duplicate IDs and slugs. It exits non-zero on any error.
+
+7. Validate the whole dataset through the same Zod schema the app uses:
+
+   ```bash
+   npx tsx -e "import { mockBreweries } from './lib/data/mock-data'; import { normalizeAndValidateBreweryList } from './lib/validations/schemas'; console.log(normalizeAndValidateBreweryList(mockBreweries).length)"
+   ```
+
+8. Run the checks:
+
+   ```bash
+   npm run lint
+   npm test
+   npm run build
+   ```
+
+## Field reference
+
+| Field | Rules |
+|---|---|
+| `type` | `Microbrewery`, `Brewpub`, `Production`, or `Farm Brewery` |
+| `county` | One of Maryland's 23 counties or `Baltimore City`. Write `Baltimore County`, not `Baltimore`. |
+| `region` | Derived by the generator: Western (Garrett, Allegany, Washington), Central (Frederick, Carroll, Howard, Baltimore County, Baltimore City, Harford), Capital (Montgomery, Prince George's), Southern (Anne Arundel, Calvert, Charles, St. Mary's), Eastern Shore (Cecil, Kent, Queen Anne's, Caroline, Talbot, Dorchester, Wicomico, Worcester, Somerset) |
+| `zipCode` | Five digits or ZIP+4 |
+| `phone` | `410-555-0100` format, or an empty string |
+| `website` | Full URL, or an empty string |
+| `lat` / `lng` | Decimal degrees. Prefer the brewery's own address over a county centroid. |
+| `member` | `true` only for current Maryland Brewers Association members |
+
+## Verification rules
+
+- A record marked `Verified` means identity, address, and contact details were checked against a current source. It does not mean hours are confirmed.
+- Hours imported from OpenStreetMap are marked `Medium` confidence and carry a source URL. Re-check them before publishing.
+- Records imported from Open Brewery DB or OpenStreetMap alone are marked `Needs Review`. They stay visible but show an amber badge.
+- Set dates to the day the source was actually checked. Do not advance a date to make a badge green.
+- When a brewery closes, set `status` to `Permanently Closed`, update `statusUpdatedAt`, and add a short `statusNotes` line. Do not delete the record; detail pages and trails may still reference it.
+
+## Refresh cadence
+
+Follow [`docs/data-operations.md`](./data-operations.md): status every 30 days, hours every 90 days, amenities every 180 days, and the general record every 90 days.
+
+## Before publishing
+
+1. Work through the records with `verificationStatus: 'Needs Review'`. Confirm the brewery is operating and that the address is current.
+2. Fill in hours for the highest-traffic breweries first. Roughly half the directory still has no hours.
+3. Add amenities and beer styles for records that will be featured on the home page or in trails.
+4. Run `npm run verify:freshness`, `npm run audit:data -- --strict`, `npm run lint`, `npm test`, and `npm run build`.
+5. Seed Sanity with `npm run seed:sanity:prod`, then spot-check `/breweries`, a county page, and a detail page.
+6. Confirm that no county page is empty and that the map does not cluster unrelated breweries at one pin.
+
+## Current coverage and known gaps
+
+- The directory covers 21 of Maryland's 24 county-level jurisdictions. Garrett, Charles, and Somerset have no verified operating brewery in the current sources.
+- 66 of 116 records have hours: 34 from official brewery websites, 20 from OpenStreetMap, and 12 curated. The remaining 50 records still need hours.
+- Amenities and beer styles are empty for imported records.
+- Records that share a building, such as Key Brewing and Monument City at 1 N Haven St, intentionally share coordinates.

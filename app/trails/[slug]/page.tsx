@@ -27,6 +27,7 @@ import { AddToTripButton } from '@/components/trip/add-to-trip-button';
 import { AddTrailToTripButton } from '@/components/trip/add-trail-to-trip-button';
 import { toTripWaypoint } from '@/lib/trip/trip';
 import { getNearbyBreweriesForTrail } from '@/lib/utils/geocoding';
+import { formatCountyLabel } from '@/lib/utils/county';
 
 interface TrailDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -154,7 +155,7 @@ function BreweryStopCard({ brewery, index, stop }: BreweryStopCardProps) {
                 </Link>
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 flex items-center gap-1">
-                <span className="font-medium">{brewery.address}, {brewery.city}, MD {brewery.zipCode} ({brewery.county} County)</span>
+                <span className="font-medium">{brewery.address}, {brewery.city}, MD {brewery.zipCode} ({formatCountyLabel(brewery.county)})</span>
               </p>
             </div>
 

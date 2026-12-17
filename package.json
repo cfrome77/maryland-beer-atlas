@@ -26,7 +26,8 @@
     "sanity:import": "sanity dataset import",
     "audit:breweries": "tsx -r ./scripts/setup-env.js scripts/audit-brewery-data.ts",
     "audit:data": "tsx -r ./scripts/setup-env.js scripts/audit-brewery-data.ts",
-    "verify:freshness": "tsx -r ./scripts/setup-env.js scripts/check-data-freshness.ts"
+    "verify:freshness": "tsx -r ./scripts/setup-env.js scripts/check-data-freshness.ts",
+    "data:breweries": "node scripts/generate-brewery-directory.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
