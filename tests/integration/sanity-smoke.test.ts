@@ -112,6 +112,33 @@ describe.skipIf(!hasStagingCredentials)('Sanity staging integration smoke test',
     expect(collectBreweryErrors(breweries)).toEqual([]);
   });
 
+  it('resolves a known brewery by slug with canonical facts', async () => {
+    const brewery = await breweryRepository.getBySlug('flying-dog-brewery');
+
+    expect(brewery).not.toBeNull();
+    expect(brewery).toMatchObject({
+      id: 'flying-dog',
+      name: 'Flying Dog Brewery',
+      city: 'Frederick',
+      county: 'Frederick',
+    });
+    expect(brewery?.address).toBeTruthy();
+    expect(brewery?.lastVerified).toBeTruthy();
+  });
+
+  it('resolves the county page dataset for a known brewery county', async () => {
+    const breweries = await breweryRepository.getAll();
+    const knownBrewery = breweries.find((brewery) => brewery.slug === 'flying-dog-brewery');
+
+    expect(knownBrewery?.county).toBe('Frederick');
+
+    const countyBreweries = breweries.filter(
+      (brewery) => brewery.county === knownBrewery?.county
+    );
+
+    expect(countyBreweries.length).toBeGreaterThan(0);
+  });
+
   it('fetches and validates trails from staging', async () => {
     expect(stagingSlugs.trails.length).toBeGreaterThanOrEqual(expectedTrails);
     expect(stagingSlugs.trails.filter((slug) => !slug)).toEqual([]);

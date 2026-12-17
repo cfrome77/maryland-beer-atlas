@@ -108,6 +108,7 @@ describe('Sanity Repositories with Canonical Dataset Injection', () => {
     });
 
     it('should filter out incomplete Sanity brewery records that do not match canonical dataset', async () => {
+      const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
       (vi.spyOn(sanityClient, 'fetch') as any).mockResolvedValueOnce([
         {
           id: 'unmatched-id',
@@ -122,6 +123,128 @@ describe('Sanity Repositories with Canonical Dataset Injection', () => {
       const results = await repo.getAll();
 
       expect(results).toHaveLength(0);
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.stringContaining('no matching canonical brewery')
+      );
+    });
+
+    it('should resolve a seed-shaped Sanity document when the canonical dataset is provided', async () => {
+      (vi.spyOn(sanityClient, 'fetch') as any).mockResolvedValueOnce([
+        {
+          _id: 'brewery-guinness-open-gate',
+          _type: 'brewery',
+          breweryId: 'guinness-open-gate',
+          slug: 'guinness-open-gate-brewery',
+          name: 'Guinness Open Gate Brewery',
+          postalCode: '21227',
+          latitude: 39.2082,
+          longitude: -76.7118,
+          description: 'Editorial description from Sanity.',
+          image: 'https://cdn.sanity.io/images/test/production/guinness.jpg?auto=format&q=80',
+          highlights: ['Lawn Games', 'Historic Barrel Room'],
+          atmosphere: ['Spacious'],
+          hours: [{ day: 'Mon-Sun', hours: '10am-10pm' }],
+          structuredHours: [{ day: 'Monday', isClosed: false, periods: [{ opens: '10:00', closes: '22:00' }] }],
+          socialLinks: { instagram: 'https://instagram.com/guinnessus' },
+          amenities: ['Beer Garden', 'Taproom'],
+          featured: true,
+          editorialRecommendations: [
+            { category: 'Beer', title: 'Try the stout', notes: 'Barrel-aged selection.' },
+          ],
+          curatedContent: { editorNotes: 'A destination taproom.', curatedTags: ['Destination'] },
+        },
+      ]);
+
+      const repo = new SanityBreweryRepository([canonicalBrewery]);
+      const results = await repo.getAll();
+
+      expect(results).toHaveLength(1);
+      expect(results[0]).toMatchObject({
+        id: 'guinness-open-gate',
+        type: 'Production',
+        region: 'Central',
+        status: 'Open',
+        address: '5001 Washington Blvd',
+        city: 'Halethorpe',
+        county: 'Baltimore County',
+        phone: '800-521-1859',
+        website: 'https://www.guinnessbrewerybaltimore.com',
+        coordinates: { lat: 39.2082, lng: -76.7118 },
+        beerStyles: ['Stout', 'Lager'],
+        lastVerified: '2025-05-10',
+        verificationSource: 'Official Website',
+        verificationStatus: 'Verified',
+      });
+      expect(results[0].description).toBe('Editorial description from Sanity.');
+      expect(results[0].image).toBe(
+        'https://cdn.sanity.io/images/test/production/guinness.jpg?auto=format&q=80'
+      );
+      expect(results[0].highlights).toEqual(['Lawn Games', 'Historic Barrel Room']);
+      expect(results[0].atmosphere).toEqual(['Spacious']);
+      expect(results[0].hours).toEqual([{ day: 'Mon-Sun', hours: '10am-10pm' }]);
+      expect(results[0].structuredHours).toEqual([
+        { day: 'Monday', isClosed: false, periods: [{ opens: '10:00', closes: '22:00' }] },
+      ]);
+      expect(results[0].socialLinks?.instagram).toBe('https://instagram.com/guinnessus');
+      expect(results[0].amenities).toEqual(['Beer Garden', 'Taproom']);
+      expect(results[0].editorialRecommendations).toHaveLength(1);
+      expect(results[0].curatedContent?.editorNotes).toBe('A destination taproom.');
+    });
+
+    it('should skip a seed-shaped Sanity document and warn when no canonical dataset is provided', async () => {
+      const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      (vi.spyOn(sanityClient, 'fetch') as any).mockResolvedValueOnce([
+        {
+          _id: 'brewery-guinness-open-gate',
+          _type: 'brewery',
+          breweryId: 'guinness-open-gate',
+          slug: 'guinness-open-gate-brewery',
+          name: 'Guinness Open Gate Brewery',
+          postalCode: '21227',
+          latitude: 39.2082,
+          longitude: -76.7118,
+          description: 'Editorial description from Sanity.',
+        },
+      ]);
+
+      const repo = new SanityBreweryRepository();
+      const results = await repo.getAll();
+
+      expect(results).toHaveLength(0);
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.stringContaining('no matching canonical brewery')
+      );
+    });
+
+    it('should skip unmatched map records with a warning instead of returning partial markers', async () => {
+      const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      (vi.spyOn(sanityClient, 'fetch') as any).mockResolvedValueOnce([
+        {
+          id: 'guinness-open-gate',
+          breweryId: 'guinness-open-gate',
+          slug: 'guinness-open-gate-brewery',
+          name: 'Guinness Open Gate Brewery',
+          latitude: 39.2082,
+          longitude: -76.7118,
+        },
+        {
+          id: 'unmatched-id',
+          breweryId: 'unmatched-id',
+          slug: 'unmatched-brewery',
+          name: 'Unmatched Brewery',
+          latitude: 39.1,
+          longitude: -76.5,
+        },
+      ]);
+
+      const repo = new SanityBreweryRepository([canonicalBrewery]);
+      const markers = await repo.getMapBreweries();
+
+      expect(markers).toHaveLength(1);
+      expect(markers[0].id).toBe('guinness-open-gate');
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.stringContaining('Unmatched Brewery')
+      );
     });
 
     it('should fetch single brewery by slug', async () => {

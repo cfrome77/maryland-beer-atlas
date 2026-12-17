@@ -38,7 +38,28 @@ Canonical brewery facts live in [`lib/data/mock-data.ts`](../lib/data/mock-data.
 
 Sanity stores editorial content only. The seed script does **not** copy canonical verification fields into Sanity. Update verification dates in the canonical dataset, then let the read-time merge in `mergeSanityEditorialWithCanonical` supply them to the app.
 
+`ContentService` passes the canonical `mockBreweries` dataset into every Sanity repository. Sanity documents supply editorial fields such as descriptions, images, highlights, atmosphere, recommendations, hours, social links, and amenities; canonical records supply the required domain facts. A Sanity document with no matching canonical record is skipped with a warning instead of being rendered as an invalid brewery.
+
 Set dates to the day the source was actually checked. Do not advance a date just to make a badge green.
+
+## Publishing canonical changes
+
+`USE_MOCK_DATA=true` serves the bundled JSON/TS directory directly and never queries Sanity. `USE_MOCK_DATA=false` serves Sanity and merges the canonical directory into each read, so both the seed and the canonical dataset must be current.
+
+Publish a canonical change in this order:
+
+1. Edit `data/brewery-directory.source.json`.
+2. Run `npm run data:breweries` to regenerate `lib/data/breweries/directory.ts`.
+3. Run `npm run seed:sanity:prod` to create missing Sanity documents.
+4. Deploy with `USE_MOCK_DATA=false`.
+
+After deployment, verify the production read path with `USE_MOCK_DATA=false`:
+
+- `/breweries` returns the full directory count, not an empty list.
+- A known brewery page, such as `/breweries/flying-dog-brewery`, shows the canonical address, city, county, and verification fields.
+- A county page, such as `/breweries/county/frederick`, lists its breweries.
+
+A smoke test that only runs with `USE_MOCK_DATA=true` proves the bundled data works, but it does not prove the Sanity read path works.
 
 ## Brewery data audit modes
 
