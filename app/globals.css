@@ -129,3 +129,11 @@
     @apply font-sans;
   }
 }
+
+[data-offline-banner] {
+  display: none;
+}
+
+html[data-connection='offline'] [data-offline-banner] {
+  display: block;
+}
