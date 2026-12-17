@@ -114,7 +114,7 @@ function BreweryStopCard({ brewery, index, stop }: BreweryStopCardProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
         {/* Photo */}
-        <div className="md:col-span-4 relative aspect-video md:aspect-auto rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 min-h-[160px]">
+        <div className="md:col-span-4 min-w-0 relative h-[180px] md:h-auto rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-900">
           <SafeImage
             src={brewery.image}
             alt={brewery.name}
@@ -131,7 +131,7 @@ function BreweryStopCard({ brewery, index, stop }: BreweryStopCardProps) {
         </div>
 
         {/* Info details */}
-        <div className="md:col-span-8 flex flex-col justify-between space-y-4">
+        <div className="md:col-span-8 min-w-0 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
@@ -202,11 +202,11 @@ function BreweryStopCard({ brewery, index, stop }: BreweryStopCardProps) {
           </div>
 
           {/* On tap brief & actions */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-850">
+          <div className="flex flex-col gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-850">
             {brewery.beerStyles && brewery.beerStyles.length > 0 ? (
-              <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
-                <BeerIcon className="w-3.5 h-3.5 text-amber-500 fill-current shrink-0" />
-                <span className="truncate">
+              <div className="flex items-start gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
+                <BeerIcon className="mt-0.5 w-3.5 h-3.5 text-amber-500 fill-current shrink-0" />
+                <span className="min-w-0">
                   Styles: <strong className="text-zinc-800 dark:text-zinc-200">{brewery.beerStyles.slice(0, 3).join(', ')}</strong>
                 </span>
               </div>
@@ -214,7 +214,7 @@ function BreweryStopCard({ brewery, index, stop }: BreweryStopCardProps) {
               <div className="text-xs text-zinc-400">Craft Brewery Stop</div>
             )}
 
-            <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2">
               <AddToTripButton waypoint={toTripWaypoint(brewery)} variant="compact" />
               <BreweryDirectionsAction
                 brewery={brewery}
@@ -362,7 +362,7 @@ export default async function TrailDetailPage({ params }: TrailDetailPageProps) 
           <div className="p-6 md:p-8 space-y-8">
             {/* Structured Trip Overview Card & Quick Metrics */}
             <div className="p-6 rounded-2xl bg-zinc-900 text-white border border-zinc-800 shadow-sm space-y-6">
-              <div className="flex items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                 <div className="flex items-center gap-2 text-amber-400 font-extrabold text-sm uppercase tracking-wider">
                   <Route className="w-4 h-4" />
                   Trip Overview &amp; Key Details

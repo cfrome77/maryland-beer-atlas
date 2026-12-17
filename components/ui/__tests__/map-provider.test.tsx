@@ -51,6 +51,8 @@ vi.mock('maplibre-gl', () => {
     Marker: MockMarker,
     Popup: MockPopup,
     LngLatBounds: MockLngLatBounds,
+    setWorkerUrl: vi.fn(),
+    getVersion: vi.fn(() => 'test'),
   };
 });
 

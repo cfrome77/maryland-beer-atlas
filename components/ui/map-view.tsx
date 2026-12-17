@@ -4,11 +4,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import { Brewery, BeerTrail, BreweryOperatingStatus } from '@/lib/types';
 import { isValidImageSrc, DEFAULT_PLACEHOLDER } from '@/components/ui/safe-image';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, ChevronDown } from 'lucide-react';
 import { isBreweryOpenNow, getMarylandDateComponents, formatPeriods } from '@/lib/utils/hours';
 import { getDataFreshnessInfo } from '@/lib/utils/freshness';
 import { getDirectionsUrls } from '@/lib/utils/directions';
 import { createMapStyle } from '@/lib/utils/map-tiles';
+import { configureMapWorker } from '@/lib/utils/map-worker';
 
 interface MapViewProps {
   breweries: Brewery[];
@@ -153,6 +154,18 @@ export default function MapView({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<{ [id: string]: maplibregl.Marker }>({});
   const [currentZoom, setCurrentZoom] = useState<number>(7.5);
+  const [legendOpen, setLegendOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
+    return window.matchMedia('(min-width: 640px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mediaQuery = window.matchMedia('(min-width: 640px)');
+    const handleChange = (event: MediaQueryListEvent) => setLegendOpen(event.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
 
   const [webglSupported] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
@@ -172,6 +185,7 @@ export default function MapView({
     if (!webglSupported) return;
     if (!mapContainerRef.current) return;
 
+    configureMapWorker();
     const mapStyle = createMapStyle();
 
     let map: maplibregl.Map;
@@ -668,41 +682,50 @@ export default function MapView({
       />
 
       {/* Mini Legends card on the map */}
-      <div className="absolute bottom-4 left-4 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-lg text-[10px] space-y-2 z-10 pointer-events-auto max-w-[200px]">
-        <h5 className="font-bold text-zinc-900 dark:text-white uppercase tracking-wider text-[9px]">Map Legend</h5>
-        <div className="grid grid-cols-2 gap-x-2 gap-y-1">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500 border border-white"></span>
-            <span className="text-zinc-600 dark:text-zinc-400">Micro</span>
+      <details
+        open={legendOpen}
+        onToggle={(event) => setLegendOpen(event.currentTarget.open)}
+        className="group absolute left-3 top-3 sm:left-4 sm:top-auto sm:bottom-4 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-lg text-[10px] z-10 pointer-events-auto max-w-[200px] sm:w-[172px]"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-bold text-zinc-900 dark:text-white uppercase tracking-wider text-[9px] [&::-webkit-details-marker]:hidden">
+          Map Legend
+          <ChevronDown className="h-3 w-3 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="mt-2 space-y-2">
+          <div className="grid grid-cols-2 gap-x-2 gap-y-1">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 border border-white"></span>
+              <span className="text-zinc-600 dark:text-zinc-400">Micro</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white"></span>
+              <span className="text-zinc-600 dark:text-zinc-400">Brewpub</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 border border-white"></span>
+              <span className="text-zinc-600 dark:text-zinc-400">Production</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-lime-500 border border-white"></span>
+              <span className="text-zinc-600 dark:text-zinc-400">Farm</span>
+            </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white"></span>
-            <span className="text-zinc-600 dark:text-zinc-400">Brewpub</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-500 border border-white"></span>
-            <span className="text-zinc-600 dark:text-zinc-400">Production</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-lime-500 border border-white"></span>
-            <span className="text-zinc-600 dark:text-zinc-400">Farm</span>
+          <div className="pt-1.5 border-t border-zinc-200 dark:border-zinc-800 space-y-1">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span className="text-zinc-600 dark:text-zinc-400">Active / Open</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-orange-500"></span>
+              <span className="text-zinc-600 dark:text-zinc-400">Seasonal / Temp</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-red-500"></span>
+              <span className="text-zinc-600 dark:text-zinc-400">Closed</span>
+            </div>
           </div>
         </div>
-        <div className="pt-1.5 border-t border-zinc-200 dark:border-zinc-800 space-y-1">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span className="text-zinc-600 dark:text-zinc-400">Active / Open</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-orange-500"></span>
-            <span className="text-zinc-600 dark:text-zinc-400">Seasonal / Temp</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-red-500"></span>
-            <span className="text-zinc-600 dark:text-zinc-400">Closed</span>
-          </div>
-        </div>
-      </div>
+      </details>
     </div>
   );
 }

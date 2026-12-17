@@ -645,7 +645,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
               {/* Regional Beer Trail Selection Dropdown & Layer Toggler */}
               {trails.length > 0 && (
                 <div className="pt-3 border-t border-zinc-100 dark:border-zinc-850 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
                       <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                         Regional Beer Trail Curation
@@ -678,7 +678,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                       </div>
                     </div>
 
-                    <div className="shrink-0 pt-1 sm:pt-0">
+                    <div className="min-w-0 sm:flex-1">
                       <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
                         Quick Trail Layer
                       </span>
@@ -688,14 +688,14 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                             key={trail.id}
                             type="button"
                             onClick={() => handleTrailToggle(trail.id)}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer min-h-[38px] ${
+                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer min-h-[38px] max-w-full ${
                               activeTrailId === trail.id
                                 ? 'bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/10'
                                 : 'bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-850'
                             }`}
                           >
                             <Eye className="w-3.5 h-3.5 shrink-0" />
-                            <span className="truncate max-w-[130px]">{trail.name}</span>
+                            <span className="truncate">{trail.name}</span>
                           </button>
                         ))}
                       </div>
@@ -916,7 +916,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
               </div>
             </div>
           ) : (
-            <div className="bg-white dark:bg-zinc-950 rounded-3xl border border-zinc-200 dark:border-zinc-850 p-8 text-center space-y-3 shadow-md h-full flex flex-col justify-center items-center">
+            <div className="bg-white dark:bg-zinc-950 rounded-3xl border border-zinc-200 dark:border-zinc-850 p-8 text-center space-y-3 shadow-md lg:sticky lg:top-24">
               <Info className="w-10 h-10 text-zinc-400" />
               <h3 className="font-bold text-lg text-zinc-900 dark:text-zinc-50">No Brewery Selected</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm max-w-[200px]">

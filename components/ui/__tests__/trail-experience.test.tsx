@@ -39,6 +39,8 @@ vi.mock('maplibre-gl', () => {
     LngLatBounds: vi.fn().mockImplementation(() => ({
       extend: vi.fn().mockReturnThis(),
     })),
+    setWorkerUrl: vi.fn(),
+    getVersion: vi.fn(() => 'test'),
   };
 });
 

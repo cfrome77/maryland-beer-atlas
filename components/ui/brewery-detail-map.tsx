@@ -6,6 +6,7 @@ import { Brewery, BreweryOperatingStatus } from '@/lib/types';
 import { MapPin, Navigation, ExternalLink, AlertTriangle } from 'lucide-react';
 import { getDirectionsUrls, hasValidCoordinates } from '@/lib/utils/directions';
 import { createMapStyle } from '@/lib/utils/map-tiles';
+import { configureMapWorker } from '@/lib/utils/map-worker';
 
 interface BreweryDetailMapProps {
   brewery: Brewery;
@@ -46,6 +47,7 @@ export default function BreweryDetailMap({ brewery, className = '' }: BreweryDet
   useEffect(() => {
     if (!webglSupported || !validCoords || !mapContainerRef.current) return;
 
+    configureMapWorker();
     const mapStyle = createMapStyle();
 
     let map: maplibregl.Map;
@@ -258,8 +260,8 @@ export default function BreweryDetailMap({ brewery, className = '' }: BreweryDet
   return (
     <div className={`relative w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-md ${className}`}>
       <div ref={mapContainerRef} className="w-full h-[280px] md:h-[340px]" />
-      <div className="p-4 bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-850 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
+      <div className="p-4 bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-850 flex flex-col gap-3">
+        <div className="min-w-0">
           <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 block">
             {brewery.address}
           </span>
@@ -267,7 +269,7 @@ export default function BreweryDetailMap({ brewery, className = '' }: BreweryDet
             {brewery.city}, MD {brewery.zipCode} • {brewery.county} County
           </span>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
           <a
             href={googleMapsUrl}
             target="_blank"

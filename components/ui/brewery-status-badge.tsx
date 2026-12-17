@@ -43,7 +43,7 @@ export function BreweryStatusBadge({
   if (openStatus.category === 'open' && openStatus.isOpen) {
     return (
       <span
-        className={`inline-flex items-center font-bold rounded-full border bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/30 backdrop-blur-xs ${sizeClasses} ${className}`}
+        className={`inline-flex max-w-full items-center font-bold rounded-full border bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/30 backdrop-blur-xs ${sizeClasses} ${className}`}
         aria-label={`Status: Open Now. ${openStatus.nextChange || ''}`}
       >
         <span className={`rounded-full bg-emerald-500 animate-pulse shrink-0 ${dotSizes}`} aria-hidden="true" />
@@ -61,13 +61,13 @@ export function BreweryStatusBadge({
   if (openStatus.category === 'open' && !openStatus.isOpen) {
     return (
       <span
-        className={`inline-flex items-center font-semibold rounded-full border bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 border-zinc-500/30 backdrop-blur-xs ${sizeClasses} ${className}`}
+        className={`inline-flex max-w-full items-center font-semibold rounded-full border bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 border-zinc-500/30 backdrop-blur-xs ${sizeClasses} ${className}`}
         aria-label={`Status: Closed Now. ${openStatus.reason || ''}`}
       >
         <span className={`rounded-full bg-zinc-400 dark:bg-zinc-500 shrink-0 ${dotSizes}`} aria-hidden="true" />
         <span>Closed Now</span>
         {showDetail && openStatus.reason && (
-          <span className="font-normal text-zinc-500 dark:text-zinc-400 truncate max-w-[160px]">
+          <span className="min-w-0 truncate font-normal text-zinc-500 dark:text-zinc-400">
             • {openStatus.reason}
           </span>
         )}
@@ -79,7 +79,7 @@ export function BreweryStatusBadge({
   if (openStatus.category === 'permanently_closed') {
     return (
       <span
-        className={`inline-flex items-center font-bold rounded-full border bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/30 backdrop-blur-xs ${sizeClasses} ${className}`}
+        className={`inline-flex max-w-full items-center font-bold rounded-full border bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/30 backdrop-blur-xs ${sizeClasses} ${className}`}
         aria-label={`Status: Closed Permanently. ${brewery.status}`}
       >
         <AlertCircle className={`text-rose-600 dark:text-rose-400 shrink-0 ${iconSizes}`} aria-hidden="true" />
@@ -99,7 +99,7 @@ export function BreweryStatusBadge({
 
     return (
       <span
-        className={`inline-flex items-center font-bold rounded-full border bg-amber-500/15 text-amber-900 dark:text-amber-300 border-amber-500/30 backdrop-blur-xs ${sizeClasses} ${className}`}
+        className={`inline-flex max-w-full items-center font-bold rounded-full border bg-amber-500/15 text-amber-900 dark:text-amber-300 border-amber-500/30 backdrop-blur-xs ${sizeClasses} ${className}`}
         aria-label={`Status: ${displayLabel}. ${brewery.status}`}
       >
         <Clock className={`text-amber-600 dark:text-amber-400 shrink-0 ${iconSizes}`} aria-hidden="true" />
@@ -111,7 +111,7 @@ export function BreweryStatusBadge({
   // 5. Hours Unavailable
   return (
     <span
-      className={`inline-flex items-center font-medium rounded-full border bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 border-zinc-500/20 backdrop-blur-xs ${sizeClasses} ${className}`}
+      className={`inline-flex max-w-full items-center font-medium rounded-full border bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 border-zinc-500/20 backdrop-blur-xs ${sizeClasses} ${className}`}
       aria-label="Status: Hours Unavailable"
     >
       <HelpCircle className={`text-zinc-400 shrink-0 ${iconSizes}`} aria-hidden="true" />
@@ -151,7 +151,7 @@ export function BreweryFreshnessBadge({
 
   return (
     <span
-      className={`inline-flex items-center font-bold rounded-full border backdrop-blur-xs ${badge.colorClass} ${sizeClasses} ${className}`}
+      className={`inline-flex max-w-full items-center font-bold rounded-full border backdrop-blur-xs ${badge.colorClass} ${sizeClasses} ${className}`}
       aria-label={`Data Freshness: ${badge.label}. ${freshness.freshnessSummary}`}
       title={freshness.freshnessSummary}
     >
@@ -164,7 +164,7 @@ export function BreweryFreshnessBadge({
       {freshness.freshnessCategory === 'unverified' && (
         <Users className={`shrink-0 text-zinc-500 dark:text-zinc-400 ${iconSizes}`} aria-hidden="true" />
       )}
-      <span>{badge.label}</span>
+      <span className="truncate">{badge.label}</span>
     </span>
   );
 }
