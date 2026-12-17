@@ -14,7 +14,7 @@ This runbook explains how to add a brewery, correct a record, and refresh the st
 The app combines both sources:
 
 ```ts
-export const mockBreweries: Brewery[] = [...curatedBreweries, ...directoryBreweries];
+export const canonicalBreweries: Brewery[] = [...curatedBreweries, ...directoryBreweries];
 ```
 
 ## Source hierarchy
@@ -90,7 +90,7 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
 8. Validate the whole dataset through the same Zod schema the app uses:
 
    ```bash
-   npx tsx -e "import { mockBreweries } from './lib/data/mock-data'; import { normalizeAndValidateBreweryList } from './lib/validations/schemas'; console.log(normalizeAndValidateBreweryList(mockBreweries).length)"
+   npx tsx -e "import { canonicalBreweries } from './lib/data/mock-data'; import { normalizeAndValidateBreweryList } from './lib/validations/schemas'; console.log(normalizeAndValidateBreweryList(canonicalBreweries).length)"
    ```
 
 9. Run the checks:

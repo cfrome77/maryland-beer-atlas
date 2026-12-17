@@ -3,7 +3,7 @@ import { MockBreweryRepository, MockTrailRepository, MockGuideRepository } from 
 import { SanityBreweryRepository } from '../repositories/sanity/brewery';
 import { SanityTrailRepository } from '../repositories/sanity/trail';
 import { SanityGuideRepository } from '../repositories/sanity/guide';
-import { mockBreweries } from '../data/mock-data';
+import { canonicalBreweries } from '../data/mock-data';
 
 export class ContentService {
   private _breweries?: IBreweryRepository;
@@ -25,7 +25,7 @@ export class ContentService {
     if (process.env.USE_MOCK_DATA === 'true') {
       return new MockBreweryRepository();
     }
-    return new SanityBreweryRepository(mockBreweries);
+    return new SanityBreweryRepository(canonicalBreweries);
   }
 
   get trails(): ITrailRepository {
@@ -33,7 +33,7 @@ export class ContentService {
     if (process.env.USE_MOCK_DATA === 'true') {
       return new MockTrailRepository();
     }
-    return new SanityTrailRepository(mockBreweries);
+    return new SanityTrailRepository(canonicalBreweries);
   }
 
   get guides(): IGuideRepository {
@@ -41,7 +41,7 @@ export class ContentService {
     if (process.env.USE_MOCK_DATA === 'true') {
       return new MockGuideRepository();
     }
-    return new SanityGuideRepository(mockBreweries);
+    return new SanityGuideRepository(canonicalBreweries);
   }
 }
 

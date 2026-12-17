@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { mockBreweries } from '@/lib/data/mock-data';
+import { canonicalBreweries } from '@/lib/data/mock-data';
 import { MockBreweryRepository, MockGuideRepository, MockTrailRepository } from '@/lib/repositories/mock';
 import { SanityBreweryRepository } from '@/lib/repositories/sanity/brewery';
 import { SanityGuideRepository } from '@/lib/repositories/sanity/guide';
@@ -75,9 +75,9 @@ describe.skipIf(!hasStagingCredentials)('Sanity staging integration smoke test',
     vi.spyOn(MockTrailRepository.prototype, 'getAll').mockRejectedValue(new Error(fallbackError));
     vi.spyOn(MockGuideRepository.prototype, 'getAll').mockRejectedValue(new Error(fallbackError));
 
-    breweryRepository = new SanityBreweryRepository(mockBreweries);
-    trailRepository = new SanityTrailRepository(mockBreweries);
-    guideRepository = new SanityGuideRepository(mockBreweries);
+    breweryRepository = new SanityBreweryRepository(canonicalBreweries);
+    trailRepository = new SanityTrailRepository(canonicalBreweries);
+    guideRepository = new SanityGuideRepository(canonicalBreweries);
 
     const slugs = await sanityClient.fetch<Partial<StagingSlugs>>(`{
       "breweries": *[_type == "brewery"].slug.current,

@@ -38,7 +38,7 @@ Canonical brewery facts live in [`lib/data/mock-data.ts`](../lib/data/mock-data.
 
 Sanity stores editorial content only. The seed script does **not** copy canonical verification fields into Sanity. Update verification dates in the canonical dataset, then let the read-time merge in `mergeSanityEditorialWithCanonical` supply them to the app.
 
-`ContentService` passes the canonical `mockBreweries` dataset into every Sanity repository. Sanity documents supply editorial fields such as descriptions, images, highlights, atmosphere, recommendations, hours, social links, and amenities; canonical records supply the required domain facts. A Sanity document with no matching canonical record is skipped with a warning instead of being rendered as an invalid brewery.
+`ContentService` passes the `canonicalBreweries` dataset into every Sanity repository. Sanity documents supply editorial fields such as descriptions, images, highlights, atmosphere, recommendations, hours, social links, and amenities; canonical records supply the required domain facts. A Sanity document with no matching canonical record is skipped with a warning instead of being rendered as an invalid brewery.
 
 Set dates to the day the source was actually checked. Do not advance a date just to make a badge green.
 
@@ -68,7 +68,7 @@ A smoke test that only runs with `USE_MOCK_DATA=true` proves the bundled data wo
 | Mode | Command | Data source | Credentials | Exit code |
 |---|---|---|---|---|
 | Production | `npm run audit:breweries -- --strict` | Sanity CMS | `NEXT_PUBLIC_SANITY_PROJECT_ID` (and optionally `SANITY_API_TOKEN`) | Non-zero on critical errors |
-| Mock | `npm run audit:breweries -- --mock` | Bundled `mockBreweries` (125 records) | None | Non-zero only with `--strict` and critical errors |
+| Mock | `npm run audit:breweries -- --mock` | Bundled `canonicalBreweries` (125 records) | None | Non-zero only with `--strict` and critical errors |
 | Deliberate skip | `npm run audit:breweries -- --allow-unconfigured` | None | None | `0`, but no audit ran |
 
 **Production mode fails closed.** If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or set to a placeholder, the script prints `SANITY_NOT_CONFIGURED` and exits `1`. It also exits `1` when the Sanity request fails or returns no brewery records. CI and release scripts must treat any non-zero exit as a failed gate. Do not add `--allow-unconfigured` to automation; it exists only for local exploratory runs where skipping the audit is intentional.

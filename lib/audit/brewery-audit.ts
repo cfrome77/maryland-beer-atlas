@@ -1,5 +1,5 @@
 import { isSanityConfigured } from '../config';
-import { mockBreweries, mockTrails, mockGuides } from '../data/mock-data';
+import { canonicalBreweries, mockTrails, mockGuides } from '../data/mock-data';
 import { SanityBreweryRepository } from '../repositories/sanity/brewery';
 import { SanityTrailRepository } from '../repositories/sanity/trail';
 import { SanityGuideRepository } from '../repositories/sanity/guide';
@@ -58,7 +58,7 @@ export function hasCriticalAuditFailures(report: DatasetAuditReport): boolean {
 }
 
 async function loadMockDataset(): Promise<BreweryDataset> {
-  return { breweries: mockBreweries, trails: mockTrails, guides: mockGuides };
+  return { breweries: canonicalBreweries, trails: mockTrails, guides: mockGuides };
 }
 
 async function loadSanityDataset(): Promise<BreweryDataset> {

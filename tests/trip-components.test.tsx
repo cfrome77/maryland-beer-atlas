@@ -13,7 +13,7 @@ import {
   buildTripMapsUrl,
   toTripWaypoint,
 } from '@/lib/trip/trip';
-import { mockBreweries } from '@/lib/data/mock-data';
+import { canonicalBreweries } from '@/lib/data/mock-data';
 
 const flyingDog: TripWaypoint = {
   id: 'flying-dog',
@@ -289,7 +289,7 @@ describe('BreweryCard trip integration', () => {
   });
 
   it('adds a brewery card to the trip', () => {
-    const brewery = mockBreweries[0];
+    const brewery = canonicalBreweries[0];
     render(<BreweryCard brewery={brewery} />);
 
     fireEvent.click(

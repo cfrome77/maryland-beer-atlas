@@ -13,13 +13,13 @@ import {
   normalizeAndValidateBrewery,
   normalizeAndValidateBreweryList,
 } from '../schemas';
-import { mockBreweries, mockTrails, mockGuides } from '../../data/mock-data';
+import { canonicalBreweries, mockTrails, mockGuides } from '../../data/mock-data';
 import { MockBreweryRepository, MockTrailRepository, MockGuideRepository } from '../../repositories/mock';
 
 describe('Zod Validation Layer', () => {
   describe('Brewery Schema Validation', () => {
     it('validates a complete, valid brewery record', () => {
-      const validBrewery = mockBreweries[0];
+      const validBrewery = canonicalBreweries[0];
       const result = brewerySchema.safeParse(validBrewery);
       expect(result.success).toBe(true);
       if (result.success) {
@@ -84,7 +84,7 @@ describe('Zod Validation Layer', () => {
 
     it('rejects invalid latitude and longitude values in coordinates', () => {
       const badCoordsBrewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         coordinates: { lat: 105.0, lng: -77.4245 }, // lat out of [-90, 90] bounds
       };
 
@@ -93,7 +93,7 @@ describe('Zod Validation Layer', () => {
 
     it('rejects invalid enum values for brewery type and operating status', () => {
       const badEnumBrewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         type: 'Mega Brewery', // Invalid BreweryType
       };
 
@@ -101,16 +101,16 @@ describe('Zod Validation Layer', () => {
     });
 
     it('validates a list of brewery records successfully', () => {
-      const list = validateBreweryList(mockBreweries);
-      expect(list.length).toBe(mockBreweries.length);
-      expect(list[0].id).toBe(mockBreweries[0].id);
+      const list = validateBreweryList(canonicalBreweries);
+      expect(list.length).toBe(canonicalBreweries.length);
+      expect(list[0].id).toBe(canonicalBreweries[0].id);
     });
   });
 
   describe('Normalization Helpers', () => {
     it('normalizes inconsistent or un-trimmed brewery data', () => {
       const messyData = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         name: '   Flying Dog Brewery   ',
         city: ' Frederick  ',
         state: ' Maryland ',
@@ -128,8 +128,8 @@ describe('Zod Validation Layer', () => {
 
     it('normalizes a list of unnormalized brewery items', () => {
       const list = normalizeAndValidateBreweryList([
-        { ...mockBreweries[0], name: ' Flying Dog ' },
-        { ...mockBreweries[1], state: '' },
+        { ...canonicalBreweries[0], name: ' Flying Dog ' },
+        { ...canonicalBreweries[1], state: '' },
       ]);
       expect(list[0].name).toBe('Flying Dog');
       expect(list[1].state).toBe('MD');
@@ -138,7 +138,7 @@ describe('Zod Validation Layer', () => {
 
   describe('Derived Fields Helper', () => {
     it('correctly calculates derived domain fields for a brewery', () => {
-      const brewery = mockBreweries[0];
+      const brewery = canonicalBreweries[0];
       // Pass a targetDate close to lastVerified date (2025-05-10) to test fresh verified state
       const targetDate = new Date('2025-05-20');
       const derived = getDerivedBreweryFields(brewery, targetDate);
@@ -151,7 +151,7 @@ describe('Zod Validation Layer', () => {
     });
 
     it('identifies stale verified data when verification date is old', () => {
-      const brewery = { ...mockBreweries[0], lastVerified: '2025-05-10' };
+      const brewery = { ...canonicalBreweries[0], lastVerified: '2025-05-10' };
       // Target date > 180 days after 2025-05-10
       const targetDate = new Date('2026-01-01');
       const derived = getDerivedBreweryFields(brewery, targetDate);
@@ -199,7 +199,7 @@ describe('Zod Validation Layer', () => {
         image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e',
         highlight: 'Legacy highlights',
         difficulty: 'Moderate',
-        breweries: [mockBreweries[0], mockBreweries[1]],
+        breweries: [canonicalBreweries[0], canonicalBreweries[1]],
       };
 
       const parsed = validateBeerTrail(legacyTrailData);
@@ -224,8 +224,8 @@ describe('Zod Validation Layer', () => {
         highlight: 'Out of order test',
         difficulty: 'Easy',
         stops: [
-          { order: 2, brewery: mockBreweries[1], isOptional: false },
-          { order: 1, brewery: mockBreweries[0], isOptional: false },
+          { order: 2, brewery: canonicalBreweries[1], isOptional: false },
+          { order: 1, brewery: canonicalBreweries[0], isOptional: false },
         ],
       };
 
@@ -243,7 +243,7 @@ describe('Zod Validation Layer', () => {
           {
             order: 1,
             brewery: {
-              ...mockBreweries[0],
+              ...canonicalBreweries[0],
               region: 'Invalid Region Name',
             },
           },

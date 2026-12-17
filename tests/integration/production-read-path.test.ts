@@ -2,7 +2,7 @@
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { slugifyCounty } from '@/app/breweries/county/[slug]/page';
-import { mockBreweries } from '@/lib/data/mock-data';
+import { canonicalBreweries } from '@/lib/data/mock-data';
 import {
   ALL_BREWERIES_QUERY,
   BREWERY_BY_ID_QUERY,
@@ -83,7 +83,7 @@ describe('production read path with seeded Sanity documents', () => {
   it('returns every canonical brewery from seed-shaped Sanity documents', async () => {
     const breweries = await service.breweries.getAll();
 
-    expect(breweries).toHaveLength(mockBreweries.length);
+    expect(breweries).toHaveLength(canonicalBreweries.length);
     expect(breweries.length).toBeGreaterThan(0);
   });
 

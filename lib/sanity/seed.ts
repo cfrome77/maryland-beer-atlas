@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { mockBreweries, mockTrails, mockGuides } from '../data/mock-data';
+import { canonicalBreweries, mockTrails, mockGuides } from '../data/mock-data';
 import { isSanityConfigured, getSanityWriteClient, getSanityDataset } from './client';
 import { BEER_STYLES } from '../constants/beer-styles';
 
@@ -115,14 +115,14 @@ export function generateSanitySeedDocuments(options?: SeedOptions): any[] {
   const documents: any[] = [];
   const effectiveMode = resolveSeedMode(options);
 
-  let targetBreweries = mockBreweries;
+  let targetBreweries = canonicalBreweries;
 
   if (effectiveMode === 'development' && !options?.limit) {
     // Select a representative subset of breweries across regions for fast dev testing
     const devSubsetIds = new Set(['flying-dog', 'elder-pine', 'union-craft', 'burley-oak', 'calvert-brewing']);
-    targetBreweries = mockBreweries.filter((b) => devSubsetIds.has(b.id));
+    targetBreweries = canonicalBreweries.filter((b) => devSubsetIds.has(b.id));
   } else if (options?.limit && options.limit > 0) {
-    targetBreweries = mockBreweries.slice(0, options.limit);
+    targetBreweries = canonicalBreweries.slice(0, options.limit);
   }
 
   const selectedBreweryIds = new Set(targetBreweries.map((b) => b.id));

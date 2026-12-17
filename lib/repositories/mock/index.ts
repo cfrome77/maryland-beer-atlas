@@ -1,6 +1,6 @@
 import { Brewery, BeerTrail, TravelGuide } from '../../types';
 import { IBreweryRepository, ITrailRepository, IGuideRepository, MapBreweryMarker } from '../interfaces';
-import { mockBreweries, mockTrails, mockGuides } from '../../data/mock-data';
+import { canonicalBreweries, mockTrails, mockGuides } from '../../data/mock-data';
 import {
   normalizeAndValidateBrewery,
   normalizeAndValidateBreweryList,
@@ -11,7 +11,7 @@ import {
 } from '../../validations/schemas';
 
 export class MockBreweryRepository implements IBreweryRepository {
-  constructor(private breweries: Brewery[] = mockBreweries) {}
+  constructor(private breweries: Brewery[] = canonicalBreweries) {}
 
   async getAll(): Promise<Brewery[]> {
     return normalizeAndValidateBreweryList(this.breweries);

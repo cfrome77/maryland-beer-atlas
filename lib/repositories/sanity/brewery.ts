@@ -118,7 +118,7 @@ function warnUnmatchedSanityRecord(sanityRecord: any, context: string): void {
  * Merges Sanity brewery editorial content with canonical brewery domain facts.
  * Avoids copying canonical facts into Sanity while ensuring stable identity linking via breweryId or slug.
  *
- * Does NOT import mockBreweries or fabricate values for missing canonical facts.
+ * Does NOT import the canonical dataset or fabricate values for missing canonical facts.
  */
 export function mergeSanityEditorialWithCanonical(
   sanityRecord: any,
