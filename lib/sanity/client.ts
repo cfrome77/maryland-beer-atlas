@@ -17,6 +17,22 @@ const token =
   process.env.SANITY_API_TOKEN ||
   process.env.SANITY_API_WRITE_TOKEN;
 
+export function getSanityVerificationClient() {
+  const projectId = getSanityProjectId();
+  if (!projectId) {
+    throw new Error('NEXT_PUBLIC_SANITY_PROJECT_ID environment variable is required for verification');
+  }
+  return createClient({
+    projectId,
+    dataset,
+    apiVersion,
+    // Seeding and verification usually run back-to-back; a CDN read can return
+    // the pre-seed document set.
+    useCdn: false,
+    token,
+  });
+}
+
 export function getSanityWriteClient() {
   const writeToken = process.env.SANITY_API_WRITE_TOKEN || process.env.SANITY_API_TOKEN;
   if (!writeToken) {

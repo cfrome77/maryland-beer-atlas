@@ -61,7 +61,7 @@ async function loadMockDataset(): Promise<BreweryDataset> {
   return { breweries: canonicalBreweries, trails: mockTrails, guides: mockGuides };
 }
 
-async function loadSanityDataset(): Promise<BreweryDataset> {
+export async function loadSanityDataset(): Promise<BreweryDataset> {
   // The audit must never fall back to bundled records: the environment is restored
   // afterwards so in-process callers keep their previous configuration.
   const previousUseMockData = process.env.USE_MOCK_DATA;
@@ -70,9 +70,9 @@ async function loadSanityDataset(): Promise<BreweryDataset> {
   process.env.DISABLE_MOCK_FALLBACK = 'true';
 
   try {
-    const breweryRepo = new SanityBreweryRepository();
-    const trailRepo = new SanityTrailRepository();
-    const guideRepo = new SanityGuideRepository();
+    const breweryRepo = new SanityBreweryRepository(canonicalBreweries);
+    const trailRepo = new SanityTrailRepository(canonicalBreweries);
+    const guideRepo = new SanityGuideRepository(canonicalBreweries);
 
     const [breweries, trails, guides] = await Promise.all([
       breweryRepo.getAll(),

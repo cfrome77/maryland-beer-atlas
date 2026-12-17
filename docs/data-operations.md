@@ -50,8 +50,10 @@ Publish a canonical change in this order:
 
 1. Edit `data/brewery-directory.source.json`.
 2. Run `npm run data:breweries` to regenerate `lib/data/breweries/directory.ts`.
-3. Run `npm run seed:sanity:prod` to create missing Sanity documents.
-4. Deploy with `USE_MOCK_DATA=false`.
+3. Export a backup with `npm run sanity:export production-backup.tar.gz`.
+4. Run `npm run seed:sanity:prod` to create missing Sanity documents and refresh canonical fields on existing ones.
+5. Run `npm run verify:sanity:prod` and confirm every canonical brewery and expected county is present exactly once.
+6. Deploy with `USE_MOCK_DATA=false`.
 
 After deployment, verify the production read path with `USE_MOCK_DATA=false`:
 
@@ -83,16 +85,35 @@ npm run audit:breweries -- --mock --json
 
 Add `--json` to either mode for machine-readable output. `--strict` turns critical schema errors, duplicates, and broken references into a non-zero exit code. Mock findings usually point at the bundled dataset or the generated directory, not at Sanity.
 
+## Production Sanity seed verification
+
+`npm run verify:sanity:prod` compares the production dataset with the canonical directory. It queries every `brewery` and `county` document and fails when:
+
+- a canonical brewery has no Sanity document;
+- a brewery appears in more than one Sanity document;
+- an expected county document is missing;
+- a county appears in more than one Sanity document, even under a different `_id`;
+- a brewery has no county reference, or references a county document that does not exist;
+- a brewery slug does not match the canonical directory, which would make its detail page return 404.
+
+Unexpected brewery or county documents are reported as warnings because the read path skips unmatched brewery documents. The command exits `1` when Sanity is unconfigured, the query fails, or any check fails. Add `--json` for machine-readable output. `--allow-unconfigured` exists only for deliberate local skips; do not use it in release automation.
+
+```bash
+npm run verify:sanity:prod
+npm run verify:sanity:prod -- --json
+```
+
 ## Seed safety
 
 `npm run seed:sanity:prod` and `npm run seed:sanity:dev` are safe to re-run:
 
-- The seed stages every document with `createIfNotExists`, never `createOrReplace`.
-- Existing documents are left untouched, including editorial fields such as descriptions, highlights, atmosphere, images, recommendations, and curated notes.
-- Missing documents are created with baseline content. The seed never deletes documents.
-- A second run is a no-op for documents that already exist.
+- Every document is staged with `createIfNotExists`, never `createOrReplace`, so a missing document is created and an existing document is not replaced.
+- Canonical fields on existing brewery, county, and category documents are refreshed with a follow-up `patch`: brewery name, slug, brewery ID, postal code, latitude, longitude, and county reference; county name, slug, and region; category name, slug, and type.
+- Editorial fields are preserved, including descriptions, highlights, atmosphere, images, recommendations, curated notes, hours, amenities, and social links.
+- Trail and guide documents are never patched.
+- The seed never deletes documents, and a second run produces the same mutations.
 
-Because the seed will not overwrite existing records, edit existing brewery, trail, guide, county, or category documents in Sanity Studio. Use the seed only to create missing baseline documents.
+Edit editorial content in Sanity Studio. The seed refreshes canonical facts but does not manage editorial copy.
 
 ## Before launch
 
@@ -114,8 +135,13 @@ Because the seed will not overwrite existing records, edit existing brewery, tra
    ```bash
    npm run seed:sanity:prod
    ```
-6. Spot-check `/breweries` and a few detail pages. Confirm badges show `Recently Verified`, not `Stale Data` or `Outdated Verification`.
-7. Record the review date and reviewer in the launch checklist or release notes.
+6. Verify the seeded dataset:
+   ```bash
+   npm run verify:sanity:prod
+   ```
+   The command must report every canonical brewery and expected county exactly once before you publish.
+7. Spot-check `/breweries`, `/breweries/county/baltimore-city`, and a few detail pages. Confirm badges show `Recently Verified`, not `Stale Data` or `Outdated Verification`, and that no page returns a placeholder or 404.
+8. Record the review date and reviewer in the launch checklist or release notes.
 
 ## After launch
 
@@ -125,9 +151,9 @@ Because the seed will not overwrite existing records, edit existing brewery, tra
 | Monthly | Re-check operating status for every brewery. Update `status`, `statusUpdatedAt` when the status changes, and `verification.general.checkedAt`. | Data Operations Lead |
 | Quarterly | Re-check hours and amenities. Update `lastVerified` and the matching `verification.*.checkedAt` values. Run `npm run verify:freshness` and `npm run audit:data -- --strict`. | Data Operations Lead |
 | Before holidays and daylight-saving changes | Re-check hours and special closures. | Data Operations Lead |
-| When a brewery opens, closes, or moves | Add or update the canonical record, then run the seed to create any missing Sanity documents. | Data Operations Lead |
+| When a brewery opens, closes, or moves | Add or update the canonical record, run the seed, then run `npm run verify:sanity:prod`. | Data Operations Lead |
 
-For existing records, update canonical facts and verification dates in `lib/data/mock-data.ts`, and update editorial copy in Sanity Studio. Re-running the seed after a canonical change creates only new documents; it does not push changed facts into existing Sanity documents.
+For existing records, update canonical facts and verification dates in `lib/data/mock-data.ts`, and update editorial copy in Sanity Studio. Re-running the seed after a canonical change creates missing documents and refreshes canonical fields on existing documents; editorial fields stay untouched.
 
 ## Recovery
 
@@ -135,5 +161,5 @@ For existing records, update canonical facts and verification dates in `lib/data
   ```bash
   npm run sanity:import production-backup.tar.gz production
   ```
-- **Dataset rebuild**: export first, then delete documents intentionally in Sanity and re-run the seed. The seed is additive, so deleting is a separate, deliberate action.
+- **Dataset rebuild**: export first, then delete documents intentionally in Sanity and re-run the seed. The seed creates missing documents and patches canonical fields, but it never deletes, so deleting is a separate, deliberate action.
 - **Freshness gate fails**: open the report from `npm run verify:freshness`, re-check the listed breweries, update their dates, and run the gate again. Do not bypass the gate for a launch.

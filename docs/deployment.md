@@ -317,10 +317,14 @@ npm run verify:freshness
 npm run audit:data -- --strict
 npm run sanity:export production-backup.tar.gz
 npm run seed:sanity:prod
+npm run verify:sanity:prod
 ```
 
-The seed is additive (`createIfNotExists`) and never overwrites existing
-editorial content.
+The seed creates missing documents with `createIfNotExists` and refreshes
+canonical identity, location, and county fields on existing documents. It never
+replaces a document and never overwrites editorial content. `verify:sanity:prod`
+fails when a canonical brewery or expected county document is missing or
+duplicated.
 
 ### Deploy and verify
 
@@ -361,6 +365,7 @@ Copy this checklist into the release notes and check every item.
 - [ ] All required environment variables are set; no placeholder Sanity project ID remains.
 - [ ] `USE_MOCK_DATA` is `false`.
 - [ ] Production Sanity dataset is seeded and contains the expected breweries, trails, and guides.
+- [ ] `npm run verify:sanity:prod` reports every canonical brewery and expected county exactly once.
 - [ ] `npm run verify:freshness` and `npm run audit:data -- --strict` pass.
 - [ ] Sanity CORS origins include the apex and `www` hosts; stale origins are removed.
 - [ ] Sanity revalidation webhook points at `/api/revalidate` with the configured secret.

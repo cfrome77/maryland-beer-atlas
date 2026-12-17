@@ -241,11 +241,16 @@ npm run seed:sanity:dev
 # Seed production dataset (full dataset)
 npm run seed:sanity:prod
 
+# Verify production has every canonical brewery and expected county once
+npm run verify:sanity:prod
+
 # Dry-run validation mode (verifies schema documents without writing)
 npm run seed:sanity:dev -- --dry-run
 ```
 
-The seed is additive and safe to re-run. Every document is staged with `createIfNotExists`, so an existing document is never replaced and editorial fields edited in Sanity Studio are preserved. Use the Studio to change existing content; the seed only creates missing baseline documents.
+The seed is safe to re-run. Every document is staged with `createIfNotExists`, so an existing document is never replaced and editorial fields edited in Sanity Studio are preserved. A follow-up `patch` refreshes canonical fields on existing brewery, county, and category documents: brewery name, slug, brewery ID, postal code, latitude, longitude, and county reference; county name, slug, and region; category name, slug, and type. Trail and guide documents are never patched. Use the Studio to change editorial content.
+
+`npm run verify:sanity:prod` fails when a canonical brewery or expected county document is missing, when a brewery or county appears in more than one document, when a brewery has a missing or dangling county reference, or when a brewery slug does not match the canonical directory. See [`docs/data-operations.md`](docs/data-operations.md) for the publish sequence.
 
 #### 3. On-Demand Cache Revalidation (`/api/revalidate`)
 To instantly revalidate static site pages when content is published in Sanity Studio (without waiting for the 60s ISR background window):

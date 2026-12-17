@@ -2,6 +2,7 @@
 import { canonicalBreweries, mockTrails, mockGuides } from '../data/mock-data';
 import { isSanityConfigured, getSanityWriteClient, getSanityDataset } from './client';
 import { BEER_STYLES } from '../constants/beer-styles';
+import type { Brewery } from '../types';
 
 export interface SeedOptions {
   dryRun?: boolean;
@@ -11,14 +12,41 @@ export interface SeedOptions {
 
 export interface SeedTransaction {
   createIfNotExists: (document: any) => unknown;
+  patch?: (documentId: string, operations: { set: Record<string, any> }) => unknown;
 }
 
 /**
- * Stages baseline documents without replacing existing records.
+ * Fields that mirror the canonical dataset. They are safe to refresh on every
+ * seed run because editors cannot change them in Studio. Editorial fields
+ * (descriptions, highlights, atmosphere, recommendations, curated notes,
+ * hours, amenities, and images) are intentionally excluded.
+ */
+const CANONICAL_SEED_FIELDS: Record<string, string[]> = {
+  brewery: ['name', 'slug', 'breweryId', 'postalCode', 'latitude', 'longitude', 'county'],
+  county: ['name', 'slug', 'region'],
+  category: ['name', 'slug', 'type'],
+};
+
+export function canonicalSeedFields(document: any): Record<string, any> {
+  const fields = CANONICAL_SEED_FIELDS[document?._type];
+  if (!fields) return {};
+
+  const result: Record<string, any> = {};
+  for (const field of fields) {
+    if (document[field] !== undefined) {
+      result[field] = document[field];
+    }
+  }
+  return result;
+}
+
+/**
+ * Creates missing documents and refreshes canonical fields on existing ones.
  *
  * `createIfNotExists` keeps the seed idempotent and protects editorial fields
- * (descriptions, highlights, atmosphere, recommendations, curated notes, and
- * images) that editors may have changed in Sanity Studio after the first run.
+ * that editors may have changed in Sanity Studio. The follow-up patch keeps
+ * existing documents aligned with canonical facts (name, slug, brewery ID,
+ * location, and county reference) after a directory expansion.
  */
 export function stageSeedDocuments(
   transaction: SeedTransaction,
@@ -26,6 +54,11 @@ export function stageSeedDocuments(
 ): number {
   for (const doc of documents) {
     transaction.createIfNotExists(doc);
+
+    const canonicalFields = canonicalSeedFields(doc);
+    if (Object.keys(canonicalFields).length > 0 && typeof transaction.patch === 'function') {
+      transaction.patch(doc._id, { set: canonicalFields });
+    }
   }
   return documents.length;
 }
@@ -98,6 +131,40 @@ export function htmlStringToPortableText(html: string): any[] {
   return blocks;
 }
 
+export function canonicalCountyName(county: string): string {
+  const trimmed = county.trim();
+  return /(County|City)$/i.test(trimmed) ? trimmed : `${trimmed} County`;
+}
+
+export function canonicalCountySlug(county: string): string {
+  return slugify(canonicalCountyName(county));
+}
+
+export function buildCountySeedDocuments(breweries: Brewery[]): any[] {
+  const countyMap = new Map<string, { name: string; region: string }>();
+
+  for (const brewery of breweries) {
+    if (!brewery.county) continue;
+
+    const slug = canonicalCountySlug(brewery.county);
+    if (!countyMap.has(slug)) {
+      countyMap.set(slug, {
+        name: canonicalCountyName(brewery.county),
+        region: brewery.region,
+      });
+    }
+  }
+
+  return Array.from(countyMap.entries()).map(([slug, info]) => ({
+    _id: `county-${slug}`,
+    _type: 'county',
+    name: info.name,
+    slug: { _type: 'slug', current: slug },
+    region: info.region,
+    description: `Editorial guide and overview of the vibrant craft beer scene in ${info.name}, Maryland.`,
+  }));
+}
+
 export function resolveSeedMode(options?: SeedOptions): 'development' | 'production' {
   if (options?.mode && options.mode !== 'auto') {
     return options.mode;
@@ -138,29 +205,7 @@ export function generateSanitySeedDocuments(options?: SeedOptions): any[] {
   );
 
   // 1. County Documents
-  const countyMap = new Map<string, { name: string; region: string }>();
-  for (const b of targetBreweries) {
-    if (b.county) {
-      const countySlug = slugify(b.county.endsWith('County') || b.county.endsWith('City') ? b.county : `${b.county} County`);
-      if (!countyMap.has(countySlug)) {
-        countyMap.set(countySlug, {
-          name: b.county.endsWith('County') || b.county.endsWith('City') ? b.county : `${b.county} County`,
-          region: b.region,
-        });
-      }
-    }
-  }
-
-  for (const [slug, info] of countyMap.entries()) {
-    documents.push({
-      _id: `county-${slug}`,
-      _type: 'county',
-      name: info.name,
-      slug: { _type: 'slug', current: slug },
-      region: info.region,
-      description: `Editorial guide and overview of the vibrant craft beer scene in ${info.name}, Maryland.`,
-    });
-  }
+  documents.push(...buildCountySeedDocuments(targetBreweries));
 
   // 2. Category Documents
   const categoryMap = new Map<string, { name: string; type: 'amenity' | 'style' | 'experience' }>();
@@ -205,7 +250,7 @@ export function generateSanitySeedDocuments(options?: SeedOptions): any[] {
 
   // 3. Brewery Editorial Documents
   for (const b of targetBreweries) {
-    const countySlug = b.county ? slugify(b.county.endsWith('County') || b.county.endsWith('City') ? b.county : `${b.county} County`) : null;
+    const countySlug = b.county ? canonicalCountySlug(b.county) : null;
     const breweryCategories = [
       ...(b.amenities || []).map((a) => ({ _type: 'reference', _ref: `category-${slugify(a)}` })),
       ...(b.beerStyles || []).map((s) => ({ _type: 'reference', _ref: `category-${slugify(s)}` })),
@@ -380,7 +425,7 @@ export async function seedSanityDataset(options: SeedOptions = {}) {
 
   const result = await transaction.commit();
   console.log(`Successfully committed baseline Sanity documents in ${effectiveMode} mode. Transaction ID: ${result.transactionId}`);
-  console.log('Existing documents were left untouched; only missing documents were created.');
+  console.log('Missing documents were created. Existing documents kept their editorial fields and had canonical identity, location, and county fields refreshed.');
 
   return {
     success: true,

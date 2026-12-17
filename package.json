@@ -22,6 +22,8 @@
     "seed:sanity": "tsx -r ./scripts/setup-env.js scripts/seed-sanity.ts",
     "seed:sanity:dev": "tsx -r ./scripts/setup-env.js scripts/seed-sanity.ts --dev",
     "seed:sanity:prod": "tsx -r ./scripts/setup-env.js scripts/seed-sanity.ts --prod",
+    "verify:sanity:prod": "tsx -r ./scripts/setup-env.js scripts/verify-sanity-production.ts",
+    "verify:sanity": "tsx -r ./scripts/setup-env.js scripts/verify-sanity-production.ts",
     "sanity:export": "sanity dataset export",
     "sanity:import": "sanity dataset import",
     "audit:breweries": "tsx -r ./scripts/setup-env.js scripts/audit-brewery-data.ts",
