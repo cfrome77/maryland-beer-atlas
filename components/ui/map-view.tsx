@@ -3,13 +3,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import { Brewery, BeerTrail, BreweryOperatingStatus } from '@/lib/types';
-import { isValidImageSrc, DEFAULT_PLACEHOLDER } from '@/components/ui/safe-image';
 import { AlertTriangle, ChevronDown } from 'lucide-react';
 import { isBreweryOpenNow, getMarylandDateComponents, formatPeriods } from '@/lib/utils/hours';
-import { getDataFreshnessInfo } from '@/lib/utils/freshness';
 import { getDirectionsUrls } from '@/lib/utils/directions';
 import { createMapStyle } from '@/lib/utils/map-tiles';
 import { configureMapWorker } from '@/lib/utils/map-worker';
+import { toTripWaypoint } from '@/lib/trip/trip';
+import { getTripSnapshot, toggleWaypoint } from '@/lib/trip/store';
 
 interface MapViewProps {
   breweries: Brewery[];
@@ -401,7 +401,6 @@ export default function MapView({
         // Calculate Operating Hours summary for today
         const { dayOfWeek } = getMarylandDateComponents();
         const openStatus = isBreweryOpenNow(brewery);
-        const freshness = getDataFreshnessInfo(brewery);
         const directions = getDirectionsUrls(brewery);
 
         let todayHoursSummary = 'Hours unavailable';
@@ -420,8 +419,6 @@ export default function MapView({
           todayHoursSummary = openStatus.reason;
         }
 
-        const popupImgSrc = isValidImageSrc(brewery.image) ? (brewery.image as string).trim() : DEFAULT_PLACEHOLDER;
-
         const statusBadgeHtml = openStatus.isOpen
           ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Open Now</span>`
           : openStatus.category === 'permanently_closed'
@@ -430,85 +427,79 @@ export default function MapView({
           ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${escapeHtml(brewery.status)}</span>`
           : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">Closed Now</span>`;
 
-        const freshnessBadgeHtml = freshness.freshnessCategory === 'fresh'
-          ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Verified Fresh</span>`
-          : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">Verified ${escapeHtml(brewery.lastVerified || 'recently')}</span>`;
-
         const popupContent = document.createElement('div');
-        popupContent.className = 'p-3 max-w-[290px] bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 rounded-xl shadow-xl text-xs space-y-2 font-sans border border-zinc-100 dark:border-zinc-800';
+        popupContent.className = 'p-3 max-w-[280px] bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 rounded-xl shadow-xl text-xs space-y-2 font-sans border border-zinc-100 dark:border-zinc-800';
 
         popupContent.innerHTML = `
           <div class="space-y-2">
-            <div class="relative h-20 w-full overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900">
-              <img
-                src="${popupImgSrc}"
-                alt="${escapeHtml(brewery.name)}"
-                class="object-cover w-full h-full"
-                onerror="if (!this.src.endsWith('${DEFAULT_PLACEHOLDER}')) this.src='${DEFAULT_PLACEHOLDER}';"
-              />
-              <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold bg-zinc-950/80 text-white backdrop-blur-md">
-                ${escapeHtml(brewery.type)}
-              </span>
-            </div>
-
             <div>
-              <h4 class="font-extrabold text-sm text-zinc-900 dark:text-white leading-tight">${escapeHtml(brewery.name)}</h4>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-extrabold text-sm text-zinc-900 dark:text-white leading-tight">${escapeHtml(brewery.name)}</h4>
+                ${statusBadgeHtml}
+              </div>
               <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5 font-medium">
-                ${escapeHtml(brewery.address)}, ${escapeHtml(brewery.city)}, MD ${escapeHtml(brewery.zipCode)}
+                ${escapeHtml(brewery.city)}, MD &bull; ${escapeHtml(brewery.type)}
               </p>
             </div>
 
-            <!-- Operating Status & Today's Hours -->
-            <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-100 dark:border-zinc-800 space-y-1">
-              <div class="flex items-center justify-between gap-1 text-[10px]">
-                <div class="flex items-center gap-1 font-bold">
-                  ${statusBadgeHtml}
-                </div>
-                ${freshnessBadgeHtml}
-              </div>
-              <div class="text-[10.5px] text-zinc-600 dark:text-zinc-300 flex items-center gap-1 font-medium pt-0.5">
-                <svg class="w-3 h-3 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span class="truncate">${escapeHtml(todayHoursSummary)}</span>
-              </div>
+            <div class="text-[10.5px] text-zinc-600 dark:text-zinc-300 flex items-center gap-1 font-medium">
+              <svg class="w-3 h-3 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span class="truncate">${escapeHtml(todayHoursSummary)}</span>
             </div>
 
-            ${brewery.description ? `<p class="text-zinc-600 dark:text-zinc-300 text-[10.5px] line-clamp-2 leading-snug font-normal">${escapeHtml(brewery.description)}</p>` : ''}
-
-            <!-- Direct Action Shortcuts -->
             <div class="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-1.5">
               <div class="flex items-center gap-1.5">
                 <a
                   href="${directions.googleMapsUrl}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Google Maps directions to ${escapeHtml(brewery.name)}"
+                  aria-label="Directions to ${escapeHtml(brewery.name)}"
                   class="flex-1 py-1.5 px-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-[10px] inline-flex items-center justify-center gap-1 transition-colors shadow-xs"
                 >
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                  Google Maps
+                  Directions
                 </a>
                 <a
-                  href="${directions.appleMapsUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Apple Maps directions to ${escapeHtml(brewery.name)}"
-                  class="py-1.5 px-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold text-[10px] inline-flex items-center justify-center gap-1 transition-colors border border-zinc-200 dark:border-zinc-700"
+                  href="/breweries/${escapeHtml(brewery.slug)}"
+                  class="flex-1 py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white font-bold text-[10px] inline-flex items-center justify-center gap-1 transition-colors"
                 >
-                  Apple Maps
+                  Details
                 </a>
               </div>
-              <a
-                href="/breweries/${escapeHtml(brewery.slug)}"
-                class="w-full py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white font-bold text-[10px] inline-flex items-center justify-center gap-1 transition-colors"
+              <button
+                type="button"
+                data-trip-toggle="${escapeHtml(brewery.id)}"
+                aria-label="Toggle ${escapeHtml(brewery.name)} in my trail"
+                aria-pressed="false"
+                class="w-full py-1.5 px-2 rounded-lg border border-amber-500/40 bg-white hover:bg-amber-50 dark:border-amber-500/30 dark:bg-zinc-950 dark:hover:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-bold text-[10px] inline-flex items-center justify-center gap-1 transition-colors"
               >
-                View Full Profile &rarr;
-              </a>
+                + Add to Trail
+              </button>
             </div>
           </div>
         `;
 
+        const tripButton = popupContent.querySelector<HTMLButtonElement>('[data-trip-toggle]');
+        const syncTripButton = () => {
+          if (!tripButton) return;
+          const inTrail = getTripSnapshot().some((waypoint) => waypoint.id === brewery.id);
+          tripButton.setAttribute('aria-pressed', String(inTrail));
+          tripButton.textContent = inTrail ? '\u2713 In Trail' : '+ Add to Trail';
+          tripButton.className = inTrail
+            ? 'w-full py-1.5 px-2 rounded-lg border border-emerald-600/40 bg-emerald-50 dark:border-emerald-500/40 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 font-bold text-[10px] inline-flex items-center justify-center gap-1 transition-colors'
+            : 'w-full py-1.5 px-2 rounded-lg border border-amber-500/40 bg-white hover:bg-amber-50 dark:border-amber-500/30 dark:bg-zinc-950 dark:hover:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-bold text-[10px] inline-flex items-center justify-center gap-1 transition-colors';
+        };
+
+        syncTripButton();
+        tripButton?.addEventListener('click', (event) => {
+          event.stopPropagation();
+          toggleWaypoint(toTripWaypoint(brewery));
+          syncTripButton();
+        });
+
         const popup = new maplibregl.Popup({ offset: 15, closeButton: true })
           .setDOMContent(popupContent);
+        popup.on?.('open', syncTripButton);
 
         makeMarkerKeyboardOperable(el, `View details for ${brewery.name}`, () => {
           setTimeout(() => {

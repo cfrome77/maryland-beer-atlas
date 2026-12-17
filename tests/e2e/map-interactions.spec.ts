@@ -19,7 +19,7 @@ test.describe('Interactive Map Pin & Inspector Interactions', () => {
     await expect(mapPage.inspectorHeader).toHaveText('Flying Dog Brewery');
     await expect(mapPage.inspectorPanel).toContainText('4607 Wedgewood Blvd');
     await expect(mapPage.inspectorPanel).toContainText('Central Region');
-    await expect(mapPage.inspectorPanel).toContainText('Operational Status');
+    await expect(mapPage.inspectorPanel.getByText(/Open Now|Closed Now|Opening Soon|Temporarily Closed|Permanently Closed/i).first()).toBeVisible();
 
     // Taproom profile link should be active and valid
     const profileLink = mapPage.inspectorPanel.getByRole('link', { name: 'View Taproom Profile' });
@@ -47,8 +47,8 @@ test.describe('Interactive Map Pin & Inspector Interactions', () => {
     await expect(popup).toBeVisible();
 
     // Popup should contain directions shortcuts
-    await expect(popup.getByText('Google Maps')).toBeVisible();
-    await expect(popup.getByText('Apple Maps')).toBeVisible();
+    await expect(popup.getByText('Directions')).toBeVisible();
+    await expect(popup.getByText('+ Add to Trail')).toBeVisible();
 
     // Click View Full Profile link inside popup via evaluate to handle canvas absolute position
     const profileLink = popup.locator('a[href^="/breweries/"]').first();
@@ -58,4 +58,25 @@ test.describe('Interactive Map Pin & Inspector Interactions', () => {
     // Should navigate to brewery detail page
     await expect(page).toHaveURL(/\/breweries\/[a-z0-9-]+/);
   });
+});
+
+test('Map Page: adds a brewery to the custom trail from the map list', async ({ page }) => {
+  const mapPage = new MapPage(page);
+  await mapPage.goto();
+
+  await mapPage.search('Flying Dog');
+  await page
+    .getByRole('button', { name: 'Add Flying Dog Brewery to trail' })
+    .first()
+    .click();
+
+  await page
+    .getByRole('button', { name: /Open trail planner \(1 stop\)/ })
+    .click();
+
+  const panel = page.getByRole('region', { name: 'Custom trail planner' });
+  await expect(panel).toContainText('Flying Dog Brewery');
+  await expect(
+    panel.getByRole('link', { name: 'Open 1-stop trail in Google Maps' })
+  ).toBeVisible();
 });

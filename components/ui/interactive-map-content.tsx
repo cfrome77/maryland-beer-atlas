@@ -3,14 +3,34 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import {
+  MapPin,
+  Info,
+  Phone,
+  Globe,
+  SlidersHorizontal,
+  Search,
+  X,
+  Locate,
+  Navigation,
+  Loader2,
+  ChevronDown,
+  List,
+} from 'lucide-react';
+import { Brewery, BeerTrail, BEER_STYLES } from '@/lib/types';
 import { SafeImage } from '@/components/ui/safe-image';
-import { MapPin, Info, Beer as BeerIcon, Phone, Globe, SlidersHorizontal, Eye, Sparkles, Compass, Search, X, Locate, Navigation, Loader2, ChevronDown } from 'lucide-react';
-import { Brewery, BeerTrail, TravelGuide, BEER_STYLES } from '@/lib/types';
-import { BreweryStatusBadge, BreweryFreshnessBadge } from '@/components/ui/brewery-status-badge';
+import { BreweryStatusBadge } from '@/components/ui/brewery-status-badge';
 import { BreweryDirectionsAction } from '@/components/ui/brewery-directions-action';
-import { getDataFreshnessInfo } from '@/lib/utils/freshness';
+import { AmenityNeedChips } from '@/components/ui/amenity-needs';
+import { AddToTripButton } from '@/components/trip/add-to-trip-button';
+import { toTripWaypoint } from '@/lib/trip/trip';
 import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
-import { calculateHaversineDistance, GeographicCoordinates, validatePostalCode } from '@/lib/utils/geocoding';
+import {
+  calculateHaversineDistance,
+  GeographicCoordinates,
+  validatePostalCode,
+} from '@/lib/utils/geocoding';
 
 // Dynamically import the MapView component to disable SSR since MapLibre uses browser APIs (window, self, etc.)
 const MapView = dynamic(
@@ -31,7 +51,6 @@ const MapView = dynamic(
 interface InteractiveMapContentProps {
   breweries: Brewery[];
   trails?: BeerTrail[];
-  guides?: TravelGuide[];
 }
 
 // Custom multi-select dropdown component using pure React states and full keyboard navigation / ARIA attributes.
@@ -198,20 +217,44 @@ function MultiSelectDropdown({ label, options, selectedValues, onChange, placeho
   );
 }
 
-export function InteractiveMapContent({ breweries, trails = [], guides = [] }: InteractiveMapContentProps) {
-  // Search & Filters State
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedStatus, setSelectedStatus] = useState<string>('');
-  const [selectedRegions, setSelectedRegions] = useState<string[]>([]);
-  const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
-  const [selectedCounties, setSelectedCounties] = useState<string[]>([]);
-  const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
-  const [selectedBeerStyles, setSelectedBeerStyles] = useState<string[]>([]);
-  const [selectedSort, setSelectedSort] = useState<BrewerySortOption>('name-asc');
+export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMapContentProps) {
+  const searchParams = useSearchParams();
+
+  // Search & Filters State, seeded from directory links so filters carry over.
+  const [searchQuery, setSearchQuery] = useState<string>(() => searchParams.get('search') || '');
+  const [selectedStatus, setSelectedStatus] = useState<string>(() => searchParams.get('status') || '');
+  const [selectedRegions, setSelectedRegions] = useState<string[]>(() => {
+    const region = searchParams.get('region');
+    return region ? [region] : [];
+  });
+  const [selectedTypes, setSelectedTypes] = useState<string[]>(() => {
+    const type = searchParams.get('type');
+    return type ? [type] : [];
+  });
+  const [selectedCounties, setSelectedCounties] = useState<string[]>(() => {
+    const county = searchParams.get('county');
+    return county ? [county] : [];
+  });
+  const [selectedNeeds, setSelectedNeeds] = useState<string[]>(() => {
+    const needs = searchParams.get('needs');
+    return needs ? needs.split(',').filter(Boolean) : [];
+  });
+  const [selectedBeerStyles, setSelectedBeerStyles] = useState<string[]>(() => {
+    const style = searchParams.get('beerStyle');
+    return style ? [style] : [];
+  });
+  const [selectedSort, setSelectedSort] = useState<BrewerySortOption>(
+    () => (searchParams.get('sort') as BrewerySortOption) || 'name-asc'
+  );
 
   // ZIP Code Proximity Search state
-  const [radiusPostalCode, setRadiusPostalCode] = useState<string>('');
-  const [radiusMiles, setRadiusMiles] = useState<number>(25);
+  const [radiusPostalCode, setRadiusPostalCode] = useState<string>(
+    () => searchParams.get('postalCode') || ''
+  );
+  const [radiusMiles, setRadiusMiles] = useState<number>(() => {
+    const radius = parseInt(searchParams.get('radius') || '', 10);
+    return Number.isNaN(radius) ? 25 : radius;
+  });
 
   const mapPostalCodeValidation = useMemo(() => {
     if (!radiusPostalCode || !radiusPostalCode.trim()) return null;
@@ -224,7 +267,9 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
   const [locationError, setLocationError] = useState<string | null>(null);
 
   const [selectedBrewery, setSelectedBrewery] = useState<Brewery | null>(null);
-  const [activeTrailId, setActiveTrailId] = useState<string | null>(null);
+  const [activeTrailId, setActiveTrailId] = useState<string | null>(
+    () => searchParams.get('trail')
+  );
 
   // Lists of options dynamically pulled/hardcoded
   const regions: string[] = ['Capital', 'Central', 'Eastern Shore', 'Southern', 'Western'];
@@ -238,7 +283,37 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
     { label: 'Permanently Closed', value: 'permanently_closed' },
   ];
   const counties = useMemo(() => Array.from(new Set(breweries.map(b => b.county))).sort(), [breweries]);
-  const amenities = useMemo(() => Array.from(new Set(breweries.flatMap(b => b.amenities))).sort(), [breweries]);
+
+  const listHref = useMemo(() => {
+    const params = new URLSearchParams();
+    if (searchQuery) params.set('search', searchQuery);
+    if (selectedStatus) params.set('status', selectedStatus);
+    if (selectedRegions.length === 1) params.set('region', selectedRegions[0]);
+    if (selectedCounties.length === 1) params.set('county', selectedCounties[0]);
+    if (selectedTypes.length === 1) params.set('type', selectedTypes[0]);
+    if (selectedNeeds.length > 0) params.set('needs', selectedNeeds.join(','));
+    if (selectedBeerStyles.length === 1) params.set('beerStyle', selectedBeerStyles[0]);
+    if (activeTrailId) params.set('trail', activeTrailId);
+    if (radiusPostalCode) {
+      params.set('postalCode', radiusPostalCode);
+      params.set('radius', String(radiusMiles));
+    }
+    if (selectedSort !== 'name-asc') params.set('sort', selectedSort);
+    const query = params.toString();
+    return query ? `/breweries?${query}` : '/breweries';
+  }, [
+    searchQuery,
+    selectedStatus,
+    selectedRegions,
+    selectedCounties,
+    selectedTypes,
+    selectedNeeds,
+    selectedBeerStyles,
+    activeTrailId,
+    radiusPostalCode,
+    radiusMiles,
+    selectedSort,
+  ]);
 
   const handleGetUserLocation = () => {
     if (typeof window === 'undefined' || !navigator.geolocation) {
@@ -277,12 +352,12 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
     }
   };
 
-  // Filter breweries using canonical filter Breweries pure function
+  // Filter breweries using canonical filterBreweries pure function
   const visibleBreweries = useMemo(() => {
     const filtered = filterBreweries(breweries, {
       search: searchQuery,
       status: selectedStatus || undefined,
-      amenities: selectedAmenities,
+      amenityGroups: selectedNeeds,
       beerStyles: selectedBeerStyles,
       sort: selectedSort,
       userLocation: userLocation || undefined,
@@ -296,7 +371,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
       const countyMatch = selectedCounties.length === 0 || selectedCounties.includes(b.county);
 
       if (activeTrailId) {
-        const trail = trails.find((t) => t.id === activeTrailId);
+        const trail = trails.find((t) => t.id === activeTrailId || t.slug === activeTrailId);
         if (trail) {
           const inTrail = trail.breweries.some((tb) => tb.id === b.id);
           return inTrail && regionMatch && typeMatch && countyMatch;
@@ -305,7 +380,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
 
       return regionMatch && typeMatch && countyMatch;
     });
-  }, [breweries, searchQuery, selectedStatus, selectedAmenities, selectedBeerStyles, selectedRegions, selectedTypes, selectedCounties, activeTrailId, trails, selectedSort, userLocation, radiusPostalCode, radiusMiles]);
+  }, [breweries, searchQuery, selectedStatus, selectedNeeds, selectedBeerStyles, selectedRegions, selectedTypes, selectedCounties, activeTrailId, trails, selectedSort, userLocation, radiusPostalCode, radiusMiles]);
 
   const handleSelectBrewery = (brewery: Brewery) => {
     setSelectedBrewery(brewery);
@@ -317,7 +392,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
     setSelectedRegions([]);
     setSelectedTypes([]);
     setSelectedCounties([]);
-    setSelectedAmenities([]);
+    setSelectedNeeds([]);
     setSelectedBeerStyles([]);
     setSelectedSort('name-asc');
     setRadiusPostalCode('');
@@ -338,46 +413,55 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
     }
   }, [visibleBreweries, selectedBrewery]);
 
-  const handleTrailToggle = (trailId: string) => {
-    if (activeTrailId === trailId) {
-      setActiveTrailId(null);
-    } else {
-      setActiveTrailId(trailId);
-      // Keep selectedBrewery null so the map uses fitBounds for full trail route overview
-      setSelectedBrewery(null);
-    }
-  };
+  const hasActiveFilters =
+    Boolean(searchQuery) ||
+    Boolean(selectedStatus) ||
+    selectedRegions.length > 0 ||
+    selectedTypes.length > 0 ||
+    selectedCounties.length > 0 ||
+    selectedNeeds.length > 0 ||
+    selectedBeerStyles.length > 0 ||
+    Boolean(activeTrailId) ||
+    Boolean(userLocation) ||
+    Boolean(radiusPostalCode) ||
+    selectedSort !== 'name-asc';
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-
         {/* Main Visual Map & Controls (LHS) */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-
-          {/* Filter Controls Accordion/Container */}
+          {/* Filter Controls */}
           <div className="bg-white dark:bg-zinc-950 p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-850 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-850 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-850 pb-3">
               <div className="flex items-center gap-2 text-zinc-800 dark:text-zinc-200 font-bold text-sm sm:text-base">
                 <SlidersHorizontal className="w-4 h-4 text-amber-500" />
-                <span>Map Filters & Layer Explorer</span>
+                <span>Find a brewery</span>
               </div>
-              {(searchQuery || selectedStatus || selectedRegions.length > 0 || selectedTypes.length > 0 || selectedCounties.length > 0 || selectedAmenities.length > 0 || selectedBeerStyles.length > 0 || activeTrailId || userLocation || radiusPostalCode || selectedSort !== 'name-asc') && (
-                <button
-                  onClick={handleClearAllFilters}
-                  className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+              <div className="flex items-center gap-3">
+                <Link
+                  href={listHref}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400"
                 >
-                  Clear All Filters
-                </button>
-              )}
+                  <List className="w-3.5 h-3.5" aria-hidden="true" />
+                  List view
+                </Link>
+                {hasActiveFilters && (
+                  <button
+                    onClick={handleClearAllFilters}
+                    className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                  >
+                    Clear All Filters
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="space-y-4">
-              {/* Row 1: Search & Operational Status & Sorting & Geolocation Bar */}
+              {/* Row 1: Search, status, location */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                {/* Search Input */}
-                <div className="sm:col-span-12 lg:col-span-4 space-y-1">
-                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Search Map</span>
+                <div className="sm:col-span-12 lg:col-span-6 space-y-1">
+                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Search</span>
                   <div className="relative">
                     <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 w-4 h-4 pointer-events-none" />
                     <input
@@ -401,7 +485,6 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                   </div>
                 </div>
 
-                {/* Status / Open Now Filter Dropdown */}
                 <div className="sm:col-span-6 lg:col-span-3 space-y-1">
                   <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Status</span>
                   <div className="relative">
@@ -421,11 +504,162 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                   </div>
                 </div>
 
-                {/* Sort By Dropdown & Near Me button */}
-                <div className="sm:col-span-6 lg:col-span-5 space-y-1">
-                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Sort & Geolocation</span>
-                  <div className="flex gap-2 min-w-0">
-                    <div className="relative flex-1 min-w-0">
+                <div className="sm:col-span-6 lg:col-span-3 space-y-1">
+                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Near me</span>
+                  {userLocation ? (
+                    <button
+                      type="button"
+                      onClick={handleClearUserLocation}
+                      aria-label="Near Me: clear user location"
+                      title="Clear location"
+                      className="w-full px-3 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-amber-600 transition-colors cursor-pointer min-h-[42px]"
+                    >
+                      <Navigation className="w-3.5 h-3.5 fill-current" />
+                      Near Me
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleGetUserLocation}
+                      disabled={isLocating}
+                      aria-label="Near Me: use my location to find nearby breweries"
+                      title="Use my location"
+                      className="w-full px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 hover:bg-zinc-100 dark:hover:bg-zinc-850 text-zinc-700 dark:text-zinc-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 min-h-[42px]"
+                    >
+                      {isLocating ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-500" />
+                      ) : (
+                        <Locate className="w-3.5 h-3.5 text-amber-500" />
+                      )}
+                      {isLocating ? 'Locating...' : 'Near Me'}
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Row 2: ZIP + radius */}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div className="sm:col-span-7 space-y-1">
+                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">ZIP Code Proximity</span>
+                  <div className="relative">
+                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-amber-500 w-4 h-4 pointer-events-none" />
+                    <input
+                      type="text"
+                      aria-label="Filter map by ZIP Code"
+                      placeholder="ZIP Code (e.g. 21701)"
+                      value={radiusPostalCode}
+                      onChange={(e) => setRadiusPostalCode(e.target.value)}
+                      maxLength={5}
+                      className="w-full pl-9 pr-8 py-2.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-xl text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-amber-500 min-h-[42px]"
+                    />
+                    {radiusPostalCode && (
+                      <button
+                        type="button"
+                        onClick={() => setRadiusPostalCode('')}
+                        aria-label="Clear map ZIP code input"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-full focus:outline-none"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="sm:col-span-5 space-y-1">
+                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Distance Radius</span>
+                  <div className="relative">
+                    <select
+                      value={radiusMiles}
+                      onChange={(e) => setRadiusMiles(parseInt(e.target.value, 10))}
+                      aria-label="Map distance radius in miles"
+                      className="appearance-none w-full py-2.5 pl-3 pr-8 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-xl text-xs font-semibold text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer truncate min-h-[42px]"
+                    >
+                      <option value={5}>Within 5 miles</option>
+                      <option value={10}>Within 10 miles</option>
+                      <option value={25}>Within 25 miles</option>
+                      <option value={50}>Within 50 miles</option>
+                      <option value={100}>Within 100 miles</option>
+                    </select>
+                    <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 w-4 h-4 pointer-events-none" />
+                  </div>
+                </div>
+              </div>
+
+              <AmenityNeedChips
+                selected={selectedNeeds}
+                onChange={setSelectedNeeds}
+              />
+
+              {/* Trail selector */}
+              {trails.length > 0 && (
+                <div className="space-y-1">
+                  <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
+                    Regional Beer Trail
+                  </span>
+                  <div className="relative">
+                    <select
+                      aria-label="Filter by Regional Beer Trail"
+                      value={activeTrailId || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setActiveTrailId(val || null);
+                        setSelectedBrewery(null);
+                      }}
+                      className="appearance-none w-full py-2.5 pl-3 pr-8 bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[42px] truncate"
+                    >
+                      <option value="" className="text-zinc-900 dark:text-zinc-100">
+                        Show all breweries
+                      </option>
+                      {trails.map((t) => (
+                        <option key={t.id} value={t.id} className="text-zinc-900 dark:text-zinc-100">
+                          {t.name} ({t.breweries?.length || t.stops?.length || 0} stops)
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 text-amber-500 w-4 h-4 pointer-events-none" />
+                  </div>
+                </div>
+              )}
+
+              {/* Advanced filters */}
+              <details className="pt-3 border-t border-zinc-100 dark:border-zinc-850">
+                <summary className="cursor-pointer text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-400">
+                  More filters (area, type, styles, sort)
+                </summary>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3">
+                  <MultiSelectDropdown
+                    label="Regions"
+                    options={regions}
+                    selectedValues={selectedRegions}
+                    onChange={setSelectedRegions}
+                    placeholder="All Regions"
+                  />
+                  <MultiSelectDropdown
+                    label="Counties"
+                    options={counties}
+                    selectedValues={selectedCounties}
+                    onChange={setSelectedCounties}
+                    placeholder="All Counties"
+                  />
+                  <MultiSelectDropdown
+                    label="Brewery Type"
+                    options={types}
+                    selectedValues={selectedTypes}
+                    onChange={setSelectedTypes}
+                    placeholder="All Types"
+                  />
+                  <MultiSelectDropdown
+                    label="Beer Styles"
+                    options={[...BEER_STYLES]}
+                    selectedValues={selectedBeerStyles}
+                    onChange={setSelectedBeerStyles}
+                    placeholder="All Styles"
+                    alignRight
+                  />
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Sort</span>
+                    <div className="relative">
                       <select
                         value={selectedSort}
                         onChange={(e) => {
@@ -438,102 +672,21 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                         aria-label="Sort breweries by"
                         className="appearance-none w-full py-2.5 pl-3 pr-8 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-xl text-xs font-semibold text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer truncate min-h-[42px]"
                       >
-                        <option value="name-asc">Sort: Name (A-Z)</option>
-                        <option value="name-desc">Sort: Name (Z-A)</option>
-                        <option value="proximity">Sort: Distance (Nearest)</option>
-                        <option value="county-asc">Sort: County</option>
-                        <option value="city-asc">Sort: City</option>
-                        <option value="type-asc">Sort: Brewery Type</option>
-                        <option value="verified-desc">Sort: Recently Verified</option>
-                      </select>
-                      <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 w-4 h-4 pointer-events-none" />
-                    </div>
-
-                    {/* Geolocation "Near Me" Button */}
-                    {userLocation ? (
-                      <button
-                        type="button"
-                        onClick={handleClearUserLocation}
-                        aria-label="Near Me: clear user location"
-                        title="Clear location"
-                        className="px-3 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shrink-0 hover:bg-amber-600 transition-colors cursor-pointer min-h-[42px]"
-                      >
-                        <Navigation className="w-3.5 h-3.5 fill-current" />
-                        <span className="hidden sm:inline">Near Me</span>
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={handleGetUserLocation}
-                        disabled={isLocating}
-                        aria-label="Near Me: use my location to find nearby breweries"
-                        title="Use my location"
-                        className="px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 hover:bg-zinc-100 dark:hover:bg-zinc-850 text-zinc-700 dark:text-zinc-300 font-semibold text-xs flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer disabled:opacity-50 min-h-[42px]"
-                      >
-                        {isLocating ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-500" />
-                        ) : (
-                          <Locate className="w-3.5 h-3.5 text-amber-500" />
-                        )}
-                        <span className="hidden sm:inline">{isLocating ? 'Locating...' : 'Near Me'}</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Row 2: ZIP Code Proximity Search Bar */}
-              <div className="pt-2 border-t border-zinc-100 dark:border-zinc-850">
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                  <div className="sm:col-span-7 space-y-1">
-                    <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">ZIP Code Proximity</span>
-                    <div className="relative">
-                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-amber-500 w-4 h-4 pointer-events-none" />
-                      <input
-                        type="text"
-                        aria-label="Filter map by ZIP Code"
-                        placeholder="ZIP Code (e.g. 21701)"
-                        value={radiusPostalCode}
-                        onChange={(e) => setRadiusPostalCode(e.target.value)}
-                        maxLength={5}
-                        className="w-full pl-9 pr-8 py-2.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-xl text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-amber-500 min-h-[42px]"
-                      />
-                      {radiusPostalCode && (
-                        <button
-                          type="button"
-                          onClick={() => setRadiusPostalCode('')}
-                          aria-label="Clear map ZIP code input"
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-full focus:outline-none"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="sm:col-span-5 space-y-1">
-                    <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Distance Radius</span>
-                    <div className="relative">
-                      <select
-                        value={radiusMiles}
-                        onChange={(e) => setRadiusMiles(parseInt(e.target.value, 10))}
-                        aria-label="Map distance radius in miles"
-                        className="appearance-none w-full py-2.5 pl-3 pr-8 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-xl text-xs font-semibold text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer truncate min-h-[42px]"
-                      >
-                        <option value={5}>Within 5 miles</option>
-                        <option value={10}>Within 10 miles</option>
-                        <option value={25}>Within 25 miles</option>
-                        <option value={50}>Within 50 miles</option>
-                        <option value={100}>Within 100 miles</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="proximity">Distance (Nearest)</option>
+                        <option value="county-asc">County</option>
+                        <option value="city-asc">City</option>
+                        <option value="type-asc">Brewery Type</option>
+                        <option value="verified-desc">Recently Verified</option>
                       </select>
                       <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 w-4 h-4 pointer-events-none" />
                     </div>
                   </div>
                 </div>
-              </div>
+              </details>
 
-              {/* Location Feedback / ZIP Code Radius Banner Callouts */}
+              {/* Location feedback / ZIP callouts */}
               {userLocation && (
                 <div className="flex items-center justify-between text-xs px-3.5 py-2 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-700 dark:text-amber-400">
                   <span className="flex items-center gap-1.5 font-semibold">
@@ -590,119 +743,6 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                   </button>
                 </div>
               )}
-
-              {/* Multi-Select Dropdowns grid - 5 columns */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-                <MultiSelectDropdown
-                  label="Regions"
-                  options={regions}
-                  selectedValues={selectedRegions}
-                  onChange={(vals) => {
-                    setSelectedRegions(vals);
-                  }}
-                  placeholder="All Regions"
-                />
-                <MultiSelectDropdown
-                  label="Counties"
-                  options={counties}
-                  selectedValues={selectedCounties}
-                  onChange={(vals) => {
-                    setSelectedCounties(vals);
-                  }}
-                  placeholder="All Counties"
-                />
-                <MultiSelectDropdown
-                  label="Brewery Type"
-                  options={types}
-                  selectedValues={selectedTypes}
-                  onChange={(vals) => {
-                    setSelectedTypes(vals);
-                  }}
-                  placeholder="All Types"
-                />
-                <MultiSelectDropdown
-                  label="Beer Styles"
-                  options={[...BEER_STYLES]}
-                  selectedValues={selectedBeerStyles}
-                  onChange={(vals) => {
-                    setSelectedBeerStyles(vals);
-                  }}
-                  placeholder="All Styles"
-                  alignRight={true}
-                />
-                <MultiSelectDropdown
-                  label="Amenities"
-                  options={amenities}
-                  selectedValues={selectedAmenities}
-                  onChange={(vals) => {
-                    setSelectedAmenities(vals);
-                  }}
-                  placeholder="All Amenities"
-                  alignRight={true}
-                />
-              </div>
-
-              {/* Regional Beer Trail Selection Dropdown & Layer Toggler */}
-              {trails.length > 0 && (
-                <div className="pt-3 border-t border-zinc-100 dark:border-zinc-850 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div className="flex-1 min-w-0">
-                      <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
-                        Regional Beer Trail Curation
-                      </span>
-                      <div className="relative">
-                        <select
-                          aria-label="Filter by Regional Beer Trail"
-                          value={activeTrailId || ''}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            if (val) {
-                              handleTrailToggle(val);
-                            } else {
-                              setActiveTrailId(null);
-                              setSelectedBrewery(null);
-                            }
-                          }}
-                          className="appearance-none w-full py-2.5 pl-3 pr-8 bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[42px] truncate"
-                        >
-                          <option value="" className="text-zinc-900 dark:text-zinc-100">
-                            Show All Breweries (No Trail Selected)
-                          </option>
-                          {trails.map((t) => (
-                            <option key={t.id} value={t.id} className="text-zinc-900 dark:text-zinc-100">
-                              🍻 {t.name} ({t.breweries?.length || t.stops?.length || 0} stops)
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 text-amber-500 w-4 h-4 pointer-events-none" />
-                      </div>
-                    </div>
-
-                    <div className="min-w-0 sm:flex-1">
-                      <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
-                        Quick Trail Layer
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {trails.map((trail) => (
-                          <button
-                            key={trail.id}
-                            type="button"
-                            onClick={() => handleTrailToggle(trail.id)}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer min-h-[38px] max-w-full ${
-                              activeTrailId === trail.id
-                                ? 'bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/10'
-                                : 'bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-850'
-                            }`}
-                          >
-                            <Eye className="w-3.5 h-3.5 shrink-0" />
-                            <span className="truncate">{trail.name}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
 
@@ -718,19 +758,18 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
             />
           </div>
 
-          {/* List of matching breweries in active region */}
-          <div className="bg-white dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-850 p-6 space-y-4">
-            <div
-              aria-live="polite"
-              aria-atomic="true"
-              className="flex items-center justify-between"
-            >
+          {/* Matching breweries */}
+          <div className="bg-white dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-850 p-4 sm:p-6 space-y-3">
+            <div aria-live="polite" aria-atomic="true" className="flex items-center justify-between gap-2">
               <h3 className="font-bold text-lg text-zinc-900 dark:text-zinc-50">
                 Matching Breweries ({visibleBreweries.length})
               </h3>
+              <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                Tap a row to inspect
+              </span>
             </div>
             {visibleBreweries.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[260px] overflow-y-auto pr-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-[300px] overflow-y-auto pr-1">
                 {visibleBreweries.map((brewery) => {
                   const isActive = selectedBrewery?.id === brewery.id;
 
@@ -750,16 +789,18 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                       : null;
 
                   return (
-                    <button
+                    <div
                       key={brewery.id}
-                      onClick={() => handleSelectBrewery(brewery)}
-                      className={`text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-3 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[44px] ${
+                      className={`flex items-center gap-1 rounded-xl border transition-all ${
                         isActive
-                          ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-500 text-zinc-950 dark:text-white'
-                          : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-850 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300'
+                          ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-500'
+                          : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-850'
                       }`}
                     >
-                      <div className="space-y-1 min-w-0 flex-1">
+                      <button
+                        onClick={() => handleSelectBrewery(brewery)}
+                        className="min-w-0 flex-1 text-left p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[44px]"
+                      >
                         <div className="flex items-center gap-1.5 justify-between">
                           <span className="font-bold text-sm truncate">{brewery.name}</span>
                           {distanceMiles !== null && distanceMiles !== Infinity && (
@@ -769,19 +810,25 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="flex items-center gap-2 flex-wrap mt-1">
                           <span className="text-[10px] text-zinc-500 dark:text-zinc-400">{brewery.city} • {brewery.type}</span>
                           <BreweryStatusBadge brewery={brewery} size="sm" />
                         </div>
-                      </div>
-                      <MapPin className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-500' : 'text-zinc-400'}`} />
-                    </button>
+                      </button>
+                      <AddToTripButton
+                        waypoint={toTripWaypoint(brewery)}
+                        variant="compact"
+                        label="Add"
+                        selectedLabel="Added"
+                        className="mr-2"
+                      />
+                    </div>
                   );
                 })}
               </div>
             ) : (
               <div className="p-8 text-center text-zinc-500 dark:text-zinc-400 text-sm">
-                No breweries match your selected filters. Try broadening your search or region preferences.
+                No breweries match your selected filters. Try broadening your search.
               </div>
             )}
           </div>
@@ -790,7 +837,7 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
         {/* Sidebar Inspector Panel (RHS) */}
         <div className="lg:col-span-4">
           {selectedBrewery ? (
-            <div className="bg-white dark:bg-zinc-950 rounded-3xl border border-zinc-200 dark:border-zinc-850 overflow-hidden shadow-lg sticky top-24 flex flex-col h-[calc(100vh-140px)] max-h-[660px]">
+            <div className="bg-white dark:bg-zinc-950 rounded-3xl border border-zinc-200 dark:border-zinc-850 overflow-hidden shadow-lg sticky top-24 flex flex-col h-[calc(100vh-140px)] max-h-[640px]">
               {/* Photo Header */}
               <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-900 shrink-0">
                 <SafeImage
@@ -810,8 +857,8 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                 </div>
               </div>
 
-              {/* Details Scroll */}
-              <div className="p-6 space-y-5 overflow-y-auto flex-1">
+              {/* Details */}
+              <div className="p-6 space-y-4 overflow-y-auto flex-1">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">{selectedBrewery.region} Region</span>
@@ -840,32 +887,11 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                     })()}
                   </div>
                   <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 mt-1">{selectedBrewery.name}</h2>
-                  <p className="text-zinc-600 dark:text-zinc-400 text-xs mt-2 leading-relaxed">
-                    {selectedBrewery.description}
-                  </p>
+                  <div className="mt-2">
+                    <BreweryStatusBadge brewery={selectedBrewery} size="sm" showDetail />
+                  </div>
                 </div>
 
-                {/* Status & Data Freshness Summary Block */}
-                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-850 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Operational Status</span>
-                    <BreweryStatusBadge brewery={selectedBrewery} size="sm" showDetail={true} />
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-200/50 dark:border-zinc-800">
-                    <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Data Freshness</span>
-                    <BreweryFreshnessBadge brewery={selectedBrewery} size="sm" />
-                  </div>
-                  {(() => {
-                    const freshness = getDataFreshnessInfo(selectedBrewery);
-                    return (
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 pt-1 border-t border-zinc-200/50 dark:border-zinc-800 font-medium">
-                        {freshness.freshnessSummary}
-                      </p>
-                    );
-                  })()}
-                </div>
-
-                {/* Address and quick info */}
                 <div className="space-y-2.5 pt-4 border-t border-zinc-100 dark:border-zinc-850 text-xs text-zinc-600 dark:text-zinc-400">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-start gap-2">
@@ -880,24 +906,14 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
                   </div>
                 </div>
 
-                {/* Specialty Styles highlights */}
-                <div className="space-y-2 pt-4 border-t border-zinc-100 dark:border-zinc-850">
-                  <h4 className="text-xs font-bold text-zinc-800 dark:text-zinc-300 uppercase tracking-wider flex items-center gap-1">
-                    <BeerIcon className="w-3.5 h-3.5 text-amber-500 fill-current" />
-                    Specialty Styles
-                  </h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {selectedBrewery.beerStyles.slice(0, 3).map((style, idx) => (
-                      <span key={idx} className="bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
-                        {style}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <AddToTripButton
+                  waypoint={toTripWaypoint(selectedBrewery)}
+                  className="w-full"
+                />
               </div>
 
-              {/* Button Action bar at bottom */}
-              <div className="p-6 border-t border-zinc-100 dark:border-zinc-850 bg-zinc-50/50 dark:bg-zinc-950/50 flex gap-2 shrink-0">
+              {/* Actions */}
+              <div className="p-4 border-t border-zinc-100 dark:border-zinc-850 bg-zinc-50/50 dark:bg-zinc-950/50 flex gap-2 shrink-0">
                 <Link
                   href={`/breweries/${selectedBrewery.slug}`}
                   className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-xs transition-colors"
@@ -920,83 +936,12 @@ export function InteractiveMapContent({ breweries, trails = [], guides = [] }: I
               <Info className="w-10 h-10 text-zinc-400" />
               <h3 className="font-bold text-lg text-zinc-900 dark:text-zinc-50">No Brewery Selected</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm max-w-[200px]">
-                Select a marker on the map to inspect taproom details.
+                Select a marker or list row to see taproom details.
               </p>
             </div>
           )}
         </div>
-
       </div>
-
-      {/* Connected Travel Guides Showcase section below the map layout */}
-      {guides.length > 0 && (
-        <div className="mt-12 pt-10 border-t border-zinc-200 dark:border-zinc-850">
-          <div className="flex items-center justify-between mb-6">
-            <div className="space-y-1">
-              <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-amber-500 fill-current" />
-                Explore Curated Local Travel Guides & Collections
-              </h3>
-              <p className="text-zinc-500 dark:text-zinc-400 text-xs">
-                Hand-picked local travel itineraries and premium guides mapping the finest beer adventures.
-              </p>
-            </div>
-            <Link
-              href="/guides"
-              className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline inline-flex items-center gap-1 shrink-0"
-            >
-              All Guides &rarr;
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {guides.map((guide) => {
-              return (
-                <div
-                  key={guide.slug}
-                  className="group p-5 rounded-2xl border transition-all flex flex-col justify-between gap-4 bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-850 hover:shadow-sm"
-                >
-                  <div className="flex gap-4 items-start">
-                    <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-zinc-100">
-                      <SafeImage
-                        src={guide.image}
-                        alt={guide.title}
-                        fill
-                        sizes="80px"
-                        className="object-cover group-hover:scale-105 transition-transform"
-                      />
-                    </div>
-                    <div className="space-y-1 min-w-0">
-                      <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">{guide.region} Region</span>
-                      <h4 className="font-bold text-sm text-zinc-900 dark:text-zinc-50 group-hover:text-amber-500 transition-colors line-clamp-1 leading-snug">
-                        {guide.title}
-                      </h4>
-                      <p className="text-zinc-500 dark:text-zinc-400 text-xs line-clamp-2 leading-relaxed">
-                        {guide.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 pt-3 border-t border-zinc-100 dark:border-zinc-900 text-[11px] font-semibold mt-auto">
-                    <span className="text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-                      <Compass className="w-3.5 h-3.5 text-amber-500" />
-                      {guide.recommendedStops.length} Must-Visit Stops
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <Link
-                        href={`/guides/${guide.slug}`}
-                        className="px-3 py-1.5 rounded-lg text-[10px] font-bold bg-amber-500 hover:bg-amber-600 text-zinc-950 transition-colors"
-                      >
-                        Read Full Guide
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

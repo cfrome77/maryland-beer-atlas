@@ -100,3 +100,16 @@ export function removeWaypoints(ids: string[]): void {
   const removed = new Set(ids);
   commit(getTripSnapshot().filter((waypoint) => !removed.has(waypoint.id)));
 }
+
+export function moveWaypoint(id: string, direction: 'up' | 'down'): void {
+  const current = getTripSnapshot();
+  const index = current.findIndex((waypoint) => waypoint.id === id);
+  if (index === -1) return;
+
+  const target = direction === 'up' ? index - 1 : index + 1;
+  if (target < 0 || target >= current.length) return;
+
+  const next = [...current];
+  [next[index], next[target]] = [next[target], next[index]];
+  commit(next);
+}

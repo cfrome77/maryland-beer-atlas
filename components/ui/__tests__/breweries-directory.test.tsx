@@ -145,26 +145,26 @@ describe('BreweriesDirectoryContent', () => {
     expect(mockPush).toHaveBeenCalledWith('/breweries?status=open');
   });
 
-  it('filters breweries based on amenity selection', () => {
+  it('filters breweries using consolidated visitor need chips', () => {
     render(<BreweriesDirectoryContainer breweries={mockBreweries} />);
 
-    const amenitySelect = screen.getByDisplayValue('All Amenities');
-    fireEvent.change(amenitySelect, { target: { value: 'Dog Friendly' } });
+    const dogFriendlyChip = screen.getByRole('button', { name: 'Dog Friendly' });
+    fireEvent.click(dogFriendlyChip);
 
     expect(screen.getByText('Brewery One')).toBeInTheDocument();
     expect(screen.queryByText('Brewery Two')).not.toBeInTheDocument();
-    expect(mockPush).toHaveBeenCalledWith('/breweries?amenity=Dog+Friendly');
+    expect(mockPush).toHaveBeenCalledWith('/breweries?needs=dog-friendly');
+    expect(dogFriendlyChip).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('applies quick guide preset filter', () => {
+  it('shows the seven consolidated visitor needs instead of a raw amenity list', () => {
     render(<BreweriesDirectoryContainer breweries={mockBreweries} />);
 
-    const quickGuideSelect = screen.getByDisplayValue('Select Popular Guide or Filter Preset...');
-    fireEvent.change(quickGuideSelect, { target: { value: 'Frederick County' } });
-
-    expect(screen.queryByText('Brewery One')).not.toBeInTheDocument();
-    expect(screen.getByText('Brewery Two')).toBeInTheDocument();
-    expect(mockPush).toHaveBeenCalledWith('/breweries?county=Frederick&quickGuide=Frederick+County');
+    expect(screen.getByRole('group', { name: 'Brewery needs' })).toBeInTheDocument();
+    ['Food', 'Outdoor Seating', 'Dog Friendly', 'Family Friendly', 'Live Music & Events', 'Tours & Tastings', 'Beer To-Go'].forEach((label) => {
+      expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
+    });
+    expect(screen.queryByDisplayValue('All Amenities')).not.toBeInTheDocument();
   });
 
   it('displays empty state and resets filters when reset button clicked', () => {
@@ -177,7 +177,7 @@ describe('BreweriesDirectoryContent', () => {
     expect(screen.queryByText('Brewery Two')).not.toBeInTheDocument();
     expect(screen.getByText('No Breweries Found')).toBeInTheDocument();
 
-    const resetButton = screen.getByRole('button', { name: 'Reset All Filters' });
+    const resetButton = screen.getAllByRole('button', { name: 'Reset All Filters' })[0];
     fireEvent.click(resetButton);
 
     expect(mockPush).toHaveBeenCalledWith('/breweries');
@@ -199,9 +199,8 @@ describe('BreweriesDirectoryContent', () => {
     const regionSelect = screen.getByDisplayValue('All Regions');
     fireEvent.change(regionSelect, { target: { value: 'Central' } });
 
-    // Apply Amenity = Dog Friendly
-    const amenitySelect = screen.getByDisplayValue('All Amenities');
-    fireEvent.change(amenitySelect, { target: { value: 'Dog Friendly' } });
+    // Apply Visitor Need = Dog Friendly
+    fireEvent.click(screen.getByRole('button', { name: 'Dog Friendly' }));
 
     // Apply Search text = Baltimore
     const searchInput = screen.getByPlaceholderText('Search by name, style, city...');

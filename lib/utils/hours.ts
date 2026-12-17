@@ -299,8 +299,30 @@ export function isBreweryOpenNow(brewery: Brewery, targetDate: Date = new Date()
 }
 
 /**
-  * Normalizes and orders structured weekly hours to always present Monday -> Sunday consistently.
-  */
+ * Short, visitor-facing hours line for cards and compact summaries.
+ */
+export function getTodayHoursSummary(brewery: Brewery, targetDate: Date = new Date()): string {
+  const { dayOfWeek } = getMarylandDateComponents(targetDate);
+
+  if (brewery.structuredHours && brewery.structuredHours.length > 0) {
+    const today = brewery.structuredHours.find((entry) => entry.day === dayOfWeek);
+    if (today) {
+      if (today.isClosed || !today.periods || today.periods.length === 0) {
+        return 'Closed today';
+      }
+      return formatPeriods(today.periods);
+    }
+  }
+
+  const legacy = brewery.hours?.find((entry) => entry.day === dayOfWeek);
+  if (legacy?.hours) return legacy.hours;
+
+  return 'Hours unavailable';
+}
+
+/**
+ * Normalizes and orders structured weekly hours to always present Monday -> Sunday consistently.
+ */
 export function getOrderedWeeklyHours(structuredHours?: DailyHours[] | null): DailyHours[] {
   if (!structuredHours) return [];
 

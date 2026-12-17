@@ -1,4 +1,5 @@
 import { Brewery, BeerTrail, MarylandRegion, BreweryType, OperationalCategory, BeerStyle } from '../types';
+import { getAmenityGroup, matchesAmenityGroup } from '../constants/amenity-groups';
 import { getOperationalCategory, isBreweryOpenNow } from './hours';
 
 import {
@@ -26,6 +27,7 @@ export interface BreweryFilterParams {
   search?: string;
   region?: MarylandRegion | string;
   county?: string;
+  city?: string;
   postalCode?: string;
   radiusPostalCode?: string;
   radiusMiles?: number;
@@ -37,6 +39,7 @@ export interface BreweryFilterParams {
   status?: OperationalCategory | string;
   amenity?: string;
   amenities?: string[];
+  amenityGroups?: string[];
   beerStyle?: BeerStyle | string;
   beerStyles?: (BeerStyle | string)[];
   sort?: BrewerySortOption;
@@ -133,11 +136,13 @@ export function filterBreweries(breweries: Brewery[], filters: BreweryFilterPara
   const searchQuery = (filters.search || '').trim().toLowerCase();
   const targetRegion = filters.region || '';
   const targetCounty = filters.county || '';
+  const targetCity = (filters.city || '').trim().toLowerCase();
   const targetPostalCode = (filters.postalCode || '').trim().toLowerCase();
   const targetType = filters.type || '';
   const targetStatus = filters.status || '';
   const singleAmenity = filters.amenity || '';
   const selectedAmenities = filters.amenities || [];
+  const selectedAmenityGroups = filters.amenityGroups || [];
   const singleBeerStyle = filters.beerStyle || '';
   const selectedBeerStyles = filters.beerStyles || [];
   const radiusPostalCode = (filters.radiusPostalCode || '').trim();
@@ -224,6 +229,11 @@ export function filterBreweries(breweries: Brewery[], filters: BreweryFilterPara
       return false;
     }
 
+    // 3a. City Filter
+    if (targetCity && brewery.city.toLowerCase() !== targetCity) {
+      return false;
+    }
+
     // 3b. Postal Code Filter (exact or prefix match)
     if (targetPostalCode) {
       const bZip = (brewery.zipCode || '').toLowerCase();
@@ -269,6 +279,20 @@ export function filterBreweries(breweries: Brewery[], filters: BreweryFilterPara
     if (
       selectedAmenities.length > 0 &&
       !selectedAmenities.every((amenity) => brewery.amenities.includes(amenity))
+    ) {
+      return false;
+    }
+
+    // 6b. Visitor Need / Amenity Group Filter
+    if (
+      selectedAmenityGroups.length > 0 &&
+      !selectedAmenityGroups.every((groupId) => {
+        // Unknown values fall back to an exact raw amenity match so older
+        // bookmarked links such as ?amenity=Dog+Friendly keep working.
+        return getAmenityGroup(groupId)
+          ? matchesAmenityGroup(brewery.amenities, groupId)
+          : brewery.amenities.includes(groupId);
+      })
     ) {
       return false;
     }

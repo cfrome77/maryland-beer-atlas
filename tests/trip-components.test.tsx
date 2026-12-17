@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { AddToTripButton } from '@/components/trip/add-to-trip-button';
 import { AddTrailToTripButton } from '@/components/trip/add-trail-to-trip-button';
 import { TripDrawer } from '@/components/trip/trip-drawer';
+import { openTripDrawer } from '@/lib/trip/drawer';
 import { BreweryCard } from '@/components/ui/brewery-card';
 import {
   MAX_TRIP_WAYPOINTS,
@@ -61,24 +62,24 @@ describe('AddToTripButton', () => {
     render(<AddToTripButton waypoint={flyingDog} />);
 
     const addButton = screen.getByRole('button', {
-      name: 'Add Flying Dog Brewery to trip',
+      name: 'Add Flying Dog Brewery to trail',
     });
     expect(addButton).toHaveAttribute('aria-pressed', 'false');
 
     fireEvent.click(addButton);
 
     const removeButton = screen.getByRole('button', {
-      name: 'Remove Flying Dog Brewery from trip',
+      name: 'Remove Flying Dog Brewery from trail',
     });
     expect(removeButton).toHaveAttribute('aria-pressed', 'true');
-    expect(removeButton).toHaveTextContent('In Trip');
+    expect(removeButton).toHaveTextContent('In Trail');
     expect(readStoredTrip()).toEqual([flyingDog]);
 
     fireEvent.click(removeButton);
 
     expect(readStoredTrip()).toEqual([]);
     expect(
-      screen.getByRole('button', { name: 'Add Flying Dog Brewery to trip' })
+      screen.getByRole('button', { name: 'Add Flying Dog Brewery to trail' })
     ).toHaveAttribute('aria-pressed', 'false');
   });
 
@@ -88,12 +89,12 @@ describe('AddToTripButton', () => {
     render(<AddToTripButton waypoint={flyingDog} />);
 
     const button = screen.getByRole('button', {
-      name: 'Add Flying Dog Brewery to trip',
+      name: 'Add Flying Dog Brewery to trail',
     });
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute(
       'title',
-      `Your trip already has ${MAX_TRIP_WAYPOINTS} stops`
+      `Your trail already has ${MAX_TRIP_WAYPOINTS} stops`
     );
   });
 });
@@ -112,15 +113,15 @@ describe('TripDrawer', () => {
     seedTrip([flyingDog, monocacy]);
     render(<TripDrawer />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open trip planner (2 stops)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open trail planner (2 stops)' }));
 
-    const panel = screen.getByRole('region', { name: 'Trip planner' });
+    const panel = screen.getByRole('region', { name: 'Custom trail planner' });
     expect(within(panel).getByText('Flying Dog Brewery')).toBeInTheDocument();
     expect(within(panel).getByText('Monocacy Brewing Company')).toBeInTheDocument();
-    expect(within(panel).getByText('2 stops selected')).toBeInTheDocument();
+    expect(within(panel).getByText('2 of 10 stops selected')).toBeInTheDocument();
 
     const exportLink = within(panel).getByRole('link', {
-      name: 'Open 2-stop trip in Google Maps',
+      name: 'Open 2-stop trail in Google Maps',
     });
     expect(exportLink).toHaveAttribute('href', buildTripMapsUrl([flyingDog, monocacy]));
     expect(exportLink).toHaveAttribute('target', '_blank');
@@ -136,28 +137,28 @@ describe('TripDrawer', () => {
     );
 
     expect(
-      screen.queryByRole('button', { name: /Open trip planner/ })
+      screen.queryByRole('button', { name: /Open trail planner/ })
     ).not.toBeInTheDocument();
 
     fireEvent.click(
-      screen.getByRole('button', { name: 'Add Flying Dog Brewery to trip' })
+      screen.getByRole('button', { name: 'Add Flying Dog Brewery to trail' })
     );
     fireEvent.click(
-      screen.getByRole('button', { name: 'Open trip planner (1 stop)' })
+      screen.getByRole('button', { name: 'Open trail planner (1 stop)' })
     );
 
-    const panel = screen.getByRole('region', { name: 'Trip planner' });
-    expect(within(panel).getByText('1 stop selected')).toBeInTheDocument();
+    const panel = screen.getByRole('region', { name: 'Custom trail planner' });
+    expect(within(panel).getByText('1 of 10 stops selected')).toBeInTheDocument();
 
     fireEvent.click(
       within(panel).getByRole('button', {
-        name: 'Remove Flying Dog Brewery from trip',
+        name: 'Remove Flying Dog Brewery from trail',
       })
     );
 
     expect(readStoredTrip()).toEqual([]);
     expect(
-      within(panel).getByText(/Your trip is empty/)
+      within(panel).getByText(/Your trail is empty/)
     ).toBeInTheDocument();
     expect(
       within(panel).queryByRole('link', { name: /Google Maps/ })
@@ -168,25 +169,45 @@ describe('TripDrawer', () => {
     seedTrip([flyingDog]);
     render(<TripDrawer />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open trip planner (1 stop)' }));
-    const panel = screen.getByRole('region', { name: 'Trip planner' });
+    fireEvent.click(screen.getByRole('button', { name: 'Open trail planner (1 stop)' }));
+    const panel = screen.getByRole('region', { name: 'Custom trail planner' });
 
-    fireEvent.click(within(panel).getByRole('button', { name: 'Clear trip' }));
+    fireEvent.click(within(panel).getByRole('button', { name: 'Clear trail' }));
     expect(readStoredTrip()).toEqual([]);
 
     fireEvent.click(
-      within(panel).getByRole('button', { name: 'Close trip planner' })
+      within(panel).getByRole('button', { name: 'Close trail planner' })
     );
     expect(
-      screen.queryByRole('region', { name: 'Trip planner' })
+      screen.queryByRole('region', { name: 'Custom trail planner' })
     ).not.toBeInTheDocument();
+  });
+
+
+  it('opens from a global event and reorders stops', () => {
+    seedTrip([flyingDog, monocacy]);
+    render(<TripDrawer />);
+
+    act(() => openTripDrawer());
+
+    const panel = screen.getByRole('region', { name: 'Custom trail planner' });
+    fireEvent.click(
+      within(panel).getByRole('button', {
+        name: 'Move Monocacy Brewing Company earlier in the trail',
+      })
+    );
+
+    expect(readStoredTrip().map((waypoint) => waypoint.id)).toEqual([
+      'monocacy',
+      'flying-dog',
+    ]);
   });
 
   it('picks up trip changes written by another tab', () => {
     seedTrip([flyingDog]);
     render(<TripDrawer />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open trip planner (1 stop)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open trail planner (1 stop)' }));
 
     act(() => {
       seedTrip([flyingDog, monocacy]);
@@ -195,8 +216,8 @@ describe('TripDrawer', () => {
       );
     });
 
-    const panel = screen.getByRole('region', { name: 'Trip planner' });
-    expect(within(panel).getByText('2 stops selected')).toBeInTheDocument();
+    const panel = screen.getByRole('region', { name: 'Custom trail planner' });
+    expect(within(panel).getByText('2 of 10 stops selected')).toBeInTheDocument();
     expect(within(panel).getByText('Monocacy Brewing Company')).toBeInTheDocument();
   });
 });
@@ -215,7 +236,7 @@ describe('AddTrailToTripButton', () => {
     );
 
     const addButton = screen.getByRole('button', {
-      name: 'Add Frederick Taproom Walk stops to trip',
+      name: 'Add Frederick Taproom Walk stops to trail',
     });
     expect(addButton).toHaveAttribute('aria-pressed', 'false');
 
@@ -223,10 +244,10 @@ describe('AddTrailToTripButton', () => {
 
     expect(readStoredTrip()).toEqual([flyingDog, monocacy]);
     const removeButton = screen.getByRole('button', {
-      name: 'Remove Frederick Taproom Walk stops from trip',
+      name: 'Remove Frederick Taproom Walk stops from trail',
     });
     expect(removeButton).toHaveAttribute('aria-pressed', 'true');
-    expect(removeButton).toHaveTextContent('Trail in Trip');
+    expect(removeButton).toHaveTextContent('All stops added');
 
     fireEvent.click(removeButton);
     expect(readStoredTrip()).toEqual([]);
@@ -244,7 +265,7 @@ describe('AddTrailToTripButton', () => {
 
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Add Frederick Taproom Walk stops to trip',
+        name: 'Add Frederick Taproom Walk stops to trail',
       })
     );
 
@@ -257,7 +278,7 @@ describe('AddTrailToTripButton', () => {
     );
 
     expect(
-      screen.getByRole('button', { name: 'Add Empty Trail stops to trip' })
+      screen.getByRole('button', { name: 'Add Empty Trail stops to trail' })
     ).toBeDisabled();
   });
 });
@@ -272,7 +293,7 @@ describe('BreweryCard trip integration', () => {
     render(<BreweryCard brewery={brewery} />);
 
     fireEvent.click(
-      screen.getByRole('button', { name: `Add ${brewery.name} to trip` })
+      screen.getByRole('button', { name: `Add ${brewery.name} to trail` })
     );
 
     expect(readStoredTrip()).toEqual([toTripWaypoint(brewery)]);

@@ -34,8 +34,8 @@ export function AddTrailToTripButton({
     waypoints.length > 0 && waypoints.every((waypoint) => selectedIds.has(waypoint.id));
 
   const actionLabel = allSelected
-    ? `Remove ${trailName} stops from trip`
-    : `Add ${trailName} stops to trip`;
+    ? `Remove ${trailName} stops from trail`
+    : `Add ${trailName} stops to trail`;
 
   const handleClick = () => {
     if (allSelected) {
@@ -66,7 +66,7 @@ export function AddTrailToTripButton({
       ) : (
         <Route className="h-4 w-4 shrink-0" aria-hidden="true" />
       )}
-      <span>{allSelected ? 'Trail in Trip' : 'Add Trail to Trip'}</span>
+      <span>{allSelected ? 'All stops added' : 'Add all stops'}</span>
     </button>
   );
 }

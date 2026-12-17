@@ -89,6 +89,9 @@ export function Footer() {
                 <span className="block font-bold text-[10px] text-zinc-400 uppercase tracking-wider">Categories</span>
                 <ul className="space-y-1">
                   <li><Link href="/breweries/category/dog-friendly" className="hover:text-amber-400 transition-colors">🐕 Dog-Friendly</Link></li>
+                  <li><Link href="/breweries/category/outdoor-seating" className="hover:text-amber-400 transition-colors">Outdoor Seating</Link></li>
+                  <li><Link href="/breweries/category/food" className="hover:text-amber-400 transition-colors">Food &amp; Trucks</Link></li>
+                  <li><Link href="/breweries/category/family-friendly" className="hover:text-amber-400 transition-colors">Family Friendly</Link></li>
                   <li><Link href="/breweries/category/microbrewery" className="hover:text-amber-400 transition-colors">Microbreweries</Link></li>
                   <li><Link href="/breweries/category/brewpub" className="hover:text-amber-400 transition-colors">Brewpubs</Link></li>
                   <li><Link href="/breweries/category/farm-brewery" className="hover:text-amber-400 transition-colors">Farm Breweries</Link></li>
