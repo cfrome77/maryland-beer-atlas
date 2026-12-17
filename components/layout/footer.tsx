@@ -5,6 +5,7 @@ import {
   LEGAL_LINKS,
   RESPONSIBLE_DRINKING_NOTICE,
 } from '@/lib/constants/legal';
+import { DataAttributionNotice } from '@/components/ui/trust-notices';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -136,6 +137,8 @@ export function Footer() {
             </p>
           </div>
         </div>
+
+        <DataAttributionNotice className="mt-3 border-zinc-800 bg-zinc-900/60 text-zinc-400" />
 
         {/* Divider */}
         <div className="border-t border-zinc-800 my-10" />

@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import sitemap from '../sitemap';
 import { Footer } from '@/components/layout/footer';
@@ -10,6 +10,8 @@ import ContactPage, { metadata as contactMetadata } from '../contact/page';
 import TrailsDirectoryPage from '../trails/page';
 import {
   DATA_ACCURACY_DISCLAIMER,
+  DATA_ATTRIBUTION_NOTE,
+  DATA_ATTRIBUTION_SOURCES,
   LEGAL_LINKS,
   RESPONSIBLE_DRINKING_NOTICE,
   SITE_CONTACT_EMAIL,
@@ -100,6 +102,34 @@ describe('Legal and trust pages', () => {
     expect(screen.getByText(/Our mission/i)).toBeInTheDocument();
     expect(screen.getByText(/Independence and editorial policy/i)).toBeInTheDocument();
     expect(screen.getByLabelText('Data accuracy disclaimer')).toBeInTheDocument();
+  });
+
+  it('credits OpenStreetMap and Open Brewery DB on the about page', () => {
+    render(<AboutPage />);
+
+    const attribution = screen.getByLabelText('Data attribution');
+    expect(attribution).toHaveTextContent(DATA_ATTRIBUTION_NOTE);
+
+    for (const source of DATA_ATTRIBUTION_SOURCES) {
+      const link = within(attribution).getByRole('link', { name: source.label });
+      expect(link).toHaveAttribute('href', source.href);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  it('credits OpenStreetMap and Open Brewery DB in the site footer', () => {
+    render(<Footer />);
+
+    const attribution = screen.getByLabelText('Data attribution');
+    expect(attribution).toHaveTextContent(DATA_ATTRIBUTION_NOTE);
+
+    expect(
+      within(attribution).getByRole('link', { name: '© OpenStreetMap contributors' })
+    ).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
+    expect(
+      within(attribution).getByRole('link', { name: 'Open Brewery DB' })
+    ).toHaveAttribute('href', 'https://www.openbrewerydb.org/');
   });
 
   it('renders contact methods for general questions, privacy requests, and corrections', () => {

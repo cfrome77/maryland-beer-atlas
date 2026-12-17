@@ -10,6 +10,20 @@ export const RESPONSIBLE_DRINKING_NOTICE =
 export const DATA_ACCURACY_DISCLAIMER =
   'Hours, availability, and operational status can change without notice. Verify details directly with the brewery before you visit. Maryland Beer Atlas is an independent guide and is not affiliated with the breweries listed.';
 
+export const DATA_ATTRIBUTION_NOTE =
+  'Brewery facts are compiled from public sources and corrected by the maintainers.';
+
+export const DATA_ATTRIBUTION_SOURCES = [
+  {
+    label: '© OpenStreetMap contributors',
+    href: 'https://www.openstreetmap.org/copyright',
+  },
+  {
+    label: 'Open Brewery DB',
+    href: 'https://www.openbrewerydb.org/',
+  },
+] as const;
+
 export const LEGAL_LINKS = [
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
