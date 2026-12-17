@@ -216,7 +216,7 @@ describe('Production User Journeys & End-to-End Component Tests', () => {
       render(pageJsx);
 
       expect(screen.getByText('Operating Notice')).toBeInTheDocument();
-      expect(screen.getByText(/Facility undergoing seasonal maintenance/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/Facility undergoing seasonal maintenance/i).length).toBeGreaterThan(0);
     });
   });
 });

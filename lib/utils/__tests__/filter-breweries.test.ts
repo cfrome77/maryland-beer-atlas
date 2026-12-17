@@ -206,6 +206,44 @@ describe('filterBreweries', () => {
     });
   });
 
+  it('excludes breweries with stale hours from the "open_now" filter', () => {
+    const allDayHours: Brewery['structuredHours'] = (
+      ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const
+    ).map((day) => ({
+      day,
+      isClosed: false,
+      periods: [{ opens: '00:00', closes: '00:00' }],
+    }));
+
+    const isoDaysAgo = (days: number) => {
+      const date = new Date();
+      date.setDate(date.getDate() - days);
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(
+        date.getDate()
+      ).padStart(2, '0')}`;
+    };
+
+    const fresh = {
+      ...sampleBreweries[0],
+      id: 'fresh-hours',
+      slug: 'fresh-hours',
+      name: 'Fresh Hours Brewery',
+      structuredHours: allDayHours,
+      lastVerified: isoDaysAgo(10),
+    };
+    const stale = {
+      ...sampleBreweries[0],
+      id: 'stale-hours',
+      slug: 'stale-hours',
+      name: 'Stale Hours Brewery',
+      structuredHours: allDayHours,
+      lastVerified: isoDaysAgo(120),
+    };
+
+    const result = filterBreweries([fresh, stale], { status: 'open_now' });
+    expect(result.map((b) => b.name)).toEqual(['Fresh Hours Brewery']);
+  });
+
   it('filters by amenity', () => {
     const result = filterBreweries(sampleBreweries, { amenity: 'Dog Friendly' });
     expect(result).toHaveLength(3);

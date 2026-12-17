@@ -36,7 +36,7 @@ export async function generateStaticParams() {
     slug: brewery.slug,
   }));
 }
-import { getDataFreshnessInfo } from "@/lib/utils/freshness";
+import { getDataFreshnessInfo, getHoursFreshnessInfo } from "@/lib/utils/freshness";
 import { isBreweryOpenNow } from "@/lib/utils/hours";
 import { formatCountyLabel } from '@/lib/utils/county';
 import { BreweryStatusBadge } from "@/components/ui/brewery-status-badge";
@@ -142,6 +142,14 @@ export default async function BreweryDetailPage({
 
   const openStatus = isBreweryOpenNow(brewery);
   const freshness = getDataFreshnessInfo(brewery);
+  const hoursFreshness = getHoursFreshnessInfo(brewery);
+  const hasStructuredHours = Boolean(brewery.structuredHours?.length);
+  const showHoursTable = openStatus.category === "open" && hoursFreshness.isFresh;
+  const showStatusNotice =
+    openStatus.category === "permanently_closed" ||
+    openStatus.category === "temporarily_closed";
+  const includeOpeningHoursSpecification =
+    showHoursTable && Boolean(brewery.hours?.length);
   const countySlug = slugifyCounty(brewery.county);
 
   // Social links filter
@@ -178,7 +186,7 @@ export default async function BreweryDetailPage({
           longitude: brewery.coordinates.lng,
         }
       : undefined,
-    openingHoursSpecification: brewery.hours
+    openingHoursSpecification: includeOpeningHoursSpecification
       ? brewery.hours.map((item) => {
           const parts = item.hours.split(" - ");
           return {
@@ -188,7 +196,7 @@ export default async function BreweryDetailPage({
             closes: parts[1] || "",
           };
         })
-      : [],
+      : undefined,
     servesCuisine: "Craft Beer",
     amenityFeature: brewery.amenities
       ? brewery.amenities.map((a) => ({
@@ -726,9 +734,18 @@ export default async function BreweryDetailPage({
                 <BreweryStatusBadge brewery={brewery} size="sm" />
               </div>
 
-              {brewery.structuredHours && brewery.structuredHours.length > 0 ? (
+              {showStatusNotice ? (
+                <div className="p-4 rounded-2xl bg-zinc-500/10 border border-zinc-500/20 text-xs text-zinc-800 dark:text-zinc-300 space-y-2">
+                  <p className="font-bold">
+                    Operating status: {brewery.status}
+                  </p>
+                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                    {brewery.statusNotes || openStatus.reason}
+                  </p>
+                </div>
+              ) : showHoursTable ? (
                 <div className="space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
-                  {brewery.structuredHours.map((item, idx) => {
+                  {(brewery.structuredHours ?? []).map((item, idx) => {
                     const formatTime = (t: string) => {
                       const [h, m] = t.split(":");
                       const hour = parseInt(h, 10);
@@ -788,9 +805,19 @@ export default async function BreweryDetailPage({
                         ))}
                       </div>
                     )}
+
+                  <p className="pt-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                    Hours last verified on {hoursFreshness.verifiedAt}. Confirm
+                    with the brewery before visiting.
+                  </p>
                 </div>
               ) : (
                 <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-300 space-y-2">
+                  {hasStructuredHours && (
+                    <p className="text-[10px] font-bold uppercase tracking-wider">
+                      Hours not recently verified
+                    </p>
+                  )}
                   <p className="font-bold">
                     Structured hours are not recorded for this location.
                   </p>
