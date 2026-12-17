@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { mockBreweries } from '@/lib/data/mock-data';
+import { canonicalBreweries } from '@/lib/data/mock-data';
 import { MockBreweryRepository, MockGuideRepository, MockTrailRepository } from '@/lib/repositories/mock';
 import { SanityBreweryRepository } from '@/lib/repositories/sanity/brewery';
 import { SanityGuideRepository } from '@/lib/repositories/sanity/guide';
@@ -75,9 +75,9 @@ describe.skipIf(!hasStagingCredentials)('Sanity staging integration smoke test',
     vi.spyOn(MockTrailRepository.prototype, 'getAll').mockRejectedValue(new Error(fallbackError));
     vi.spyOn(MockGuideRepository.prototype, 'getAll').mockRejectedValue(new Error(fallbackError));
 
-    breweryRepository = new SanityBreweryRepository(mockBreweries);
-    trailRepository = new SanityTrailRepository(mockBreweries);
-    guideRepository = new SanityGuideRepository(mockBreweries);
+    breweryRepository = new SanityBreweryRepository(canonicalBreweries);
+    trailRepository = new SanityTrailRepository(canonicalBreweries);
+    guideRepository = new SanityGuideRepository(canonicalBreweries);
 
     const slugs = await sanityClient.fetch<Partial<StagingSlugs>>(`{
       "breweries": *[_type == "brewery"].slug.current,
@@ -110,6 +110,33 @@ describe.skipIf(!hasStagingCredentials)('Sanity staging integration smoke test',
     expect(breweries.length).toBeGreaterThanOrEqual(expectedBreweries);
     expect(missingSlugs(stagingSlugs.breweries, breweries)).toEqual([]);
     expect(collectBreweryErrors(breweries)).toEqual([]);
+  });
+
+  it('resolves a known brewery by slug with canonical facts', async () => {
+    const brewery = await breweryRepository.getBySlug('flying-dog-brewery');
+
+    expect(brewery).not.toBeNull();
+    expect(brewery).toMatchObject({
+      id: 'flying-dog',
+      name: 'Flying Dog Brewery',
+      city: 'Frederick',
+      county: 'Frederick',
+    });
+    expect(brewery?.address).toBeTruthy();
+    expect(brewery?.lastVerified).toBeTruthy();
+  });
+
+  it('resolves the county page dataset for a known brewery county', async () => {
+    const breweries = await breweryRepository.getAll();
+    const knownBrewery = breweries.find((brewery) => brewery.slug === 'flying-dog-brewery');
+
+    expect(knownBrewery?.county).toBe('Frederick');
+
+    const countyBreweries = breweries.filter(
+      (brewery) => brewery.county === knownBrewery?.county
+    );
+
+    expect(countyBreweries.length).toBeGreaterThan(0);
   });
 
   it('fetches and validates trails from staging', async () => {

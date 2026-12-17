@@ -6,7 +6,7 @@ import { countySchema } from '../county';
 import { categorySchema } from '../category';
 import { getSanityDataset, getSanityWriteClient } from '../../client';
 import { generateSanitySeedDocuments, seedSanityDataset, htmlStringToPortableText, slugify } from '../../seed';
-import { mockBreweries, mockTrails, mockGuides } from '../../../data/mock-data';
+import { canonicalBreweries, mockTrails, mockGuides } from '../../../data/mock-data';
 import { validateStudioDeploymentConfig, ALLOWED_CORS_ORIGINS } from '../../../../sanity/deployment';
 
 describe('Sanity Studio Deployment & CORS Configuration', () => {
@@ -120,7 +120,7 @@ describe('Baseline Local Seeding Script & Helpers', () => {
 
     expect(counties.length).toBeGreaterThan(0);
     expect(categories.length).toBeGreaterThan(0);
-    expect(breweries.length).toBe(mockBreweries.length);
+    expect(breweries.length).toBe(canonicalBreweries.length);
     expect(trails.length).toBe(mockTrails.length);
     expect(guides.length).toBe(mockGuides.length);
 
@@ -152,7 +152,7 @@ describe('Baseline Local Seeding Script & Helpers', () => {
     const prodBreweries = prodDocs.filter((d) => d._type === 'brewery');
 
     expect(devBreweries.length).toBe(5);
-    expect(prodBreweries.length).toBe(mockBreweries.length);
+    expect(prodBreweries.length).toBe(canonicalBreweries.length);
     expect(devDocs.length).toBeLessThan(prodDocs.length);
   });
 
@@ -163,7 +163,7 @@ describe('Baseline Local Seeding Script & Helpers', () => {
     expect(result.mode).toBe('production');
     expect(result.documentCount).toBeGreaterThan(50);
     expect(result.byType.county).toBeGreaterThan(0);
-    expect(result.byType.brewery).toBe(mockBreweries.length);
+    expect(result.byType.brewery).toBe(canonicalBreweries.length);
     expect(result.byType.trail).toBe(mockTrails.length);
     expect(result.byType.guide).toBe(mockGuides.length);
   });

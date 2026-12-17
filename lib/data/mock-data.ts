@@ -631,7 +631,10 @@ const curatedBreweries: Brewery[] = [
   }
 ];
 
-export const mockBreweries: Brewery[] = [...curatedBreweries, ...directoryBreweries];
+export const canonicalBreweries: Brewery[] = [...curatedBreweries, ...directoryBreweries];
+
+/** @deprecated Use canonicalBreweries. Kept for compatibility with older imports. */
+export const mockBreweries = canonicalBreweries;
 
 export const mockTrails: BeerTrail[] = [
   {
@@ -655,7 +658,7 @@ export const mockTrails: BeerTrail[] = [
     stops: [
       {
         order: 1,
-        brewery: mockBreweries.find(b => b.id === 'idiom-brewing')!,
+        brewery: canonicalBreweries.find(b => b.id === 'idiom-brewing')!,
         isOptional: false,
         notes: 'Start your downtown walking loop along the Carroll Creek promenade. Enjoy creek-front outdoor patio seating and fresh hazy IPAs.',
         highlight: 'Creek-Front Patio & Small-Batch IPAs',
@@ -664,7 +667,7 @@ export const mockTrails: BeerTrail[] = [
       },
       {
         order: 2,
-        brewery: mockBreweries.find(b => b.id === 'monocacy')!,
+        brewery: canonicalBreweries.find(b => b.id === 'monocacy')!,
         isOptional: false,
         notes: 'A brief, pleasant walk north along historic Market Street leads to this converted historic warehouse brewhouse.',
         highlight: 'Local Maryland Ingredients & Historic Warehouse',
@@ -673,7 +676,7 @@ export const mockTrails: BeerTrail[] = [
       },
       {
         order: 3,
-        brewery: mockBreweries.find(b => b.id === 'flying-dog')!,
+        brewery: canonicalBreweries.find(b => b.id === 'flying-dog')!,
         isOptional: false,
         notes: 'Complete your Frederick taproom tour with iconic Maryland craft releases, experimental small-batch beers, and Ralph Steadman art prints.',
         highlight: 'Ralph Steadman Art & Flagship Ales',
@@ -682,9 +685,9 @@ export const mockTrails: BeerTrail[] = [
       },
     ],
     breweries: [
-      mockBreweries.find(b => b.id === 'idiom-brewing')!,
-      mockBreweries.find(b => b.id === 'monocacy')!,
-      mockBreweries.find(b => b.id === 'flying-dog')!,
+      canonicalBreweries.find(b => b.id === 'idiom-brewing')!,
+      canonicalBreweries.find(b => b.id === 'monocacy')!,
+      canonicalBreweries.find(b => b.id === 'flying-dog')!,
     ],
     nearbyAttractions: [
       'Carroll Creek Linear Park',
@@ -714,7 +717,7 @@ export const mockTrails: BeerTrail[] = [
     stops: [
       {
         order: 1,
-        brewery: mockBreweries.find(b => b.id === 'flying-dog')!,
+        brewery: canonicalBreweries.find(b => b.id === 'flying-dog')!,
         isOptional: false,
         notes: 'Start early to secure outdoor patio seating and view Ralph Steadman art prints.',
         highlight: 'Ralph Steadman Label Art & Flagship IPAs',
@@ -723,7 +726,7 @@ export const mockTrails: BeerTrail[] = [
       },
       {
         order: 2,
-        brewery: mockBreweries.find(b => b.id === 'monocacy')!,
+        brewery: canonicalBreweries.find(b => b.id === 'monocacy')!,
         isOptional: false,
         notes: 'Tour the historic warehouse facility and enjoy local Maryland-sourced malt beers.',
         highlight: 'Historic Warehouse Brewhouse & Local Ingredients',
@@ -732,8 +735,8 @@ export const mockTrails: BeerTrail[] = [
       },
     ],
     breweries: [
-      mockBreweries.find(b => b.id === 'flying-dog')!,
-      mockBreweries.find(b => b.id === 'monocacy')!
+      canonicalBreweries.find(b => b.id === 'flying-dog')!,
+      canonicalBreweries.find(b => b.id === 'monocacy')!
     ],
     nearbyAttractions: [
       'Historic Downtown Frederick',
@@ -761,7 +764,7 @@ export const mockTrails: BeerTrail[] = [
     stops: [
       {
         order: 1,
-        brewery: mockBreweries.find(b => b.id === 'streetcar82')!,
+        brewery: canonicalBreweries.find(b => b.id === 'streetcar82')!,
         isOptional: false,
         notes: 'A vibrant Deaf-owned microbrewery with an inviting neighborhood patio.',
         highlight: 'Belgian Witbiers & Community ASL atmosphere',
@@ -770,7 +773,7 @@ export const mockTrails: BeerTrail[] = [
       },
       {
         order: 2,
-        brewery: mockBreweries.find(b => b.id === 'franklins')!,
+        brewery: canonicalBreweries.find(b => b.id === 'franklins')!,
         isOptional: false,
         notes: 'Combine craft beer, artisanal food, and vintage toy store shopping in one spot!',
         highlight: 'Brewpub Dinner & Vintage General Store',
@@ -779,8 +782,8 @@ export const mockTrails: BeerTrail[] = [
       },
     ],
     breweries: [
-      mockBreweries.find(b => b.id === 'streetcar82')!,
-      mockBreweries.find(b => b.id === 'franklins')!
+      canonicalBreweries.find(b => b.id === 'streetcar82')!,
+      canonicalBreweries.find(b => b.id === 'franklins')!
     ],
     nearbyAttractions: [
       'Hyattsville Arts District',
@@ -809,7 +812,7 @@ export const mockTrails: BeerTrail[] = [
     stops: [
       {
         order: 1,
-        brewery: mockBreweries.find(b => b.id === 'union-craft')!,
+        brewery: canonicalBreweries.find(b => b.id === 'union-craft')!,
         isOptional: false,
         notes: 'Anchor spot at Union Collective featuring wide open seating and local artisanal food vendors.',
         highlight: 'Duckpin Pale Ale & Union Collective Plaza',
@@ -818,7 +821,7 @@ export const mockTrails: BeerTrail[] = [
       },
       {
         order: 2,
-        brewery: mockBreweries.find(b => b.id === 'peabody')!,
+        brewery: canonicalBreweries.find(b => b.id === 'peabody')!,
         isOptional: false,
         notes: 'Co-op production brewery situated on the historic site of Old Oriole Park.',
         highlight: 'Retro Sours & Historic Baseball Site',
@@ -827,7 +830,7 @@ export const mockTrails: BeerTrail[] = [
       },
       {
         order: 3,
-        brewery: mockBreweries.find(b => b.id === 'heavy-seas')!,
+        brewery: canonicalBreweries.find(b => b.id === 'heavy-seas')!,
         isOptional: true,
         notes: 'Optional detour stop just outside the city for pirate-themed Loose Cannon IPAs.',
         highlight: 'Loose Cannon IPA & Pirate Legend Taproom',
@@ -836,9 +839,9 @@ export const mockTrails: BeerTrail[] = [
       },
     ],
     breweries: [
-      mockBreweries.find(b => b.id === 'union-craft')!,
-      mockBreweries.find(b => b.id === 'peabody')!,
-      mockBreweries.find(b => b.id === 'heavy-seas')!
+      canonicalBreweries.find(b => b.id === 'union-craft')!,
+      canonicalBreweries.find(b => b.id === 'peabody')!,
+      canonicalBreweries.find(b => b.id === 'heavy-seas')!
     ],
     nearbyAttractions: [
       'The Union Collective',
@@ -863,7 +866,7 @@ export const mockGuides: TravelGuide[] = [
     categories: ['Day Trips', 'Waterfront Breweries', 'Fruited Sours'],
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
-      mockBreweries.find(b => b.id === 'burley-oak')!
+      canonicalBreweries.find(b => b.id === 'burley-oak')!
     ],
     tips: [
       'Stop in Berlin, MD—voted "America\'s Coolest Small Town"—and stroll the historic streets prior to visiting Burley Oak.',
@@ -899,8 +902,8 @@ export const mockGuides: TravelGuide[] = [
     categories: ['Historic Taprooms', 'IPAs & Ales', 'Mountain Views'],
     image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
-      mockBreweries.find(b => b.id === 'flying-dog')!,
-      mockBreweries.find(b => b.id === 'monocacy')!
+      canonicalBreweries.find(b => b.id === 'flying-dog')!,
+      canonicalBreweries.find(b => b.id === 'monocacy')!
     ],
     relatedTrails: [
       mockTrails.find(t => t.id === 'frederick-beer-adventure')!
@@ -936,8 +939,8 @@ export const mockGuides: TravelGuide[] = [
     categories: ['Road Trips', 'Urban Trails', 'Deaf-Friendly'],
     image: 'https://images.unsplash.com/photo-1518176258769-f227c798150e?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
-      mockBreweries.find(b => b.id === 'streetcar82')!,
-      mockBreweries.find(b => b.id === 'franklins')!
+      canonicalBreweries.find(b => b.id === 'streetcar82')!,
+      canonicalBreweries.find(b => b.id === 'franklins')!
     ],
     relatedTrails: [
       mockTrails.find(t => t.id === 'hyattsville-beer-trail')!
@@ -973,7 +976,7 @@ export const mockGuides: TravelGuide[] = [
     categories: ['Farm Breweries', 'Agritourism', 'Local Ingredients'],
     image: 'https://images.unsplash.com/photo-1584225065152-4a1454aa3d4e?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
-      mockBreweries.find(b => b.id === 'elder-pine')!
+      canonicalBreweries.find(b => b.id === 'elder-pine')!
     ],
     tips: [
       'Farm breweries are active agricultural sites—dress comfortably for outdoor pine groves and open fields.',
@@ -1003,9 +1006,9 @@ export const mockGuides: TravelGuide[] = [
     categories: ['Dog Friendly', 'Outdoor Seating', 'Beer Gardens'],
     image: 'https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
-      mockBreweries.find(b => b.id === 'union-craft')!,
-      mockBreweries.find(b => b.id === 'peabody')!,
-      mockBreweries.find(b => b.id === 'elder-pine')!
+      canonicalBreweries.find(b => b.id === 'union-craft')!,
+      canonicalBreweries.find(b => b.id === 'peabody')!,
+      canonicalBreweries.find(b => b.id === 'elder-pine')!
     ],
     relatedTrails: [
       mockTrails.find(t => t.id === 'baltimore-craft-loop')!

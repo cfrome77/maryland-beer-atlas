@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mockBreweries, mockTrails, mockGuides } from '../../data/mock-data';
+import { canonicalBreweries, mockTrails, mockGuides } from '../../data/mock-data';
 import { Brewery, BeerTrail, TravelGuide } from '../../types';
 import {
   normalizeAndValidateBrewery,
@@ -28,7 +28,7 @@ describe('Brewery Data Quality Standards', () => {
   describe('Format Validation & Schemas', () => {
     it('rejects invalid slug formats with uppercase letters or underscores', () => {
       const badSlugBrewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         slug: 'Flying_Dog_Brewery!',
       };
 
@@ -41,13 +41,13 @@ describe('Brewery Data Quality Standards', () => {
 
     it('validates 10-digit US phone numbers and rejects invalid phone formats', () => {
       const validPhoneBrewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         phone: '301-694-7899',
       };
       expect(safeValidateBrewery(validPhoneBrewery).success).toBe(true);
 
       const badPhoneBrewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         phone: '123-ABC-4567',
       };
       expect(safeValidateBrewery(badPhoneBrewery).success).toBe(false);
@@ -55,13 +55,13 @@ describe('Brewery Data Quality Standards', () => {
 
     it('validates 5-digit and 9-digit ZIP codes and rejects invalid ZIP codes', () => {
       const valid9Zip = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         zipCode: '21703-1234',
       };
       expect(safeValidateBrewery(valid9Zip).success).toBe(true);
 
       const badZip = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         zipCode: '2170',
       };
       expect(safeValidateBrewery(badZip).success).toBe(false);
@@ -69,7 +69,7 @@ describe('Brewery Data Quality Standards', () => {
 
     it('validates HTTP and HTTPS URLs for websites and images', () => {
       const badUrlBrewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         website: 'ftp://flyingdog.com',
       };
       expect(safeValidateBrewery(badUrlBrewery).success).toBe(false);
@@ -77,7 +77,7 @@ describe('Brewery Data Quality Standards', () => {
 
     it('rejects invalid date formats not matching YYYY-MM-DD', () => {
       const badDateBrewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         lastVerified: '05/10/2025',
       };
       expect(safeValidateBrewery(badDateBrewery).success).toBe(false);
@@ -85,7 +85,7 @@ describe('Brewery Data Quality Standards', () => {
 
     it('validates 24-hour time formats in structured hours', () => {
       const badTimeBrewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         structuredHours: [
           {
             day: 'Friday',
@@ -119,7 +119,7 @@ describe('Brewery Data Quality Standards', () => {
 
     it('normalizes a complete unformatted raw brewery payload', () => {
       const raw = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         name: '   Flying   Dog Brewery  ',
         address: '4607   Wedgewood Boulevard ',
         city: ' Frederick ',
@@ -159,9 +159,9 @@ describe('Brewery Data Quality Standards', () => {
 
     it('identifies missing, non-numeric, or out of bounds coordinates using checkBreweryCoordinates', () => {
       const testSet: Brewery[] = [
-        { ...mockBreweries[0], id: 'b1', coordinates: { lat: 39.3621, lng: -77.4245 } }, // valid
-        { ...mockBreweries[0], id: 'b2', coordinates: { lat: NaN, lng: -77.4245 } }, // NaN
-        { ...mockBreweries[0], id: 'b3', coordinates: { lat: 41.5, lng: -74.0 } }, // out of bounds
+        { ...canonicalBreweries[0], id: 'b1', coordinates: { lat: 39.3621, lng: -77.4245 } }, // valid
+        { ...canonicalBreweries[0], id: 'b2', coordinates: { lat: NaN, lng: -77.4245 } }, // NaN
+        { ...canonicalBreweries[0], id: 'b3', coordinates: { lat: 41.5, lng: -74.0 } }, // out of bounds
       ];
 
       const coordIssues = checkBreweryCoordinates(testSet);
@@ -171,9 +171,9 @@ describe('Brewery Data Quality Standards', () => {
     });
 
     it('finds close duplicate coordinates within threshold meters', () => {
-      const b1 = { ...mockBreweries[0], id: 'b1', name: 'Site A', coordinates: { lat: 39.3621, lng: -77.4245 } };
+      const b1 = { ...canonicalBreweries[0], id: 'b1', name: 'Site A', coordinates: { lat: 39.3621, lng: -77.4245 } };
       const b2 = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         id: 'b2',
         name: 'Site B',
         coordinates: { lat: 39.3621, lng: -77.4245 + 0.0001 }, // ~8m away
@@ -187,7 +187,7 @@ describe('Brewery Data Quality Standards', () => {
 
   describe('Hours & Contact / Media Auditing', () => {
     it('audits missing or invalid hours', () => {
-      const bMissing: Brewery = { ...mockBreweries[0], id: 'b-no-hours', structuredHours: null, hours: [] };
+      const bMissing: Brewery = { ...canonicalBreweries[0], id: 'b-no-hours', structuredHours: null, hours: [] };
       const reports = checkBreweryHoursValidity([bMissing]);
       expect(reports.length).toBe(1);
       expect(reports[0].issueType).toBe('missing_all_hours');
@@ -195,7 +195,7 @@ describe('Brewery Data Quality Standards', () => {
 
     it('audits missing contact details and image media', () => {
       const bIncompleteMedia: Brewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         id: 'b-media',
         website: '',
         phone: '',
@@ -213,7 +213,7 @@ describe('Brewery Data Quality Standards', () => {
 
     it('audits verification freshness thresholds', () => {
       const bStale: Brewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         id: 'b-stale',
         lastVerified: '2024-01-01', // old
       };
@@ -226,8 +226,8 @@ describe('Brewery Data Quality Standards', () => {
 
   describe('Duplicate Brewery Detection', () => {
     it('detects duplicate breweries with identical ID or slug', () => {
-      const b1 = { ...mockBreweries[0] };
-      const b2 = { ...mockBreweries[0], id: 'flying-dog-dup' }; // Same slug 'flying-dog-brewery'
+      const b1 = { ...canonicalBreweries[0] };
+      const b2 = { ...canonicalBreweries[0], id: 'flying-dog-dup' }; // Same slug 'flying-dog-brewery'
 
       const duplicates = findDuplicateBreweries([b1, b2]);
       expect(duplicates.length).toBe(1);
@@ -235,9 +235,9 @@ describe('Brewery Data Quality Standards', () => {
     });
 
     it('detects duplicate breweries with matching normalized name and city', () => {
-      const b1 = { ...mockBreweries[0], id: 'b1', slug: 'b1-slug' };
+      const b1 = { ...canonicalBreweries[0], id: 'b1', slug: 'b1-slug' };
       const b2 = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         id: 'b2',
         slug: 'b2-slug',
         name: 'Flying Dog Brewery!', // Slight punctuation difference
@@ -250,9 +250,9 @@ describe('Brewery Data Quality Standards', () => {
     });
 
     it('detects duplicate breweries with matching street address and zip code', () => {
-      const b1 = { ...mockBreweries[0], id: 'b1', slug: 'b1-slug', name: 'Taproom A' };
+      const b1 = { ...canonicalBreweries[0], id: 'b1', slug: 'b1-slug', name: 'Taproom A' };
       const b2 = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         id: 'b2',
         slug: 'b2-slug',
         name: 'Taproom B',
@@ -269,10 +269,10 @@ describe('Brewery Data Quality Standards', () => {
   describe('Closed & Inactive Brewery Identification', () => {
     it('identifies permanently closed, temporarily closed, and relocating breweries', () => {
       const dataset: Brewery[] = [
-        { ...mockBreweries[0], id: 'b1', slug: 'b1', status: 'Open' },
-        { ...mockBreweries[1], id: 'b2', slug: 'b2', status: 'Permanently closed' },
-        { ...mockBreweries[2], id: 'b3', slug: 'b3', status: 'Temporarily closed' },
-        { ...mockBreweries[3], id: 'b4', slug: 'b4', status: 'Relocating' },
+        { ...canonicalBreweries[0], id: 'b1', slug: 'b1', status: 'Open' },
+        { ...canonicalBreweries[1], id: 'b2', slug: 'b2', status: 'Permanently closed' },
+        { ...canonicalBreweries[2], id: 'b3', slug: 'b3', status: 'Temporarily closed' },
+        { ...canonicalBreweries[3], id: 'b4', slug: 'b4', status: 'Relocating' },
       ];
 
       const closedOrInactive = identifyClosedOrInactiveBreweries(dataset);
@@ -288,7 +288,7 @@ describe('Brewery Data Quality Standards', () => {
   describe('Record Completeness & Reference Integrity', () => {
     it('scores incomplete records lower and identifies incomplete records using identifyIncompleteRecords', () => {
       const incompleteBrewery: Brewery = {
-        ...mockBreweries[0],
+        ...canonicalBreweries[0],
         phone: '',
         website: '',
         structuredHours: null,
@@ -302,13 +302,13 @@ describe('Brewery Data Quality Standards', () => {
       expect(report.missingFields).toContain('website');
       expect(report.missingFields).toContain('image');
 
-      const incompleteList = identifyIncompleteRecords([mockBreweries[0], incompleteBrewery], 80, new Date('2025-06-01'));
+      const incompleteList = identifyIncompleteRecords([canonicalBreweries[0], incompleteBrewery], 80, new Date('2025-06-01'));
       expect(incompleteList.length).toBe(1);
       expect(incompleteList[0].brewery.id).toBe(incompleteBrewery.id);
     });
 
     it('flags broken trail and guide brewery references', () => {
-      const sampleBreweries = [mockBreweries[0]]; // Flying Dog only
+      const sampleBreweries = [canonicalBreweries[0]]; // Flying Dog only
 
       const brokenTrail: BeerTrail = {
         ...mockTrails[0],
@@ -338,12 +338,12 @@ describe('Brewery Data Quality Standards', () => {
 
     it('performs a complete dataset audit using auditBreweryDataset', () => {
       const sampleDataset = [
-        ...mockBreweries,
+        ...canonicalBreweries,
         // Add an invalid record
         { id: 'invalid-1', name: 'Bad Record' },
         // Add an out of state record
         {
-          ...mockBreweries[0],
+          ...canonicalBreweries[0],
           id: 'ny-brewery',
           slug: 'ny-brewery',
           name: 'NYC Brewery',
@@ -354,7 +354,7 @@ describe('Brewery Data Quality Standards', () => {
       const audit = auditBreweryDataset(sampleDataset, new Date('2025-06-01'), mockTrails, mockGuides);
       expect(audit.totalRecords).toBe(sampleDataset.length);
       expect(audit.invalidRecordsCount).toBe(1);
-      expect(audit.validRecordsCount).toBe(mockBreweries.length + 1);
+      expect(audit.validRecordsCount).toBe(canonicalBreweries.length + 1);
       expect(audit.outOfBoundsCoordinatesCount).toBe(1);
       expect(audit.outOfBoundsBreweries[0].id).toBe('ny-brewery');
       expect(audit.averageCompletenessScore).toBeGreaterThan(70);

@@ -14,7 +14,7 @@ This runbook explains how to add a brewery, correct a record, and refresh the st
 The app combines both sources:
 
 ```ts
-export const mockBreweries: Brewery[] = [...curatedBreweries, ...directoryBreweries];
+export const canonicalBreweries: Brewery[] = [...curatedBreweries, ...directoryBreweries];
 ```
 
 ## Source hierarchy
@@ -90,7 +90,7 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
 8. Validate the whole dataset through the same Zod schema the app uses:
 
    ```bash
-   npx tsx -e "import { mockBreweries } from './lib/data/mock-data'; import { normalizeAndValidateBreweryList } from './lib/validations/schemas'; console.log(normalizeAndValidateBreweryList(mockBreweries).length)"
+   npx tsx -e "import { canonicalBreweries } from './lib/data/mock-data'; import { normalizeAndValidateBreweryList } from './lib/validations/schemas'; console.log(normalizeAndValidateBreweryList(canonicalBreweries).length)"
    ```
 
 9. Run the checks:
@@ -142,8 +142,18 @@ Follow [`docs/data-operations.md`](./data-operations.md): status every 30 days, 
 2. Fill in hours for the highest-traffic breweries first. Roughly half the directory still has no hours.
 3. Add amenities and beer styles for records that will be featured on the home page or in trails.
 4. Run `npm run verify:freshness`, `npm run audit:data -- --strict`, `npm run lint`, `npm test`, and `npm run build`.
-5. Seed Sanity with `npm run seed:sanity:prod`, then spot-check `/breweries`, a county page, and a detail page.
-6. Confirm that no county page is empty and that the map does not cluster unrelated breweries at one pin.
+5. Publish the canonical facts and editorial layer in this order:
+   1. Edit `data/brewery-directory.source.json`.
+   2. Run `npm run data:breweries` to regenerate `lib/data/breweries/directory.ts`.
+   3. Run `npm run seed:sanity:prod` to create any missing Sanity documents.
+   4. Deploy with `USE_MOCK_DATA=false` so the app reads Sanity and merges the canonical facts at read time.
+
+   The generated directory is not uploaded to Sanity automatically. The seed only creates missing editorial documents, and `USE_MOCK_DATA=true` bypasses Sanity entirely, so it cannot validate the production read path.
+6. Post-deploy smoke check with `USE_MOCK_DATA=false`:
+   - `/breweries` returns the full directory count, not an empty list.
+   - A known detail page, such as `/breweries/flying-dog-brewery`, shows the canonical address, city, county, and verification fields.
+   - A county page, such as `/breweries/county/frederick`, lists its breweries.
+7. Confirm that no county page is empty and that the map does not cluster unrelated breweries at one pin.
 
 ## Current coverage and known gaps
 

@@ -118,7 +118,7 @@ Maryland Beer Atlas is built with a **dual-mode repository architecture** that o
 
 ### 2. Sanity CMS Mode (`USE_MOCK_DATA=false`)
 - **How it works**: Uses `SanityBreweryRepository`, `SanityTrailRepository`, and `SanityGuideRepository` to query Sanity CMS via GROQ.
-- **Editorial Layer Merging**: `mergeSanityEditorialWithCanonical` merges Sanity CMS editorial fields (descriptions, highlights, atmosphere, editorial recommendations) with canonical domain facts without duplicating facts.
+- **Editorial Layer Merging**: `mergeSanityEditorialWithCanonical` merges Sanity CMS editorial fields (descriptions, highlights, atmosphere, editorial recommendations) with canonical domain facts without duplicating facts. `ContentService` passes the `canonicalBreweries` dataset into the Sanity repositories, so production reads Sanity for editorial content while required domain facts come from the bundled directory. Sanity documents with no matching canonical record are skipped with a warning.
 - **Production Fails Loud**: In `NODE_ENV=production`, the Sanity repositories rethrow configuration and fetch errors instead of returning mock records. The root `app/error.tsx` boundary shows a maintenance/error state so users never see placeholder breweries, trails, or guides.
 - **Development/Test Fallback**: Outside production, or when `USE_MOCK_DATA=true` is explicitly set, the repositories fall back to mock data with a console warning so local development works without credentials.
 - **Startup Validation**: `instrumentation.ts` calls `assertProductionConfig()` at server startup. A production deployment without `NEXT_PUBLIC_SANITY_PROJECT_ID` (and without an explicit `USE_MOCK_DATA=true` opt-in) fails immediately instead of serving fake content.

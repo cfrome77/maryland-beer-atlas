@@ -82,10 +82,43 @@ export const BREWERY_BY_ID_QUERY = `*[_type == "brewery" && (_id == $id || brewe
 export const FEATURED_BREWERIES_QUERY = `*[_type == "brewery" && featured == true] { ${FULL_BREWERY_PROJECTION} }`;
 
 /**
- * Resolves and merges Sanity brewery editorial content with canonical brewery domain facts.
+ * Resolves a Sanity brewery document to its canonical brewery by breweryId, id, or slug.
+ */
+export function findCanonicalBrewery(
+  sanityRecord: any,
+  canonicalDataset: Brewery[] = []
+): Brewery | undefined {
+  if (!sanityRecord) return undefined;
+
+  return canonicalDataset.find(
+    (b) =>
+      (sanityRecord.breweryId && b.id === sanityRecord.breweryId) ||
+      (sanityRecord.id && b.id === sanityRecord.id) ||
+      (sanityRecord.slug && b.slug === sanityRecord.slug)
+  );
+}
+
+function describeSanityRecord(sanityRecord: any): string {
+  return (
+    sanityRecord?.name ||
+    sanityRecord?.slug ||
+    sanityRecord?.breweryId ||
+    sanityRecord?._id ||
+    'unknown brewery'
+  );
+}
+
+function warnUnmatchedSanityRecord(sanityRecord: any, context: string): void {
+  console.warn(
+    `[${context}] Skipping Sanity record "${describeSanityRecord(sanityRecord)}": no matching canonical brewery and the document is missing required domain fields.`
+  );
+}
+
+/**
+ * Merges Sanity brewery editorial content with canonical brewery domain facts.
  * Avoids copying canonical facts into Sanity while ensuring stable identity linking via breweryId or slug.
  *
- * Does NOT import mockBreweries or fabricate values for missing canonical facts.
+ * Does NOT import the canonical dataset or fabricate values for missing canonical facts.
  */
 export function mergeSanityEditorialWithCanonical(
   sanityRecord: any,
@@ -94,12 +127,7 @@ export function mergeSanityEditorialWithCanonical(
   if (!sanityRecord) return null;
 
   // Look up canonical brewery by breweryId, id, or slug from provided canonical dataset
-  const canonical = canonicalDataset.find(
-    (b) =>
-      (sanityRecord.breweryId && b.id === sanityRecord.breweryId) ||
-      (sanityRecord.id && b.id === sanityRecord.id) ||
-      (sanityRecord.slug && b.slug === sanityRecord.slug)
-  );
+  const canonical = findCanonicalBrewery(sanityRecord, canonicalDataset);
 
   if (canonical) {
     const canonicalRecord = canonical as any;
@@ -127,6 +155,7 @@ export function mergeSanityEditorialWithCanonical(
   try {
     return normalizeAndValidateBrewery(sanityRecord);
   } catch {
+    warnUnmatchedSanityRecord(sanityRecord, 'SanityBreweryRepository');
     return null;
   }
 }
@@ -185,23 +214,27 @@ export class SanityBreweryRepository implements IBreweryRepository {
       async () => {
         const results = await sanityClient.fetch<unknown[]>(MAP_BREWERIES_QUERY);
         if (!results || results.length === 0) return [];
-        return results.map((item: any) => {
-          const canonical = this.canonicalBreweries.find(
-            (b) => (item.breweryId && b.id === item.breweryId) || (item.id && b.id === item.id) || (item.slug && b.slug === item.slug)
-          );
-          return {
-            id: item.id || canonical?.id,
-            breweryId: item.breweryId || canonical?.id,
-            slug: item.slug || canonical?.slug,
-            name: item.name || canonical?.name,
-            latitude: item.latitude ?? canonical?.coordinates?.lat,
-            longitude: item.longitude ?? canonical?.coordinates?.lng,
-            postalCode: item.postalCode || canonical?.zipCode,
-            featured: item.featured ?? canonical?.featured,
-            amenities: item.amenities || canonical?.amenities || [],
-            image: item.image || canonical?.image,
-          };
-        });
+        return results
+          .map((item: any): MapBreweryMarker | null => {
+            const canonical = findCanonicalBrewery(item, this.canonicalBreweries);
+            if (!canonical) {
+              warnUnmatchedSanityRecord(item, 'SanityBreweryRepository');
+              return null;
+            }
+            return {
+              id: item.id || canonical.id,
+              breweryId: item.breweryId || canonical.id,
+              slug: item.slug || canonical.slug,
+              name: item.name || canonical.name,
+              latitude: item.latitude ?? canonical.coordinates?.lat,
+              longitude: item.longitude ?? canonical.coordinates?.lng,
+              postalCode: item.postalCode || canonical.zipCode,
+              featured: item.featured ?? canonical.featured,
+              amenities: item.amenities || canonical.amenities || [],
+              image: item.image || canonical.image,
+            };
+          })
+          .filter((marker): marker is MapBreweryMarker => marker !== null);
       },
       () => this.fallbackRepo.getMapBreweries()
     );

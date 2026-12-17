@@ -4,7 +4,7 @@ import {
   parseAuditArgs,
   runBreweryAudit,
 } from '../lib/audit/brewery-audit';
-import { mockBreweries, mockTrails, mockGuides } from '../lib/data/mock-data';
+import { canonicalBreweries, mockTrails, mockGuides } from '../lib/data/mock-data';
 
 const ORIGINAL_PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const ORIGINAL_USE_MOCK_DATA = process.env.USE_MOCK_DATA;
@@ -75,7 +75,7 @@ describe('runBreweryAudit', () => {
     expect(outcome.source).toBe('mock');
     expect(outcome.error).toBeUndefined();
     expect(outcome.report?.totalRecords).toBe(125);
-    expect(outcome.report?.totalRecords).toBe(mockBreweries.length);
+    expect(outcome.report?.totalRecords).toBe(canonicalBreweries.length);
     expect(outcome.report?.validRecordsCount).toBe(125);
     expect(outcome.report?.invalidRecordsCount).toBe(0);
   });
@@ -91,13 +91,13 @@ describe('runBreweryAudit', () => {
 
   it('fails a strict audit when the dataset has critical errors', async () => {
     const duplicatedRecord = {
-      ...mockBreweries[0],
+      ...canonicalBreweries[0],
       id: 'duplicated-record',
       slug: 'duplicated-record',
     };
 
     const outcome = await runBreweryAudit(parseAuditArgs(['--mock', '--strict']), async () => ({
-      breweries: [mockBreweries[0], duplicatedRecord],
+      breweries: [canonicalBreweries[0], duplicatedRecord],
       trails: [],
       guides: [],
     }));
@@ -109,13 +109,13 @@ describe('runBreweryAudit', () => {
 
   it('reports a non-strict audit of critical errors without failing', async () => {
     const duplicatedRecord = {
-      ...mockBreweries[0],
+      ...canonicalBreweries[0],
       id: 'duplicated-record',
       slug: 'duplicated-record',
     };
 
     const outcome = await runBreweryAudit(parseAuditArgs(['--mock']), async () => ({
-      breweries: [mockBreweries[0], duplicatedRecord],
+      breweries: [canonicalBreweries[0], duplicatedRecord],
       trails: [],
       guides: [],
     }));

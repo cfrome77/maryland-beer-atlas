@@ -1,5 +1,5 @@
 import './setup-env';
-import { mockBreweries } from '../lib/data/mock-data';
+import { canonicalBreweries } from '../lib/data/mock-data';
 import {
   FRESH_THRESHOLD_DAYS,
   STALE_THRESHOLD_DAYS,
@@ -23,7 +23,7 @@ interface FreshnessIssue {
 const isJsonMode = process.argv.includes('--json');
 
 function fieldLastChecked(
-  brewery: (typeof mockBreweries)[number],
+  brewery: (typeof canonicalBreweries)[number],
   field: VerificationField
 ): string | null {
   if (field === 'status') {
@@ -36,7 +36,7 @@ function main() {
   const targetDate = new Date();
   const issues: FreshnessIssue[] = [];
 
-  for (const brewery of mockBreweries) {
+  for (const brewery of canonicalBreweries) {
     const freshness = getDataFreshnessInfo(brewery, targetDate);
     const daysSinceVerified = freshness.daysSinceVerified;
     const dateIsOutdated =
@@ -79,7 +79,7 @@ function main() {
       JSON.stringify(
         {
           targetDate: targetDate.toISOString().slice(0, 10),
-          breweryCount: mockBreweries.length,
+          breweryCount: canonicalBreweries.length,
           issueCount: issues.length,
           issues,
         },
@@ -89,11 +89,11 @@ function main() {
     );
   } else if (issues.length === 0) {
     console.log(
-      `✅ All ${mockBreweries.length} canonical brewery records are within the verification cadence.`
+      `✅ All ${canonicalBreweries.length} canonical brewery records are within the verification cadence.`
     );
   } else {
     console.error(
-      `❌ ${issues.length} verification issue(s) found across ${mockBreweries.length} canonical brewery records.\n`
+      `❌ ${issues.length} verification issue(s) found across ${canonicalBreweries.length} canonical brewery records.\n`
     );
     for (const issue of issues) {
       console.error(`- ${issue.breweryName} (${issue.breweryId}) [${issue.field}]`);
