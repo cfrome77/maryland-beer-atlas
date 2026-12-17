@@ -110,11 +110,11 @@ const output = records
       name: record.name,
       type: record.type,
       region,
-      status: 'Open',
+      status: record.status ?? 'Open',
       statusUpdatedAt: verifiedAt,
-      statusNotes: record.member
+      statusNotes: record.statusNotes ?? (record.member
         ? 'Verified against the Maryland Brewers Association current member directory. Confirm taproom hours before visiting.'
-        : 'Imported from public brewery registry data. Confirm hours and current status with the brewery before visiting.',
+        : 'Imported from public brewery registry data. Confirm hours and current status with the brewery before visiting.'),
       address: record.address,
       city: record.city,
       county: record.county,

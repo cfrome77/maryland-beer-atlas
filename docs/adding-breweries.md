@@ -25,7 +25,8 @@ Use the strongest source available, and record which one you used.
 2. **Official brewery website** — best source for address, phone, hours, and current status. Check the visit or hours page, not just the home page.
 3. **Open Brewery DB** — <https://www.openbrewerydb.org/>. Good for addresses, phone numbers, coordinates, and brewery type. Treat `closed` and `planning` entries as exclusions unless you confirm otherwise.
 4. **OpenStreetMap / Overpass** — good for coordinates and `opening_hours`, weaker for status. An OSM record alone is not proof that a brewery is open.
-5. **Google Business Profile, Chamber of Commerce, local news** — use to resolve conflicts. Do not copy hours from aggregators without checking the brewery's own site.
+5. **Brewers Association brewery directory** — <https://www.brewersassociation.org/directories/breweries/>. Use it to find candidates, not to confirm status. The raw Maryland export contains planning breweries, non-beer producers, chain locations, duplicate rows, and stale entries. Verify each candidate against its official site before adding it.
+6. **Google Business Profile, Chamber of Commerce, local news** — use to resolve conflicts. Do not copy hours from aggregators without checking the brewery's own site.
 
 Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract-only brands without a taproom, or breweries that are permanently closed. Seasonal taprooms are welcome; note the season in `statusNotes`.
 
@@ -127,6 +128,6 @@ Follow [`docs/data-operations.md`](./data-operations.md): status every 30 days, 
 ## Current coverage and known gaps
 
 - The directory covers 21 of Maryland's 24 county-level jurisdictions. Garrett, Charles, and Somerset have no verified operating brewery in the current sources.
-- 66 of 116 records have hours: 34 from official brewery websites, 20 from OpenStreetMap, and 12 curated. The remaining 50 records still need hours.
+- 68 of 124 records have hours: 36 from official brewery websites, 20 from OpenStreetMap, and 12 curated. The remaining 56 records still need hours.
 - Amenities and beer styles are empty for imported records.
 - Records that share a building, such as Key Brewing and Monument City at 1 N Haven St, intentionally share coordinates.

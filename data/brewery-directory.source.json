@@ -545,6 +545,85 @@
     "verifiedAt": "2026-12-17"
   },
   {
+    "id": "bayheads-brewing-company",
+    "slug": "bayheads-brewing-company",
+    "name": "Bayheads Brewing Company",
+    "type": "Microbrewery",
+    "address": "401 2nd St",
+    "city": "Chesapeake City",
+    "county": "Cecil",
+    "zipCode": "21915",
+    "phone": "",
+    "website": "https://www.bayheadsbrewing.com",
+    "lat": 39.52732,
+    "lng": -75.812928,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:59"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "23:59"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.bayheadsbrewing.com",
+    "verifiedAt": "2026-12-17"
+  },
+  {
     "id": "berlin-beer-company",
     "slug": "berlin-beer-company",
     "name": "Berlin Beer Company",
@@ -2009,6 +2088,23 @@
     "verifiedAt": "2026-12-17"
   },
   {
+    "id": "fin-city-brewing-company",
+    "slug": "fin-city-brewing-company",
+    "name": "Fin City Brewing Company",
+    "type": "Microbrewery",
+    "address": "12911 Ocean Gtwy Ste 201",
+    "city": "Ocean City",
+    "county": "Worcester",
+    "zipCode": "21842",
+    "phone": "240-472-4120",
+    "website": "https://www.fincitybrewing.com",
+    "lat": 38.335872,
+    "lng": -75.103547,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
     "id": "flood-zone-brewery",
     "slug": "flood-zone-brewery",
     "name": "Flood Zone Brewery",
@@ -2511,6 +2607,23 @@
     "website": "http://www.johanssonsdininghouse.com",
     "lat": 39.57539,
     "lng": -76.995931,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "jubilee-farm-fermentations",
+    "slug": "jubilee-farm-fermentations",
+    "name": "Jubilee Farm Fermentations",
+    "type": "Farm Brewery",
+    "address": "19860 Pear Hill Rd",
+    "city": "Leonardtown",
+    "county": "St. Mary's",
+    "zipCode": "20650",
+    "phone": "240-498-1109",
+    "website": "https://www.jubileefarmfermentations.com",
+    "lat": 38.212606,
+    "lng": -76.555451,
     "member": false,
     "hours": [],
     "verifiedAt": "2026-12-17"
@@ -3844,6 +3957,23 @@
     "verifiedAt": "2026-12-17"
   },
   {
+    "id": "potomac-ridge-brewing",
+    "slug": "potomac-ridge-brewing",
+    "name": "Potomac Ridge Brewing",
+    "type": "Brewpub",
+    "address": "16609 Shepherdstown Pike",
+    "city": "Sharpsburg",
+    "county": "Washington",
+    "zipCode": "21782",
+    "phone": "240-200-9832",
+    "website": "https://www.potomacridgebrewing.com",
+    "lat": 39.438037,
+    "lng": -77.792663,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
     "id": "pratt-street-ale-house",
     "slug": "pratt-street-ale-house",
     "name": "Pratt Street Ale House",
@@ -4625,6 +4755,25 @@
     "verifiedAt": "2026-12-17"
   },
   {
+    "id": "susky-river-beverage-co",
+    "slug": "susky-river-beverage-co",
+    "name": "Susky River Beverage Co",
+    "type": "Farm Brewery",
+    "address": "80 Alstone Farm Ln",
+    "city": "Perryville",
+    "county": "Cecil",
+    "zipCode": "21903",
+    "phone": "610-496-5605",
+    "website": "https://www.suskyriver.com",
+    "lat": 39.580977,
+    "lng": -76.085369,
+    "member": false,
+    "hours": [],
+    "status": "Seasonal",
+    "statusNotes": "Seasonal farm brewery; confirm opening dates before visiting.",
+    "verifiedAt": "2026-12-17"
+  },
+  {
     "id": "tall-tales-brewing-co-llc",
     "slug": "tall-tales-brewing-co-llc",
     "name": "Tall Tales Brewing Co. LLC",
@@ -4743,6 +4892,23 @@
     "website": "http://www.thebrewersart.com",
     "lat": 39.303716,
     "lng": -76.614607,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "the-other-one-brewing-co",
+    "slug": "the-other-one-brewing-co",
+    "name": "The Other One Brewing Co.",
+    "type": "Microbrewery",
+    "address": "2305 Philadelphia Ave",
+    "city": "Ocean City",
+    "county": "Worcester",
+    "zipCode": "21842",
+    "phone": "484-459-9008",
+    "website": "https://www.theotheronebrewing.com",
+    "lat": 38.353283,
+    "lng": -75.077379,
     "member": false,
     "hours": [],
     "verifiedAt": "2026-12-17"
@@ -4940,6 +5106,23 @@
     "verifiedAt": "2026-12-17"
   },
   {
+    "id": "valhalla-brewing-company",
+    "slug": "valhalla-brewing-company",
+    "name": "Valhalla Brewing Company",
+    "type": "Brewpub",
+    "address": "41 Cherry Hill Rd",
+    "city": "Elkton",
+    "county": "Cecil",
+    "zipCode": "21921",
+    "phone": "443-207-8059",
+    "website": "https://www.valhallabrewco.com",
+    "lat": 39.655214,
+    "lng": -75.851498,
+    "member": false,
+    "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
     "id": "waredaca-brewing-company",
     "slug": "waredaca-brewing-company",
     "name": "Waredaca Brewing Company",
@@ -5107,6 +5290,90 @@
     "lng": -76.641365,
     "member": false,
     "hours": [],
+    "verifiedAt": "2026-12-17"
+  },
+  {
+    "id": "wet-city-brewing",
+    "slug": "wet-city-brewing",
+    "name": "Wet City Brewing",
+    "type": "Brewpub",
+    "address": "223 W Chase St",
+    "city": "Baltimore",
+    "county": "Baltimore City",
+    "zipCode": "21201",
+    "phone": "443-873-6699",
+    "website": "https://www.wetcitybrewing.com",
+    "lat": 39.301614,
+    "lng": -76.618947,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "23:59"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": true,
+        "periods": []
+      }
+    ],
+    "hoursSource": "https://www.wetcitybrewing.com",
     "verifiedAt": "2026-12-17"
   },
   {
