@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { PrivacyAnalytics } from "@/components/analytics/privacy-analytics";
 import { OfflineIndicator } from "@/components/pwa/offline-indicator";
 import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-registration";
+import { TripDrawer } from "@/components/trip/trip-drawer";
 import { CONNECTION_STATE_SCRIPT } from "@/lib/pwa/connection";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, THEME_COLOR } from "@/lib/seo/brand";
 
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <PrivacyAnalytics />
         <ServiceWorkerRegistration />
+        <TripDrawer />
       </body>
     </html>
   );
