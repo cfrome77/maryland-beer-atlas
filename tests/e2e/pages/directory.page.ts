@@ -38,7 +38,10 @@ export class DirectoryPage {
     this.amenitySelect = page.getByLabel('Filter by amenity');
     this.sortSelect = page.getByLabel('Sort breweries');
     this.resetFiltersButton = page.getByRole('button', { name: 'Reset All Filters' }).or(page.getByRole('button', { name: 'Reset Filters' }));
-    this.resultsCountBanner = page.locator('div[aria-live="polite"]').first();
+    this.resultsCountBanner = page
+      .locator('div[aria-live="polite"]')
+      .filter({ hasText: /Showing .* of .* breweries/i })
+      .first();
     this.zipCalloutBanner = page.locator('div.bg-amber-500\\/10:has-text("Searching within")').or(page.locator('div.bg-red-500\\/10'));
     this.breweryCards = page.locator('div.grid.grid-cols-1.md\\:grid-cols-3.gap-8 > div');
   }
