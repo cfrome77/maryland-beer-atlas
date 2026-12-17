@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Beer, Compass, MapPin, ShieldCheck } from 'lucide-react';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
-import { DataAccuracyNotice } from '@/components/ui/trust-notices';
+import { DataAccuracyNotice, DataAttributionNotice } from '@/components/ui/trust-notices';
 import {
   COUNTY_COVERAGE_GAPS,
   MARYLAND_COUNTY_JURISDICTIONS,
@@ -100,6 +100,14 @@ export default function AboutPage() {
           and status changes faster.
         </p>
         <DataAccuracyNotice />
+      </LegalSection>
+
+      <LegalSection title="Data sources and attribution">
+        <p>
+          Our directory combines public datasets with maintainer review. We credit the
+          sources below and link to their license terms.
+        </p>
+        <DataAttributionNotice />
       </LegalSection>
 
       <LegalSection title="County coverage">

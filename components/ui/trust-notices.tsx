@@ -1,7 +1,12 @@
 import React from 'react';
 import { AlertTriangle, ShieldCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { DATA_ACCURACY_DISCLAIMER, RESPONSIBLE_DRINKING_NOTICE } from '@/lib/constants/legal';
+import {
+  DATA_ACCURACY_DISCLAIMER,
+  DATA_ATTRIBUTION_NOTE,
+  DATA_ATTRIBUTION_SOURCES,
+  RESPONSIBLE_DRINKING_NOTICE,
+} from '@/lib/constants/legal';
 
 interface TrustNoticeProps {
   className?: string;
@@ -18,6 +23,39 @@ export function ResponsibleDrinkingNotice({ className }: TrustNoticeProps) {
     >
       <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
       <p className="leading-relaxed">{RESPONSIBLE_DRINKING_NOTICE}</p>
+    </aside>
+  );
+}
+
+export function DataAttributionNotice({ className }: TrustNoticeProps) {
+  return (
+    <aside
+      aria-label="Data attribution"
+      className={cn(
+        'rounded-2xl border border-zinc-200 bg-white p-4 text-sm leading-relaxed text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400',
+        className
+      )}
+    >
+      <p className="font-semibold">Data sources</p>
+      <p className="mt-1">
+        Coordinates and hours come from OpenStreetMap, and brewery records come from Open
+        Brewery DB. Both are Open Database License (ODbL) sources.{' '}
+        {DATA_ATTRIBUTION_NOTE}
+      </p>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+        {DATA_ATTRIBUTION_SOURCES.map((source) => (
+          <li key={source.href}>
+            <a
+              href={source.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-amber-600 underline-offset-2 hover:underline"
+            >
+              {source.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </aside>
   );
 }
