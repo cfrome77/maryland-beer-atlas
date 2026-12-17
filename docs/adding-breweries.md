@@ -48,16 +48,26 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
      "website": "https://examplebrewing.com",
      "lat": 38.9784,
      "lng": -76.4922,
-     "member": true,
+     "member": false,
      "hours": [],
-     "verifiedAt": "2026-12-17"
+     "verifiedAt": "2026-12-17",
+     "verificationStatus": "Verified",
+     "verificationNotes": "Official website lists the current taproom address and hours as of 2026-12-17.",
+     "verificationSource": "Official brewery website",
+     "verificationSourceType": "Official Website",
+     "verificationSourceUrl": "https://examplebrewing.com",
+     "verificationConfidence": "Medium"
    }
    ```
 
 2. Set `verifiedAt` to the date you actually checked the record. The generator copies it into `lastVerified` and each `verification.*.checkedAt` field. If you omit it, the generator uses today's date, which is only correct for a brand-new record you just verified.
 3. Keep `id` and `slug` unique and lowercase. Use the brewery name without a trailing `brewery` or `brewing` when the result stays readable (`flying-dog`, not `flying-dog-brewery-inc`).
-4. Set `member` to `true` only when the brewery appears in the current Maryland Brewers Association member directory. This controls the verification badge and the source note.
-5. Add hours only when you have a source. Use 24-hour `HH:MM` values:
+4. Set `member` to `true` only when the brewery appears in the current Maryland Brewers Association member directory. This controls the default verification badge and source note.
+5. Record how you confirmed the record:
+   - `verificationStatus`: `Verified`, `Needs Review`, or `Community Submitted`. Defaults to `Verified` for members and `Needs Review` for imported records.
+   - `verificationNotes`: the specific evidence or the reason the record still needs review. Required for every imported record, and for every record left at `Needs Review`.
+   - `verificationSource`, `verificationSourceType`, `verificationSourceUrl`, and `verificationConfidence`: optional source metadata copied into the detail page verification panel.
+6. Add hours only when you have a source. Use 24-hour `HH:MM` values:
 
    ```json
    "hours": [
@@ -69,21 +79,21 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
 
    Omit `hours` entirely when the schedule is unknown. An empty array is better than guessed hours.
 
-6. Regenerate the TypeScript file:
+7. Regenerate the TypeScript file:
 
    ```bash
    npm run data:breweries
    ```
 
-   The generator validates required fields, ZIP format, coordinates, brewery type, county-to-region mapping, and duplicate IDs and slugs. It exits non-zero on any error.
+   The generator validates required fields, ZIP format, coordinates, brewery type, county-to-region mapping, duplicate IDs and slugs, closed records without `statusNotes`, and imported or `Needs Review` records without `verificationNotes`. It exits non-zero on any error.
 
-7. Validate the whole dataset through the same Zod schema the app uses:
+8. Validate the whole dataset through the same Zod schema the app uses:
 
    ```bash
    npx tsx -e "import { mockBreweries } from './lib/data/mock-data'; import { normalizeAndValidateBreweryList } from './lib/validations/schemas'; console.log(normalizeAndValidateBreweryList(mockBreweries).length)"
    ```
 
-8. Run the checks:
+9. Run the checks:
 
    ```bash
    npm run lint
@@ -103,14 +113,24 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
 | `website` | Full URL, or an empty string |
 | `lat` / `lng` | Decimal degrees. Prefer the brewery's own address over a county centroid. |
 | `member` | `true` only for current Maryland Brewers Association members |
+| `status` | Optional operating status. Use `Permanently closed` for confirmed closures and `Seasonal` for seasonal taprooms. Defaults to `Open`. |
+| `statusUpdatedAt` | Date the status last changed or was confirmed. Defaults to `verifiedAt`. |
+| `statusNotes` | Required for `Permanently closed` and `Closed` records. Shown in the operating notice. |
+| `verificationStatus` | `Verified`, `Needs Review`, or `Community Submitted`. Defaults to `Verified` for members and `Needs Review` for imported records. |
+| `verificationNotes` | The evidence used or the reason a record remains `Needs Review`. Required for every imported record and every `Needs Review` record. |
+| `verificationSource` | Human-readable source name, such as `Official brewery website`. |
+| `verificationSourceType` | `Official Website`, `Social Media`, `Direct Communication`, `Community Report`, or `Other`. |
+| `verificationSourceUrl` | Link to the source used for the check. |
+| `verificationConfidence` | `Low`, `Medium`, or `High`. Defaults to `High` for members and `Medium` for imported records. |
 
 ## Verification rules
 
 - A record marked `Verified` means identity, address, and contact details were checked against a current source. It does not mean hours are confirmed.
 - Hours imported from OpenStreetMap are marked `Medium` confidence and carry a source URL. Re-check them before publishing.
-- Records imported from Open Brewery DB or OpenStreetMap alone are marked `Needs Review`. They stay visible but show an amber badge.
+- Every imported record must carry `verificationNotes` describing the check or the reason it still needs review. The generator fails when an imported record is marked `Verified` or `Needs Review` without notes.
+- Records imported from Open Brewery DB or OpenStreetMap alone stay at `Needs Review` and show an amber badge. Do not mark them `Verified` without checking an official or recent social source.
 - Set dates to the day the source was actually checked. Do not advance a date to make a badge green.
-- When a brewery closes, set `status` to `Permanently Closed`, update `statusUpdatedAt`, and add a short `statusNotes` line. Do not delete the record; detail pages and trails may still reference it.
+- When a brewery closes, set `status` to `Permanently closed`, update `statusUpdatedAt`, and add a short `statusNotes` line. Do not delete the record; detail pages and trails may still reference it.
 
 ## Refresh cadence
 
@@ -118,7 +138,7 @@ Follow [`docs/data-operations.md`](./data-operations.md): status every 30 days, 
 
 ## Before publishing
 
-1. Work through the records with `verificationStatus: 'Needs Review'`. Confirm the brewery is operating and that the address is current.
+1. Work through the records with `verificationStatus: 'Needs Review'`. Confirm the brewery is operating and that the address is current, or record why the record cannot be verified yet.
 2. Fill in hours for the highest-traffic breweries first. Roughly half the directory still has no hours.
 3. Add amenities and beer styles for records that will be featured on the home page or in trails.
 4. Run `npm run verify:freshness`, `npm run audit:data -- --strict`, `npm run lint`, `npm test`, and `npm run build`.
