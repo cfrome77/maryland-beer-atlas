@@ -294,7 +294,15 @@ npm run audit:breweries -- --strict
 
 # Output structured JSON report for CI/CD pipelines
 npm run audit:breweries -- --json
+
+# Audit the bundled 124-record dataset without Sanity credentials
+npm run audit:breweries -- --mock
+
+# Deliberately skip the audit when Sanity is unconfigured (local use only)
+npm run audit:breweries -- --allow-unconfigured
 ```
+
+The production audit fails closed: a missing or placeholder `NEXT_PUBLIC_SANITY_PROJECT_ID`, an unreachable Sanity API, or an empty dataset exits non-zero. Do not pass `--allow-unconfigured` in CI or release scripts. See [`docs/data-operations.md`](docs/data-operations.md) for details.
 
 ---
 

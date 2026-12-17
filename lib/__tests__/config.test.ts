@@ -87,6 +87,14 @@ describe('Runtime configuration validation', () => {
     expect(shouldAllowMockFallback()).toBe(true);
   });
 
+  it('never allows mock fallback when audit tooling disables it', () => {
+    process.env.DISABLE_MOCK_FALLBACK = 'true';
+    expect(shouldAllowMockFallback()).toBe(false);
+
+    process.env.USE_MOCK_DATA = 'true';
+    expect(shouldAllowMockFallback()).toBe(false);
+  });
+
   it('reports the effective dataset and config status', () => {
     setNodeEnv('production');
     expect(getSanityDataset()).toBe('production');
