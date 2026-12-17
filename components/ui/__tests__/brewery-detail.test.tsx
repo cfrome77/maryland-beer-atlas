@@ -73,6 +73,27 @@ describe('Brewery Detail Page & Map Components', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows the licensed photo credit for an imported brewery', async () => {
+    const pageJsx = await BreweryDetailPage({
+      params: Promise.resolve({ slug: '1623-brewing' }),
+    });
+
+    render(pageJsx);
+
+    expect(screen.getByText(/Representative photo: Andy Li/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'CC0' })).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/publicdomain/zero/1.0/'
+    );
+    expect(screen.getByRole('link', { name: 'Source' })).toHaveAttribute(
+      'href',
+      'https://commons.wikimedia.org/wiki/File:At_the_counter_of_Beak_Brewery_Taproom_2026-05-29.jpg'
+    );
+    expect(
+      screen.getByText(/Licensed stock image, not a photo of this brewery/i)
+    ).toBeInTheDocument();
+  });
+
   it('handles incomplete brewery data gracefully without crashing or rendering empty cards', async () => {
     const pageJsx = await BreweryDetailPage({
       params: Promise.resolve({ slug: 'franklins-brewery' }),

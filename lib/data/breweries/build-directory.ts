@@ -72,6 +72,24 @@ const VERIFICATION_CONFIDENCES: VerificationConfidence[] = ['Low', 'Medium', 'Hi
 
 const MAB_SOURCE = 'Maryland Brewers Association current member directory';
 const IMPORTED_SOURCE = 'Open Brewery DB and official brewery website';
+export const PLACEHOLDER_IMAGE = '/images/brewery-placeholder.svg';
+
+/**
+ * Licenses that allow the atlas to republish a brewery photo with credit.
+ * Share-alike licenses are allowed as long as the credit and license link travel with the image.
+ */
+export const EDITORIAL_IMAGE_LICENSES = [
+  'CC0',
+  'CC BY 2.0',
+  'CC BY 3.0',
+  'CC BY 4.0',
+  'CC BY-SA 2.0',
+  'CC BY-SA 3.0',
+  'CC BY-SA 4.0',
+  'Public domain',
+] as const;
+
+export type EditorialImageLicense = (typeof EDITORIAL_IMAGE_LICENSES)[number];
 
 export interface BrewerySourceRecord {
   id: string;
@@ -99,6 +117,22 @@ export interface BrewerySourceRecord {
   verificationSourceType?: VerificationSourceType;
   verificationSourceUrl?: string;
   verificationConfidence?: VerificationConfidence;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  imageCredit?: string;
+  imageLicense?: EditorialImageLicense;
+  imageLicenseUrl?: string;
+  imageSourceUrl?: string;
+  imageIsRepresentative?: boolean;
+}
+
+function isEditorialImage(image: string | undefined): image is string {
+  return typeof image === 'string' && image.trim() !== '' && image.trim() !== PLACEHOLDER_IMAGE;
+}
+
+function countSentences(text: string): number {
+  return (text.match(/[.!?](?:\s|$)/g) ?? []).length;
 }
 
 export function resolveVerificationStatus(record: BrewerySourceRecord): VerificationStatus {
@@ -113,6 +147,8 @@ export function validateBrewerySourceRecords(records: unknown): string[] {
   const errors: string[] = [];
   const seenIds = new Set<string>();
   const seenSlugs = new Set<string>();
+  const seenDescriptions = new Set<string>();
+  const seenImages = new Set<string>();
 
   for (const record of records as BrewerySourceRecord[]) {
     const label = record?.name?.trim() || record?.id || 'Unknown record';
@@ -185,6 +221,59 @@ export function validateBrewerySourceRecords(records: unknown): string[] {
       (!record.verificationNotes || record.verificationNotes.trim() === '')
     ) {
       errors.push(`${label}: verified imported records require verificationNotes`);
+    }
+
+    const description = record.description?.trim() ?? '';
+    const customImage = isEditorialImage(record.image);
+
+    if (description !== '' || customImage) {
+      if (!description) {
+        errors.push(`${label}: editorial images require a description`);
+      }
+      if (!customImage) {
+        errors.push(`${label}: editorial descriptions require a non-placeholder image`);
+      }
+    }
+
+    if (description) {
+      if (description.length < 140) {
+        errors.push(`${label}: editorial description must be at least 140 characters`);
+      }
+      if (description.length > 700) {
+        errors.push(`${label}: editorial description must be at most 700 characters`);
+      }
+      if (countSentences(description) < 2) {
+        errors.push(`${label}: editorial description must contain at least two sentences`);
+      }
+      if (seenDescriptions.has(description)) {
+        errors.push(`${label}: duplicate editorial description`);
+      }
+      seenDescriptions.add(description);
+    }
+
+    if (customImage) {
+      if (!record.imageAlt || record.imageAlt.trim().length < 10) {
+        errors.push(`${label}: editorial images require descriptive alt text`);
+      }
+      if (!record.imageCredit || record.imageCredit.trim() === '') {
+        errors.push(`${label}: editorial images require a credit`);
+      }
+      if (
+        !record.imageLicense ||
+        !EDITORIAL_IMAGE_LICENSES.includes(record.imageLicense)
+      ) {
+        errors.push(`${label}: editorial images require a compatible license`);
+      }
+      if (!record.imageLicenseUrl || record.imageLicenseUrl.trim() === '') {
+        errors.push(`${label}: editorial images require a license URL`);
+      }
+      if (!record.imageSourceUrl || record.imageSourceUrl.trim() === '') {
+        errors.push(`${label}: editorial images require a source URL`);
+      }
+      if (seenImages.has(record.image!.trim())) {
+        errors.push(`${label}: duplicate editorial image`);
+      }
+      seenImages.add(record.image!.trim());
     }
   }
 
@@ -262,8 +351,20 @@ export function buildDirectoryBreweries(records: BrewerySourceRecord[]): Brewery
         website: record.website,
         socialLinks: {},
         coordinates: { lat: record.lat, lng: record.lng },
-        description: `${record.name} is a ${TYPE_LABEL[record.type]} located in ${record.city}, Maryland.`,
-        image: '/images/brewery-placeholder.svg',
+        description:
+          record.description?.trim() ||
+          `${record.name} is a ${TYPE_LABEL[record.type]} located in ${record.city}, Maryland.`,
+        image: isEditorialImage(record.image) ? record.image!.trim() : PLACEHOLDER_IMAGE,
+        ...(isEditorialImage(record.image)
+          ? {
+              imageAlt: record.imageAlt?.trim(),
+              imageCredit: record.imageCredit?.trim(),
+              imageLicense: record.imageLicense,
+              imageLicenseUrl: record.imageLicenseUrl?.trim(),
+              imageSourceUrl: record.imageSourceUrl?.trim(),
+              imageIsRepresentative: record.imageIsRepresentative ?? true,
+            }
+          : {}),
         featured: false,
         hours: formatHours(structuredHours),
         structuredHours,

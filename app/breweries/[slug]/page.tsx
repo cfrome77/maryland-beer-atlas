@@ -296,7 +296,7 @@ export default async function BreweryDetailPage({
           <div className="relative w-full bg-zinc-900 flex flex-col items-center justify-between p-6 md:p-8 gap-12 text-center">
             <SafeImage
               src={brewery.image}
-              alt={brewery.name}
+              alt={brewery.imageAlt ?? brewery.name}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 1024px"
@@ -385,6 +385,42 @@ export default async function BreweryDetailPage({
             </div>
           </div>
         </header>
+
+        {brewery.imageCredit && (
+          <p className="px-2 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+            {brewery.imageIsRepresentative ? "Representative photo" : "Photo"}:{" "}
+            {brewery.imageCredit}
+            {brewery.imageLicense && brewery.imageLicenseUrl ? (
+              <>
+                {" · "}
+                <a
+                  href={brewery.imageLicenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-dotted hover:text-amber-600 dark:hover:text-amber-400"
+                >
+                  {brewery.imageLicense}
+                </a>
+              </>
+            ) : null}
+            {brewery.imageSourceUrl ? (
+              <>
+                {" · "}
+                <a
+                  href={brewery.imageSourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-dotted hover:text-amber-600 dark:hover:text-amber-400"
+                >
+                  Source
+                </a>
+              </>
+            ) : null}
+            {brewery.imageIsRepresentative
+              ? " · Licensed stock image, not a photo of this brewery."
+              : null}
+          </p>
+        )}
 
         {/* Main Content Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

@@ -27,6 +27,12 @@ export type BreweryDirectoryEntry = Pick<
   | 'lastVerified'
   | 'description'
   | 'image'
+  | 'imageAlt'
+  | 'imageCredit'
+  | 'imageLicense'
+  | 'imageLicenseUrl'
+  | 'imageSourceUrl'
+  | 'imageIsRepresentative'
   | 'structuredHours'
   | 'holidayExceptions'
 >;
@@ -50,6 +56,12 @@ export function toDirectoryEntry(brewery: Brewery): BreweryDirectoryEntry {
     lastVerified: brewery.lastVerified,
     description: brewery.description,
     image: brewery.image,
+    imageAlt: brewery.imageAlt ?? null,
+    imageCredit: brewery.imageCredit ?? null,
+    imageLicense: brewery.imageLicense ?? null,
+    imageLicenseUrl: brewery.imageLicenseUrl ?? null,
+    imageSourceUrl: brewery.imageSourceUrl ?? null,
+    imageIsRepresentative: brewery.imageIsRepresentative ?? null,
     structuredHours: brewery.structuredHours ?? null,
     holidayExceptions: brewery.holidayExceptions ?? null,
   };

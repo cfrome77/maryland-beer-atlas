@@ -22,7 +22,7 @@ export function BreweryCard({ brewery }: BreweryCardProps) {
       <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
         <SafeImage
           src={brewery.image}
-          alt={brewery.name}
+          alt={brewery.imageAlt ?? brewery.name}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover group-hover:scale-105 transition-transform duration-500"
