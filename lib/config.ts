@@ -87,6 +87,9 @@ export function assertProductionConfig(): void {
  * Sanity in a production deployment.
  */
 export function shouldAllowMockFallback(): boolean {
+  // Audit tooling sets this so a failed Sanity request can never be reported as
+  // a successful audit over bundled records.
+  if (process.env.DISABLE_MOCK_FALLBACK === 'true') return false;
   return isMockDataEnabled() || !isProductionEnvironment();
 }
 
