@@ -15,7 +15,7 @@ Related documents:
 
 | Component | Production configuration |
 |---|---|
-| Application | Next.js 16 App Router, React 19, Node.js 22.21+ (`package.json` `engines`, `.nvmrc`) |
+| Application | Next.js 16 App Router, React 19, Node.js 22.22.2+ (`package.json` `engines`, `.nvmrc`) |
 | Package manager | npm 10+ |
 | Content | Sanity CMS, dataset `production`; the Studio is embedded at `/studio` |
 | Canonical origin | `https://marylandbeeratlas.com` (apex) |
@@ -233,7 +233,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST \
 
 ### Any Node host
 
-1. Use Node.js 22.21 or newer and npm 10 or newer.
+1. Use Node.js 22.22.2 or newer and npm 10 or newer.
 2. Set all required environment variables before building.
 3. Install and build:
 
