@@ -1,5 +1,17 @@
 import { Brewery, BreweryOperatingStatus, DailyHours, TimePeriod, DayOfWeek, OperationalCategory } from '../types';
 
+/**
+ * Fields needed to evaluate open/closed status. Kept narrow so lightweight
+ * projections (for example the directory DTO) can reuse these helpers without
+ * carrying the full brewery record.
+ */
+export interface BreweryHoursSource {
+  status: Brewery['status'];
+  structuredHours?: Brewery['structuredHours'];
+  hours?: Brewery['hours'];
+  holidayExceptions?: Brewery['holidayExceptions'];
+}
+
 export const MARYLAND_TIMEZONE = 'America/New_York';
 
 export const DAYS_OF_WEEK: DayOfWeek[] = [
@@ -140,7 +152,7 @@ export interface OpenNowStatus {
   * Evaluates whether a brewery is open at a given Date/time in Maryland timezone (`America/New_York`).
   * Reused throughout the application for reliable status calculation.
   */
-export function isBreweryOpenNow(brewery: Brewery, targetDate: Date = new Date()): OpenNowStatus {
+export function isBreweryOpenNow(brewery: BreweryHoursSource, targetDate: Date = new Date()): OpenNowStatus {
   const category = getOperationalCategory(brewery.status, brewery.structuredHours);
 
   if (category === 'permanently_closed') {
@@ -301,7 +313,10 @@ export function isBreweryOpenNow(brewery: Brewery, targetDate: Date = new Date()
 /**
  * Short, visitor-facing hours line for cards and compact summaries.
  */
-export function getTodayHoursSummary(brewery: Brewery, targetDate: Date = new Date()): string {
+export function getTodayHoursSummary(
+  brewery: Pick<BreweryHoursSource, 'structuredHours' | 'hours'>,
+  targetDate: Date = new Date()
+): string {
   const { dayOfWeek } = getMarylandDateComponents(targetDate);
 
   if (brewery.structuredHours && brewery.structuredHours.length > 0) {

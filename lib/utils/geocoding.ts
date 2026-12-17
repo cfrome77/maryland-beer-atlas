@@ -285,10 +285,12 @@ export function filterBreweriesByRegion(
  *
  * Tie-breakers: Name ascending, then unique ID / slug.
  */
-export function sortBreweriesByProximity(
-  breweries: Brewery[],
+export function sortBreweriesByProximity<
+  T extends Pick<Brewery, 'coordinates' | 'name' | 'id' | 'slug'>,
+>(
+  breweries: T[],
   targetCoords: GeographicCoordinates
-): Brewery[] {
+): T[] {
   if (
     !targetCoords ||
     typeof targetCoords.lat !== 'number' ||
@@ -339,7 +341,9 @@ export interface NearbyBreweryResult {
  * Extracts valid geographic coordinates for a given brewery,
  * falling back to postal code database if latitude/longitude are missing.
  */
-export function getBreweryCoordinates(brewery: Brewery): GeographicCoordinates | null {
+export function getBreweryCoordinates(
+  brewery: Pick<Brewery, 'coordinates' | 'zipCode'>
+): GeographicCoordinates | null {
   if (
     brewery.coordinates &&
     typeof brewery.coordinates.lat === 'number' &&
@@ -547,10 +551,12 @@ export function getNearbyBreweriesForGuide(
  *
  * Tie-breakers: Name ascending, then unique ID / slug.
  */
-export function sortBreweriesByPostalCode(
-  breweries: Brewery[],
+export function sortBreweriesByPostalCode<
+  T extends Pick<Brewery, 'zipCode' | 'name' | 'id' | 'slug'>,
+>(
+  breweries: T[],
   ascending: boolean = true
-): Brewery[] {
+): T[] {
   const sorted = [...breweries];
 
   sorted.sort((a, b) => {

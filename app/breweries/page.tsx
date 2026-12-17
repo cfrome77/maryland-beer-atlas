@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { contentService } from '@/lib/services/content.service';
+import { toDirectoryEntries, toDirectoryTrails } from '@/lib/utils/directory-brewery';
 import { PageContainer } from '@/components/layout/page-container';
 import { PageHeader } from '@/components/ui/page-header';
 import { BreweriesDirectoryContainer } from '@/components/ui/breweries-directory-content';
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
 };
 
 export default async function BreweriesDirectoryPage() {
-  const breweries = await contentService.breweries.getAll();
-  const trails = await contentService.trails.getAll();
+  const breweries = toDirectoryEntries(await contentService.breweries.getAll());
+  const trails = toDirectoryTrails(await contentService.trails.getAll());
 
   const breadcrumbs = [
     { label: 'Directory', href: '/breweries' },

@@ -1,11 +1,11 @@
 import React from 'react';
 import { ShieldCheck, AlertTriangle, Users, Clock, AlertCircle, HelpCircle } from 'lucide-react';
 import { Brewery } from '@/lib/types';
-import { isBreweryOpenNow, OpenNowStatus } from '@/lib/utils/hours';
+import { isBreweryOpenNow, OpenNowStatus, BreweryHoursSource } from '@/lib/utils/hours';
 import { getDataFreshnessInfo, DataFreshnessInfo } from '@/lib/utils/freshness';
 
 interface BreweryStatusBadgeProps {
-  brewery: Brewery;
+  brewery: BreweryHoursSource;
   targetDate?: Date;
   showDetail?: boolean;
   size?: 'sm' | 'md' | 'lg';

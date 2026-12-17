@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { MapPin, Clock, ArrowRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Brewery } from '@/lib/types';
+import type { BreweryDirectoryEntry } from '@/lib/utils/directory-brewery';
 import { BreweryStatusBadge } from '@/components/ui/brewery-status-badge';
 import { BreweryDirectionsAction } from '@/components/ui/brewery-directions-action';
 import { AmenityBadges } from '@/components/ui/amenity-badges';
@@ -13,7 +13,7 @@ import { toTripWaypoint } from '@/lib/trip/trip';
 import { getTodayHoursSummary } from '@/lib/utils/hours';
 
 interface BreweryCardProps {
-  brewery: Brewery;
+  brewery: BreweryDirectoryEntry;
 }
 
 export function BreweryCard({ brewery }: BreweryCardProps) {
