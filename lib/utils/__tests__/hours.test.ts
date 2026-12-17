@@ -65,6 +65,37 @@ describe('Hours and Operational Status Utility', () => {
       expect(getOperationalCategory('Open', [])).toBe('hours_unavailable');
       expect(getOperationalCategory('Open', null)).toBe('hours_unavailable');
     });
+
+    it('treats stale or unverified hours as hours_unavailable when verification is provided', () => {
+      const targetDate = new Date('2025-06-30T12:00:00Z');
+
+      expect(
+        getOperationalCategory(
+          'Open',
+          baseBrewery.structuredHours,
+          { lastVerified: '2025-06-20' },
+          targetDate
+        )
+      ).toBe('open');
+
+      expect(
+        getOperationalCategory(
+          'Open',
+          baseBrewery.structuredHours,
+          { lastVerified: '2025-02-01' },
+          targetDate
+        )
+      ).toBe('hours_unavailable');
+
+      expect(
+        getOperationalCategory(
+          'Open',
+          baseBrewery.structuredHours,
+          { lastVerified: '' },
+          targetDate
+        )
+      ).toBe('hours_unavailable');
+    });
   });
 
   describe('Formatting Helpers', () => {
@@ -143,6 +174,47 @@ describe('Hours and Operational Status Utility', () => {
         const status = isBreweryOpenNow(nullHoursBrewery);
         expect(status.isOpen).toBe(false);
         expect(status.category).toBe('hours_unavailable');
+      });
+    });
+
+    describe('stale hours', () => {
+      it('never reports Open Now when hours were verified outside the freshness window', () => {
+        const staleBrewery: Brewery = {
+          ...baseBrewery,
+          lastVerified: '2025-02-01',
+        };
+        const mondayAfternoon = new Date('2025-06-16T19:00:00Z'); // 15:00 EDT
+        const status = isBreweryOpenNow(staleBrewery, mondayAfternoon);
+
+        expect(status.isOpen).toBe(false);
+        expect(status.category).toBe('hours_unavailable');
+        expect(status.reason).toBe('Operating hours have not been recently verified.');
+      });
+
+      it('prefers fresh field-level hours verification over an older lastVerified date', () => {
+        const brewery: Brewery = {
+          ...baseBrewery,
+          lastVerified: '2024-01-01',
+          verification: {
+            general: {
+              verified: true,
+              sourceType: 'Official Website',
+              checkedAt: '2024-01-01',
+              confidence: 'High',
+            },
+            hours: {
+              verified: true,
+              sourceType: 'Official Website',
+              checkedAt: '2025-06-15',
+              confidence: 'High',
+            },
+          },
+        };
+        const mondayAfternoon = new Date('2025-06-16T19:00:00Z'); // 15:00 EDT
+        const status = isBreweryOpenNow(brewery, mondayAfternoon);
+
+        expect(status.isOpen).toBe(true);
+        expect(status.category).toBe('open');
       });
     });
 
@@ -263,6 +335,7 @@ describe('Hours and Operational Status Utility', () => {
       it('respects holiday closing exception', () => {
         const holidayBrewery: Brewery = {
           ...baseBrewery,
+          lastVerified: '2025-12-01',
           holidayExceptions: [
             { date: '2025-12-25', isClosed: true, notes: 'Christmas Day' },
           ],

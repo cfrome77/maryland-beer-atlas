@@ -140,11 +140,11 @@ describe('Data Models & Filter Presets', () => {
 
     // Check that custom operating status notices are displayed
     expect(screen.getAllByText('Opening Soon')[0]).toBeInTheDocument();
-    expect(screen.getByText(/Undergoing taproom renovations/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Undergoing taproom renovations/).length).toBeGreaterThan(0);
 
-    // Check structured hours parsing (Monday Closed)
-    expect(screen.getByText('Monday')).toBeInTheDocument();
-    expect(screen.getByText('Closed')).toBeInTheDocument();
+    // Inactive statuses show a status notice instead of an hours table
+    expect(screen.getByText(/Operating status: Opening soon/)).toBeInTheDocument();
+    expect(screen.queryByText('Monday')).not.toBeInTheDocument();
   });
 
   it('renders field verifications and confidence ratings in detail view', async () => {

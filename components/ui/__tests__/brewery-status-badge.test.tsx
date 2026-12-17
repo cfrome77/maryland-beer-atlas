@@ -89,6 +89,18 @@ describe('BreweryStatusBadge Component', () => {
 
     expect(screen.getByText('Hours Unavailable')).toBeInTheDocument();
   });
+
+  it('renders "Hours Unavailable" instead of "Open Now" when hours are stale', () => {
+    const staleBrewery: Brewery = {
+      ...mockBrewery,
+      lastVerified: '2025-02-01',
+    };
+    const targetDate = new Date('2025-06-16T19:00:00Z'); // Monday 15:00 EDT
+    render(<BreweryStatusBadge brewery={staleBrewery} targetDate={targetDate} />);
+
+    expect(screen.queryByText('Open Now')).not.toBeInTheDocument();
+    expect(screen.getByText('Hours Unavailable')).toBeInTheDocument();
+  });
 });
 
 describe('BreweryFreshnessBadge Component', () => {

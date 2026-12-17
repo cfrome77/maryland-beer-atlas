@@ -1,11 +1,12 @@
 import { Brewery, BreweryOperatingStatus, DailyHours, TimePeriod, DayOfWeek, OperationalCategory } from '../types';
+import { getHoursFreshnessInfo, HoursVerificationSource } from './freshness';
 
 /**
  * Fields needed to evaluate open/closed status. Kept narrow so lightweight
  * projections (for example the directory DTO) can reuse these helpers without
  * carrying the full brewery record.
  */
-export interface BreweryHoursSource {
+export interface BreweryHoursSource extends HoursVerificationSource {
   status: Brewery['status'];
   structuredHours?: Brewery['structuredHours'];
   hours?: Brewery['hours'];
@@ -36,12 +37,18 @@ export function getPreviousDayOfWeek(day: DayOfWeek): DayOfWeek {
   * Categorizes brewery operational status into 4 distinct canonical states:
   * - permanently_closed ('Closed' | 'Permanently closed')
   * - temporarily_closed ('Temporarily closed' | 'Seasonal' | 'Opening soon' | 'Relocating' | 'Contract-only')
-  * - hours_unavailable ('Open' but missing structured/standard hours)
-  * - open ('Open' with valid hours data)
+  * - hours_unavailable ('Open' but missing structured/standard hours or stale hours)
+  * - open ('Open' with valid, recently verified hours data)
+  *
+  * Pass the brewery verification source to treat hours older than
+  * FRESH_THRESHOLD_DAYS as unavailable. Callers that omit it keep the
+  * date-agnostic categorization used for non-visitor metadata.
   */
 export function getOperationalCategory(
   status: BreweryOperatingStatus,
-  structuredHours?: DailyHours[] | null
+  structuredHours?: DailyHours[] | null,
+  verificationSource?: HoursVerificationSource | null,
+  targetDate: Date = new Date()
 ): OperationalCategory {
   if (status === 'Closed' || status === 'Permanently closed') {
     return 'permanently_closed';
@@ -59,6 +66,9 @@ export function getOperationalCategory(
 
   if (status === 'Open') {
     if (!structuredHours || structuredHours.length === 0) {
+      return 'hours_unavailable';
+    }
+    if (verificationSource && !getHoursFreshnessInfo(verificationSource, targetDate).isFresh) {
       return 'hours_unavailable';
     }
     return 'open';
@@ -153,7 +163,12 @@ export interface OpenNowStatus {
   * Reused throughout the application for reliable status calculation.
   */
 export function isBreweryOpenNow(brewery: BreweryHoursSource, targetDate: Date = new Date()): OpenNowStatus {
-  const category = getOperationalCategory(brewery.status, brewery.structuredHours);
+  const category = getOperationalCategory(
+    brewery.status,
+    brewery.structuredHours,
+    brewery,
+    targetDate
+  );
 
   if (category === 'permanently_closed') {
     return {
@@ -172,10 +187,13 @@ export function isBreweryOpenNow(brewery: BreweryHoursSource, targetDate: Date =
   }
 
   if (category === 'hours_unavailable') {
+    const hasStructuredHours = Boolean(brewery.structuredHours && brewery.structuredHours.length > 0);
     return {
       isOpen: false,
       category,
-      reason: 'Structured operating hours are not available.',
+      reason: hasStructuredHours
+        ? 'Operating hours have not been recently verified.'
+        : 'Structured operating hours are not available.',
     };
   }
 

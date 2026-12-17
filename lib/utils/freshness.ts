@@ -19,6 +19,91 @@ export interface DataFreshnessInfo {
   freshnessSummary: string;
 }
 
+export interface HoursVerificationSource {
+  lastVerified?: string | null;
+  verification?: {
+    hours?: { checkedAt?: string | null } | null;
+  } | null;
+}
+
+export interface HoursFreshnessInfo {
+  verifiedAt: string | null;
+  daysSinceVerified: number | null;
+  freshnessCategory: FreshnessCategory;
+  isFresh: boolean;
+  isStale: boolean;
+}
+
+/**
+ * Date the hours were last checked. Field-level verification is more precise
+ * than the record-wide date, so prefer it and fall back to lastVerified.
+ */
+export function getHoursVerificationDate(
+  brewery: HoursVerificationSource
+): string | null {
+  return brewery.verification?.hours?.checkedAt || brewery.lastVerified || null;
+}
+
+/**
+ * Evaluates whether displayed operating hours are still trustworthy.
+ * Only hours checked within FRESH_THRESHOLD_DAYS may be presented as current.
+ */
+export function getHoursFreshnessInfo(
+  brewery: HoursVerificationSource,
+  targetDate: Date = new Date()
+): HoursFreshnessInfo {
+  const verifiedAt = getHoursVerificationDate(brewery);
+  const verifiedDate = parseDateString(verifiedAt);
+
+  if (!verifiedDate) {
+    return {
+      verifiedAt,
+      daysSinceVerified: null,
+      freshnessCategory: 'unverified',
+      isFresh: false,
+      isStale: true,
+    };
+  }
+
+  const targetMidnight = new Date(
+    targetDate.getFullYear(),
+    targetDate.getMonth(),
+    targetDate.getDate()
+  );
+  const daysSinceVerified = Math.max(
+    0,
+    Math.floor((targetMidnight.getTime() - verifiedDate.getTime()) / (1000 * 60 * 60 * 24))
+  );
+
+  if (daysSinceVerified <= FRESH_THRESHOLD_DAYS) {
+    return {
+      verifiedAt,
+      daysSinceVerified,
+      freshnessCategory: 'fresh',
+      isFresh: true,
+      isStale: false,
+    };
+  }
+
+  if (daysSinceVerified <= STALE_THRESHOLD_DAYS) {
+    return {
+      verifiedAt,
+      daysSinceVerified,
+      freshnessCategory: 'stale',
+      isFresh: false,
+      isStale: true,
+    };
+  }
+
+  return {
+    verifiedAt,
+    daysSinceVerified,
+    freshnessCategory: 'outdated',
+    isFresh: false,
+    isStale: true,
+  };
+}
+
 /**
  * Parses a YYYY-MM-DD date string safely into a Date object at midnight local time.
  */

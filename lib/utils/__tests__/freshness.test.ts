@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { getDataFreshnessInfo } from '../freshness';
+import {
+  getDataFreshnessInfo,
+  getHoursFreshnessInfo,
+  getHoursVerificationDate,
+  FRESH_THRESHOLD_DAYS,
+  STALE_THRESHOLD_DAYS,
+} from '../freshness';
 import { Brewery } from '../../types';
 
 describe('Data Freshness Utility', () => {
@@ -73,5 +79,82 @@ describe('Data Freshness Utility', () => {
     expect(result.freshnessCategory).toBe('unverified');
     expect(result.daysSinceVerified).toBeNull();
     expect(result.freshnessSummary).toContain('No verified date available');
+  });
+});
+
+describe('Hours Freshness Utility', () => {
+  const targetDate = new Date(2025, 5, 30); // 2025-06-30 local midnight
+
+  function daysAgo(days: number): string {
+    const date = new Date(2025, 5, 30);
+    date.setDate(date.getDate() - days);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  it('prefers field-level hours verification over lastVerified', () => {
+    const brewery: Partial<Brewery> = {
+      lastVerified: daysAgo(365),
+      verification: {
+        general: {
+          verified: true,
+          sourceType: 'Official Website',
+          checkedAt: daysAgo(365),
+          confidence: 'High',
+        },
+        hours: {
+          verified: true,
+          sourceType: 'Official Website',
+          checkedAt: daysAgo(10),
+          confidence: 'High',
+        },
+      },
+    };
+
+    expect(getHoursVerificationDate(brewery)).toBe(daysAgo(10));
+    const result = getHoursFreshnessInfo(brewery, targetDate);
+    expect(result.verifiedAt).toBe(daysAgo(10));
+    expect(result.daysSinceVerified).toBe(10);
+    expect(result.freshnessCategory).toBe('fresh');
+    expect(result.isFresh).toBe(true);
+  });
+
+  it('falls back to lastVerified when hours verification is absent', () => {
+    const brewery: Partial<Brewery> = { lastVerified: daysAgo(120) };
+    expect(getHoursVerificationDate(brewery)).toBe(daysAgo(120));
+    expect(getHoursFreshnessInfo(brewery, targetDate).isFresh).toBe(false);
+  });
+
+  it('treats missing verification dates as unverified and stale', () => {
+    const result = getHoursFreshnessInfo({}, targetDate);
+    expect(result.verifiedAt).toBeNull();
+    expect(result.daysSinceVerified).toBeNull();
+    expect(result.freshnessCategory).toBe('unverified');
+    expect(result.isFresh).toBe(false);
+    expect(result.isStale).toBe(true);
+  });
+
+  it('reuses the shared 90/180-day thresholds at every boundary', () => {
+    expect(FRESH_THRESHOLD_DAYS).toBe(90);
+    expect(STALE_THRESHOLD_DAYS).toBe(180);
+
+    const expectations: Array<[number, string, boolean]> = [
+      [89, 'fresh', true],
+      [90, 'fresh', true],
+      [91, 'stale', false],
+      [179, 'stale', false],
+      [180, 'stale', false],
+      [181, 'outdated', false],
+    ];
+
+    for (const [days, category, isFresh] of expectations) {
+      const result = getHoursFreshnessInfo({ lastVerified: daysAgo(days) }, targetDate);
+      expect(result.daysSinceVerified).toBe(days);
+      expect(result.freshnessCategory).toBe(category);
+      expect(result.isFresh).toBe(isFresh);
+      expect(result.isStale).toBe(!isFresh);
+    }
   });
 });
