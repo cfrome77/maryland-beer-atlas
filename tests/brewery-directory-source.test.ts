@@ -130,6 +130,31 @@ describe('brewery directory source', () => {
     expect(brewery.lastVerified).toBe('2026-12-17');
   });
 
+  it('marks only official-website hours as verified', () => {
+    const hours = [
+      {
+        day: 'Friday' as const,
+        isClosed: false,
+        periods: [{ opens: '16:00', closes: '21:00' }],
+      },
+    ];
+
+    const [official] = buildDirectoryBreweries([
+      makeRecord({ hours, hoursSource: 'https://examplebrewing.com' }),
+    ]);
+    expect(official.verification?.hours?.verified).toBe(true);
+    expect(official.verification?.hours?.sourceType).toBe('Official Website');
+
+    const [openStreetMap] = buildDirectoryBreweries([
+      makeRecord({ hours, hoursSource: 'https://www.openstreetmap.org' }),
+    ]);
+    expect(openStreetMap.verification?.hours?.verified).toBe(false);
+    expect(openStreetMap.verification?.hours?.notes).toContain('not independently verified');
+
+    const [unknownSource] = buildDirectoryBreweries([makeRecord({ hours })]);
+    expect(unknownSource.verification?.hours?.verified).toBe(false);
+  });
+
   it('formats structured hours for the directory', () => {
     const [brewery] = buildDirectoryBreweries([
       makeRecord({

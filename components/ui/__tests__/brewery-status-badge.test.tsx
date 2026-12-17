@@ -106,15 +106,55 @@ describe('BreweryStatusBadge Component', () => {
 describe('BreweryFreshnessBadge Component', () => {
   const referenceDate = new Date('2025-07-01T00:00:00Z');
 
-  it('renders "Recently Verified" badge when last verified within 90 days', () => {
+  it('renders "Identity Verified" when only the identity was checked', () => {
     const freshBrewery: Brewery = {
       ...mockBrewery,
       lastVerified: '2025-06-15',
       verificationStatus: 'Verified',
+      verification: {
+        general: {
+          verified: true,
+          sourceType: 'Other',
+          checkedAt: '2025-06-15',
+          confidence: 'High',
+        },
+        address: {
+          verified: true,
+          sourceType: 'Other',
+          checkedAt: '2025-06-15',
+          confidence: 'High',
+        },
+      },
     };
     render(<BreweryFreshnessBadge brewery={freshBrewery} targetDate={referenceDate} />);
 
-    expect(screen.getByText('Recently Verified')).toBeInTheDocument();
+    expect(screen.getByText('Identity Verified')).toBeInTheDocument();
+    expect(screen.queryByText('Hours & Identity Verified')).not.toBeInTheDocument();
+  });
+
+  it('renders "Hours & Identity Verified" when hours were checked recently', () => {
+    const freshBrewery: Brewery = {
+      ...mockBrewery,
+      lastVerified: '2025-06-15',
+      verificationStatus: 'Verified',
+      verification: {
+        general: {
+          verified: true,
+          sourceType: 'Official Website',
+          checkedAt: '2025-06-15',
+          confidence: 'High',
+        },
+        hours: {
+          verified: true,
+          sourceType: 'Official Website',
+          checkedAt: '2025-06-15',
+          confidence: 'High',
+        },
+      },
+    };
+    render(<BreweryFreshnessBadge brewery={freshBrewery} targetDate={referenceDate} />);
+
+    expect(screen.getByText('Hours & Identity Verified')).toBeInTheDocument();
   });
 
   it('renders "Stale Data" badge when last verified between 91 and 180 days', () => {

@@ -29,6 +29,14 @@ Public freshness badges use these thresholds:
 - **Stale**: verified 91–180 days ago.
 - **Outdated**: verified more than 180 days ago, or flagged `Needs Review`.
 
+Badge copy also names which fields were checked. A record imported from the Maryland Brewers Association directory confirms the brewery identity, not its hours:
+
+- **Hours & Identity Verified**: the identity and the hours field both have a check inside the fresh window.
+- **Identity Verified**: the identity was checked, but hours were never checked or their check is stale. Confirm hours with the brewery before visiting.
+- **Stale Data** / **Outdated Verification**: the identity check is older than the thresholds above. The summary states whether hours were ever checked.
+
+The detail page field-level panel lists identity, address, hours, and amenities separately, with `Verified <date>` or `Not verified` for each. Do not describe a record as hours-verified unless `verification.hours.verified` is `true` and `verification.hours.checkedAt` is current.
+
 ## Where verification dates live
 
 Canonical brewery facts live in [`lib/data/mock-data.ts`](../lib/data/mock-data.ts) until they move to a dedicated datastore. The statewide directory is generated from [`data/brewery-directory.source.json`](../data/brewery-directory.source.json) into [`lib/data/breweries/directory.ts`](../lib/data/breweries/directory.ts). See [`docs/adding-breweries.md`](./adding-breweries.md) for the add/refresh workflow. Each record has:
@@ -140,7 +148,7 @@ Edit editorial content in Sanity Studio. The seed refreshes canonical facts but 
    npm run verify:sanity:prod
    ```
    The command must report every canonical brewery and expected county exactly once before you publish.
-7. Spot-check `/breweries`, `/breweries/county/baltimore-city`, and a few detail pages. Confirm badges show `Recently Verified`, not `Stale Data` or `Outdated Verification`, and that no page returns a placeholder or 404.
+7. Spot-check `/breweries`, `/breweries/county/baltimore-city`, and a few detail pages. Confirm badges show `Hours & Identity Verified` or `Identity Verified`, not `Stale Data` or `Outdated Verification`, and that no page returns a placeholder or 404.
 8. Record the review date and reviewer in the launch checklist or release notes.
 
 ## After launch
