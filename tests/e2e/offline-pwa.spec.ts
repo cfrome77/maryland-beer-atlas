@@ -4,6 +4,8 @@ const TRAIL_NAME = 'Downtown Frederick Taproom Walk';
 const TRAIL_PATH = '/trails/downtown-frederick-taproom-walk';
 const BREWERY_NAME = 'Monocacy Brewing Company';
 const BREWERY_PATH = '/breweries/monocacy-brewing-company';
+// First alphabetical brewery, so it is always on page 1 of the paginated directory.
+const DIRECTORY_BREWERY_NAME = '1623 Brewing';
 
 // A phone-sized viewport without isMobile so the suite can run in any engine.
 test.use({
@@ -85,7 +87,7 @@ test.describe('Offline PWA caching @offline', () => {
     await expect(
       page.getByRole('heading', { name: 'Maryland Brewery Directory', level: 1 })
     ).toBeVisible();
-    await expect(page.getByText(BREWERY_NAME).first()).toBeVisible();
+    await expect(page.getByText(DIRECTORY_BREWERY_NAME).first()).toBeVisible();
 
     await page.goto(BREWERY_PATH);
     await expect(

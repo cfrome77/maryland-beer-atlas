@@ -7,9 +7,16 @@ test.describe('ZIP Code Search Functionality', () => {
     const directory = new DirectoryPage(page);
     await directory.goto();
 
-    // Verify initial count shows full dataset (e.g. 12 breweries)
+    // Verify the paginated directory shows the first page of the dataset.
     const initialCards = await directory.breweryCards.count();
     expect(initialCards).toBeGreaterThan(5);
+
+    const readTotalBreweries = async () => {
+      const text = await directory.resultsCountBanner.innerText();
+      return Number(text.match(/of\s+(\d+)\s+breweries/i)?.[1] ?? NaN);
+    };
+    const initialTotal = await readTotalBreweries();
+    expect(initialTotal).toBeGreaterThan(5);
 
     // Enter Frederick ZIP code 21701
     await directory.fillPostalCode('21701');
@@ -21,9 +28,8 @@ test.describe('ZIP Code Search Functionality', () => {
     await expect(directory.zipCalloutBanner).toBeVisible();
     await expect(directory.zipCalloutBanner).toContainText('21701');
 
-    // Filtered result list should contain Frederick breweries
-    const filteredCards = await directory.breweryCards.count();
-    expect(filteredCards).toBeLessThan(initialCards);
+    // The total result count should shrink even though the first page stays full.
+    await expect.poll(readTotalBreweries).toBeLessThan(initialTotal);
 
     // Check specific matching brewery titles
     const cardsText = (await directory.breweryCards.allInnerTexts()).join(' ');
