@@ -7,6 +7,8 @@ import { Badge } from '@/components/ui/badge';
 import { Brewery } from '@/lib/types';
 import { BreweryStatusBadge, BreweryFreshnessBadge } from '@/components/ui/brewery-status-badge';
 import { BreweryDirectionsAction } from '@/components/ui/brewery-directions-action';
+import { AddToTripButton } from '@/components/trip/add-to-trip-button';
+import { toTripWaypoint } from '@/lib/trip/trip';
 
 interface BreweryCardProps {
   brewery: Brewery;
@@ -69,7 +71,8 @@ export function BreweryCard({ brewery }: BreweryCardProps) {
             <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
             <span className="truncate">{brewery.city}</span>
           </span>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+            <AddToTripButton waypoint={toTripWaypoint(brewery)} variant="compact" />
             <BreweryDirectionsAction brewery={brewery} variant="compact" size="sm" label="Directions" />
             <Link
               href={`/breweries/${brewery.slug}`}

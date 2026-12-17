@@ -23,6 +23,9 @@ import { TrailMapView } from '@/components/ui/trail-map-view';
 import { BreweryStatusBadge, BreweryFreshnessBadge } from '@/components/ui/brewery-status-badge';
 import { DataAccuracyNotice, ResponsibleDrinkingNotice } from '@/components/ui/trust-notices';
 import { SaveItineraryButton } from '@/components/pwa/save-itinerary-button';
+import { AddToTripButton } from '@/components/trip/add-to-trip-button';
+import { AddTrailToTripButton } from '@/components/trip/add-trail-to-trip-button';
+import { toTripWaypoint } from '@/lib/trip/trip';
 import { getNearbyBreweriesForTrail } from '@/lib/utils/geocoding';
 
 interface TrailDetailPageProps {
@@ -211,7 +214,8 @@ function BreweryStopCard({ brewery, index, stop }: BreweryStopCardProps) {
               <div className="text-xs text-zinc-400">Craft Brewery Stop</div>
             )}
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+              <AddToTripButton waypoint={toTripWaypoint(brewery)} variant="compact" />
               <BreweryDirectionsAction
                 brewery={brewery}
                 variant="secondary"
@@ -298,10 +302,16 @@ export default async function TrailDetailPage({ params }: TrailDetailPageProps) 
             <ArrowLeft className="w-4 h-4" />
             Back to Beer Trails
           </Link>
-          <SaveItineraryButton
-            trailSlug={trail.slug}
-            brewerySlugs={trail.breweries.map((brewery) => brewery.slug)}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <AddTrailToTripButton
+              trailName={trail.name}
+              waypoints={trail.breweries.map(toTripWaypoint)}
+            />
+            <SaveItineraryButton
+              trailSlug={trail.slug}
+              brewerySlugs={trail.breweries.map((brewery) => brewery.slug)}
+            />
+          </div>
         </div>
 
         <div className="mb-8 space-y-3">
@@ -527,14 +537,17 @@ export default async function TrailDetailPage({ params }: TrailDetailPageProps) 
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-850">
-                        <BreweryDirectionsAction
-                          brewery={brewery}
-                          variant="secondary"
-                          size="sm"
-                          preferredApp="both"
-                          label="Directions"
-                        />
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-850">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <AddToTripButton waypoint={toTripWaypoint(brewery)} variant="compact" />
+                          <BreweryDirectionsAction
+                            brewery={brewery}
+                            variant="secondary"
+                            size="sm"
+                            preferredApp="both"
+                            label="Directions"
+                          />
+                        </div>
                         <Link
                           href={`/breweries/${brewery.slug}`}
                           className="px-3 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900 font-bold text-[11px] inline-flex items-center gap-1 transition-colors min-h-[32px]"
