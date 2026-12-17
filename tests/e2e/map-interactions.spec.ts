@@ -35,11 +35,14 @@ test.describe('Interactive Map Pin & Inspector Interactions', () => {
     const mapPage = new MapPage(page);
     await mapPage.goto();
 
-    // Wait for map markers to be attached
+    // Filter to one brewery so the marker is not rendered as a cluster
+    await mapPage.search('Flying Dog');
+
     const markers = mapPage.mapMarkers;
+    await expect(markers).toHaveCount(1);
     await expect(markers.first()).toBeVisible();
 
-    // Click first map pin marker
+    // Click the map pin marker
     await markers.first().click();
 
     // Popup content should appear
@@ -55,8 +58,9 @@ test.describe('Interactive Map Pin & Inspector Interactions', () => {
     await expect(profileLink).toBeVisible();
     await profileLink.evaluate((el: HTMLElement) => el.click());
 
-    // Should navigate to brewery detail page
-    await expect(page).toHaveURL(/\/breweries\/[a-z0-9-]+/);
+    // Should navigate to brewery detail page. Allow extra time for the first
+    // dev-server compile of the detail route in CI.
+    await expect(page).toHaveURL(/\/breweries\/[a-z0-9-]+/, { timeout: 15000 });
   });
 });
 
