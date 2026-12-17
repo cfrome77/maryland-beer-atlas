@@ -542,7 +542,16 @@
     "lng": -76.089657,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "status": "Relocating",
+    "statusUpdatedAt": "2026-12-17",
+    "statusNotes": "Closing at the end of December 2026 and relocating within Havre de Grace; confirm the new address before visiting.",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Baltimore Business Journal reported the brewery will close its current location at the end of December 2026 and move to a new Havre de Grace space.",
+    "verificationSource": "Baltimore Business Journal",
+    "verificationSourceType": "Other",
+    "verificationSourceUrl": "https://www.bizjournals.com/baltimore/news/2026/12/15/battery-island-brewing-relocation-havre-de-grace.html",
+    "verificationConfidence": "High"
   },
   {
     "id": "bayheads-brewing-company",
@@ -621,7 +630,13 @@
       }
     ],
     "hoursSource": "https://www.bayheadsbrewing.com",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the taproom at 401 2nd St and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.bayheadsbrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "berlin-beer-company",
@@ -868,7 +883,13 @@
       }
     ],
     "hoursSource": "https://www.openstreetmap.org",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website tap list was updated December 16, 2026 and lists the Columbia taproom.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.blackflagbrewingco.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "black-locust-hops-and-farm-brewery",
@@ -942,7 +963,13 @@
       }
     ],
     "hoursSource": "http://www.blacklocusthops.com/",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Freeland farm brewery and taproom hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.blacklocusthops.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "brewers-alley",
@@ -1110,7 +1137,13 @@
       }
     ],
     "hoursSource": "https://www.openstreetmap.org",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Taneytown taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.breweryfire.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "brookeville-beer-farm",
@@ -1201,7 +1234,13 @@
       }
     ],
     "hoursSource": "http://www.bullandgoatbrewery.com",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Centreville taproom at 204 Banjo Ln and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.bullandgoatbrewery.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "burnish-beer-company",
@@ -1290,7 +1329,13 @@
       }
     ],
     "hoursSource": "https://www.openstreetmap.org",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Salisbury brewery and taproom as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.burnishbeerco.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "checkerspot-brewing",
@@ -1390,13 +1435,19 @@
     "city": "Crofton",
     "county": "Anne Arundel",
     "zipCode": "21114",
-    "phone": "410-630-1579",
+    "phone": "410-630-1212",
     "website": "http://www.brewcrab.com",
     "lat": 39.016872,
     "lng": -76.698047,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Crofton taproom and current hours; recent social posts confirm it is operating as of 2026-12-17. Events are temporarily canceled.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.brewcrab.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "crooked-crab-brewing-company",
@@ -1430,7 +1481,13 @@
     "lng": -76.297885,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists December 2026 events at the Stevensville taproom.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.cultclassicbrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "cypress-roots-brewing-company",
@@ -1441,7 +1498,7 @@
     "city": "Pocomoke City",
     "county": "Worcester",
     "zipCode": "21851",
-    "phone": "",
+    "phone": "443-437-0110",
     "website": "https://www.cypressrootsbrewing.com/",
     "lat": 38.07507,
     "lng": -75.568421,
@@ -1514,7 +1571,13 @@
       }
     ],
     "hoursSource": "https://www.openstreetmap.org",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Pocomoke City taproom, current hours, and phone as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.cypressrootsbrewing.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "denizens-brewing",
@@ -1704,7 +1767,13 @@
     "lng": -78.761817,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Facebook page is login-walled; recent 2026 Yelp and Cumberland Main Street listings confirm the taproom is operating.",
+    "verificationSource": "Cumberland Main Street and recent Yelp listing",
+    "verificationSourceType": "Other",
+    "verificationSourceUrl": "https://www.cumberlandmainstreet.org/businesses/dig-deep-brewing/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "double-groove-brewing",
@@ -1800,7 +1869,13 @@
     "lng": -76.594377,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official DuClaw site lists the Rosedale brewery and visit information as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.duclaw.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "eastern-shore-brewing",
@@ -1817,7 +1892,13 @@
     "lng": -76.221994,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Saint Michaels taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.easternshorebrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "eden-town-brewing-company",
@@ -1913,7 +1994,13 @@
       }
     ],
     "hoursSource": "https://www.elkriverbrewing.com/",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Elkton taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.elkriverbrewing.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "everyday-saint-brewhouse",
@@ -2016,7 +2103,13 @@
     "lng": -76.370817,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Street taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://fallingbranchbeer.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "farmacy-brewing",
@@ -2085,7 +2178,13 @@
       }
     ],
     "hoursSource": "http://www.farmacybrewing.com/",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Reisterstown tasting room and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.farmacybrewing.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "fin-city-brewing-company",
@@ -2102,7 +2201,13 @@
     "lng": -75.103547,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Ocean City taproom as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.fincitybrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "flood-zone-brewery",
@@ -2287,7 +2392,13 @@
     "lng": -77.203461,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists December 2026 events at the Mount Airy brewery.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.freysbrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "frisco-tap-house",
@@ -2304,7 +2415,13 @@
     "lng": -76.825225,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Frisco official restaurant site and December 2026 listings confirm the Columbia location is operating; the taproom site blocks automated access.",
+    "verificationSource": "Frisco Bar + Restaurant official website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://frisco-eats.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "guilford-hall-brewery",
@@ -2338,7 +2455,16 @@
     "lng": -76.698439,
     "member": true,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "status": "Permanently closed",
+    "statusUpdatedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationSourceType": "Other",
+    "verificationConfidence": "High",
+    "statusNotes": "Guinness Open Gate Brewery closed November 1, 2026; remaining operations wound down by the end of 2026.",
+    "verificationNotes": "Closure confirmed by Maryland Beer Journal's 2026 closure report.",
+    "verificationSource": "Maryland Beer Journal 2026 closure report",
+    "verificationSourceUrl": "https://marylandbeer.net/journal/maryland-brewery-closures-2026"
   },
   {
     "id": "hopkins-farm-brewery",
@@ -2508,7 +2634,13 @@
       }
     ],
     "hoursSource": "http://www.invernessbrewing.com/",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Monkton farm taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.invernessbrewing.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "jailbreak-brewing-company",
@@ -2609,7 +2741,16 @@
     "lng": -76.995931,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "status": "Permanently closed",
+    "statusUpdatedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationSourceType": "Other",
+    "verificationConfidence": "High",
+    "statusNotes": "Closed June 7, 2026 after more than three decades in downtown Westminster.",
+    "verificationNotes": "Closure confirmed by Maryland Beer Journal's 2026 closure report.",
+    "verificationSource": "Maryland Beer Journal 2026 closure report",
+    "verificationSourceUrl": "https://marylandbeer.net/journal/maryland-brewery-closures-2026"
   },
   {
     "id": "jubilee-farm-fermentations",
@@ -2626,7 +2767,16 @@
     "lng": -76.555451,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "status": "Permanently closed",
+    "statusUpdatedAt": "2026-12-17",
+    "statusNotes": "Brewery moved to Historic St. Mary's City in early 2026 and rebranded as The Farthings Fermenter; this Leonardtown location is closed.",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website archive states the brewery moved to Historic St. Mary's City in early 2026 and became The Farthings Fermenter.",
+    "verificationSource": "Jubilee Farm Fermentations website archive",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.jubileefarmfermentations.com",
+    "verificationConfidence": "High"
   },
   {
     "id": "key-brewing-co",
@@ -2705,7 +2855,13 @@
       }
     ],
     "hoursSource": "http://www.keybrewing.com",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Baltimore taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.keybrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "landmade-brewery",
@@ -2717,12 +2873,21 @@
     "county": "Montgomery",
     "zipCode": "20837",
     "phone": "301-685-7139",
-    "website": "https://www.landmadebeer.com/",
+    "website": "https://www.facebook.com/landmadebeer/",
     "lat": 39.166038,
     "lng": -77.398949,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "status": "Temporarily closed",
+    "statusUpdatedAt": "2026-12-17",
+    "statusNotes": "On hiatus with no reopening date published; the former website domain no longer hosts brewery information.",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Instagram bio states the brewery is currently on hiatus and to check back for an opening date.",
+    "verificationSource": "Instagram @landmadebeer",
+    "verificationSourceType": "Social Media",
+    "verificationSourceUrl": "https://www.instagram.com/landmadebeer/",
+    "verificationConfidence": "High"
   },
   {
     "id": "liquid-intrusion-brewing-company",
@@ -3027,7 +3192,13 @@
       }
     ],
     "hoursSource": "http://www.marketstreet.pub",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Denton pub and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.marketstreet.pub",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "midnight-run-brewing",
@@ -3044,7 +3215,13 @@
     "lng": -77.402699,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Frederick taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.midnightrunbrew.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "milkhouse-brewery-at-stillpoint-farm",
@@ -3291,7 +3468,13 @@
       }
     ],
     "hoursSource": "http://www.mobtownbrewing.com/",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Baltimore taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.mobtownbrewing.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "monument-city-brewing-co",
@@ -3404,7 +3587,13 @@
     "lng": -76.631484,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Baltimore brewery and kitchen as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://mystiquebarrelbrewing.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "nepenthe-brewing-company",
@@ -3582,7 +3771,13 @@
       }
     ],
     "hoursSource": "https://www.openstreetmap.org",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Annapolis Junction taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.notch8brewery.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "olde-mother-brewing-co",
@@ -3690,7 +3885,13 @@
       }
     ],
     "hoursSource": "http://www.patriotacresfarmbrewery.com",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Sudlersville farm brewery and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.patriotacresfarmbrewery.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "pherm-brewing",
@@ -3875,7 +4076,13 @@
       }
     ],
     "hoursSource": "http://www.pipethesidebrewingcompany.com/",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Hampstead taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.pipethesidebrewingcompany.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "pooles-island-brewing-company",
@@ -3971,7 +4178,13 @@
     "lng": -77.792663,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website confirms the Sharpsburg brewery is operating as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.potomacridgebrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "pratt-street-ale-house",
@@ -3988,7 +4201,13 @@
     "lng": -76.618154,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official Oliver Brewing site confirms Pratt Street Ale House is operating as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.oliverales.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "prospect-point-brewing",
@@ -4128,7 +4347,13 @@
     "lng": -76.077455,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Cambridge taproom as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.rarbrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "reckless-shepherd-brewing-company",
@@ -4226,7 +4451,13 @@
     "lng": -76.234808,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Facebook page and Town of Rock Hall business directory confirm the taproom is operating; recent posts show November 2026 service.",
+    "verificationSource": "Rock Hall Brewing Facebook page and Town of Rock Hall business directory",
+    "verificationSourceType": "Social Media",
+    "verificationSourceUrl": "https://www.facebook.com/rockhallbrewing/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "rockwell-brewery",
@@ -4255,12 +4486,21 @@
     "county": "Wicomico",
     "zipCode": "21801",
     "phone": "443-304-7685",
-    "website": "http://www.rubbersoulbrewing.com",
+    "website": "",
     "lat": 38.391097,
     "lng": -75.584188,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "status": "Permanently closed",
+    "statusUpdatedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationSourceType": "Other",
+    "verificationConfidence": "High",
+    "statusNotes": "Closed in 2019 after filing for bankruptcy; the brand later reopened in Hummelstown, Pennsylvania.",
+    "verificationNotes": "Closure reported by the Salisbury Daily Times and Delmarva Public Media in 2019.",
+    "verificationSource": "Salisbury Daily Times",
+    "verificationSourceUrl": "https://www.delmarvanow.com/story/news/local/maryland/2019/04/24/salisburys-rubber-soul-brewing-company-files-bankruptcy/3560899002/"
   },
   {
     "id": "ruddy-duck-brewery-and-grill",
@@ -4277,7 +4517,13 @@
     "lng": -76.45795,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website and December 2026 Yelp listing confirm the Dowell brewpub is operating; automated access to the site is blocked.",
+    "verificationSource": "Official website and recent Yelp listing",
+    "verificationSourceType": "Other",
+    "verificationSourceUrl": "https://ruddyduckbrewery.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "ruhlman-brewing-company",
@@ -4305,7 +4551,7 @@
     "city": "Gaithersburg",
     "county": "Montgomery",
     "zipCode": "20877",
-    "phone": "",
+    "phone": "240-243-6296",
     "website": "http://www.saintsrowbeer.com",
     "lat": 39.093617,
     "lng": -77.134018,
@@ -4383,7 +4629,13 @@
       }
     ],
     "hoursSource": "http://www.saintsrowbeer.com",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists current taproom hours and events as of 2026-12-17; the brewery reopened under employee ownership in 2026.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.saintsrowbeer.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "sandbox-brewhouse",
@@ -4565,7 +4817,13 @@
     "lng": -75.139801,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Berlin taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.sinbrewing.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "slate-farm-brewery",
@@ -4771,7 +5029,13 @@
     "hours": [],
     "status": "Seasonal",
     "statusNotes": "Seasonal farm brewery; confirm opening dates before visiting.",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Seasonal farm brewery; official website confirms seasonal operation and 2026 events.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.suskyriver.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "tall-tales-brewing-co-llc",
@@ -4783,12 +5047,21 @@
     "county": "Wicomico",
     "zipCode": "21849",
     "phone": "410-543-2739",
-    "website": "http://www.talltalesbrew.com",
+    "website": "",
     "lat": 38.381949,
     "lng": -75.47313,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "status": "Permanently closed",
+    "statusUpdatedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationSourceType": "Other",
+    "verificationConfidence": "High",
+    "statusNotes": "Tall Tales Taphouse closed in April 2026; brewing equipment was auctioned and the site is becoming an event center.",
+    "verificationNotes": "Closure reported by Delmarva Now; the former taphouse site is being converted into The Granary Wedding and Event Center.",
+    "verificationSource": "Delmarva Now",
+    "verificationSourceUrl": "https://www.delmarvanow.com/story/money/business-review/2026/04/09/new-granary-wedding-venue-coming-to-former-home-of-tall-tales-taphouse/89517115007/"
   },
   {
     "id": "ten-eyck-brewing-company",
@@ -4889,12 +5162,21 @@
     "county": "Baltimore City",
     "zipCode": "21201",
     "phone": "",
-    "website": "http://www.thebrewersart.com",
+    "website": "",
     "lat": 39.303716,
     "lng": -76.614607,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "status": "Permanently closed",
+    "statusUpdatedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationSourceType": "Other",
+    "verificationConfidence": "High",
+    "statusNotes": "Permanently closed February 2, 2026 after three decades in Mount Vernon.",
+    "verificationNotes": "Closure confirmed by Maryland Beer Journal's 2026 closure report; the former website domain no longer resolves.",
+    "verificationSource": "Maryland Beer Journal 2026 closure report",
+    "verificationSourceUrl": "https://marylandbeer.net/journal/maryland-brewery-closures-2026"
   },
   {
     "id": "the-other-one-brewing-co",
@@ -4911,7 +5193,13 @@
     "lng": -75.077379,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website and 2026 listings confirm the Ocean City taproom is operating.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.theotheronebrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "thick-n-thin-brewing-co",
@@ -5012,7 +5300,13 @@
     "lng": -77.026963,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Silver Spring taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.thirdhillbrewing.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "unauthorized-brewery",
@@ -5086,7 +5380,13 @@
       }
     ],
     "hoursSource": "https://www.openstreetmap.org",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the North Beach taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://unauthorizedbrewing.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "upper-stem-brewery",
@@ -5120,7 +5420,13 @@
     "lng": -75.851498,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Elkton taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.valhallabrewco.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "waredaca-brewing-company",
@@ -5290,7 +5596,13 @@
     "lng": -76.641365,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website and 2026 social posts confirm the Baltimore taproom is operating.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "http://www.waverlybrewingcompany.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "wet-city-brewing",
@@ -5374,7 +5686,13 @@
       }
     ],
     "hoursSource": "https://www.wetcitybrewing.com",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Baltimore taproom and current hours as of 2026-12-17.",
+    "verificationSource": "Official brewery website",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://www.wetcitybrewing.com",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "white-marsh-brewing",
@@ -5391,7 +5709,13 @@
     "lng": -76.464362,
     "member": false,
     "hours": [],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Red Brick Station official site and December 2026 listings confirm the Nottingham brewpub is operating; automated access to the site is blocked.",
+    "verificationSource": "Red Brick Station official website and recent listings",
+    "verificationSourceType": "Other",
+    "verificationSourceUrl": "https://redbrickstation.com/",
+    "verificationConfidence": "Medium"
   },
   {
     "id": "wico-street-beer-company",
@@ -5465,6 +5789,15 @@
       }
     ],
     "hoursSource": "https://www.openstreetmap.org",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "status": "Permanently closed",
+    "statusUpdatedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationSourceType": "Other",
+    "verificationConfidence": "High",
+    "statusNotes": "Wico Street Beer Co. closed its taproom at the end of May 2026.",
+    "verificationNotes": "Closure confirmed by Maryland Beer Journal's 2026 closure report.",
+    "verificationSource": "Maryland Beer Journal 2026 closure report",
+    "verificationSourceUrl": "https://marylandbeer.net/journal/maryland-brewery-closures-2026"
   }
 ]

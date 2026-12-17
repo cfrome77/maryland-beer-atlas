@@ -1,0 +1,308 @@
+import type {
+  Brewery,
+  BreweryOperatingStatus,
+  BreweryType,
+  DailyHours,
+  VerificationConfidence,
+  VerificationSourceType,
+  VerificationStatus,
+} from '../../types';
+
+const REGION_BY_COUNTY: Record<string, string> = {
+  Garrett: 'Western',
+  Allegany: 'Western',
+  Washington: 'Western',
+  Frederick: 'Central',
+  Carroll: 'Central',
+  Howard: 'Central',
+  Baltimore: 'Central',
+  'Baltimore County': 'Central',
+  'Baltimore City': 'Central',
+  Harford: 'Central',
+  Montgomery: 'Capital',
+  "Prince George's": 'Capital',
+  'Anne Arundel': 'Southern',
+  Calvert: 'Southern',
+  Charles: 'Southern',
+  "St. Mary's": 'Southern',
+  Cecil: 'Eastern Shore',
+  Kent: 'Eastern Shore',
+  "Queen Anne's": 'Eastern Shore',
+  Caroline: 'Eastern Shore',
+  Talbot: 'Eastern Shore',
+  Dorchester: 'Eastern Shore',
+  Wicomico: 'Eastern Shore',
+  Worcester: 'Eastern Shore',
+  Somerset: 'Eastern Shore',
+};
+
+const TYPE_LABEL: Record<BreweryType, string> = {
+  Brewpub: 'brewpub',
+  Production: 'production brewery',
+  'Farm Brewery': 'farm brewery',
+  Microbrewery: 'microbrewery',
+};
+
+const OPERATING_STATUSES: BreweryOperatingStatus[] = [
+  'Open',
+  'Temporarily closed',
+  'Permanently closed',
+  'Seasonal',
+  'Opening soon',
+  'Relocating',
+  'Closed',
+  'Contract-only',
+];
+
+const VERIFICATION_STATUSES: VerificationStatus[] = [
+  'Verified',
+  'Needs Review',
+  'Community Submitted',
+];
+
+const VERIFICATION_SOURCE_TYPES: VerificationSourceType[] = [
+  'Official Website',
+  'Social Media',
+  'Direct Communication',
+  'Community Report',
+  'Other',
+];
+
+const VERIFICATION_CONFIDENCES: VerificationConfidence[] = ['Low', 'Medium', 'High'];
+
+const MAB_SOURCE = 'Maryland Brewers Association current member directory';
+const IMPORTED_SOURCE = 'Open Brewery DB and official brewery website';
+
+export interface BrewerySourceRecord {
+  id: string;
+  slug: string;
+  name: string;
+  type: BreweryType;
+  address: string;
+  city: string;
+  county: string;
+  zipCode: string;
+  phone: string;
+  website: string;
+  lat: number;
+  lng: number;
+  member: boolean;
+  hours?: DailyHours[];
+  hoursSource?: string;
+  verifiedAt?: string;
+  status?: BreweryOperatingStatus;
+  statusUpdatedAt?: string;
+  statusNotes?: string;
+  verificationStatus?: VerificationStatus;
+  verificationNotes?: string;
+  verificationSource?: string;
+  verificationSourceType?: VerificationSourceType;
+  verificationSourceUrl?: string;
+  verificationConfidence?: VerificationConfidence;
+}
+
+export function resolveVerificationStatus(record: BrewerySourceRecord): VerificationStatus {
+  return record.verificationStatus ?? (record.member ? 'Verified' : 'Needs Review');
+}
+
+export function validateBrewerySourceRecords(records: unknown): string[] {
+  if (!Array.isArray(records) || records.length === 0) {
+    return ['Brewery directory source must be a non-empty array.'];
+  }
+
+  const errors: string[] = [];
+  const seenIds = new Set<string>();
+  const seenSlugs = new Set<string>();
+
+  for (const record of records as BrewerySourceRecord[]) {
+    const label = record?.name?.trim() || record?.id || 'Unknown record';
+
+    for (const field of ['id', 'slug', 'name', 'type', 'address', 'city', 'county', 'zipCode'] as const) {
+      if (typeof record?.[field] !== 'string' || record[field].trim() === '') {
+        errors.push(`${label}: missing ${field}`);
+      }
+    }
+
+    if (typeof record?.zipCode === 'string' && !/^\d{5}(-\d{4})?$/.test(record.zipCode)) {
+      errors.push(`${label}: invalid ZIP code ${record.zipCode}`);
+    }
+
+    if (
+      typeof record?.lat !== 'number' ||
+      typeof record?.lng !== 'number' ||
+      !Number.isFinite(record.lat) ||
+      !Number.isFinite(record.lng)
+    ) {
+      errors.push(`${label}: missing coordinates`);
+    }
+
+    if (record?.type && !TYPE_LABEL[record.type]) {
+      errors.push(`${label}: unknown brewery type ${record.type}`);
+    }
+
+    if (record?.county && !REGION_BY_COUNTY[record.county]) {
+      errors.push(`${label}: no region mapping for county ${record.county}`);
+    }
+
+    if (record?.status && !OPERATING_STATUSES.includes(record.status)) {
+      errors.push(`${label}: unknown operating status ${record.status}`);
+    }
+
+    if (record?.verificationStatus && !VERIFICATION_STATUSES.includes(record.verificationStatus)) {
+      errors.push(`${label}: unknown verification status ${record.verificationStatus}`);
+    }
+
+    if (record?.verificationSourceType && !VERIFICATION_SOURCE_TYPES.includes(record.verificationSourceType)) {
+      errors.push(`${label}: unknown verification source type ${record.verificationSourceType}`);
+    }
+
+    if (record?.verificationConfidence && !VERIFICATION_CONFIDENCES.includes(record.verificationConfidence)) {
+      errors.push(`${label}: unknown verification confidence ${record.verificationConfidence}`);
+    }
+
+    if (seenIds.has(record?.id)) errors.push(`${label}: duplicate id ${record.id}`);
+    if (seenSlugs.has(record?.slug)) errors.push(`${label}: duplicate slug ${record.slug}`);
+    seenIds.add(record?.id);
+    seenSlugs.add(record?.slug);
+
+    if (
+      (record?.status === 'Permanently closed' || record?.status === 'Closed') &&
+      (!record.statusNotes || record.statusNotes.trim() === '')
+    ) {
+      errors.push(`${label}: closed records require statusNotes`);
+    }
+
+    if (
+      resolveVerificationStatus(record) === 'Needs Review' &&
+      (!record.verificationNotes || record.verificationNotes.trim() === '')
+    ) {
+      errors.push(`${label}: Needs Review records require verificationNotes`);
+    }
+
+    if (
+      !record.member &&
+      resolveVerificationStatus(record) === 'Verified' &&
+      (!record.verificationNotes || record.verificationNotes.trim() === '')
+    ) {
+      errors.push(`${label}: verified imported records require verificationNotes`);
+    }
+  }
+
+  return errors;
+}
+
+function formatTime(time: string): string {
+  const [hourString, minutes] = time.split(':');
+  const hour = Number(hourString);
+  const period = hour < 12 ? 'AM' : 'PM';
+  const hour12 = hour % 12 || 12;
+  return `${hour12}:${minutes} ${period}`;
+}
+
+function formatHours(structuredHours: DailyHours[]) {
+  return structuredHours
+    .filter((day) => !day.isClosed && day.periods?.length)
+    .map((day) => ({
+      day: day.day,
+      hours: day.periods!.map((period) => `${formatTime(period.opens)} - ${formatTime(period.closes)}`).join(', '),
+    }));
+}
+
+function defaultStatusNotes(record: BrewerySourceRecord, verificationStatus: VerificationStatus): string {
+  if (record.member) {
+    return 'Verified against the Maryland Brewers Association current member directory. Confirm taproom hours before visiting.';
+  }
+  if (verificationStatus === 'Verified') {
+    return 'Identity and contact details confirmed against the official brewery website. Confirm taproom hours before visiting.';
+  }
+  return 'Imported from public brewery registry data. No current official confirmation; confirm hours and status with the brewery before visiting.';
+}
+
+function defaultVerificationNotes(record: BrewerySourceRecord, verificationStatus: VerificationStatus): string {
+  if (record.member) {
+    return 'Identity and location matched against the Maryland Brewers Association current member directory and public brewery registry data.';
+  }
+  if (verificationStatus === 'Verified') {
+    return 'Identity, address, and contact details confirmed against the official brewery website.';
+  }
+  return 'Identity and location imported from public brewery registry data; current operating status has not been independently confirmed.';
+}
+
+export function buildDirectoryBreweries(records: BrewerySourceRecord[]): Brewery[] {
+  return records
+    .slice()
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((record) => {
+      const structuredHours = record.hours ?? [];
+      const verifiedAt = record.verifiedAt ?? new Date().toISOString().slice(0, 10);
+      const verificationStatus = resolveVerificationStatus(record);
+      const hoursSourceUrl = record.hoursSource ?? 'https://www.openstreetmap.org';
+      const hoursFromWebsite = Boolean(record.hoursSource && record.hoursSource !== 'https://www.openstreetmap.org');
+      const verificationSource =
+        record.verificationSource ?? (record.member ? MAB_SOURCE : verificationStatus === 'Verified' ? 'Official brewery website' : IMPORTED_SOURCE);
+      const confidence = record.verificationConfidence ?? (record.member ? 'High' : 'Medium');
+      const sourceType =
+        record.verificationSourceType ?? (record.member ? 'Other' : verificationStatus === 'Verified' ? 'Official Website' : 'Other');
+
+      return {
+        id: record.id,
+        slug: record.slug,
+        name: record.name,
+        type: record.type,
+        region: REGION_BY_COUNTY[record.county],
+        status: record.status ?? 'Open',
+        statusUpdatedAt: record.statusUpdatedAt ?? verifiedAt,
+        statusNotes: record.statusNotes ?? defaultStatusNotes(record, verificationStatus),
+        address: record.address,
+        city: record.city,
+        county: record.county,
+        state: 'MD',
+        zipCode: record.zipCode,
+        phone: record.phone,
+        website: record.website,
+        socialLinks: {},
+        coordinates: { lat: record.lat, lng: record.lng },
+        description: `${record.name} is a ${TYPE_LABEL[record.type]} located in ${record.city}, Maryland.`,
+        image: '/images/brewery-placeholder.svg',
+        featured: false,
+        hours: formatHours(structuredHours),
+        structuredHours,
+        beerStyles: [],
+        amenities: [],
+        lastVerified: verifiedAt,
+        verificationSource,
+        verificationStatus,
+        verification: {
+          general: {
+            verified: verificationStatus === 'Verified',
+            sourceType,
+            checkedAt: verifiedAt,
+            confidence,
+            ...(record.verificationSourceUrl ? { sourceUrl: record.verificationSourceUrl } : {}),
+            notes: record.verificationNotes ?? defaultVerificationNotes(record, verificationStatus),
+          },
+          address: {
+            verified: true,
+            sourceType,
+            checkedAt: verifiedAt,
+            confidence,
+          },
+          ...(structuredHours.length > 0
+            ? {
+                hours: {
+                  verified: true,
+                  sourceType: hoursFromWebsite ? 'Official Website' : 'Other',
+                  checkedAt: verifiedAt,
+                  confidence: 'Medium',
+                  sourceUrl: hoursSourceUrl,
+                  notes: hoursFromWebsite
+                    ? 'Hours taken from the official brewery website; confirm before publishing.'
+                    : 'Hours imported from OpenStreetMap; confirm with the brewery before publishing.',
+                },
+              }
+            : {}),
+        },
+        sourceInfo: verificationSource,
+      } as Brewery;
+    });
+}
