@@ -1875,6 +1875,154 @@ export const directoryBreweries: Brewery[] = [
     sourceInfo: 'Maryland Brewers Association current member directory',
   },
   {
+    id: 'brewery-and-the-beast',
+    slug: 'brewery-and-the-beast',
+    name: 'Brewery and the Beast',
+    type: 'Brewpub',
+    region: 'Western',
+    status: 'Open',
+    statusUpdatedAt: '2026-12-17',
+    statusNotes: 'Identity and contact details confirmed against the official brewery website. Confirm taproom hours before visiting.',
+    address: '418 South Main Street',
+    city: 'Accident',
+    county: 'Garrett',
+    state: 'MD',
+    zipCode: '21520',
+    phone: '301-691-2739',
+    website: 'https://breweryandthebeastmd.com/',
+    socialLinks: {},
+    coordinates: {
+      lat: 39.620503,
+      lng: -79.324889,
+    },
+    description: 'Brewery and the Beast is a brewpub located in Accident, Maryland.',
+    image: '/images/brewery-placeholder.svg',
+    featured: false,
+    hours: [
+      {
+        day: 'Monday',
+        hours: '11:00 AM - 8:30 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '11:00 AM - 8:30 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '11:00 AM - 8:30 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:00 AM - 9:30 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 9:30 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 6:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '20:30',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '20:30',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '20:30',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '21:30',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '21:30',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '18:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: [],
+    amenities: [],
+    lastVerified: '2026-12-17',
+    verificationSource: 'Official brewery website and Maryland ATCC license database',
+    verificationStatus: 'Verified',
+    verification: {
+      general: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'High',
+        sourceUrl: 'https://breweryandthebeastmd.com/contact-brewery-and-the-beast-deep-creek-lake/',
+        notes: 'Official website lists the Accident brewpub at 418 South Main Street with beer brewed on site and the hours shown here; the Maryland ATCC license database shows an active Class 7 micro-brewery license at the same address. The company also runs the Brewery and the Beast Social House taproom at 215 East Alder Street in Oakland.',
+      },
+      address: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://breweryandthebeastmd.com/contact-brewery-and-the-beast-deep-creek-lake/',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
+      },
+    },
+    sourceInfo: 'Official brewery website and Maryland ATCC license database',
+  },
+  {
     id: 'brewery-fire',
     slug: 'brewery-fire',
     name: 'Brewery Fire',

@@ -47,12 +47,12 @@ Set dates to the day the source was actually checked. Do not advance a date just
 | Mode | Command | Data source | Credentials | Exit code |
 |---|---|---|---|---|
 | Production | `npm run audit:breweries -- --strict` | Sanity CMS | `NEXT_PUBLIC_SANITY_PROJECT_ID` (and optionally `SANITY_API_TOKEN`) | Non-zero on critical errors |
-| Mock | `npm run audit:breweries -- --mock` | Bundled `mockBreweries` (124 records) | None | Non-zero only with `--strict` and critical errors |
+| Mock | `npm run audit:breweries -- --mock` | Bundled `mockBreweries` (125 records) | None | Non-zero only with `--strict` and critical errors |
 | Deliberate skip | `npm run audit:breweries -- --allow-unconfigured` | None | None | `0`, but no audit ran |
 
 **Production mode fails closed.** If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or set to a placeholder, the script prints `SANITY_NOT_CONFIGURED` and exits `1`. It also exits `1` when the Sanity request fails or returns no brewery records. CI and release scripts must treat any non-zero exit as a failed gate. Do not add `--allow-unconfigured` to automation; it exists only for local exploratory runs where skipping the audit is intentional.
 
-**Mock mode** audits the canonical bundled dataset in [`lib/data/mock-data.ts`](../lib/data/mock-data.ts), including the 124 brewery records generated from [`data/brewery-directory.source.json`](../data/brewery-directory.source.json). Use it to reproduce the production checks locally without Sanity credentials:
+**Mock mode** audits the canonical bundled dataset in [`lib/data/mock-data.ts`](../lib/data/mock-data.ts), including the 125 brewery records generated from [`data/brewery-directory.source.json`](../data/brewery-directory.source.json). Use it to reproduce the production checks locally without Sanity credentials:
 
 ```bash
 npm run audit:breweries -- --mock

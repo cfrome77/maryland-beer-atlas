@@ -13,7 +13,7 @@ import { DatasetAuditReport } from '../lib/validations/quality';
  * Maryland Beer Atlas - Brewery Data Audit Script
  *
  * Audits the canonical production dataset in Sanity CMS. Pass --mock to audit
- * the bundled 124-record dataset instead, which needs no credentials.
+ * the bundled 125-record dataset instead, which needs no credentials.
  */
 
 function printHeader(mock: boolean) {

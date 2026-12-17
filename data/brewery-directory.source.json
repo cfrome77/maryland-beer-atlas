@@ -1061,6 +1061,96 @@
     "verifiedAt": "2026-12-17"
   },
   {
+    "id": "brewery-and-the-beast",
+    "slug": "brewery-and-the-beast",
+    "name": "Brewery and the Beast",
+    "type": "Brewpub",
+    "address": "418 South Main Street",
+    "city": "Accident",
+    "county": "Garrett",
+    "zipCode": "21520",
+    "phone": "301-691-2739",
+    "website": "https://breweryandthebeastmd.com/",
+    "lat": 39.620503,
+    "lng": -79.324889,
+    "member": false,
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:30"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:30"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:30"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:30"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:30"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://breweryandthebeastmd.com/contact-brewery-and-the-beast-deep-creek-lake/",
+    "verifiedAt": "2026-12-17",
+    "verificationStatus": "Verified",
+    "verificationNotes": "Official website lists the Accident brewpub at 418 South Main Street with beer brewed on site and the hours shown here; the Maryland ATCC license database shows an active Class 7 micro-brewery license at the same address. The company also runs the Brewery and the Beast Social House taproom at 215 East Alder Street in Oakland.",
+    "verificationSource": "Official brewery website and Maryland ATCC license database",
+    "verificationSourceType": "Official Website",
+    "verificationSourceUrl": "https://breweryandthebeastmd.com/contact-brewery-and-the-beast-deep-creek-lake/",
+    "verificationConfidence": "High"
+  },
+  {
     "id": "brewery-fire",
     "slug": "brewery-fire",
     "name": "Brewery Fire",
