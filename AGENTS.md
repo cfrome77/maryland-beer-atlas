@@ -7,3 +7,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## E2E expectations for the paginated directory
+
+`/breweries` renders 24 results per page (`DIRECTORY_PAGE_SIZE` in
+`components/ui/breweries-directory-content.tsx`). With ~125 breweries, page 1
+stays full for most filters, so E2E tests must assert the total from the
+"Showing X of Y breweries" banner (or poll it) instead of counting cards.
+A brewery's presence on page 1 depends on the active sort: `name-asc` by
+default, proximity when a ZIP code is set. Pick an alphabetical first item
+(such as `1623 Brewing`) when asserting offline directory content.
