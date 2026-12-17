@@ -1,10 +1,15 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   hasCriticalAuditFailures,
+  loadSanityDataset,
   parseAuditArgs,
   runBreweryAudit,
 } from '../lib/audit/brewery-audit';
 import { canonicalBreweries, mockTrails, mockGuides } from '../lib/data/mock-data';
+import { ALL_BREWERIES_QUERY } from '../lib/repositories/sanity/brewery';
+import { sanityClient } from '../lib/sanity/client';
+import { generateSanitySeedDocuments } from '../lib/sanity/seed';
 
 const ORIGINAL_PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const ORIGINAL_USE_MOCK_DATA = process.env.USE_MOCK_DATA;
@@ -14,6 +19,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
+
   if (ORIGINAL_PROJECT_ID === undefined) {
     delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
   } else {
@@ -153,5 +160,41 @@ describe('runBreweryAudit', () => {
     expect(outcome.source).toBe('sanity');
     expect(outcome.report).toBeNull();
     expect(outcome.error?.code).toBe('FETCH_FAILED');
+  });
+
+  it('loads seeded Sanity documents by merging the canonical dataset', async () => {
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = 'real-project-id';
+
+    const seedDocuments = generateSanitySeedDocuments({ mode: 'production' });
+    const breweryDocuments = seedDocuments.filter((document) => document._type === 'brewery');
+
+    vi.spyOn(sanityClient, 'fetch').mockImplementation(async (query: string) => {
+      if (query === ALL_BREWERIES_QUERY) return breweryDocuments as any;
+      return [] as any;
+    });
+
+    const dataset = await loadSanityDataset();
+
+    expect(dataset.breweries).toHaveLength(canonicalBreweries.length);
+    expect(dataset.breweries.every((brewery) => brewery.address && brewery.county)).toBe(true);
+  });
+
+  it('audits production seed-shaped documents instead of dropping them as invalid', async () => {
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = 'real-project-id';
+
+    const seedDocuments = generateSanitySeedDocuments({ mode: 'production' });
+    const breweryDocuments = seedDocuments.filter((document) => document._type === 'brewery');
+
+    vi.spyOn(sanityClient, 'fetch').mockImplementation(async (query: string) => {
+      if (query === ALL_BREWERIES_QUERY) return breweryDocuments as any;
+      return [] as any;
+    });
+
+    const outcome = await runBreweryAudit(parseAuditArgs([]));
+
+    expect(outcome.error).toBeUndefined();
+    expect(outcome.report?.totalRecords).toBe(canonicalBreweries.length);
+    expect(outcome.report?.validRecordsCount).toBe(canonicalBreweries.length);
+    expect(outcome.report?.invalidRecordsCount).toBe(0);
   });
 });

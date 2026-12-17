@@ -145,10 +145,11 @@ Follow [`docs/data-operations.md`](./data-operations.md): status every 30 days, 
 5. Publish the canonical facts and editorial layer in this order:
    1. Edit `data/brewery-directory.source.json`.
    2. Run `npm run data:breweries` to regenerate `lib/data/breweries/directory.ts`.
-   3. Run `npm run seed:sanity:prod` to create any missing Sanity documents.
-   4. Deploy with `USE_MOCK_DATA=false` so the app reads Sanity and merges the canonical facts at read time.
+   3. Run `npm run seed:sanity:prod` to create missing Sanity documents and refresh canonical fields on existing ones.
+   4. Run `npm run verify:sanity:prod` and confirm every canonical brewery and expected county is present exactly once.
+   5. Deploy with `USE_MOCK_DATA=false` so the app reads Sanity and merges the canonical facts at read time.
 
-   The generated directory is not uploaded to Sanity automatically. The seed only creates missing editorial documents, and `USE_MOCK_DATA=true` bypasses Sanity entirely, so it cannot validate the production read path.
+   The generated directory is not uploaded to Sanity automatically. The seed creates missing editorial documents and refreshes canonical fields, but it never replaces a document or edits editorial content. `USE_MOCK_DATA=true` bypasses Sanity entirely, so it cannot validate the production read path.
 6. Post-deploy smoke check with `USE_MOCK_DATA=false`:
    - `/breweries` returns the full directory count, not an empty list.
    - A known detail page, such as `/breweries/flying-dog-brewery`, shows the canonical address, city, county, and verification fields.

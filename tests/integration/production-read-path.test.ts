@@ -103,6 +103,25 @@ describe('production read path with seeded Sanity documents', () => {
     expect(brewery?.verificationStatus).toBeTruthy();
   });
 
+  it('resolves every canonical brewery slug without a placeholder or 404', async () => {
+    for (const canonical of canonicalBreweries) {
+      const brewery = await service.breweries.getBySlug(canonical.slug);
+
+      expect(brewery, `missing detail page for ${canonical.slug}`).not.toBeNull();
+      expect(brewery?.id).toBe(canonical.id);
+    }
+  });
+
+  it('resolves the Baltimore City county page dataset', async () => {
+    const breweries = await service.breweries.getAll();
+    const baltimoreCity = breweries.filter(
+      (brewery) => slugifyCounty(brewery.county) === 'baltimore-city'
+    );
+
+    expect(baltimoreCity.length).toBeGreaterThan(0);
+    expect(baltimoreCity.every((brewery) => brewery.county === 'Baltimore City')).toBe(true);
+  });
+
   it('resolves a county page dataset for a known county', async () => {
     const breweries = await service.breweries.getAll();
     const knownBrewery = breweries.find((brewery) => brewery.slug === 'flying-dog-brewery');
