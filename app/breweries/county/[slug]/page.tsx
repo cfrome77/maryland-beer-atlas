@@ -19,6 +19,7 @@ export async function generateStaticParams() {
 }
 import { BreweryCard } from '@/components/ui/brewery-card';
 import { EmptyState } from '@/components/ui/empty-state';
+import { formatCountyLabel } from '@/lib/utils/county';
 
 interface CountyPageProps {
   params: Promise<{ slug: string }>;
@@ -71,14 +72,14 @@ export async function generateMetadata({ params }: CountyPageProps): Promise<Met
   const ogImageUrl = formatSanityOgImageUrl(firstImage);
 
   return {
-    title: `Best Breweries in ${data.countyName} County MD (${data.breweries.length}) | Taprooms & Map`,
-    description: `Discover ${countText} in ${data.countyName} County, Maryland. Explore craft taprooms, check amenities, hours, and map out your next brewery visit in ${data.countyName} MD.`,
+    title: `Best Breweries in ${formatCountyLabel(data.countyName)} MD (${data.breweries.length}) | Taprooms & Map`,
+    description: `Discover ${countText} in ${formatCountyLabel(data.countyName)}, Maryland. Explore craft taprooms, check amenities, hours, and map out your next brewery visit in ${data.countyName} MD.`,
     alternates: {
       canonical: `/breweries/county/${slug}`,
     },
     openGraph: {
-      title: `Best Breweries in ${data.countyName} County MD | Maryland Beer Atlas`,
-      description: `Discover ${countText} in ${data.countyName} County, Maryland. Check hours, dog-friendly outdoor seating, and directions.`,
+      title: `Best Breweries in ${formatCountyLabel(data.countyName)} MD | Maryland Beer Atlas`,
+      description: `Discover ${countText} in ${formatCountyLabel(data.countyName)}, Maryland. Check hours, dog-friendly outdoor seating, and directions.`,
       url: `${SITE_URL}/breweries/county/${slug}`,
       type: 'website',
       images: [
@@ -86,14 +87,14 @@ export async function generateMetadata({ params }: CountyPageProps): Promise<Met
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${data.countyName} County Breweries`,
+          alt: `${formatCountyLabel(data.countyName)} Breweries`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Best Breweries in ${data.countyName} County MD | Maryland Beer Atlas`,
-      description: `Discover ${countText} in ${data.countyName} County, Maryland. Check hours, dog-friendly outdoor seating, and directions.`,
+      title: `Best Breweries in ${formatCountyLabel(data.countyName)} MD | Maryland Beer Atlas`,
+      description: `Discover ${countText} in ${formatCountyLabel(data.countyName)}, Maryland. Check hours, dog-friendly outdoor seating, and directions.`,
       images: [ogImageUrl],
     },
   };
@@ -110,8 +111,8 @@ export default async function CountyLandingPage({ params }: CountyPageProps) {
   const listSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: `Breweries in ${data.countyName} County, MD`,
-    description: `A curated list of ${data.breweries.length} local craft breweries located in ${data.countyName} County, Maryland.`,
+    name: `Breweries in ${formatCountyLabel(data.countyName)}, MD`,
+    description: `A curated list of ${data.breweries.length} local craft breweries located in ${formatCountyLabel(data.countyName)}, Maryland.`,
     numberOfItems: data.breweries.length,
     itemListElement: data.breweries.map((brewery, index) => ({
       '@type': 'ListItem',
@@ -171,11 +172,11 @@ export default async function CountyLandingPage({ params }: CountyPageProps) {
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
               Best Breweries in{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">
-                {data.countyName} County
+                {formatCountyLabel(data.countyName)}
               </span>
             </h1>
             <p className="text-zinc-300 text-base md:text-lg leading-relaxed font-normal">
-              Explore the premier craft beer destinations, independent microbreweries, and local taprooms in {data.countyName} County, Maryland. Check operational hours, amenities, and directions for your next visit.
+              Explore the premier craft beer destinations, independent microbreweries, and local taprooms in {formatCountyLabel(data.countyName)}, Maryland. Check operational hours, amenities, and directions for your next visit.
             </p>
           </div>
         </div>
@@ -189,7 +190,7 @@ export default async function CountyLandingPage({ params }: CountyPageProps) {
           </div>
         ) : (
           <EmptyState
-            title={`No Breweries Found in ${data.countyName} County`}
+            title={`No Breweries Found in ${formatCountyLabel(data.countyName)}`}
             description="We currently don't have any verified active craft breweries cataloged in this county. Explore other nearby Maryland counties or browse the full directory."
             icon="beer"
           />

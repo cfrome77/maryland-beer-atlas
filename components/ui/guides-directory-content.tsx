@@ -33,6 +33,7 @@ const GUIDE_TYPE_LABELS: Record<GuideType | 'all', { label: string; icon: React.
 };
 
 import { GuideTypeBadge } from './guide-type-badge';
+import { formatCountyLabel } from '@/lib/utils/county';
 
 export function getGuideTypeBadge(type?: GuideType) {
   return <GuideTypeBadge type={type} />;
@@ -203,7 +204,7 @@ export function GuidesDirectoryContent({ initialGuides }: GuidesDirectoryContent
                         <span>•</span>
                         <span className="flex items-center gap-1 text-zinc-600 dark:text-zinc-300">
                           <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                          {guide.county} County
+                          {formatCountyLabel(guide.county)}
                         </span>
                       </>
                     )}

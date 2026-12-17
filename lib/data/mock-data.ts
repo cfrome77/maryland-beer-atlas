@@ -1,6 +1,7 @@
 import { Brewery, BeerTrail, TravelGuide } from '../types';
+import { directoryBreweries } from './breweries/directory';
 
-export const mockBreweries: Brewery[] = [
+const curatedBreweries: Brewery[] = [
   {
     id: 'flying-dog',
     slug: 'flying-dog-brewery',
@@ -629,6 +630,8 @@ export const mockBreweries: Brewery[] = [
     }
   }
 ];
+
+export const mockBreweries: Brewery[] = [...curatedBreweries, ...directoryBreweries];
 
 export const mockTrails: BeerTrail[] = [
   {

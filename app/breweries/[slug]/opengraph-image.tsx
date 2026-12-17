@@ -3,6 +3,7 @@ import { contentService } from "@/lib/services/content.service";
 import { safeValidateBrewery } from "@/lib/validations/schemas";
 import { isBreweryOpenNow } from "@/lib/utils/hours";
 import { SITE_HOST } from "@/lib/seo/brand";
+import { formatCountyLabel } from '@/lib/utils/county';
 
 export const alt = "Maryland Beer Atlas - Brewery Details";
 export const size = {
@@ -231,7 +232,7 @@ export default async function BreweryOgImage({ params }: BreweryOgImageProps) {
                 fontWeight: 600,
               }}
             >
-              {brewery.county} County
+              {formatCountyLabel(brewery.county)}
             </span>
           </div>
 

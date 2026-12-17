@@ -30,6 +30,7 @@ import { AmenityNeedChips } from '@/components/ui/amenity-needs';
 import { getAmenityGroupByLabel } from '@/lib/constants/amenity-groups';
 import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
 import { validatePostalCode } from '@/lib/utils/geocoding';
+import { formatCountyLabel } from '@/lib/utils/county';
 
 interface BreweriesDirectoryContentProps {
   breweries: Brewery[];
@@ -488,7 +489,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
                   <option value="">All Counties</option>
                   {counties.map((county) => (
                     <option key={county} value={county}>
-                      {county} County ({countyCounts[county] || 0})
+                      {formatCountyLabel(county)} ({countyCounts[county] || 0})
                     </option>
                   ))}
                 </select>

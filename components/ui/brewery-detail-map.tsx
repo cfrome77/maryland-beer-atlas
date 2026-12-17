@@ -7,6 +7,7 @@ import { MapPin, Navigation, ExternalLink, AlertTriangle } from 'lucide-react';
 import { getDirectionsUrls, hasValidCoordinates } from '@/lib/utils/directions';
 import { createMapStyle } from '@/lib/utils/map-tiles';
 import { configureMapWorker } from '@/lib/utils/map-worker';
+import { formatCountyLabel } from '@/lib/utils/county';
 
 interface BreweryDetailMapProps {
   brewery: Brewery;
@@ -206,7 +207,7 @@ export default function BreweryDetailMap({ brewery, className = '' }: BreweryDet
           <span>Location &amp; Address</span>
         </div>
         <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          {brewery.address}, {brewery.city}, MD {brewery.zipCode} ({brewery.county} County)
+          {brewery.address}, {brewery.city}, MD {brewery.zipCode} ({formatCountyLabel(brewery.county)})
         </p>
         <div className="flex flex-wrap gap-2 pt-2">
           <a
@@ -266,7 +267,7 @@ export default function BreweryDetailMap({ brewery, className = '' }: BreweryDet
             {brewery.address}
           </span>
           <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
-            {brewery.city}, MD {brewery.zipCode} • {brewery.county} County
+            {brewery.city}, MD {brewery.zipCode} • {formatCountyLabel(brewery.county)}
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">

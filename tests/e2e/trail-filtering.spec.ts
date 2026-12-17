@@ -54,8 +54,8 @@ test.describe('Trail Filtering & Itinerary Navigation', () => {
     await expect(trailCards.first()).toBeVisible();
     await expect(page.getByText('Downtown Frederick Taproom Walk')).toBeVisible();
 
-    // Click trail card link using locator matching inner text
-    await page.locator('a:has-text("Explore Itinerary")').first().click();
+    // Click the trail card link via its accessible name
+    await page.getByRole('link', { name: /Explore Itinerary for/i }).first().click();
 
     // Verify trail detail page
     await expect(page).toHaveURL(/\/trails\/[a-z0-9-]+/);

@@ -31,7 +31,7 @@ Public freshness badges use these thresholds:
 
 ## Where verification dates live
 
-Canonical brewery facts live in [`lib/data/mock-data.ts`](../lib/data/mock-data.ts) until they move to a dedicated datastore. Each record has:
+Canonical brewery facts live in [`lib/data/mock-data.ts`](../lib/data/mock-data.ts) until they move to a dedicated datastore. The statewide directory is generated from [`data/brewery-directory.source.json`](../data/brewery-directory.source.json) into [`lib/data/breweries/directory.ts`](../lib/data/breweries/directory.ts). See [`docs/adding-breweries.md`](./adding-breweries.md) for the add/refresh workflow. Each record has:
 
 - `lastVerified`: the date the overall record was checked.
 - `verification.general.checkedAt`, `verification.hours.checkedAt`, `verification.amenities.checkedAt`: per-field check dates.
