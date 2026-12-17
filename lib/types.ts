@@ -37,6 +37,17 @@ export type MarylandRegion = z.infer<typeof marylandRegionSchema>;
 export type BreweryType = z.infer<typeof breweryTypeSchema>;
 export { BEER_STYLES, type BeerStyle } from './constants/beer-styles';
 export { BREWERY_AMENITIES, type BreweryAmenity } from './constants/amenities';
+export {
+  AMENITY_GROUPS,
+  AMENITY_GROUP_IDS,
+  getAmenityGroup,
+  getAmenityGroupByLabel,
+  getAmenityGroups,
+  getUngroupedAmenities,
+  matchesAmenityGroup,
+  type AmenityGroup,
+  type AmenityGroupId,
+} from './constants/amenity-groups';
 export { breweryAmenitySchema };
 export type BreweryOperatingStatus = z.infer<typeof breweryOperatingStatusSchema>;
 export type VerificationSourceType = z.infer<typeof verificationSourceTypeSchema>;

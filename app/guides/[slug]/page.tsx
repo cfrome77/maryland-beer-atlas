@@ -31,6 +31,8 @@ import { BreweryStatusBadge } from '@/components/ui/brewery-status-badge';
 import { GuideTypeBadge } from '@/components/ui/guide-type-badge';
 import { getNearbyBreweriesForGuide } from '@/lib/utils/geocoding';
 import { BreweryDirectionsAction } from '@/components/ui/brewery-directions-action';
+import { AddToTripButton } from '@/components/trip/add-to-trip-button';
+import { toTripWaypoint } from '@/lib/trip/trip';
 
 interface GuideDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -281,7 +283,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                   <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 space-y-4">
                     <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-50 uppercase tracking-wider flex items-center gap-1.5">
                       <BookOpen className="w-4.5 h-4.5 text-amber-500" />
-                      Featured Brewery Stops ({guide.recommendedStops.length})
+                      Recommended Brewery Stops ({guide.recommendedStops.length})
                     </h3>
                     <div className="space-y-4">
                       {guide.recommendedStops.map((brewery) => (
@@ -309,12 +311,15 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                             {brewery.description}
                           </p>
 
-                          <Link
-                            href={`/breweries/${brewery.slug}`}
-                            className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1 pt-1"
-                          >
-                            View Brewery Details &rarr;
-                          </Link>
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-850">
+                            <AddToTripButton waypoint={toTripWaypoint(brewery)} variant="compact" label="Add to Trail" selectedLabel="In Trail" />
+                            <Link
+                              href={`/breweries/${brewery.slug}`}
+                              className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
+                            >
+                              View Details &rarr;
+                            </Link>
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -418,14 +423,17 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                             {brewery.description}
                           </p>
 
-                          <div className="flex items-center justify-between gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-850">
-                            <BreweryDirectionsAction
-                              brewery={brewery}
-                              variant="secondary"
-                              size="sm"
-                              preferredApp="both"
-                              label="Directions"
-                            />
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-850">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <BreweryDirectionsAction
+                                brewery={brewery}
+                                variant="secondary"
+                                size="sm"
+                                preferredApp="both"
+                                label="Directions"
+                              />
+                              <AddToTripButton waypoint={toTripWaypoint(brewery)} variant="compact" label="Add" selectedLabel="Added" />
+                            </div>
                             <Link
                               href={`/breweries/${brewery.slug}`}
                               className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1"

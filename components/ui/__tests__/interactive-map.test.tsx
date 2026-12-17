@@ -4,6 +4,10 @@ import React from 'react';
 import { InteractiveMapContent } from '@/components/ui/interactive-map-content';
 import { Brewery, BeerTrail } from '@/lib/types';
 
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => ({ get: () => null }),
+}));
+
 // Mock dynamic import of MapView to render a dummy test component
 vi.mock('next/dynamic', () => ({
   default: () => {
@@ -130,7 +134,7 @@ describe('InteractiveMapContent Component', () => {
   it('renders interactive map content correctly with initial brewery state as null for full overview', () => {
     render(<InteractiveMapContent breweries={mockBreweries} trails={mockTrails} />);
 
-    expect(screen.getByText('Map Filters & Layer Explorer')).toBeInTheDocument();
+    expect(screen.getByText('Find a brewery')).toBeInTheDocument();
     expect(screen.getByText('Matching Breweries (3)')).toBeInTheDocument();
     expect(screen.getByText('No Brewery Selected')).toBeInTheDocument();
     expect(screen.queryByTestId('selected-brewery-id')).not.toBeInTheDocument();
@@ -155,8 +159,8 @@ describe('InteractiveMapContent Component', () => {
   it('filters breweries when active trail layer is toggled and keeps selectedBrewery as null for route overview', () => {
     render(<InteractiveMapContent breweries={mockBreweries} trails={mockTrails} />);
 
-    const trailToggle = screen.getByRole('button', { name: /Frederick Trail/i });
-    fireEvent.click(trailToggle);
+    const trailSelect = screen.getByRole('combobox', { name: /Filter by Regional Beer Trail/i });
+    fireEvent.change(trailSelect, { target: { value: 't1' } });
 
     expect(screen.getByText('Matching Breweries (1)')).toBeInTheDocument();
     expect(screen.getByText('No Brewery Selected')).toBeInTheDocument();
@@ -262,11 +266,8 @@ describe('InteractiveMapContent Component', () => {
     const centralOption = screen.getByRole('option', { name: /Central/i });
     fireEvent.click(centralOption);
 
-    // Filter by Amenities = Outdoor Seating
-    const amenitiesBtn = screen.getByRole('button', { name: /All Amenities/i });
-    fireEvent.click(amenitiesBtn);
-    const outdoorOption = screen.getByRole('option', { name: /Outdoor Seating/i });
-    fireEvent.click(outdoorOption);
+    // Filter by Visitor Need = Outdoor Seating
+    fireEvent.click(screen.getByRole('button', { name: 'Outdoor Seating' }));
 
     // Enter Search query = Flying
     const searchInput = screen.getByPlaceholderText('Search by brewery, city, or style...');

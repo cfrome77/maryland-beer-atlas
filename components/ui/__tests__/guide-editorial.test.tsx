@@ -89,7 +89,7 @@ describe('Guide Editorial System & Components', () => {
     expect(screen.getByText(/By Brewmaster Pete/i)).toBeInTheDocument();
 
     // Recommended Brewery Stops (reusing canonical facts)
-    expect(screen.getByText(/Featured Brewery Stops \(2\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Recommended Brewery Stops \(2\)/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Flying Dog Brewery/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Monocacy Brewing Company/i })).toBeInTheDocument();
 

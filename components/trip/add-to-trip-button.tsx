@@ -24,8 +24,8 @@ export interface AddToTripButtonProps {
 export function AddToTripButton({
   waypoint,
   variant = 'default',
-  label = 'Add to Trip',
-  selectedLabel = 'In Trip',
+  label = 'Add to Trail',
+  selectedLabel = 'In Trail',
   className,
 }: AddToTripButtonProps) {
   const trip = useSyncExternalStore(
@@ -37,8 +37,8 @@ export function AddToTripButton({
   const selected = trip.some((stop) => stop.id === waypoint.id);
   const full = !selected && trip.length >= MAX_TRIP_WAYPOINTS;
   const actionLabel = selected
-    ? `Remove ${waypoint.name} from trip`
-    : `Add ${waypoint.name} to trip`;
+    ? `Remove ${waypoint.name} from trail`
+    : `Add ${waypoint.name} to trail`;
 
   return (
     <button
@@ -47,7 +47,7 @@ export function AddToTripButton({
       aria-label={actionLabel}
       title={
         full
-          ? `Your trip already has ${MAX_TRIP_WAYPOINTS} stops`
+          ? `Your trail already has ${MAX_TRIP_WAYPOINTS} stops`
           : actionLabel
       }
       disabled={full}

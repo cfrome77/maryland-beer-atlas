@@ -162,72 +162,26 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Quick Access/Feature Highlights */}
-      <section className="py-16 bg-white dark:bg-zinc-950">
+      {/* Compact shortcuts for mobile, where the header nav sits behind the menu. */}
+      <section className="py-8 md:hidden bg-white dark:bg-zinc-950 border-b border-zinc-100 dark:border-zinc-900">
         <PageContainer size="default" className="py-0 md:py-0">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-3xl font-extrabold tracking-tight">How to Explore the Atlas</h2>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-2 font-normal text-sm leading-relaxed">
-              We&apos;ve organized Maryland&apos;s rich beer community into simple, engaging modules to help you plan your ideal craft beer journey.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {/* Feature 1 */}
-            <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-850 hover:shadow-md transition-shadow space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
-                <Beer className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold">Brewery Directory</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed font-normal">
-                Filter and browse Maryland breweries by region, size, and amenities like outdoor seating and food trucks.
-              </p>
-              <Link href="/breweries" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">
-                View Directory <ArrowRight className="w-3.5 h-3.5" />
+          <h2 className="sr-only">Explore the Atlas</h2>
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            {[
+              { href: '/breweries', label: 'Brewery Directory', icon: <Beer className="w-4 h-4" aria-hidden="true" /> },
+              { href: '/map', label: 'Interactive Map', icon: <Map className="w-4 h-4" aria-hidden="true" /> },
+              { href: '/trails', label: 'Beer Trails', icon: <Compass className="w-4 h-4" aria-hidden="true" /> },
+              { href: '/guides', label: 'Travel Guides', icon: <BookOpen className="w-4 h-4" aria-hidden="true" /> },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-bold text-zinc-700 transition-colors hover:border-amber-400 hover:bg-amber-50 hover:text-amber-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-amber-500/50 dark:hover:bg-amber-950/30 dark:hover:text-amber-300"
+              >
+                <span className="text-amber-600 dark:text-amber-400">{item.icon}</span>
+                {item.label}
               </Link>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-850 hover:shadow-md transition-shadow space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
-                <Map className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold">Interactive Map</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed font-normal">
-                Locate breweries on our interactive map. Plan your route, select regions, and view exact geographical detail.
-              </p>
-              <Link href="/map" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">
-                View Map <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-850 hover:shadow-md transition-shadow space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
-                <Compass className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold">Beer Trails</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed font-normal">
-                Explore curated beer trails offering scenic drives, rustic farm roads, and stellar itineraries for day trips.
-              </p>
-              <Link href="/trails" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">
-                View Trails <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* Feature 4 */}
-            <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-850 hover:shadow-md transition-shadow space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
-                <BookOpen className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold">Travel Guides</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed font-normal">
-                Read local insider tips, hotel suggestions, historic landmarks, and craft dining pairing ideas.
-              </p>
-              <Link href="/guides" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">
-                View Guides <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+            ))}
           </div>
         </PageContainer>
       </section>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { contentService } from '@/lib/services/content.service';
 import { InteractiveMapContent } from '@/components/ui/interactive-map-content';
@@ -20,7 +20,6 @@ export const metadata: Metadata = {
 
 export default async function InteractiveMapPage() {
   const breweries = await contentService.breweries.getAll();
-  const guides = await contentService.guides.getAll();
   const trails = await contentService.trails.getAll();
 
   return (
@@ -32,12 +31,14 @@ export default async function InteractiveMapPage() {
             Interactive Maryland Beer Map
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 mt-2 text-base max-w-3xl">
-            Locate and explore craft breweries throughout Maryland. Select regions or regional beer trails to filter the map, then tap on marker dots or the sidebar list to see rich taproom details.
+            Locate craft breweries across Maryland. Filter by what you need, tap a marker, and add stops to your custom trail.
           </p>
         </div>
 
         {/* Interactive Map Component Content */}
-        <InteractiveMapContent breweries={breweries} guides={guides} trails={trails} />
+        <Suspense fallback={<div className="py-12 text-center text-sm font-semibold text-zinc-500">Loading map...</div>}>
+          <InteractiveMapContent breweries={breweries} trails={trails} />
+        </Suspense>
       </div>
     </div>
   );

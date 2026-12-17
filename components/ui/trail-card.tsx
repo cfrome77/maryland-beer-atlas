@@ -1,10 +1,12 @@
 import React from 'react';
 import { SafeImage } from '@/components/ui/safe-image';
 import Link from 'next/link';
-import { Compass, Clock, Star, ArrowRight } from 'lucide-react';
+import { Compass, Clock, ArrowRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { BeerTrail } from '@/lib/types';
+import { AddTrailToTripButton } from '@/components/trip/add-trail-to-trip-button';
+import { toTripWaypoint } from '@/lib/trip/trip';
 
 interface TrailCardProps {
   trail: BeerTrail;
@@ -65,43 +67,31 @@ export function TrailCard({ trail }: TrailCardProps) {
             {trail.name}
           </h3>
 
-          <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed line-clamp-3">
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed line-clamp-2">
             {trail.description}
           </p>
 
-          {/* Nearby Attractions Preview */}
-          {trail.nearbyAttractions && trail.nearbyAttractions.length > 0 && (
-            <div className="text-xs text-zinc-500 dark:text-zinc-400 space-y-1">
-              <span className="font-bold uppercase tracking-wider text-[10px] text-zinc-600 dark:text-zinc-400">Nearby Attractions:</span>
-              <p className="line-clamp-1">{trail.nearbyAttractions.join(' • ')}</p>
-            </div>
-          )}
-
-          {/* Highlight Callout Box */}
-          {trail.highlight && (
-            <div className="bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-850 p-4 rounded-2xl flex gap-3 items-start">
-              <Star className="w-5 h-5 text-amber-500 fill-current shrink-0 mt-0.5" />
-              <div className="space-y-0.5">
-                <span className="block font-bold text-xs text-zinc-800 dark:text-zinc-200 uppercase tracking-wide">Trail Highlight</span>
-                <p className="text-zinc-500 dark:text-zinc-400 text-xs leading-relaxed font-normal">{trail.highlight}</p>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Footer actions bar */}
-        <div className="pt-4 border-t border-zinc-100 dark:border-zinc-850 flex items-center justify-between text-xs mt-auto">
+        <div className="pt-4 border-t border-zinc-100 dark:border-zinc-850 flex flex-wrap items-center justify-between gap-2 text-xs mt-auto">
           <span className="text-zinc-500 dark:text-zinc-400 font-semibold">
             Includes <span className="font-bold text-zinc-800 dark:text-zinc-200">{trail.breweries.length}</span> stops
           </span>
-          <Link
-            href={`/trails/${trail.slug}`}
-            className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-850 dark:bg-zinc-850 dark:hover:bg-zinc-800 text-white font-bold transition-all inline-flex items-center gap-1.5 border border-zinc-800 shadow-sm"
-            aria-label={`Explore Itinerary for ${trail.name}`}
-          >
-            Explore Itinerary
-            <ArrowRight className="w-4 h-4 text-amber-500 group-hover:translate-x-0.5 transition-transform" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <AddTrailToTripButton
+              waypoints={trail.breweries.map(toTripWaypoint)}
+              trailName={trail.name}
+            />
+            <Link
+              href={`/trails/${trail.slug}`}
+              className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-850 dark:bg-zinc-850 dark:hover:bg-zinc-800 text-white font-bold transition-all inline-flex items-center gap-1.5 border border-zinc-800 shadow-sm"
+              aria-label={`Explore Itinerary for ${trail.name}`}
+            >
+              Explore
+              <ArrowRight className="w-4 h-4 text-amber-500 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+          </div>
         </div>
       </CardContent>
     </Card>

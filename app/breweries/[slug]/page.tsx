@@ -38,11 +38,12 @@ export async function generateStaticParams() {
 }
 import { getDataFreshnessInfo } from "@/lib/utils/freshness";
 import { isBreweryOpenNow } from "@/lib/utils/hours";
-import {
-  BreweryStatusBadge,
-  BreweryFreshnessBadge,
-} from "@/components/ui/brewery-status-badge";
+import { BreweryStatusBadge } from "@/components/ui/brewery-status-badge";
 import { BreweryDirectionsAction } from "@/components/ui/brewery-directions-action";
+import { AddToTripButton } from "@/components/trip/add-to-trip-button";
+import { toTripWaypoint } from "@/lib/trip/trip";
+import { getAmenityGroups, getUngroupedAmenities } from "@/lib/constants/amenity-groups";
+import { AMENITY_GROUP_ICONS } from "@/components/ui/amenity-icons";
 import BreweryDetailMap from "@/components/ui/brewery-detail-map";
 import { SuggestEditModal } from "@/components/ui/suggest-edit-modal";
 
@@ -262,9 +263,6 @@ export default async function BreweryDetailPage({
                     showDetail={false}
                   />
                 </div>
-                <div className="shrink-0">
-                  <BreweryFreshnessBadge brewery={brewery} size="md" />
-                </div>
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white backdrop-blur-md border border-white/20 shrink-0">
                   {brewery.region} Region
                 </span>
@@ -322,74 +320,12 @@ export default async function BreweryDetailPage({
                   </a>
                 )}
 
-                {/* Social Links */}
-                {brewery.socialLinks?.instagram && (
-                  <a
-                    href={brewery.socialLinks.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 text-white border border-zinc-700/60 transition-colors backdrop-blur-md flex items-center justify-center min-w-[42px] min-h-[42px]"
-                    aria-label="Instagram Page"
-                  >
-                    <svg
-                      className="w-4 h-4"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                    </svg>
-                  </a>
-                )}
-
-                {brewery.socialLinks?.facebook && (
-                  <a
-                    href={brewery.socialLinks.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 text-white border border-zinc-700/60 transition-colors backdrop-blur-md flex items-center justify-center min-w-[42px] min-h-[42px]"
-                    aria-label="Facebook Page"
-                  >
-                    <svg
-                      className="w-4 h-4"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                    </svg>
-                  </a>
-                )}
-
-                {brewery.socialLinks?.twitter && (
-                  <a
-                    href={brewery.socialLinks.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 text-white border border-zinc-700/60 transition-colors backdrop-blur-md flex items-center justify-center min-w-[42px] min-h-[42px]"
-                    aria-label="Twitter Page"
-                  >
-                    <svg
-                      className="w-4 h-4"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-                    </svg>
-                  </a>
-                )}
+                <AddToTripButton
+                  waypoint={toTripWaypoint(brewery)}
+                  label="Add to Trail"
+                  selectedLabel="In Trail"
+                  className="min-h-[42px] px-4 text-sm"
+                />
               </div>
             </div>
           </div>
@@ -481,6 +417,11 @@ export default async function BreweryDetailPage({
               )}
             </section>
 
+            <details className="space-y-4">
+              <summary className="cursor-pointer rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-sm font-extrabold text-zinc-900 shadow-sm transition-colors hover:border-amber-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:border-amber-500/50">
+                More about {brewery.name}
+              </summary>
+              <div className="space-y-8 pt-4">
             {/* Useful Highlights & Atmosphere Section */}
             {((brewery.highlights && brewery.highlights.length > 0) ||
               (brewery.atmosphere && brewery.atmosphere.length > 0)) && (
@@ -641,6 +582,9 @@ export default async function BreweryDetailPage({
               </div>
             </section>
 
+              </div>
+            </details>
+
             {/* Specialty Beer Styles & Amenities */}
             <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Beer Styles */}
@@ -672,15 +616,39 @@ export default async function BreweryDetailPage({
                   Taproom Amenities
                 </h2>
                 {brewery.amenities && brewery.amenities.length > 0 ? (
-                  <div className="flex flex-wrap gap-2">
-                    {brewery.amenities.map((amenity, idx) => (
-                      <span
-                        key={idx}
-                        className="px-3 py-1.5 rounded-xl text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium"
-                      >
-                        {amenity}
-                      </span>
-                    ))}
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap gap-2">
+                      {getAmenityGroups(brewery.amenities).map((group) => {
+                        const Icon = AMENITY_GROUP_ICONS[group.id as keyof typeof AMENITY_GROUP_ICONS];
+                        return (
+                          <span
+                            key={group.id}
+                            title={group.description}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-400 font-bold"
+                          >
+                            <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            {group.label}
+                          </span>
+                        );
+                      })}
+                    </div>
+                    {getUngroupedAmenities(brewery.amenities).length > 0 && (
+                      <details className="pt-2">
+                        <summary className="cursor-pointer text-[11px] font-bold text-zinc-500 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-400">
+                          All features
+                        </summary>
+                        <div className="flex flex-wrap gap-1.5 pt-2">
+                          {getUngroupedAmenities(brewery.amenities).map((amenity) => (
+                            <span
+                              key={amenity}
+                              className="px-2 py-1 rounded-lg text-[11px] bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-medium"
+                            >
+                              {amenity}
+                            </span>
+                          ))}
+                        </div>
+                      </details>
+                    )}
                   </div>
                 ) : (
                   <p className="text-xs text-zinc-500 italic">

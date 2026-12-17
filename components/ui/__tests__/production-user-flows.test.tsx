@@ -174,11 +174,11 @@ describe('Production User Journeys & End-to-End Component Tests', () => {
     });
 
     it('interactively updates map selection and renders sidebar inspector details', () => {
-      render(<InteractiveMapContent breweries={testBreweries} trails={testTrails} guides={testGuides} />);
+      render(<InteractiveMapContent breweries={testBreweries} trails={testTrails} />);
 
       expect(screen.getByText('No Brewery Selected')).toBeInTheDocument();
 
-      const flyingDogButton = screen.getByRole('button', { name: /Flying Dog Brewery/i });
+      const flyingDogButton = screen.getAllByRole('button', { name: /Flying Dog Brewery/i })[0];
       fireEvent.click(flyingDogButton);
 
       expect(screen.getByText('View Taproom Profile')).toBeInTheDocument();

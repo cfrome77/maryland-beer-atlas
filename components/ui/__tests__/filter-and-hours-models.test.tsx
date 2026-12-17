@@ -105,15 +105,14 @@ describe('Data Models & Filter Presets', () => {
     vi.clearAllMocks();
   });
 
-  it('correctly applies quick guide filter presets config-driven', async () => {
+  it('maps consolidated visitor needs to URL filters', () => {
     render(<BreweriesDirectoryContainer breweries={mockBreweries} />);
 
-    const quickSelect = screen.getByLabelText('Popular guides and presets');
-    fireEvent.change(quickSelect, { target: { value: 'Frederick County' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Tours & Tastings' }));
 
-    // Should push filters for Frederick
-    expect(mockPush).toHaveBeenCalledWith(expect.stringContaining('county=Frederick'));
-    expect(mockPush).toHaveBeenCalledWith(expect.stringContaining('quickGuide=Frederick+County'));
+    expect(mockPush).toHaveBeenCalledWith('/breweries?needs=tours');
+    expect(screen.getByText('Flying Dog Brewery')).toBeInTheDocument();
+    expect(screen.queryByText('Calvert Brewing Company')).not.toBeInTheDocument();
   });
 
   it('debounces the search parameter updates using replace', async () => {
