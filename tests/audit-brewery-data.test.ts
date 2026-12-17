@@ -68,15 +68,15 @@ describe('runBreweryAudit', () => {
     expect(outcome.error?.code).toBe('SANITY_NOT_CONFIGURED');
   });
 
-  it('audits the 124-record bundled dataset in --mock mode without Sanity credentials', async () => {
+  it('audits the 125-record bundled dataset in --mock mode without Sanity credentials', async () => {
     const outcome = await runBreweryAudit(parseAuditArgs(['--mock']));
 
     expect(outcome.exitCode).toBe(0);
     expect(outcome.source).toBe('mock');
     expect(outcome.error).toBeUndefined();
-    expect(outcome.report?.totalRecords).toBe(124);
+    expect(outcome.report?.totalRecords).toBe(125);
     expect(outcome.report?.totalRecords).toBe(mockBreweries.length);
-    expect(outcome.report?.validRecordsCount).toBe(124);
+    expect(outcome.report?.validRecordsCount).toBe(125);
     expect(outcome.report?.invalidRecordsCount).toBe(0);
   });
 

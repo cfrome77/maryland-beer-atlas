@@ -4,6 +4,11 @@ import Link from 'next/link';
 import { Beer, Compass, MapPin, ShieldCheck } from 'lucide-react';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
 import { DataAccuracyNotice } from '@/components/ui/trust-notices';
+import {
+  COUNTY_COVERAGE_GAPS,
+  MARYLAND_COUNTY_JURISDICTIONS,
+} from '@/lib/constants/county-coverage';
+import { formatCountyLabel } from '@/lib/utils/county';
 import { SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
@@ -23,6 +28,8 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const coveredCount = MARYLAND_COUNTY_JURISDICTIONS.length - COUNTY_COVERAGE_GAPS.length;
+
   return (
     <LegalPageLayout
       title="About Maryland Beer Atlas"
@@ -93,6 +100,28 @@ export default function AboutPage() {
           and status changes faster.
         </p>
         <DataAccuracyNotice />
+      </LegalSection>
+
+      <LegalSection title="County coverage">
+        <p>
+          The directory lists breweries in {coveredCount} of Maryland&apos;s{' '}
+          {MARYLAND_COUNTY_JURISDICTIONS.length} county-level jurisdictions. Where a county
+          has no operating brewery, we say so instead of leaving the gap unexplained or
+          filling it with a closed listing.
+        </p>
+        <ul className="space-y-4">
+          {COUNTY_COVERAGE_GAPS.map((gap) => (
+            <li key={gap.county}>
+              <h3 className="font-semibold text-zinc-900 dark:text-zinc-50">
+                {formatCountyLabel(gap.county)}
+              </h3>
+              <p className="text-sm leading-relaxed">{gap.summary}</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                Checked {gap.checkedAt} against {gap.sources.join('; ')}.
+              </p>
+            </li>
+          ))}
+        </ul>
       </LegalSection>
 
       <LegalSection title="Independence and editorial policy">

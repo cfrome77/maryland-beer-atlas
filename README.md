@@ -295,7 +295,7 @@ npm run audit:breweries -- --strict
 # Output structured JSON report for CI/CD pipelines
 npm run audit:breweries -- --json
 
-# Audit the bundled 124-record dataset without Sanity credentials
+# Audit the bundled 125-record dataset without Sanity credentials
 npm run audit:breweries -- --mock
 
 # Deliberately skip the audit when Sanity is unconfigured (local use only)
