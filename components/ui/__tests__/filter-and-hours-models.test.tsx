@@ -153,7 +153,8 @@ describe('Data Models & Filter Presets', () => {
 
     // Checks individual field-level badges and confidence
     expect(screen.getByText('Field-Level Verification')).toBeInTheDocument();
-    expect(screen.getByText('General')).toBeInTheDocument();
+    expect(screen.getByText('Identity')).toBeInTheDocument();
+    expect(screen.getByText('Hours')).toBeInTheDocument();
     expect(screen.getByText('Confidence Level:')).toBeInTheDocument();
     expect(screen.getByText('High')).toBeInTheDocument();
   });

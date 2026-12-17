@@ -36,7 +36,12 @@ export async function generateStaticParams() {
     slug: brewery.slug,
   }));
 }
-import { getDataFreshnessInfo, getHoursFreshnessInfo } from "@/lib/utils/freshness";
+import {
+  getDataFreshnessInfo,
+  getHoursFreshnessInfo,
+  getVerificationScopeInfo,
+  type FieldVerificationState,
+} from "@/lib/utils/freshness";
 import { isBreweryOpenNow } from "@/lib/utils/hours";
 import { formatCountyLabel } from '@/lib/utils/county';
 import { BreweryStatusBadge } from "@/components/ui/brewery-status-badge";
@@ -58,6 +63,46 @@ function slugifyCounty(countyName: string): string {
     .replace(/'/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)+/g, "");
+}
+
+function FieldVerificationRow({
+  label,
+  state,
+}: {
+  label: string;
+  state: FieldVerificationState;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-2 py-1 border-b border-zinc-100 dark:border-zinc-850 last:border-0">
+      <span className="flex items-center gap-1.5">
+        {state.verified ? (
+          <ShieldCheck
+            className="w-3.5 h-3.5 shrink-0 text-emerald-500"
+            aria-hidden="true"
+          />
+        ) : (
+          <AlertTriangle
+            className="w-3.5 h-3.5 shrink-0 text-zinc-400"
+            aria-hidden="true"
+          />
+        )}
+        <span className="text-zinc-600 dark:text-zinc-400">{label}</span>
+      </span>
+      <span
+        className={`font-semibold ${
+          state.verified
+            ? "text-emerald-700 dark:text-emerald-300"
+            : "text-zinc-500 dark:text-zinc-400"
+        }`}
+      >
+        {state.verified
+          ? state.checkedAt
+            ? `Verified ${state.checkedAt}`
+            : "Verified"
+          : "Not verified"}
+      </span>
+    </div>
+  );
 }
 
 export async function generateMetadata({
@@ -143,6 +188,7 @@ export default async function BreweryDetailPage({
   const openStatus = isBreweryOpenNow(brewery);
   const freshness = getDataFreshnessInfo(brewery);
   const hoursFreshness = getHoursFreshnessInfo(brewery);
+  const verificationScope = getVerificationScopeInfo(brewery);
   const hasStructuredHours = Boolean(brewery.structuredHours?.length);
   const showHoursTable = openStatus.category === "open" && hoursFreshness.isFresh;
   const showStatusNotice =
@@ -819,7 +865,9 @@ export default async function BreweryDetailPage({
                     </p>
                   )}
                   <p className="font-bold">
-                    Structured hours are not recorded for this location.
+                    {hasStructuredHours
+                      ? "Structured hours are recorded but have not been recently verified."
+                      : "Structured hours are not recorded for this location."}
                   </p>
                   <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
                     Please check the brewery&apos;s website or call ahead to
@@ -939,62 +987,32 @@ export default async function BreweryDetailPage({
                   <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
                     Field-Level Verification
                   </span>
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div
-                      className="flex items-center gap-1.5"
-                      title={`Hours: ${brewery.verification.hours?.sourceType || "N/A"}`}
-                    >
-                      <ShieldCheck
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          brewery.verification.hours?.verified
-                            ? "text-emerald-500"
-                            : "text-zinc-400"
-                        }`}
-                      />
-                      <span className="text-zinc-600 dark:text-zinc-400">
-                        Hours
-                      </span>
-                    </div>
-                    <div
-                      className="flex items-center gap-1.5"
-                      title={`Address: ${brewery.verification.address?.sourceType || "N/A"}`}
-                    >
-                      <ShieldCheck
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          brewery.verification.address?.verified
-                            ? "text-emerald-500"
-                            : "text-zinc-400"
-                        }`}
-                      />
-                      <span className="text-zinc-600 dark:text-zinc-400">
-                        Address
-                      </span>
-                    </div>
-                    <div
-                      className="flex items-center gap-1.5"
-                      title={`Amenities: ${brewery.verification.amenities?.sourceType || "N/A"}`}
-                    >
-                      <ShieldCheck
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          brewery.verification.amenities?.verified
-                            ? "text-emerald-500"
-                            : "text-zinc-400"
-                        }`}
-                      />
-                      <span className="text-zinc-600 dark:text-zinc-400">
-                        Amenities
-                      </span>
-                    </div>
-                    <div
-                      className="flex items-center gap-1.5"
-                      title="General info verified"
-                    >
-                      <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-                      <span className="text-zinc-600 dark:text-zinc-400">
-                        General
-                      </span>
-                    </div>
+                  <div className="space-y-0.5 text-xs">
+                    <FieldVerificationRow
+                      label="Identity"
+                      state={verificationScope.identity}
+                    />
+                    <FieldVerificationRow
+                      label="Address"
+                      state={verificationScope.address}
+                    />
+                    <FieldVerificationRow
+                      label="Hours"
+                      state={verificationScope.hours}
+                    />
+                    <FieldVerificationRow
+                      label="Amenities"
+                      state={verificationScope.amenities}
+                    />
                   </div>
+
+                  <p className="text-[10px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {verificationScope.hours.verified
+                      ? verificationScope.hours.checkedAt
+                        ? `Hours were last checked ${verificationScope.hours.checkedAt}.`
+                        : "Hours have been checked, but the check date is not recorded."
+                      : "Hours have not been verified. Only the brewery identity and address have been checked."}
+                  </p>
 
                   <div className="text-[10px] text-zinc-600 dark:text-zinc-400 pt-1.5 space-y-1 bg-zinc-500/5 p-2 rounded-xl border border-zinc-200/50 dark:border-zinc-800/50 mt-1">
                     <div className="flex justify-between">
@@ -1023,8 +1041,9 @@ export default async function BreweryDetailPage({
               <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1 flex gap-1.5 items-start border-t border-zinc-200 dark:border-zinc-800">
                 <Info className="w-3.5 h-3.5 text-zinc-400 shrink-0 mt-0.5" />
                 <span>
-                  Hours and operational details are re-verified regularly
-                  against official brewery channels.
+                  Verification badges name the fields that were checked. Hours
+                  are re-verified separately; confirm them with the brewery
+                  before visiting.
                 </span>
               </p>
             </section>

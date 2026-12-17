@@ -40,7 +40,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
    - Merges canonical domain facts with Sanity CMS editorial descriptions, highlights, atmosphere, and recommendations.
    - Real-time "Open Now" / "Closed Now" status calculation taking into account split shifts, overnight shifts, holiday exceptions, and Maryland local time (`America/New_York`).
    - Touch-to-call phone links and direct website CTAs (intentionally avoiding outdated raw beer tap lists).
-   - Operational status notes and data freshness badges (`FRESH`, `STALE`, `OUTDATED`, `UNVERIFIED`).
+   - Operational status notes and verification badges that name the checked fields (`Hours & Identity Verified`, `Identity Verified`, `Stale Data`, `Outdated Verification`, `Community Submitted`).
    - Interactive single taproom location map (`BreweryDetailMap`) with direct links to Google Maps & Apple Maps.
    - Schema.org JSON-LD microdata (`Brewery`/`LocalBusiness`) for rich search snippets.
 

@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
   DATA_OPERATIONS_OWNER,
+  FRESH_THRESHOLD_DAYS,
+  STALE_THRESHOLD_DAYS,
   VERIFICATION_CADENCE,
   getVerificationDueDate,
   isVerificationDue,
 } from '../data-verification';
-import { FRESH_THRESHOLD_DAYS, STALE_THRESHOLD_DAYS } from '../../utils/freshness';
+import {
+  FRESH_THRESHOLD_DAYS as FRESH_THRESHOLD_DAYS_FROM_UTILS,
+  STALE_THRESHOLD_DAYS as STALE_THRESHOLD_DAYS_FROM_UTILS,
+} from '../../utils/freshness';
 
 function localIsoDate(date: Date | null): string | null {
   if (!date) return null;
@@ -16,6 +21,13 @@ function localIsoDate(date: Date | null): string | null {
 }
 
 describe('Verification cadence', () => {
+  it('owns the freshness thresholds and re-exports them for existing callers', () => {
+    expect(FRESH_THRESHOLD_DAYS).toBe(90);
+    expect(STALE_THRESHOLD_DAYS).toBe(180);
+    expect(FRESH_THRESHOLD_DAYS_FROM_UTILS).toBe(FRESH_THRESHOLD_DAYS);
+    expect(STALE_THRESHOLD_DAYS_FROM_UTILS).toBe(STALE_THRESHOLD_DAYS);
+  });
+
   it('defines an owner and cadence for status, hours, and amenities', () => {
     expect(Object.keys(VERIFICATION_CADENCE).sort()).toEqual(['amenities', 'hours', 'status']);
 

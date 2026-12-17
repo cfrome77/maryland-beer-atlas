@@ -133,10 +133,45 @@ describe('Brewery detail page hours freshness', () => {
     expect(screen.queryByText('Monday')).not.toBeInTheDocument();
     expect(screen.getByText('Hours not recently verified')).toBeInTheDocument();
     expect(
-      screen.getByText(/Structured hours are not recorded for this location/i)
+      screen.getByText(/Structured hours are recorded but have not been recently verified/i)
     ).toBeInTheDocument();
     expect(screen.queryByText('Open Now')).not.toBeInTheDocument();
     expect(screen.getAllByText('Hours Unavailable').length).toBeGreaterThan(0);
+    expect(schema).not.toHaveProperty('openingHoursSpecification');
+  });
+
+  it('separates identity verification from unverified hours for directory imports', async () => {
+    const verifiedAt = isoDaysAgo(10);
+    const { schema } = await renderPage(
+      makeBrewery({
+        lastVerified: verifiedAt,
+        verificationSource: 'Maryland Brewers Association current member directory',
+        verification: {
+          general: {
+            verified: true,
+            sourceType: 'Other',
+            checkedAt: verifiedAt,
+            confidence: 'High',
+          },
+          address: {
+            verified: true,
+            sourceType: 'Other',
+            checkedAt: verifiedAt,
+            confidence: 'High',
+          },
+        },
+      })
+    );
+
+    expect(screen.getByText('Identity Verified')).toBeInTheDocument();
+    expect(screen.queryByText('Hours & Identity Verified')).not.toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Hours have not been verified. Only the brewery identity and address have been checked.'
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Monday')).not.toBeInTheDocument();
+    expect(screen.queryByText('Open Now')).not.toBeInTheDocument();
     expect(schema).not.toHaveProperty('openingHoursSpecification');
   });
 

@@ -62,7 +62,7 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
 
 2. Set `verifiedAt` to the date you actually checked the record. The generator copies it into `lastVerified` and each `verification.*.checkedAt` field. If you omit it, the generator uses today's date, which is only correct for a brand-new record you just verified.
 3. Keep `id` and `slug` unique and lowercase. Use the brewery name without a trailing `brewery` or `brewing` when the result stays readable (`flying-dog`, not `flying-dog-brewery-inc`).
-4. Set `member` to `true` only when the brewery appears in the current Maryland Brewers Association member directory. This controls the default verification badge and source note.
+4. Set `member` to `true` only when the brewery appears in the current Maryland Brewers Association member directory. This confirms the brewery identity and controls the default verification badge and source note. It does not verify taproom hours; hours are verified only when the record includes structured hours and a matching hours check date.
 5. Record how you confirmed the record:
    - `verificationStatus`: `Verified`, `Needs Review`, or `Community Submitted`. Defaults to `Verified` for members and `Needs Review` for imported records.
    - `verificationNotes`: the specific evidence or the reason the record still needs review. Required for every imported record, and for every record left at `Needs Review`.
@@ -126,7 +126,7 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
 ## Verification rules
 
 - A record marked `Verified` means identity, address, and contact details were checked against a current source. It does not mean hours are confirmed.
-- Hours imported from OpenStreetMap are marked `Medium` confidence and carry a source URL. Re-check them before publishing.
+- Hours imported from OpenStreetMap carry a source URL but are not marked verified. The badge stays `Identity Verified` until hours are checked against an official source, so re-check them before publishing.
 - Every imported record must carry `verificationNotes` describing the check or the reason it still needs review. The generator fails when an imported record is marked `Verified` or `Needs Review` without notes.
 - Records imported from Open Brewery DB or OpenStreetMap alone stay at `Needs Review` and show an amber badge. Do not mark them `Verified` without checking an official or recent social source.
 - Set dates to the day the source was actually checked. Do not advance a date to make a badge green.

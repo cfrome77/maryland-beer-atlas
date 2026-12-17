@@ -3,6 +3,7 @@ import {
   getDataFreshnessInfo,
   getHoursFreshnessInfo,
   getHoursVerificationDate,
+  getVerificationScopeInfo,
   FRESH_THRESHOLD_DAYS,
   STALE_THRESHOLD_DAYS,
 } from '../freshness';
@@ -22,8 +23,10 @@ describe('Data Freshness Utility', () => {
     expect(result.isStale).toBe(false);
     expect(result.freshnessCategory).toBe('fresh');
     expect(result.daysSinceVerified).toBe(16);
-    expect(result.verificationBadge.label).toBe('Recently Verified');
-    expect(result.freshnessSummary).toContain('Verified 16 days ago via Official Website');
+    expect(result.verificationBadge.label).toBe('Identity Verified');
+    expect(result.verificationScope.scope).toBe('identity_only');
+    expect(result.freshnessSummary).toContain('Identity verified 16 days ago via Official Website');
+    expect(result.freshnessSummary).toContain('Hours have not been checked');
   });
 
   it('categorizes brewery verified between 91 and 180 days as stale', () => {
@@ -37,7 +40,8 @@ describe('Data Freshness Utility', () => {
     expect(result.isStale).toBe(true);
     expect(result.freshnessCategory).toBe('stale');
     expect(result.verificationBadge.label).toBe('Stale Data');
-    expect(result.freshnessSummary).toContain('Last verified 136 days ago');
+    expect(result.freshnessSummary).toContain('Identity last verified 136 days ago');
+    expect(result.freshnessSummary).toContain('Hours have not been checked');
   });
 
   it('categorizes brewery verified over 180 days ago as outdated', () => {
@@ -51,7 +55,8 @@ describe('Data Freshness Utility', () => {
     expect(result.isStale).toBe(true);
     expect(result.freshnessCategory).toBe('outdated');
     expect(result.verificationBadge.label).toBe('Outdated Verification');
-    expect(result.freshnessSummary).toContain('Last confirmed over 6 months ago');
+    expect(result.freshnessSummary).toContain('Identity last confirmed over 6 months ago');
+    expect(result.freshnessSummary).toContain('Hours have not been checked');
   });
 
   it('categorizes status "Needs Review" as outdated regardless of date', () => {
@@ -79,6 +84,116 @@ describe('Data Freshness Utility', () => {
     expect(result.freshnessCategory).toBe('unverified');
     expect(result.daysSinceVerified).toBeNull();
     expect(result.freshnessSummary).toContain('No verified date available');
+  });
+});
+
+describe('Verification scope and badge copy', () => {
+  const referenceDate = new Date(2025, 6, 1); // 2025-07-01 local midnight
+
+  function daysAgo(days: number): string {
+    const date = new Date(2025, 6, 1);
+    date.setDate(date.getDate() - days);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function verifiedField(checkedAt: string, verified = true) {
+    return {
+      verified,
+      sourceType: 'Other' as const,
+      checkedAt,
+      confidence: 'High' as const,
+    };
+  }
+
+  it('labels directory imports as identity verified when hours were never checked', () => {
+    const brewery: Partial<Brewery> = {
+      lastVerified: daysAgo(10),
+      verificationStatus: 'Verified',
+      verificationSource: 'Maryland Brewers Association current member directory',
+      verification: {
+        general: verifiedField(daysAgo(10)),
+        address: verifiedField(daysAgo(10)),
+      },
+    };
+
+    const result = getDataFreshnessInfo(brewery, referenceDate);
+
+    expect(result.verificationBadge.label).toBe('Identity Verified');
+    expect(result.verificationScope.scope).toBe('identity_only');
+    expect(result.verificationScope.identity.verified).toBe(true);
+    expect(result.verificationScope.hours.verified).toBe(false);
+    expect(result.freshnessSummary).toContain('Hours have not been checked');
+  });
+
+  it('claims hours verification only when the hours field has a fresh check', () => {
+    const brewery: Partial<Brewery> = {
+      lastVerified: daysAgo(10),
+      verificationStatus: 'Verified',
+      verificationSource: 'Official Website',
+      verification: {
+        general: verifiedField(daysAgo(10)),
+        hours: verifiedField(daysAgo(10)),
+      },
+    };
+
+    const result = getDataFreshnessInfo(brewery, referenceDate);
+
+    expect(result.verificationBadge.label).toBe('Hours & Identity Verified');
+    expect(result.verificationScope.scope).toBe('identity_and_hours');
+    expect(result.freshnessSummary).toContain('Hours and identity verified 10 days ago');
+  });
+
+  it('keeps the identity label when the hours check is stale', () => {
+    const brewery: Partial<Brewery> = {
+      lastVerified: daysAgo(10),
+      verificationStatus: 'Verified',
+      verificationSource: 'Official Website',
+      verification: {
+        general: verifiedField(daysAgo(10)),
+        hours: verifiedField(daysAgo(120)),
+      },
+    };
+
+    const result = getDataFreshnessInfo(brewery, referenceDate);
+
+    expect(result.verificationBadge.label).toBe('Identity Verified');
+    expect(result.verificationScope.hours.isFresh).toBe(false);
+    expect(result.freshnessSummary).toContain('Hours were last checked 120 days ago');
+  });
+
+  it('does not reuse lastVerified as an hours check when field data exists', () => {
+    const brewery: Partial<Brewery> = {
+      lastVerified: daysAgo(10),
+      verification: {
+        general: verifiedField(daysAgo(10)),
+      },
+    };
+
+    expect(getHoursVerificationDate(brewery)).toBeNull();
+    expect(getHoursFreshnessInfo(brewery, referenceDate).isFresh).toBe(false);
+  });
+
+  it('reports field-level states for identity, address, hours, and amenities', () => {
+    const brewery: Partial<Brewery> = {
+      lastVerified: daysAgo(10),
+      verificationStatus: 'Verified',
+      verification: {
+        general: verifiedField(daysAgo(10)),
+        address: verifiedField(daysAgo(10)),
+        amenities: verifiedField(daysAgo(200)),
+      },
+    };
+
+    const scope = getVerificationScopeInfo(brewery, referenceDate);
+
+    expect(scope.identity.verified).toBe(true);
+    expect(scope.address.verified).toBe(true);
+    expect(scope.hours.verified).toBe(false);
+    expect(scope.amenities.verified).toBe(true);
+    expect(scope.amenities.isFresh).toBe(false);
   });
 });
 

@@ -290,14 +290,14 @@ export function buildDirectoryBreweries(records: BrewerySourceRecord[]): Brewery
           ...(structuredHours.length > 0
             ? {
                 hours: {
-                  verified: true,
+                  verified: hoursFromWebsite,
                   sourceType: hoursFromWebsite ? 'Official Website' : 'Other',
                   checkedAt: verifiedAt,
                   confidence: 'Medium',
                   sourceUrl: hoursSourceUrl,
                   notes: hoursFromWebsite
                     ? 'Hours taken from the official brewery website; confirm before publishing.'
-                    : 'Hours imported from OpenStreetMap; confirm with the brewery before publishing.',
+                    : 'Hours imported from OpenStreetMap; not independently verified. Confirm with the brewery before publishing.',
                 },
               }
             : {}),

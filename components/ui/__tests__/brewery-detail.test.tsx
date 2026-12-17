@@ -57,6 +57,22 @@ describe('Brewery Detail Page & Map Components', () => {
     expect(screen.getByText(/Data Verification & Freshness/i)).toBeInTheDocument();
   });
 
+  it('shows identity-only verification for a directory import with unchecked hours', async () => {
+    const pageJsx = await BreweryDetailPage({
+      params: Promise.resolve({ slug: '1623-brewing' }),
+    });
+
+    render(pageJsx);
+
+    expect(screen.getByText('Identity Verified')).toBeInTheDocument();
+    expect(screen.queryByText('Hours & Identity Verified')).not.toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Hours have not been verified. Only the brewery identity and address have been checked.'
+      )
+    ).toBeInTheDocument();
+  });
+
   it('handles incomplete brewery data gracefully without crashing or rendering empty cards', async () => {
     const pageJsx = await BreweryDetailPage({
       params: Promise.resolve({ slug: 'franklins-brewery' }),

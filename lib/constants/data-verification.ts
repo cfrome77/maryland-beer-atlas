@@ -1,4 +1,11 @@
-import { FRESH_THRESHOLD_DAYS, STALE_THRESHOLD_DAYS } from '../utils/freshness';
+/**
+ * Public freshness thresholds shared by badges, audits, and the runbook.
+ *
+ * This module owns the thresholds so verification copy and tooling cannot drift
+ * apart. `lib/utils/freshness.ts` re-exports them for existing callers.
+ */
+export const FRESH_THRESHOLD_DAYS = 90;
+export const STALE_THRESHOLD_DAYS = 180;
 
 export type VerificationField = 'status' | 'hours' | 'amenities';
 
