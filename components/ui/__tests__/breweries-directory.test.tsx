@@ -219,3 +219,54 @@ describe('BreweriesDirectoryContent', () => {
     expect(screen.getByText('No Breweries Found')).toBeInTheDocument();
   });
 });
+
+function makeBreweries(count: number): Brewery[] {
+  return Array.from({ length: count }, (_, index) => ({
+    ...mockBreweries[0],
+    id: `brewery-${index + 1}`,
+    slug: `brewery-${index + 1}`,
+    name: `Brewery ${String(index + 1).padStart(2, '0')}`,
+  }));
+}
+
+describe('BreweriesDirectoryContent pagination', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('renders at most one page of cards', () => {
+    render(<BreweriesDirectoryContainer breweries={makeBreweries(30)} />);
+
+    expect(screen.getAllByRole('link', { name: /View Taproom details/ })).toHaveLength(24);
+    expect(screen.getByRole('navigation', { name: 'Brewery directory pagination' })).toBeInTheDocument();
+    expect(screen.queryByText('Brewery 25')).not.toBeInTheDocument();
+  });
+
+  it('does not render pagination when everything fits on one page', () => {
+    render(<BreweriesDirectoryContainer breweries={makeBreweries(5)} />);
+
+    expect(screen.queryByRole('navigation', { name: 'Brewery directory pagination' })).not.toBeInTheDocument();
+  });
+
+  it('shows the next page of results and records the page in the URL', () => {
+    render(<BreweriesDirectoryContainer breweries={makeBreweries(30)} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Page 2' }));
+
+    expect(mockPush).toHaveBeenCalledWith('/breweries?page=2');
+    expect(screen.getByText('Brewery 25')).toBeInTheDocument();
+    expect(screen.queryByText('Brewery 01')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /View Taproom details/ })).toHaveLength(6);
+  });
+
+  it('returns to the first page when a filter changes', () => {
+    render(<BreweriesDirectoryContainer breweries={makeBreweries(30)} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Page 2' }));
+    fireEvent.change(screen.getByDisplayValue('All Regions'), { target: { value: 'Central' } });
+
+    expect(mockPush).toHaveBeenLastCalledWith('/breweries?region=Central');
+    expect(screen.getByText('Brewery 01')).toBeInTheDocument();
+  });
+});
+

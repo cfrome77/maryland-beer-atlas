@@ -1,6 +1,7 @@
-import { Brewery, BeerTrail, MarylandRegion, BreweryType, OperationalCategory, BeerStyle } from '../types';
+import { BeerTrail, MarylandRegion, BreweryType, OperationalCategory, BeerStyle } from '../types';
 import { getAmenityGroup, matchesAmenityGroup } from '../constants/amenity-groups';
 import { getOperationalCategory, isBreweryOpenNow } from './hours';
+import type { BreweryDirectoryEntry } from './directory-brewery';
 
 import {
   sortBreweriesByPostalCode,
@@ -34,6 +35,11 @@ export interface BreweryFilterParams {
   radiusUnit?: 'miles' | 'km';
   trailId?: string;
   trails?: BeerTrail[];
+  /**
+   * Pre-resolved brewery ids/slugs for a trail. Lets lightweight callers avoid
+   * serializing full trail and brewery objects just to filter by trail.
+   */
+  trailBreweryKeys?: Iterable<string>;
   userLocation?: GeographicCoordinates;
   type?: BreweryType | string;
   status?: OperationalCategory | string;
@@ -55,11 +61,11 @@ const CANONICAL_OPERATIONAL_CATEGORIES: OperationalCategory[] = [
 /**
  * Deterministic helper function to sort breweries with stable tie-breaking.
  */
-export function sortBreweries(
-  breweries: Brewery[],
+export function sortBreweries<T extends BreweryDirectoryEntry>(
+  breweries: T[],
   sortOption: BrewerySortOption = 'name-asc',
   userLocation?: GeographicCoordinates
-): Brewery[] {
+): T[] {
   if (sortOption === 'postalCode-asc') {
     return sortBreweriesByPostalCode(breweries, true);
   }
@@ -132,7 +138,10 @@ export function sortBreweries(
  * Reused across directory and map components to prevent duplication
  * of filtering and sorting rules across the codebase.
  */
-export function filterBreweries(breweries: Brewery[], filters: BreweryFilterParams): Brewery[] {
+export function filterBreweries<T extends BreweryDirectoryEntry>(
+  breweries: T[],
+  filters: BreweryFilterParams
+): T[] {
   const searchQuery = (filters.search || '').trim().toLowerCase();
   const targetRegion = filters.region || '';
   const targetCounty = filters.county || '';
@@ -153,9 +162,11 @@ export function filterBreweries(breweries: Brewery[], filters: BreweryFilterPara
   // Determine postal code radius target center coordinates if requested
   const postalCodeCoords = radiusPostalCode ? getCoordinatesForPostalCode(radiusPostalCode) : null;
 
-  // Resolve target trail breweries set if trailId filtering is active
+  // Resolve target trail breweries set if trail filtering is active
   let trailBreweryKeys: Set<string> | null = null;
-  if (trailId && trails.length > 0) {
+  if (filters.trailBreweryKeys) {
+    trailBreweryKeys = new Set(filters.trailBreweryKeys);
+  } else if (trailId && trails.length > 0) {
     const targetTrail = trails.find((t) => t.id === trailId || t.slug === trailId);
     if (targetTrail) {
       trailBreweryKeys = new Set<string>();
