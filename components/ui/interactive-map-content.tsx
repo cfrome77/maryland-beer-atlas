@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -382,9 +382,9 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
     });
   }, [breweries, searchQuery, selectedStatus, selectedNeeds, selectedBeerStyles, selectedRegions, selectedTypes, selectedCounties, activeTrailId, trails, selectedSort, userLocation, radiusPostalCode, radiusMiles]);
 
-  const handleSelectBrewery = (brewery: Brewery) => {
+  const handleSelectBrewery = useCallback((brewery: Brewery) => {
     setSelectedBrewery(brewery);
-  };
+  }, []);
 
   const handleClearAllFilters = () => {
     setSearchQuery('');
