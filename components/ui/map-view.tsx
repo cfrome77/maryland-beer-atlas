@@ -25,12 +25,91 @@ export interface BreweryCluster {
   isCluster: boolean;
   breweries: Brewery[];
   center: { lat: number; lng: number };
+  /** Pixel offset used to keep pins for co-located breweries from covering each other. */
+  offset?: [number, number];
   bounds?: {
     minLat: number;
     maxLat: number;
     minLng: number;
     maxLng: number;
   };
+}
+
+/**
+ * At and above this zoom every brewery gets its own pin. Clustering further in
+ * would trap breweries that share a building (identical coordinates) inside a
+ * cluster that can never be split.
+ */
+export const MAX_CLUSTER_ZOOM = 13;
+
+const WORLD_SIZE_AT_ZOOM_ZERO = 512;
+const MIN_MARKER_SEPARATION_PX = 30;
+const SPREAD_RADIUS_PX = 26;
+
+function projectToPixels(lat: number, lng: number, zoom: number): { x: number; y: number } {
+  const worldSize = WORLD_SIZE_AT_ZOOM_ZERO * Math.pow(2, zoom);
+  const sinLat = Math.sin((lat * Math.PI) / 180);
+  return {
+    x: ((lng + 180) / 360) * worldSize,
+    y: (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * worldSize,
+  };
+}
+
+function toSingleCluster(brewery: Brewery): BreweryCluster {
+  const { lat, lng } = brewery.coordinates;
+  return {
+    id: brewery.id,
+    isCluster: false,
+    breweries: [brewery],
+    center: { lat, lng },
+    bounds: { minLat: lat, maxLat: lat, minLng: lng, maxLng: lng },
+  };
+}
+
+/**
+ * Fans out pins that would render on top of each other. Offsets are in screen
+ * pixels so the underlying coordinates (and popup anchors) stay accurate.
+ */
+function applyMarkerOffsets(clusters: BreweryCluster[], zoom: number): BreweryCluster[] {
+  const result = clusters.map((cluster) => ({ ...cluster }));
+  const assigned = new Set<number>();
+
+  for (let i = 0; i < result.length; i++) {
+    if (assigned.has(i)) continue;
+
+    const group = [i];
+    assigned.add(i);
+    const base = projectToPixels(result[i].center.lat, result[i].center.lng, zoom);
+
+    for (let j = i + 1; j < result.length; j++) {
+      if (assigned.has(j)) continue;
+      const point = projectToPixels(result[j].center.lat, result[j].center.lng, zoom);
+      if (Math.hypot(point.x - base.x, point.y - base.y) < MIN_MARKER_SEPARATION_PX) {
+        group.push(j);
+        assigned.add(j);
+      }
+    }
+
+    if (group.length < 2) continue;
+
+    const radius = Math.max(
+      SPREAD_RADIUS_PX,
+      (group.length * MIN_MARKER_SEPARATION_PX) / (2 * Math.PI)
+    );
+
+    group.forEach((index, position) => {
+      const angle = -Math.PI / 2 + (2 * Math.PI * position) / group.length;
+      result[index] = {
+        ...result[index],
+        offset: [
+          Math.round(Math.cos(angle) * radius),
+          Math.round(Math.sin(angle) * radius),
+        ],
+      };
+    });
+  }
+
+  return result;
 }
 
 function escapeHtml(str?: string | null): string {
@@ -60,6 +139,12 @@ export function makeMarkerKeyboardOperable(
   });
 }
 
+function openMarkerPopup(marker: maplibregl.Marker): void {
+  const popup = typeof marker.getPopup === 'function' ? marker.getPopup() : undefined;
+  if (popup && popup.isOpen()) return;
+  marker.togglePopup();
+}
+
 export function clusterBreweries(breweries: Brewery[], zoom: number): BreweryCluster[] {
   const valid = breweries.filter(
     (b) =>
@@ -74,27 +159,20 @@ export function clusterBreweries(breweries: Brewery[], zoom: number): BreweryClu
       b.coordinates.lng <= 180
   );
 
-  if (valid.length <= 1) {
-    return valid.map((b) => ({
-      id: b.id,
-      isCluster: false,
-      breweries: [b],
-      center: { lat: b.coordinates.lat, lng: b.coordinates.lng },
-      bounds: {
-        minLat: b.coordinates.lat,
-        maxLat: b.coordinates.lat,
-        minLng: b.coordinates.lng,
-        maxLng: b.coordinates.lng,
-      },
-    }));
+  if (valid.length === 0) {
+    return [];
+  }
+
+  if (zoom >= MAX_CLUSTER_ZOOM) {
+    return applyMarkerOffsets(valid.map(toSingleCluster), zoom);
+  }
+
+  if (valid.length === 1) {
+    return [toSingleCluster(valid[0])];
   }
 
   // Distance threshold scales dynamically with zoom level
-  // At high zoom levels (>= 13), uncluster unless breweries are virtually co-located (<0.0002 deg)
-  const threshold =
-    zoom >= 13
-      ? 0.0002
-      : Math.max(0.008, 1.2 / Math.pow(2, Math.max(0, zoom - 5)));
+  const threshold = Math.max(0.008, 1.2 / Math.pow(2, Math.max(0, zoom - 5)));
 
   const clusters: BreweryCluster[] = [];
   const visited = new Set<string>();
@@ -153,6 +231,7 @@ export default function MapView({
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<{ [id: string]: maplibregl.Marker }>({});
+  const pendingSelectionRef = useRef<string | null>(null);
   const [currentZoom, setCurrentZoom] = useState<number>(7.5);
   const [legendOpen, setLegendOpen] = useState<boolean>(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
@@ -349,13 +428,13 @@ export default function MapView({
             );
             mapRef.current.fitBounds(bounds, {
               padding: 60,
-              maxZoom: 15,
+              maxZoom: 16,
               duration: 800,
             });
           } else {
             mapRef.current.flyTo({
               center: [item.center.lng, item.center.lat],
-              zoom: Math.min(15, currentZoom + 2.5),
+              zoom: Math.min(16, Math.max(MAX_CLUSTER_ZOOM, currentZoom + 2.5)),
               essential: true,
               duration: 800,
             });
@@ -511,7 +590,7 @@ export default function MapView({
         });
         el.setAttribute('aria-haspopup', 'dialog');
 
-        const marker = new maplibregl.Marker({ element: el })
+        const marker = new maplibregl.Marker({ element: el, offset: item.offset ?? [0, 0] })
           .setLngLat([brewery.coordinates.lng, brewery.coordinates.lat])
           .setPopup(popup)
           .addTo(map);
@@ -523,6 +602,15 @@ export default function MapView({
         markersRef.current[brewery.id] = marker;
       }
     });
+
+    const pendingId = pendingSelectionRef.current;
+    if (pendingId) {
+      const pendingMarker = markersRef.current[pendingId];
+      if (pendingMarker) {
+        openMarkerPopup(pendingMarker);
+        pendingSelectionRef.current = null;
+      }
+    }
 
     return () => {};
   }, [breweries, currentZoom, onSelectBrewery]);
@@ -545,20 +633,27 @@ export default function MapView({
       coords.lng > 180
     ) return;
 
+    pendingSelectionRef.current = selectedBrewery.id;
+
+    const currentMapZoom = typeof map.getZoom === 'function' ? map.getZoom() : MAX_CLUSTER_ZOOM;
     map.flyTo({
       center: [coords.lng, coords.lat],
-      zoom: 11,
+      zoom: Math.max(MAX_CLUSTER_ZOOM + 2, currentMapZoom),
       essential: true,
       duration: 1200,
     });
 
-    const marker = markersRef.current[selectedBrewery.id];
-    if (marker) {
-      const timer = setTimeout(() => {
-        marker.togglePopup();
-      }, 400);
-      return () => clearTimeout(timer);
-    }
+    const timer = setTimeout(() => {
+      // A zoom-triggered rebuild may have replaced the marker while the fly-to
+      // animation was running, so always resolve the live marker before opening.
+      const activeMarker = markersRef.current[selectedBrewery.id];
+      if (!activeMarker) return;
+      openMarkerPopup(activeMarker);
+      if (pendingSelectionRef.current === selectedBrewery.id) {
+        pendingSelectionRef.current = null;
+      }
+    }, 400);
+    return () => clearTimeout(timer);
   }, [selectedBrewery]);
 
   // Trail route rendering support

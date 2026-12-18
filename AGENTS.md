@@ -18,6 +18,15 @@ A brewery's presence on page 1 depends on the active sort: `name-asc` by
 default, proximity when a ZIP code is set. Pick an alphabetical first item
 (such as `1623 Brewing`) when asserting offline directory content.
 
+## Interactive map marker behavior
+
+`components/ui/map-view.tsx` clusters breweries below `MAX_CLUSTER_ZOOM` (13).
+At or above that zoom every brewery gets its own pin, and pins that would
+overlap on screen (including shared-building records such as Key Brewing and
+Monument City at 1 N Haven St) are fanned out with pixel `offset`s so both stay
+clickable. Selecting a brewery from the map list flies to `MAX_CLUSTER_ZOOM + 2`
+and opens that brewery's popup after markers rebuild.
+
 <!-- BEGIN:nextjs-agent-upgrade -->
 
 ## Next.js upgrade reminders

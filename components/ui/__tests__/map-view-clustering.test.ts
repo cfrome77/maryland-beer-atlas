@@ -110,7 +110,7 @@ describe('clusterBreweries function', () => {
     expect(clusters.every((c) => !c.isCluster)).toBe(true);
   });
 
-  it('clusters high-density co-located breweries even at zoom >= 13', () => {
+  it('keeps co-located breweries as separate, fanned-out pins at high zoom', () => {
     const coLocatedBreweries: Brewery[] = [
       testBreweries[0],
       {
@@ -121,9 +121,62 @@ describe('clusterBreweries function', () => {
     ];
 
     const clustersAt14 = clusterBreweries(coLocatedBreweries, 14);
-    expect(clustersAt14.length).toBe(1);
-    expect(clustersAt14[0].isCluster).toBe(true);
-    expect(clustersAt14[0].breweries.length).toBe(2);
+    expect(clustersAt14.length).toBe(2);
+    expect(clustersAt14.every((cluster) => !cluster.isCluster)).toBe(true);
+    expect(clustersAt14.map((cluster) => cluster.breweries[0].id)).toEqual(['b1', 'co-1']);
+
+    // Both pins need distinct offsets, otherwise the top marker hides the other.
+    const [firstOffset, secondOffset] = clustersAt14.map((cluster) => cluster.offset);
+    expect(firstOffset).toBeDefined();
+    expect(secondOffset).toBeDefined();
+    expect(firstOffset).not.toEqual(secondOffset);
+
+    // Offsets are visual only: the anchor stays on the brewery's real coordinates.
+    expect(clustersAt14[0].center).toEqual({ lat: 39.29, lng: -76.61 });
+    expect(clustersAt14[1].center).toEqual({ lat: 39.290001, lng: -76.610001 });
+  });
+
+  it('keeps Key Brewing and Monument City selectable at the 1 N Haven St shared building', () => {
+    const sharedBuilding: Brewery[] = [
+      {
+        ...testBreweries[0],
+        id: 'key-brewing-co',
+        name: 'Key Brewing Co.',
+        address: '1 N Haven St',
+        coordinates: { lat: 39.292972, lng: -76.562202 },
+      },
+      {
+        ...testBreweries[1],
+        id: 'monument-city-brewing-co',
+        name: 'Monument City Brewing Co',
+        address: '1 N Haven St Ste A',
+        coordinates: { lat: 39.292567, lng: -76.562127 },
+      },
+    ];
+
+    // Below the uncluster zoom they collapse into a single cluster marker.
+    const lowZoom = clusterBreweries(sharedBuilding, 12);
+    expect(lowZoom).toHaveLength(1);
+    expect(lowZoom[0].isCluster).toBe(true);
+
+    // From MAX_CLUSTER_ZOOM up both breweries get their own pin.
+    for (const zoom of [13, 15, 18]) {
+      const clusters = clusterBreweries(sharedBuilding, zoom);
+      expect(clusters).toHaveLength(2);
+      expect(clusters.map((cluster) => cluster.breweries[0].id).sort()).toEqual([
+        'key-brewing-co',
+        'monument-city-brewing-co',
+      ]);
+      expect(clusters.every((cluster) => !cluster.isCluster)).toBe(true);
+    }
+
+    // While the pins would still overlap on screen they are fanned apart.
+    for (const zoom of [13, 15]) {
+      const clusters = clusterBreweries(sharedBuilding, zoom);
+      expect(clusters[0].offset).toBeDefined();
+      expect(clusters[1].offset).toBeDefined();
+      expect(clusters[0].offset).not.toEqual(clusters[1].offset);
+    }
   });
 
   it('filters out invalid or missing coordinates before clustering', () => {
