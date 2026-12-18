@@ -179,6 +179,41 @@ describe('clusterBreweries function', () => {
     }
   });
 
+  it('fans out any overlapping same-building pair, such as RAK Brewing and Attaboy Beer', () => {
+    const sagnerAve: Brewery[] = [
+      {
+        ...testBreweries[0],
+        id: 'attaboy-beer',
+        name: 'Attaboy Beer',
+        address: '400 Sagner Ave Ste 400',
+        coordinates: { lat: 39.412116, lng: -77.402445 },
+      },
+      {
+        ...testBreweries[1],
+        id: 'rak-brewing',
+        name: 'RAK Brewing',
+        address: '400 Sagner Ave Suite 200',
+        coordinates: { lat: 39.412217, lng: -77.40337 },
+      },
+    ];
+
+    // ~80 m apart: still only ~11 px at zoom 13 and ~22 px at zoom 14, so the
+    // pins would overlap and need to be fanned out.
+    for (const zoom of [13, 14]) {
+      const clusters = clusterBreweries(sagnerAve, zoom);
+      expect(clusters).toHaveLength(2);
+      expect(clusters.every((cluster) => !cluster.isCluster)).toBe(true);
+      expect(clusters[0].offset).toBeDefined();
+      expect(clusters[1].offset).toBeDefined();
+      expect(clusters[0].offset).not.toEqual(clusters[1].offset);
+    }
+
+    // By zoom 15 they are ~44 px apart and separate naturally without offsets.
+    const at15 = clusterBreweries(sagnerAve, 15);
+    expect(at15).toHaveLength(2);
+    expect(at15.every((cluster) => cluster.offset === undefined)).toBe(true);
+  });
+
   it('filters out invalid or missing coordinates before clustering', () => {
     const breweriesWithInvalid = [
       ...testBreweries,
