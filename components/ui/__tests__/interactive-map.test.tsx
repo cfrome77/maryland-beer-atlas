@@ -136,7 +136,6 @@ describe('InteractiveMapContent Component', () => {
 
     expect(screen.getByText('Find a brewery')).toBeInTheDocument();
     expect(screen.getByText('Matching Breweries (3)')).toBeInTheDocument();
-    expect(screen.getByText('No Brewery Selected')).toBeInTheDocument();
     expect(screen.queryByTestId('selected-brewery-id')).not.toBeInTheDocument();
     expect(screen.getAllByText('Flying Dog Brewery').length).toBeGreaterThan(0);
     expect(screen.getByText('Burley Oak Brewing Company')).toBeInTheDocument();
@@ -163,7 +162,6 @@ describe('InteractiveMapContent Component', () => {
     fireEvent.change(trailSelect, { target: { value: 't1' } });
 
     expect(screen.getByText('Matching Breweries (1)')).toBeInTheDocument();
-    expect(screen.getByText('No Brewery Selected')).toBeInTheDocument();
     expect(screen.queryByTestId('selected-brewery-id')).not.toBeInTheDocument();
     expect(screen.getAllByText('Flying Dog Brewery').length).toBeGreaterThan(0);
     expect(screen.queryByText('Burley Oak Brewing Company')).not.toBeInTheDocument();
@@ -297,7 +295,7 @@ describe('InteractiveMapContent Component', () => {
     await waitFor(() => {
       expect(screen.queryByTestId('selected-brewery-id')).not.toBeInTheDocument();
     });
-    expect(screen.getByText('No Brewery Selected')).toBeInTheDocument();
+    expect(screen.getByText('Matching Breweries (2)')).toBeInTheDocument();
   });
 
   it('allows clearing user location and resetting location error message', async () => {

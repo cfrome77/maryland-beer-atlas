@@ -18,6 +18,27 @@ A brewery's presence on page 1 depends on the active sort: `name-asc` by
 default, proximity when a ZIP code is set. Pick an alphabetical first item
 (such as `1623 Brewing`) when asserting offline directory content.
 
+## Pagination
+
+Every long list goes through `components/ui/pagination.tsx`:
+
+- `/breweries` paginates at `DIRECTORY_PAGE_SIZE` (24) and stores the page in
+  the `page` query param, so links and the back button work.
+- `/map` renders 12 results per page in the side panel (`MAP_RESULTS_PAGE_SIZE`,
+  compact variant). Pins still show every match; selecting a brewery jumps the
+  list to that brewery's page.
+- Guide "Nearby Beverage Stops" paginate 6 at a time and county/category grids
+  paginate at 24 via `components/ui/paginated-grid.tsx`, which renders the whole
+  list when it fits on one page.
+- Trails (6) and guides (5) directories are below the page size, so they render
+  whole; `PaginatedGrid` keeps them covered if the content grows.
+
+Use the shared component instead of hand-rolling controls. It renders numbered
+pages from `sm` up and a "Page X of Y" counter on narrow screens, marks the
+active page with `aria-current="page"`, and announces the visible range through
+`aria-live="polite"` (pass `showSummary={false}` when the surrounding panel
+already shows that range).
+
 ## Interactive map marker behavior
 
 `components/ui/map-view.tsx` clusters breweries below `MAX_CLUSTER_ZOOM` (13).

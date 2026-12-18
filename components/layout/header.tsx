@@ -40,7 +40,8 @@ export function Header() {
   };
 
   const stopLabel = trip.length === 1 ? 'stop' : 'stops';
-  const trailLabel = `Open trail planner (${trip.length} ${stopLabel})`;
+  // WCAG 2.5.3: the accessible name must contain the visible label ("My Trail 0").
+  const trailLabel = `My Trail ${trip.length} ${stopLabel} — open trail planner`;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-emerald-950/10 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md shadow-sm transition-all">
@@ -89,13 +90,20 @@ export function Header() {
           <button
             type="button"
             onClick={openTripDrawer}
-            aria-label={trailLabel}
+            title={trailLabel}
             className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-extrabold text-amber-800 transition-colors hover:bg-amber-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-amber-500/30 dark:text-amber-300 dark:hover:bg-amber-950/40"
           >
             <Route className="h-3.5 w-3.5" aria-hidden="true" />
-            My Trail
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-zinc-950">
+            My Trail{' '}
+            <span
+              aria-hidden="true"
+              className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-zinc-950"
+            >
               {trip.length}
+            </span>
+            <span className="sr-only">
+              {' '}
+              {trip.length} {stopLabel} saved — open trail planner
             </span>
           </button>
         </div>
@@ -147,14 +155,21 @@ export function Header() {
               setIsOpen(false);
               openTripDrawer();
             }}
-            aria-label={trailLabel}
+            title={trailLabel}
             className="flex w-full items-center justify-between gap-3 rounded-xl bg-amber-500/10 px-4 py-3 text-base font-bold text-amber-800 dark:text-amber-300"
           >
             <span className="flex items-center gap-3">
               <Route className="h-4 w-4" aria-hidden="true" />
-              My Trail
+              My Trail{' '}
+              <span className="sr-only">
+                {' '}
+                {trip.length} {stopLabel} saved — open trail planner
+              </span>
             </span>
-            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-extrabold text-zinc-950">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-extrabold text-zinc-950"
+            >
               {trip.length}
             </span>
           </button>

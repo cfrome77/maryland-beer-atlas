@@ -7,7 +7,7 @@ test.describe('Interactive Map Pin & Inspector Interactions', () => {
     await mapPage.goto();
 
     // Verify initial inspector state when no brewery is selected
-    await expect(page.getByText('No Brewery Selected')).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Matching Breweries/ })).toBeVisible();
 
     // Search for Flying Dog
     await mapPage.search('Flying Dog');
@@ -70,12 +70,12 @@ test('Map Page: adds a brewery to the custom trail from the map list', async ({ 
 
   await mapPage.search('Flying Dog');
   await page
-    .getByRole('button', { name: 'Add Flying Dog Brewery to trail' })
+    .getByRole('button', { name: 'Add: Flying Dog Brewery' })
     .first()
     .click();
 
   await page
-    .getByRole('button', { name: /Open trail planner \(1 stop\)/ })
+    .getByRole('button', { name: /My Trail 1 stop saved/ })
     .click();
 
   const panel = page.getByRole('region', { name: 'Custom trail planner' });

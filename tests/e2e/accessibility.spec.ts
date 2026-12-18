@@ -55,7 +55,10 @@ test('@a11y map markers, controls, and popups are keyboard operable', async ({ p
   await zoomIn.focus();
   await expect(zoomIn).toBeFocused();
 
-  const marker = page.locator('.maplibregl-marker[role="button"]').first();
+  // Cluster markers zoom instead of opening a popup, so target a brewery pin.
+  const marker = page
+    .locator('.maplibregl-marker[role="button"][aria-label^="View details for"]')
+    .first();
   await expect(marker).toBeVisible();
   await expect(marker).toHaveAttribute('tabindex', '0');
 

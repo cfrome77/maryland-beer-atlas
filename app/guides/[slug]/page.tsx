@@ -30,6 +30,7 @@ export async function generateStaticParams() {
 import { BreweryStatusBadge } from '@/components/ui/brewery-status-badge';
 import { GuideTypeBadge } from '@/components/ui/guide-type-badge';
 import { getNearbyBreweriesForGuide } from '@/lib/utils/geocoding';
+import { PaginatedGrid } from '@/components/ui/paginated-grid';
 import { BreweryDirectionsAction } from '@/components/ui/brewery-directions-action';
 import { AddToTripButton } from '@/components/trip/add-to-trip-button';
 import { toTripWaypoint } from '@/lib/trip/trip';
@@ -379,78 +380,109 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                   </div>
                 )}
 
-                {/* Dynamically Queried Nearby Beverage Stops (Within 5 Miles) */}
-                {nearbyBreweries.length > 0 && (
-                  <div className="p-6 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-4" data-testid="guide-nearby-breweries-section">
-                    <div>
-                      <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 mb-1">
-                        5-Mile Radius
-                      </span>
-                      <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-50 uppercase tracking-wider flex items-center gap-1.5">
-                        <BeerIcon className="w-4.5 h-4.5 text-amber-500" />
-                        Nearby Beverage Stops ({nearbyBreweries.length})
-                      </h3>
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        Craft breweries located within 5 miles of this guide&apos;s featured stops.
-                      </p>
-                    </div>
-
-                    <div className="space-y-3">
-                      {nearbyBreweries.map(({ brewery, distanceMiles }) => (
-                        <div
-                          key={brewery.id}
-                          className="p-3.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2"
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 block mb-0.5">
-                                {distanceMiles} miles away
-                              </span>
-                              <Link
-                                href={`/breweries/${brewery.slug}`}
-                                className="font-bold text-sm text-zinc-900 dark:text-zinc-100 hover:text-amber-500 transition-colors block leading-tight"
-                              >
-                                {brewery.name}
-                              </Link>
-                              <div className="flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                                <MapPin className="w-3 h-3 text-amber-500 shrink-0" />
-                                <span>{brewery.city}, MD</span>
-                              </div>
-                            </div>
-                            <BreweryStatusBadge brewery={brewery} size="sm" />
-                          </div>
-
-                          <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
-                            {brewery.description}
-                          </p>
-
-                          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-850">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <BreweryDirectionsAction
-                                brewery={brewery}
-                                variant="secondary"
-                                size="sm"
-                                preferredApp="both"
-                                label="Directions"
-                              />
-                              <AddToTripButton waypoint={toTripWaypoint(brewery)} variant="compact" label="Add" selectedLabel="Added" />
-                            </div>
-                            <Link
-                              href={`/breweries/${brewery.slug}`}
-                              className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
-                            >
-                              View Details &rarr;
-                            </Link>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           </div>
         </article>
+
+        {/* Nearby breweries, laid out full width like the trail pages */}
+        {nearbyBreweries.length > 0 && (
+          <section
+            aria-labelledby="nearby-breweries-heading"
+            className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-850 dark:bg-zinc-950 md:p-8"
+            data-testid="guide-nearby-breweries-section"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                Extended Route Exploration
+              </span>
+              <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                5-Mile Radius
+              </span>
+            </div>
+            <h2
+              id="nearby-breweries-heading"
+              className="mt-1 flex items-center gap-2 text-2xl font-bold text-zinc-900 dark:text-zinc-50"
+            >
+              <BeerIcon className="h-6 w-6 text-amber-500" aria-hidden="true" />
+              Nearby Beverage Stops ({nearbyBreweries.length})
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              Expand your itinerary with additional craft breweries within 5 miles of this
+              guide&apos;s featured stops.
+            </p>
+
+            <PaginatedGrid
+              as="ul"
+              id="nearby-breweries-grid"
+              className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"
+              pageSize={6}
+              itemNoun="nearby stops"
+              label="Nearby beverage stops pagination"
+              items={nearbyBreweries.map(({ brewery, distanceMiles }) => (
+                <li key={brewery.id}>
+                  <article
+                    aria-label={`Nearby brewery: ${brewery.name}`}
+                    className="flex h-full flex-col justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <span className="mb-1 inline-block rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400">
+                            {distanceMiles} miles away
+                          </span>
+                          <h3 className="text-base font-bold leading-snug text-zinc-900 dark:text-zinc-100">
+                            <Link
+                              href={`/breweries/${brewery.slug}`}
+                              className="transition-colors hover:text-amber-500"
+                            >
+                              {brewery.name}
+                            </Link>
+                          </h3>
+                          <p className="mt-0.5 flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
+                            <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
+                            <span>
+                              {brewery.city}, MD ({formatCountyLabel(brewery.county)})
+                            </span>
+                          </p>
+                        </div>
+                        <BreweryStatusBadge brewery={brewery} size="sm" />
+                      </div>
+
+                      <p className="line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                        {brewery.description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <BreweryDirectionsAction
+                          brewery={brewery}
+                          variant="secondary"
+                          size="sm"
+                          preferredApp="both"
+                          label="Directions"
+                        />
+                        <AddToTripButton
+                          waypoint={toTripWaypoint(brewery)}
+                          variant="compact"
+                          label="Add"
+                          selectedLabel="Added"
+                        />
+                      </div>
+                      <Link
+                        href={`/breweries/${brewery.slug}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:underline dark:text-amber-400"
+                      >
+                        View details <span aria-hidden="true">&rarr;</span>
+                      </Link>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            />
+          </section>
+        )}
       </div>
     </div>
   );

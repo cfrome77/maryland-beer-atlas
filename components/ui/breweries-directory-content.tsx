@@ -30,6 +30,7 @@ import { getAmenityGroupByLabel } from '@/lib/constants/amenity-groups';
 import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
 import { validatePostalCode } from '@/lib/utils/geocoding';
 import { formatCountyLabel } from '@/lib/utils/county';
+import { Pagination } from '@/components/ui/pagination';
 
 interface BreweriesDirectoryContentProps {
   breweries: BreweryDirectoryEntry[];
@@ -290,21 +291,6 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
   const pageEnd = Math.min(pageStart + DIRECTORY_PAGE_SIZE, filteredBreweries.length);
   const visibleBreweries = filteredBreweries.slice(pageStart, pageEnd);
 
-  const pageNumbers = useMemo(() => {
-    if (totalPages <= 7) {
-      return Array.from({ length: totalPages }, (_, index) => index + 1);
-    }
-
-    const pages: number[] = [1];
-    const start = Math.max(2, currentPage - 1);
-    const end = Math.min(totalPages - 1, currentPage + 1);
-    if (start > 2) pages.push(0);
-    for (let page = start; page <= end; page += 1) pages.push(page);
-    if (end < totalPages - 1) pages.push(0);
-    pages.push(totalPages);
-    return pages;
-  }, [currentPage, totalPages]);
-
   // Keep the URL in range when filters shrink the result set below the
   // currently requested page.
   useEffect(() => {
@@ -317,7 +303,6 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
     const next = Math.min(Math.max(page, 1), totalPages);
     if (next === currentPage) return;
     pushUrl({ ...filtersRef.current, page: next });
-    document.getElementById('brewery-results')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   };
 
   const activeFilterCount =
@@ -347,8 +332,8 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
       <div className="bg-white dark:bg-zinc-950 p-4 sm:p-6 md:p-8 rounded-3xl border border-zinc-200 dark:border-zinc-850 shadow-sm mb-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-850 pb-3">
           <div className="flex items-center gap-2 text-zinc-800 dark:text-zinc-200 font-bold text-sm sm:text-base">
-            <SlidersHorizontal className="w-4 h-4 text-amber-500" />
-            <span>Find a brewery</span>
+            <SlidersHorizontal className="w-4 h-4 text-amber-500" aria-hidden="true" />
+            <h2 className="text-sm sm:text-base font-bold">Find a brewery</h2>
             {activeFilterCount > 0 && (
               <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1.5 text-[10px] font-extrabold text-zinc-950">
                 {activeFilterCount}
@@ -710,66 +695,87 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
         </div>
       </div>
 
+      {/* Location discovery sits above the results so it stays findable. */}
+      <section
+        id="browse-by-county-or-city"
+        aria-labelledby="browse-by-location-heading"
+        className="bg-white dark:bg-zinc-950 p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-850 shadow-sm mb-8 space-y-4 scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-850 pb-3">
+          <h2
+            id="browse-by-location-heading"
+            className="flex items-center gap-2 text-sm sm:text-base font-bold text-zinc-800 dark:text-zinc-200"
+          >
+            <MapPin className="w-4 h-4 text-amber-500" aria-hidden="true" />
+            Browse by county or city
+          </h2>
+          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+            Jump straight to a local guide
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="space-y-2">
+            <h3 className="text-[10px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+              Counties ({counties.length})
+            </h3>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[144px] md:max-h-[184px] overflow-y-auto pr-1">
+              {counties.map((county) => (
+                <li key={county}>
+                  <Link
+                    href={`/breweries/county/${slugifyCounty(county)}`}
+                    className="flex min-h-[38px] items-center justify-between gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-amber-500"
+                  >
+                    <span className="truncate">{county}</span>
+                    <span className="text-[10px] font-normal text-zinc-500 dark:text-zinc-400">
+                      {countyCounts[county] || 0}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-[10px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+              Cities ({cities.length})
+            </h3>
+            <ul className="flex flex-wrap gap-2 max-h-[144px] md:max-h-[184px] overflow-y-auto pr-1">
+              {cities.map((city) => (
+                <li key={city}>
+                  <Link
+                    href={`/breweries?city=${encodeURIComponent(city)}`}
+                    className="inline-flex min-h-[38px] items-center rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-amber-500"
+                  >
+                    {city}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Directory Grid or Empty State */}
       {filteredBreweries.length > 0 ? (
         <>
-          <div id="brewery-results" className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div id="brewery-results" role="region" aria-label="Brewery results" className="grid grid-cols-1 md:grid-cols-3 gap-8 scroll-mt-24">
             {visibleBreweries.map((brewery) => (
               <BreweryCard key={brewery.id} brewery={brewery} />
             ))}
           </div>
 
-          {totalPages > 1 && (
-            <nav
-              aria-label="Brewery directory pagination"
-              className="mt-10 flex flex-wrap items-center justify-center gap-2"
-            >
-              <button
-                type="button"
-                onClick={() => goToPage(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="inline-flex items-center rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-bold text-zinc-700 hover:border-amber-400 hover:text-amber-700 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-amber-400"
-              >
-                Previous
-              </button>
-
-              {pageNumbers.map((page, index) =>
-                page === 0 ? (
-                  <span
-                    key={`ellipsis-${index}`}
-                    aria-hidden="true"
-                    className="px-1 text-xs font-bold text-zinc-400"
-                  >
-                    …
-                  </span>
-                ) : (
-                  <button
-                    key={page}
-                    type="button"
-                    onClick={() => goToPage(page)}
-                    aria-label={`Page ${page}`}
-                    aria-current={page === currentPage ? 'page' : undefined}
-                    className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-2 text-xs font-bold ${
-                      page === currentPage
-                        ? 'border-amber-500 bg-amber-500 text-zinc-950'
-                        : 'border-zinc-200 bg-white text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-amber-400'
-                    }`}
-                  >
-                    {page}
-                  </button>
-                )
-              )}
-
-              <button
-                type="button"
-                onClick={() => goToPage(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className="inline-flex items-center rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-bold text-zinc-700 hover:border-amber-400 hover:text-amber-700 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-amber-400"
-              >
-                Next
-              </button>
-            </nav>
-          )}
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalItems={filteredBreweries.length}
+            pageSize={DIRECTORY_PAGE_SIZE}
+            itemNoun={filteredBreweries.length === 1 ? 'brewery' : 'breweries'}
+            label="Brewery directory pagination"
+            onPageChange={goToPage}
+            scrollTargetId="brewery-results"
+            showSummary={false}
+          />
         </>
       ) : (
         <EmptyState
@@ -781,48 +787,6 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
         />
       )}
 
-      {/* Compact discovery links, collapsed to keep the page focused. */}
-      <details className="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-850">
-        <summary className="cursor-pointer text-sm font-extrabold text-zinc-900 dark:text-zinc-50">
-          Browse by county or city
-        </summary>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-5">
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-amber-500" />
-              Counties
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {counties.map((county) => (
-                <Link
-                  key={county}
-                  href={`/breweries/county/${slugifyCounty(county)}`}
-                  className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-amber-400"
-                >
-                  {county} <span className="text-[10px] font-normal text-zinc-500">({countyCounts[county] || 0})</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-amber-500" />
-              Cities
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {cities.map((city) => (
-                <Link
-                  key={city}
-                  href={`/breweries?city=${encodeURIComponent(city)}`}
-                  className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-amber-400"
-                >
-                  {city}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </details>
     </>
   );
 }

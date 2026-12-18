@@ -18,6 +18,7 @@ export async function generateStaticParams() {
   }));
 }
 import { BreweryCard } from '@/components/ui/brewery-card';
+import { PaginatedGrid } from '@/components/ui/paginated-grid';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatCountyLabel } from '@/lib/utils/county';
 
@@ -183,11 +184,16 @@ export default async function CountyLandingPage({ params }: CountyPageProps) {
 
         {/* Brewery List Grid or Empty State */}
         {data.breweries.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {data.breweries.map((brewery) => (
+          <PaginatedGrid
+            id="county-brewery-grid"
+            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            pageSize={24}
+            itemNoun={data.breweries.length === 1 ? 'brewery' : 'breweries'}
+            label={`${formatCountyLabel(data.countyName)} breweries pagination`}
+            items={data.breweries.map((brewery) => (
               <BreweryCard key={brewery.id} brewery={brewery} />
             ))}
-          </div>
+          />
         ) : (
           <EmptyState
             title={`No Breweries Found in ${formatCountyLabel(data.countyName)}`}

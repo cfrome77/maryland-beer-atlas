@@ -186,17 +186,20 @@ export function TripDrawer() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={
-          open
-            ? `Hide trail planner (${trip.length} ${stopLabel})`
-            : `Open trail planner (${trip.length} ${stopLabel})`
-        }
+        title={`My Trail ${trip.length} ${stopLabel} — ${open ? 'hide' : 'open'} trail planner`}
         className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-extrabold text-white shadow-lg transition-colors hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 md:hidden dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400"
       >
         <Route className="h-4 w-4" aria-hidden="true" />
-        My Trail
-        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-extrabold text-zinc-950 dark:bg-zinc-950 dark:text-amber-400">
+        My Trail{' '}
+        <span
+          aria-hidden="true"
+          className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-extrabold text-zinc-950 dark:bg-zinc-950 dark:text-amber-400"
+        >
           {trip.length}
+        </span>
+        <span className="sr-only">
+          {' '}
+          {trip.length} {stopLabel} saved — {open ? 'hide' : 'open'} trail planner
         </span>
       </button>
     </div>
