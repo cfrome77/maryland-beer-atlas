@@ -226,6 +226,12 @@ export const brewerySchema = z.object({
   image: urlSchema,
 
   // --- OPTIONAL / NULLABLE DOMAIN FIELDS ---
+  imageAlt: z.string().nullish(),
+  imageCredit: z.string().nullish(),
+  imageLicense: z.string().nullish(),
+  imageLicenseUrl: urlSchema.nullish(),
+  imageSourceUrl: urlSchema.nullish(),
+  imageIsRepresentative: z.boolean().nullish(),
   logo: urlSchema.nullish(),
   statusUpdatedAt: dateSchema.nullish(),
   statusNotes: z.string().nullish(),

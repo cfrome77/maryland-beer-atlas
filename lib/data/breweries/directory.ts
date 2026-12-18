@@ -28,7 +28,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.416402,
       lng: -76.977357,
     },
-    description: '1623 Brewing is a brewpub located in Eldersburg, Maryland.',
+    description: 'A brewpub in Eldersburg, 1623 Brewing operates at 5975 Exchange Drive in southern Carroll County, within reach of Sykesville and Mount Airy. Its taproom serves a full food menu and has outdoor seating, and the brewery is a current Maryland Brewers Association member. Tip: it is closed Monday, opens at 2 p.m. Tuesday through Thursday, and opens at 10 a.m. on weekends, so check 1623brewing.com before you drive out.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -175,7 +175,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.702148,
       lng: -78.700853,
     },
-    description: '1812 Brewery is a microbrewery located in Cumberland, Maryland.',
+    description: '1812 Brewery is a microbrewery on Mason Road in Cumberland, in Maryland\'s western panhandle. Its taproom is open Wednesday through Sunday, with weekday evening hours and a Saturday opening at noon. Tip: western Maryland trips cover long distances, so confirm the current schedule on 1812brewery.com before setting out.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -313,7 +313,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.558161,
       lng: -76.076991,
     },
-    description: '5th Company Brewing is a brewpub located in Perryville, Maryland.',
+    description: '5th Company Brewing is a brewpub on Front Street in Perryville, a Cecil County town near the head of the Chesapeake Bay. The taproom opens Tuesday through Sunday and runs late on Friday and Saturday. Tip: check the brewery\'s website for current hours before visiting.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -460,7 +460,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.056124,
       lng: -77.110342,
     },
-    description: '7 Locks Brewing is a microbrewery located in Rockville, Maryland.',
+    description: '7 Locks Brewing is a microbrewery on Wilkins Avenue in Rockville, close to the Shady Grove corridor in Montgomery County. The taproom is open Tuesday through Sunday, with earlier weekend openings and a Friday start at 3 p.m. Tip: confirm hours on 7locksbrewing.com, especially before a weekday visit.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -607,7 +607,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.639784,
       lng: -77.760977,
     },
-    description: 'Antietam Brewery is a microbrewery located in Hagerstown, Maryland.',
+    description: 'Antietam Brewery is a microbrewery on Western Maryland Parkway in Hagerstown, in Washington County. Its taproom opens Tuesday through Sunday, with afternoon hours on weekdays and a noon start on weekends. Tip: check antietambrewery.com for current hours and any event schedule before your visit.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -754,7 +754,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.412116,
       lng: -77.402445,
     },
-    description: 'Attaboy Beer is a microbrewery located in Frederick, Maryland.',
+    description: 'Attaboy Beer is a microbrewery at 400 Sagner Avenue in Frederick, part of the city\'s growing brewery district. The taproom is open daily except Monday from noon to 10 p.m., with food trucks, outdoor seating, and a dog- and kid-friendly setup. Tip: check attaboybeer.com for the current food-truck lineup before you go.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -901,7 +901,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.482791,
       lng: -76.662302,
     },
-    description: 'B.C. Brewing is a microbrewery located in Hunt Valley, Maryland.',
+    description: 'B.C. Brewing is a microbrewery on Gilroy Road in Hunt Valley, in Baltimore County. The taproom is open Tuesday through Sunday, with a 5 p.m. start on Tuesday and noon openings the rest of the week. Tip: confirm current hours on bcbrewerymd.com before making the trip from Baltimore.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -1048,7 +1048,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.991017,
       lng: -77.098178,
     },
-    description: 'BabyCat Brewery is a microbrewery located in Bethesda, Maryland.',
+    description: 'BabyCat Brewery is a microbrewery on Rugby Avenue in Bethesda, Montgomery County. Its taproom runs Wednesday through Sunday, with afternoon hours on weekdays and a noon opening on Friday and Saturday. Tip: check babycatbrewery.com for current hours before visiting.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -1186,7 +1186,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.547944,
       lng: -76.089657,
     },
-    description: 'Battery Island Brewing Company is a microbrewery located in Havre de Grace, Maryland.',
+    description: 'Battery Island Brewing Company is a microbrewery on North Washington Street in Havre de Grace, Harford County. The brewery announced it will close its current location at the end of December 2026 and relocate within Havre de Grace, so the address in this listing is temporary. Tip: confirm the new address and opening date on batteryislandbrewing.com before planning a visit.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [],
@@ -1235,7 +1235,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.52732,
       lng: -75.812928,
     },
-    description: 'Bayheads Brewing Company is a microbrewery located in Chesapeake City, Maryland.',
+    description: 'Bayheads Brewing Company is a microbrewery on Second Street in Chesapeake City, a canal town in Cecil County. The taproom opens Wednesday through Sunday, with a Thursday start at 2 p.m. and late Friday and Saturday hours. Tip: check bayheadsbrewing.com for current hours before visiting.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -1374,7 +1374,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.326084,
       lng: -75.222262,
     },
-    description: 'Berlin Beer Company is a microbrewery located in Berlin, Maryland.',
+    description: 'Berlin Beer Company is a microbrewery on Broad Street in Berlin, in Worcester County on Maryland\'s Eastern Shore. The taproom is open seven days a week, starting at 11 a.m. and staying open later Thursday through Saturday. Tip: confirm hours on berlinbeerco.com before a day trip to the beach towns.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -1530,7 +1530,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.671074,
       lng: -76.660355,
     },
-    description: 'Big Truck Farm Brewery is a farm brewery located in Parkton, Maryland.',
+    description: 'Big Truck Farm Brewery is a farm brewery on Cameron Mill Road in Parkton, in northern Baltimore County. Its taproom is open Thursday through Sunday from noon to 8 p.m., leaving weekdays for a quieter farm visit. Tip: check bigtruckfarms.com for current hours before you go.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -1659,7 +1659,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.192524,
       lng: -76.810364,
     },
-    description: 'Black Flag Brewing Company is a microbrewery located in Columbia, Maryland.',
+    description: 'Black Flag Brewing Company is a microbrewery on Snowden River Parkway in Columbia, Howard County. The taproom opens Tuesday through Sunday, with weekday afternoons and late Friday and Saturday sessions. Tip: check blackflagbrewingco.com for current hours and releases before visiting.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -1807,7 +1807,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.708937,
       lng: -76.664755,
     },
-    description: 'Black Locust Hops and Farm Brewery is a farm brewery located in Freeland, Maryland.',
+    description: 'Black Locust Hops and Farm Brewery is a farm brewery on Heathcote Road in Freeland, in rural Baltimore County. The taproom is open Thursday through Sunday, with a Thursday start at 3 p.m. and noon openings on the weekend. Tip: confirm hours on blacklocusthops.com before driving the country roads to the farm.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -1937,7 +1937,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.416073,
       lng: -77.410455,
     },
-    description: 'Brewer\'s Alley Restaurant & Brewery is a brewpub located in Frederick, Maryland.',
+    description: 'Brewer\'s Alley Restaurant & Brewery is a brewpub on North Market Street in downtown Frederick, a fixture of the city\'s historic restaurant row. It is open daily from 11 a.m., with kitchen and bar hours running late on Friday and Saturday. Tip: reserve a table on brewers-alley.com if you want dinner with your beer, since downtown Frederick gets busy on weekends.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -2093,7 +2093,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.620503,
       lng: -79.324889,
     },
-    description: 'Brewery and the Beast is a brewpub located in Accident, Maryland.',
+    description: 'Brewery and the Beast is a brewpub on South Main Street in Accident, in Garrett County. The kitchen and taproom are open daily except Tuesday, with later hours on Friday and Saturday, and the company also runs a taproom in nearby Oakland. Tip: confirm hours and the Oakland taproom schedule on breweryandthebeastmd.com before a Deep Creek Lake trip.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -2241,7 +2241,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.64673,
       lng: -77.155309,
     },
-    description: 'Brewery Fire is a microbrewery located in Taneytown, Maryland.',
+    description: 'Brewery Fire is a microbrewery on Old Taneytown Road in Taneytown, Carroll County. Its taproom opens Wednesday through Sunday, with a 3 p.m. start on Wednesday and Thursday and noon openings on the weekend. Tip: check breweryfire.com for current hours before making the drive through northern Carroll County.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -2380,7 +2380,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.178089,
       lng: -77.057925,
     },
-    description: 'Brookeville Beer Farm is a farm brewery located in Brookeville, Maryland.',
+    description: 'Brookeville Beer Farm is a farm brewery on Georgia Avenue in Brookeville, Montgomery County. It is a Maryland Brewers Association member with outdoor seating, food trucks, and a dog- and kid-friendly taproom. Tip: hours run from noon to 8 p.m. Monday through Thursday, with later Friday and earlier weekend openings, so check brookevillebeerfarm.com before you visit.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -2536,7 +2536,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.045172,
       lng: -76.062715,
     },
-    description: 'Bull & Goat Brewery is a microbrewery located in Centreville, Maryland.',
+    description: 'Bull & Goat Brewery is a microbrewery on Banjo Lane in Centreville, the seat of Queen Anne\'s County. Its taproom is open Wednesday through Saturday, with afternoon hours on weekdays and a 2 p.m. start on Saturday. Tip: check bullandgoatbrewery.com for current hours before crossing the Bay Bridge.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -2666,7 +2666,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.408398,
       lng: -75.575943,
     },
-    description: 'Burnish Beer Company is a brewpub located in Salisbury, Maryland.',
+    description: 'Burnish Beer Company is a brewpub on Northwood Drive in Salisbury, Wicomico County. The taproom is open daily, with a Sunday opening at 10 a.m. and evening hours through the week. Tip: confirm hours on burnishbeerco.com before a visit to Maryland\'s Lower Eastern Shore.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -2823,7 +2823,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.275747,
       lng: -76.626918,
     },
-    description: 'Checkerspot Brewing is a brewpub located in Baltimore, Maryland.',
+    description: 'Checkerspot Brewing is a brewpub on Ridgely Street in Baltimore, near the stadium district and the city\'s Ridgely\'s Delight neighborhood. The taproom is open seven days a week, with afternoon hours Monday through Thursday and noon openings on the weekend. Tip: check checkerspotbrewing.com for current hours and any Orioles or Ravens game-day changes.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -2979,7 +2979,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.016872,
       lng: -76.698047,
     },
-    description: 'Chesepiooc Real Ale Brewery is a microbrewery located in Crofton, Maryland.',
+    description: 'Chesepiooc Real Ale Brewery is a microbrewery on Crofton Boulevard in Crofton, Anne Arundel County. The taproom focuses on real ale and has outdoor seating, food trucks, and live music. Tip: it opens at 4 p.m. Tuesday through Thursday and at midday on weekends, but the atlas notes that events are temporarily canceled, so check brewcrab.com before you visit.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -3127,7 +3127,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.097292,
       lng: -76.694824,
     },
-    description: 'Crooked Crab Brewing Company is a microbrewery located in Odenton, Maryland.',
+    description: 'Crooked Crab Brewing Company is a microbrewery on Telegraph Road in Odenton, Anne Arundel County. It is a Maryland Brewers Association member with a taproom that serves pizza and sells cans to go. Tip: the taproom opens at 2 p.m. Monday through Wednesday and at noon Thursday through Sunday, so check the brewery\'s website before you go.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -3283,7 +3283,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.975701,
       lng: -76.297885,
     },
-    description: 'Cult Classic Brewing is a microbrewery located in Stevensville, Maryland.',
+    description: 'Cult Classic Brewing is a microbrewery on Shopping Center Drive in Stevensville, on Kent Island in Queen Anne\'s County. The taproom serves a full food menu and hosts live music and trivia nights, with outdoor seating available. Tip: it opens at 4 p.m. Monday and 11 a.m. the rest of the week, so confirm event details on cultclassicbrewing.com before crossing the Bay Bridge.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -3588,7 +3588,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.969805,
       lng: -76.936587,
     },
-    description: 'Denizens Brewing is a brewpub located in Riverdale Park, Maryland.',
+    description: 'Denizens Brewing is a brewpub on Van Buren Street in Riverdale Park, Prince George\'s County. Its taproom is open seven days a week, with a 3 p.m. start Monday through Wednesday and noon openings Thursday through Sunday. Tip: check denizensbrewingco.com for current hours before visiting.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -4127,7 +4127,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.781136,
       lng: -76.221994,
     },
-    description: 'Eastern Shore Brewing is a microbrewery located in Saint Michaels, Maryland.',
+    description: 'Eastern Shore Brewing is a microbrewery on South Talbot Street in Saint Michaels, Talbot County. Its taproom has outdoor seating and a merch shop, and its official website lists current hours. Tip: it is closed Tuesday and Wednesday, opens at noon other days, and stays open until 9 p.m. on Saturday, so check easternshorebrewing.com before you visit.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -4266,7 +4266,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.885025,
       lng: -75.82267,
     },
-    description: 'Eden Town Brewing Company is a microbrewery located in Denton, Maryland.',
+    description: 'Eden Town Brewing Company is a microbrewery on North 8th Street in Denton, the seat of Caroline County. It is a Maryland Brewers Association member with outdoor seating, food trucks, and a dog- and kid-friendly taproom. Tip: it opens at 2 p.m. Thursday, noon Friday through Sunday, and is closed Monday through Wednesday, so check edentownbrewing.com before you go.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -4534,7 +4534,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.291914,
       lng: -76.635533,
     },
-    description: 'Everyday Saint Brewhouse is a microbrewery located in Leonardtown, Maryland.',
+    description: 'Everyday Saint Brewhouse is a microbrewery on Washington Street in Leonardtown, the seat of St. Mary\'s County. The taproom is open Thursday through Saturday, with a 3 p.m. start on Thursday and noon openings on Friday and Saturday. Tip: confirm hours on everydaysaintbrewhouse.com before making the drive to southern Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -8142,7 +8142,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.510429,
       lng: -76.647814,
     },
-    description: 'Mully\'s Brewery is a microbrewery located in Prince Frederick, Maryland.',
+    description: 'Mully\'s Brewery is a microbrewery on Schooner Lane in Prince Frederick, the seat of Calvert County. It is a Maryland Brewers Association member with a taproom, merch shop, live music, and trivia nights. Tip: it opens at 3 p.m. Wednesday through Friday and at noon on weekends, so check mullysbrewery.com before you visit.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -10374,7 +10374,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.570229,
       lng: -76.077455,
     },
-    description: 'RAR Brewing is a microbrewery located in Cambridge, Maryland.',
+    description: 'RAR Brewing is a microbrewery on Poplar Street in Cambridge, Dorchester County, on Maryland\'s Eastern Shore. The taproom serves a full food menu and hosts live music, with a merch shop on site. Tip: it opens at 11 a.m. daily and stays open until 11 p.m. on Friday and Saturday, so check rarbrewing.com before you visit.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [
@@ -10798,7 +10798,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.137657,
       lng: -76.234808,
     },
-    description: 'Rock Hall Brewing Company is a microbrewery located in Rock Hall, Maryland.',
+    description: 'Rock Hall Brewing Company is a microbrewery on Main Street in Rock Hall, a waterfront town in Kent County. The brewery\'s Facebook page and the Town of Rock Hall business directory confirm the taproom is operating. Tip: the atlas does not list taproom hours here, so check the brewery\'s Facebook page before you go.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
     hours: [],

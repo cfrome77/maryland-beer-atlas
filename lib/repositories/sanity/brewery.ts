@@ -131,10 +131,21 @@ export function mergeSanityEditorialWithCanonical(
 
   if (canonical) {
     const canonicalRecord = canonical as any;
+    const hasSanityImage = Boolean(sanityRecord.image);
     const merged = {
       ...canonical,
       description: sanityRecord.description || canonical.description,
       image: sanityRecord.image || canonical.image,
+      ...(hasSanityImage
+        ? {
+            imageAlt: sanityRecord.imageAlt ?? canonicalRecord?.imageAlt ?? null,
+            imageCredit: sanityRecord.imageCredit ?? null,
+            imageLicense: sanityRecord.imageLicense ?? null,
+            imageLicenseUrl: sanityRecord.imageLicenseUrl ?? null,
+            imageSourceUrl: sanityRecord.imageSourceUrl ?? null,
+            imageIsRepresentative: sanityRecord.imageIsRepresentative ?? false,
+          }
+        : {}),
       logo: sanityRecord.logo || canonicalRecord?.logo || null,
       featured: sanityRecord.featured !== undefined ? sanityRecord.featured : canonical.featured,
       highlights: sanityRecord.highlights || canonicalRecord?.highlights || [],

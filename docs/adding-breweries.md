@@ -101,6 +101,34 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
    npm run build
    ```
 
+## Editorial descriptions and images
+
+Priority records (the first directory page, the home page, and the first brewery on each county page) should carry original editorial copy. A licensed image is optional until a real brewery photo is available; records without one keep the placeholder.
+
+- Until a real brewery photo is available, omit `image` and the record falls back to `/images/brewery-placeholder.svg`. Do not substitute an unrelated stock photo.
+- When you have a licensed image, store it under `public/images/breweries/<slug>.jpg` and reference it as `/images/breweries/<slug>.jpg`.
+- Use a CC0, CC BY, or CC BY-SA image, or a brewery-supplied photo with permission. Do not copy an image without a compatible license.
+- Record `imageCredit`, `imageLicense`, `imageLicenseUrl`, and `imageSourceUrl` for every image, and create or update `public/images/breweries/ATTRIBUTION.md`.
+- Write two to three sentences (140–700 characters) of original copy: what the brewery is known for, the taproom experience, and one practical tip. Do not repeat another record's description.
+- Set `imageIsRepresentative` to `true` when the photo is licensed stock photography rather than a photo of that brewery. The detail page labels representative images.
+
+When a licensed image is available, add it with complete attribution:
+
+```json
+{
+  "description": "Example Brewing is a microbrewery on Main Street in Annapolis, a short walk from the city dock. Its taproom pours small-batch beer in a converted storefront with room for groups. Tip: confirm current hours on the brewery website before visiting.",
+  "image": "/images/breweries/example-brewing.jpg",
+  "imageAlt": "Brewery taproom with wooden tables and a bar",
+  "imageCredit": "Example Photographer",
+  "imageLicense": "CC BY 4.0",
+  "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Example_brewery.jpg",
+  "imageIsRepresentative": true
+}
+```
+
+A description may exist without an image while a photo is pending. When an image is added it must include a description and complete attribution; the generator rejects images without a description, incomplete attribution, short or single-sentence copy, and duplicate descriptions or images.
+
 ## Field reference
 
 | Field | Rules |
@@ -118,6 +146,14 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
 | `status` | Optional operating status. Use `Permanently closed` for confirmed closures and `Seasonal` for seasonal taprooms. Defaults to `Open`. |
 | `statusUpdatedAt` | Date the status last changed or was confirmed. Defaults to `verifiedAt`. |
 | `statusNotes` | Required for `Permanently closed` and `Closed` records. Shown in the operating notice. |
+| `description` | Optional editorial copy, 140–700 characters and at least two sentences. Required when `image` is set, and must be unique. |
+| `image` | Optional. Omit to use the placeholder while a real photo is pending. When set, use a local path such as `/images/breweries/example-brewing.jpg` or a licensed remote URL. |
+| `imageAlt` | Descriptive alt text, at least 10 characters. Required when `image` is set. |
+| `imageCredit` | Photographer or image source. Required when `image` is set. |
+| `imageLicense` | One of `CC0`, `CC BY 2.0`, `CC BY 3.0`, `CC BY 4.0`, `CC BY-SA 2.0`, `CC BY-SA 3.0`, `CC BY-SA 4.0`, or `Public domain`. |
+| `imageLicenseUrl` | Link to the license deed. Required when `image` is set. |
+| `imageSourceUrl` | Link to the source file page. Required when `image` is set. |
+| `imageIsRepresentative` | `true` when the image is licensed stock photography rather than a photo of that brewery. |
 | `verificationStatus` | `Verified`, `Needs Review`, or `Community Submitted`. Defaults to `Verified` for members and `Needs Review` for imported records. |
 | `verificationNotes` | The evidence used or the reason a record remains `Needs Review`. Required for every imported record and every `Needs Review` record. |
 | `verificationSource` | Human-readable source name, such as `Official brewery website`. |

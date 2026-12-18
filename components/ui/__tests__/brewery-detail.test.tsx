@@ -73,6 +73,18 @@ describe('Brewery Detail Page & Map Components', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders the editorial description for an imported brewery', async () => {
+    const pageJsx = await BreweryDetailPage({
+      params: Promise.resolve({ slug: '1623-brewing' }),
+    });
+
+    render(pageJsx);
+
+    expect(
+      screen.getByText(/Its taproom serves a full food menu and has outdoor seating/i)
+    ).toBeInTheDocument();
+  });
+
   it('handles incomplete brewery data gracefully without crashing or rendering empty cards', async () => {
     const pageJsx = await BreweryDetailPage({
       params: Promise.resolve({ slug: 'franklins-brewery' }),
