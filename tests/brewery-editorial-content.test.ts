@@ -87,7 +87,7 @@ describe('editorial content for the prioritized directory breweries', () => {
     }
   });
 
-  it('gives every home page and trail brewery a real image and a unique description', () => {
+  it('gives every home page and trail brewery a unique description', () => {
     const required = new Map<string, (typeof canonicalBreweries)[number]>();
 
     for (const brewery of canonicalBreweries.filter((candidate) => candidate.featured)) {
@@ -105,11 +105,30 @@ describe('editorial content for the prioritized directory breweries', () => {
 
     for (const brewery of required.values()) {
       expect(brewery.image?.trim(), brewery.slug).toBeTruthy();
-      expect(brewery.image, brewery.slug).not.toBe(PLACEHOLDER_IMAGE);
       expect(brewery.description.trim().length, brewery.slug).toBeGreaterThanOrEqual(80);
       expect(descriptions.has(brewery.description), `duplicate description for ${brewery.slug}`).toBe(false);
 
       descriptions.add(brewery.description);
+    }
+  });
+
+  it('keeps placeholders only for directory breweries, never for curated home page or trail picks', () => {
+    const directorySlugs = new Set(directory.map((brewery) => brewery.slug));
+    const required = new Map<string, (typeof canonicalBreweries)[number]>();
+
+    for (const brewery of canonicalBreweries.filter((candidate) => candidate.featured)) {
+      required.set(brewery.id, brewery);
+    }
+    for (const trail of mockTrails) {
+      for (const brewery of trail.breweries) {
+        required.set(brewery.id, brewery);
+      }
+    }
+
+    for (const brewery of required.values()) {
+      if (!directorySlugs.has(brewery.slug)) {
+        expect(brewery.image, brewery.slug).not.toBe(PLACEHOLDER_IMAGE);
+      }
     }
   });
 

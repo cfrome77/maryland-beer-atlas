@@ -134,13 +134,22 @@ describe('Baseline Local Seeding Script & Helpers', () => {
     // Validate trail stops format
     const frederickTrail = trails.find((t) => t.slug.current === 'frederick-beer-adventure');
     expect(frederickTrail).toBeDefined();
-    expect(frederickTrail.stops.length).toBe(2);
+    expect(frederickTrail.stops.length).toBe(3);
     expect(frederickTrail.stops[0].brewery._ref).toBe('brewery-flying-dog');
+
+    const westernTrail = trails.find((t) => t.slug.current === 'western-maryland-canal-mountain-trail');
+    expect(westernTrail).toBeDefined();
+    expect(westernTrail.stops.map((stop: any) => stop.brewery._ref)).toEqual([
+      'brewery-cushwa',
+      'brewery-antietam-brewery',
+      'brewery-upper-stem-brewery',
+      'brewery-1812-brewery',
+    ]);
 
     // Validate guide document format
     const easternShoreGuide = guides.find((g) => g.slug.current === 'beers-of-eastern-shore');
     expect(easternShoreGuide).toBeDefined();
-    expect(easternShoreGuide.recommendedStops[0]._ref).toBe('brewery-burley-oak');
+    expect(easternShoreGuide.recommendedStops[0]._ref).toBe('brewery-rar-brewing');
     expect(Array.isArray(easternShoreGuide.content)).toBe(true);
   });
 

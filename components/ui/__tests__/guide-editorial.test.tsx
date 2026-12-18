@@ -48,8 +48,13 @@ describe('Guide Editorial System & Components', () => {
     expect(regionalGuide?.guideType).toBe('regional_guide');
     expect(regionalGuide?.county).toBe('Worcester');
     expect(regionalGuide?.seo?.metaTitle).toContain('Eastern Shore');
-    expect(regionalGuide?.recommendedStops).toHaveLength(1);
-    expect(regionalGuide?.recommendedStops[0].name).toBe('Burley Oak Brewing Company');
+    expect(regionalGuide?.recommendedStops.map((stop) => stop.name)).toEqual([
+      'RAR Brewing',
+      'Evolution Craft Brewing Company',
+      'Sinepuxent Brewing Company',
+      'Burley Oak Brewing Company',
+    ]);
+    expect(regionalGuide?.relatedTrails?.[0].slug).toBe('eastern-shore-farm-coast-trail');
 
     const educationGuide = await repo.getBySlug('maryland-farm-brewery-revolution');
     expect(educationGuide).not.toBeNull();
@@ -89,9 +94,10 @@ describe('Guide Editorial System & Components', () => {
     expect(screen.getByText(/By Brewmaster Pete/i)).toBeInTheDocument();
 
     // Recommended Brewery Stops (reusing canonical facts)
-    expect(screen.getByText(/Recommended Brewery Stops \(2\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Recommended Brewery Stops \(3\)/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Flying Dog Brewery/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Monocacy Brewing Company/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Attaboy Beer/i }).length).toBeGreaterThan(0);
 
     // Associated Trail
     expect(screen.getByText(/Associated Beer Trails/i)).toBeInTheDocument();

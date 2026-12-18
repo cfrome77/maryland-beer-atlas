@@ -15,17 +15,43 @@ test.describe('Trail Filtering & Itinerary Navigation', () => {
     // URL parameter sync
     await expect(page).toHaveURL(/trail=hyattsville-beer-trail/);
 
-    // Filtered count should match trail stops (2 stops) with auto-retry
-    await expect(directory.breweryCards).toHaveCount(2);
+    // Filtered count should match trail stops (3 stops) with auto-retry
+    await expect(directory.breweryCards).toHaveCount(3);
 
     const cardsText = (await directory.breweryCards.allInnerTexts()).join(' ');
     expect(cardsText).toContain('Streetcar 82');
     expect(cardsText).toContain("Franklin's");
+    expect(cardsText).toContain('Denizens Brewing');
 
     // Reset filters
     await directory.resetFilters();
     await expect(page).not.toHaveURL(/trail=/);
     await expect(directory.breweryCards).toHaveCount(initialCount);
+  });
+
+  test('Directory page: new Western and Eastern Shore trails filter to their stops', async ({ page }) => {
+    const directory = new DirectoryPage(page);
+    await directory.goto();
+
+    await directory.selectTrail('western-maryland-canal-mountain-trail');
+    await expect(page).toHaveURL(/trail=western-maryland-canal-mountain-trail/);
+    await expect(directory.breweryCards).toHaveCount(4);
+
+    const westernCards = (await directory.breweryCards.allInnerTexts()).join(' ');
+    expect(westernCards).toContain('Cushwa Brewing Company');
+    expect(westernCards).toContain('Antietam Brewery');
+    expect(westernCards).toContain('Upper Stem Brewery');
+    expect(westernCards).toContain('1812 Brewery');
+
+    await directory.selectTrail('eastern-shore-farm-coast-trail');
+    await expect(page).toHaveURL(/trail=eastern-shore-farm-coast-trail/);
+    await expect(directory.breweryCards).toHaveCount(4);
+
+    const easternCards = (await directory.breweryCards.allInnerTexts()).join(' ');
+    expect(easternCards).toContain('RAR Brewing');
+    expect(easternCards).toContain('Evolution Craft Brewing Company');
+    expect(easternCards).toContain('Sinepuxent Brewing Company');
+    expect(easternCards).toContain('Burley Oak Brewing Company');
   });
 
   test('Interactive Map page: Toggle trail layer and filter visible breweries', async ({ page }) => {

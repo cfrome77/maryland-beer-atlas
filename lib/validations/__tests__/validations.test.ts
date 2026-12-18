@@ -167,12 +167,13 @@ describe('Zod Validation Layer', () => {
       const trail = mockTrails.find(t => t.id === 'frederick-beer-adventure')!;
       const parsed = validateBeerTrail(trail);
       expect(parsed.name).toBe('Frederick City Beer Trail');
-      expect(parsed.stops.length).toBe(2);
+      expect(parsed.stops.length).toBe(3);
       expect(parsed.stops[0].order).toBe(1);
       expect(parsed.stops[0].brewery.name).toBe('Flying Dog Brewery');
       expect(parsed.stops[0].isOptional).toBe(false);
       expect(parsed.stops[0].notes).toBeDefined();
-      expect(parsed.breweries.length).toBe(2);
+      expect(parsed.stops[2].brewery.name).toBe('Attaboy Beer');
+      expect(parsed.breweries.length).toBe(3);
       expect(parsed.breweries[0].name).toBe('Flying Dog Brewery');
     });
 
@@ -265,7 +266,8 @@ describe('Zod Validation Layer', () => {
       const guide = mockGuides[0];
       const parsed = validateTravelGuide(guide);
       expect(parsed.title).toBe("A Weekend Beer Guide to Maryland's Eastern Shore");
-      expect(parsed.recommendedStops.length).toBe(1);
+      expect(parsed.recommendedStops.length).toBe(4);
+      expect(parsed.recommendedStops[0].name).toBe('RAR Brewing');
     });
 
     it('validates trail and guide lists', () => {
