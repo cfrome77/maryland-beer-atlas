@@ -39,6 +39,24 @@ active page with `aria-current="page"`, and announces the visible range through
 `aria-live="polite"` (pass `showSummary={false}` when the surrounding panel
 already shows that range).
 
+## Directory location filters
+
+The "Browse by county or city" block in `components/ui/breweries-directory-content.tsx`
+filters the directory in place for both counties and cities — county chips write
+`?county=` and city chips write `?city=`, exactly like the selects under "More
+filters". Choosing a location starts from `DEFAULT_FILTERS` (keeping only the
+sort) and navigates with `{ scroll: false }`, then scrolls to `#brewery-results`
+so the visitor lands on results instead of the top of the page.
+
+The county editorial pages at `/breweries/county/<slug>` are still reachable from
+brewery detail pages and the footer, and an active county filter adds a
+"Read the … guide" link to the filter summary row.
+
+`#active-filters` sits directly above the results grid and lists every applied
+filter as a removable chip ("County: Frederick County", "Need: Food", …). Keep
+that row in sync when adding a new filter to `FilterState`: add a branch to
+`activeFilterChips` so the filter is named instead of silently reducing results.
+
 ## Interactive map marker behavior
 
 `components/ui/map-view.tsx` clusters breweries below `MAX_CLUSTER_ZOOM` (13).

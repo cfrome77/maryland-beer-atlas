@@ -4,6 +4,7 @@ import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } fr
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
+  ArrowRight,
   ArrowUpDown,
   Beer as BeerIcon,
   ChevronDown,
@@ -26,11 +27,12 @@ import type { BreweryDirectoryEntry, DirectoryTrail } from '@/lib/utils/director
 import { BreweryCard } from '@/components/ui/brewery-card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { AmenityNeedChips } from '@/components/ui/amenity-needs';
-import { getAmenityGroupByLabel } from '@/lib/constants/amenity-groups';
+import { AMENITY_GROUPS, getAmenityGroupByLabel } from '@/lib/constants/amenity-groups';
 import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
 import { validatePostalCode } from '@/lib/utils/geocoding';
 import { formatCountyLabel } from '@/lib/utils/county';
 import { Pagination } from '@/components/ui/pagination';
+import { cn } from '@/lib/utils';
 
 interface BreweriesDirectoryContentProps {
   breweries: BreweryDirectoryEntry[];
@@ -54,6 +56,13 @@ interface FilterState {
 }
 
 const DIRECTORY_PAGE_SIZE = 24;
+
+const locationChipBase =
+  'flex min-h-[38px] w-full items-center justify-between gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-amber-500';
+const locationChipIdle =
+  'border-zinc-200 bg-white text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-amber-500/60 dark:hover:text-amber-400';
+const locationChipActive =
+  'border-amber-500 bg-amber-500 text-zinc-950 dark:border-amber-400 dark:bg-amber-500 dark:text-zinc-950';
 
 const DEFAULT_FILTERS: FilterState = {
   search: '',
@@ -205,14 +214,15 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
   }, [searchParams]);
 
   const pushUrl = useCallback(
-    (next: FilterState, replace = false) => {
+    (next: FilterState, replace = false, options?: { scroll?: boolean }) => {
       filtersRef.current = next;
       setFilters(next);
       const url = buildUrl(next);
-      if (replace) {
-        router.replace(url);
+      const navigate = replace ? router.replace : router.push;
+      if (options?.scroll === false) {
+        navigate(url, { scroll: false });
       } else {
-        router.push(url);
+        navigate(url);
       }
     },
     [router]
@@ -256,6 +266,13 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
     const counts: Record<string, number> = {};
     breweries.forEach((b) => {
       counts[b.county] = (counts[b.county] || 0) + 1;
+    });
+    return counts;
+  }, [breweries]);
+  const cityCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    breweries.forEach((b) => {
+      counts[b.city] = (counts[b.city] || 0) + 1;
     });
     return counts;
   }, [breweries]);
@@ -325,6 +342,90 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
     setFilters(DEFAULT_FILTERS);
     router.push('/breweries');
   };
+
+  const scrollToResults = useCallback(() => {
+    if (typeof document === 'undefined') return;
+    const target = document.getElementById('brewery-results');
+    if (!target) return;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView?.({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }, []);
+
+  // Location chips start a fresh location search so a stale county, city, or
+  // search term cannot empty the results the visitor just asked for.
+  const applyLocation = (patch: { county?: string; city?: string }) => {
+    pushUrl({ ...DEFAULT_FILTERS, sort: filtersRef.current.sort, ...patch, page: 1 }, false, {
+      scroll: false,
+    });
+    scrollToResults();
+  };
+
+  const activeFilterChips = useMemo(() => {
+    const chips: { key: string; label: string; patch: Partial<FilterState> }[] = [];
+
+    if (filters.search) {
+      chips.push({
+        key: 'search',
+        label: `Search: "${filters.search}"`,
+        patch: { search: '' },
+      });
+    }
+    if (filters.region) {
+      chips.push({ key: 'region', label: `Region: ${filters.region}`, patch: { region: '' } });
+    }
+    if (filters.county) {
+      chips.push({
+        key: 'county',
+        label: `County: ${formatCountyLabel(filters.county)}`,
+        patch: { county: '' },
+      });
+    }
+    if (filters.city) {
+      chips.push({ key: 'city', label: `City: ${filters.city}`, patch: { city: '' } });
+    }
+    if (filters.type) {
+      chips.push({ key: 'type', label: `Type: ${filters.type}`, patch: { type: '' } });
+    }
+    if (filters.status) {
+      const label =
+        OPERATIONAL_STATUS_OPTIONS.find((option) => option.value === filters.status)?.label ??
+        filters.status;
+      chips.push({ key: 'status', label: `Status: ${label}`, patch: { status: '' } });
+    }
+    if (filters.beerStyle) {
+      chips.push({
+        key: 'beerStyle',
+        label: `Style: ${filters.beerStyle}`,
+        patch: { beerStyle: '' },
+      });
+    }
+    filters.needs.forEach((need) => {
+      const label = AMENITY_GROUPS.find((group) => group.id === need)?.label ?? need;
+      chips.push({
+        key: `need-${need}`,
+        label: `Need: ${label}`,
+        patch: { needs: filters.needs.filter((item) => item !== need) },
+      });
+    });
+    if (filters.trail) {
+      const label =
+        trails.find((trail) => trail.id === filters.trail || trail.slug === filters.trail)?.name ??
+        filters.trail;
+      chips.push({ key: 'trail', label: `Trail: ${label}`, patch: { trail: '' } });
+    }
+    if (filters.postalCode) {
+      chips.push({
+        key: 'postalCode',
+        label: `Within ${filters.radius} mi of ${filters.postalCode}`,
+        patch: { postalCode: '' },
+      });
+    }
+    if (filters.sort !== 'name-asc') {
+      const label = SORT_OPTIONS.find((option) => option.value === filters.sort)?.label ?? filters.sort;
+      chips.push({ key: 'sort', label: `Sort: ${label}`, patch: { sort: 'name-asc' } });
+    }
+    return chips;
+  }, [filters, trails]);
 
   return (
     <>
@@ -690,6 +791,12 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
             <span className="text-amber-700 dark:text-amber-400 font-semibold flex items-center gap-1">
               <Filter className="w-3 h-3 fill-current" />
               {activeFilterCount} {activeFilterCount === 1 ? 'filter' : 'filters'} applied
+              <a
+                href="#active-filters"
+                className="ml-1 underline decoration-dotted hover:no-underline focus-visible:outline-2 focus-visible:outline-amber-500"
+              >
+                see them
+              </a>
             </span>
           )}
         </div>
@@ -710,7 +817,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
             Browse by county or city
           </h2>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            Jump straight to a local guide
+            Tap a county or city to filter the list below
           </span>
         </div>
 
@@ -720,19 +827,33 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
               Counties ({counties.length})
             </h3>
             <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[144px] md:max-h-[184px] overflow-y-auto pr-1">
-              {counties.map((county) => (
-                <li key={county}>
-                  <Link
-                    href={`/breweries/county/${slugifyCounty(county)}`}
-                    className="flex min-h-[38px] items-center justify-between gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-amber-500"
-                  >
-                    <span className="truncate">{county}</span>
-                    <span className="text-[10px] font-normal text-zinc-500 dark:text-zinc-400">
-                      {countyCounts[county] || 0}
-                    </span>
-                  </Link>
-                </li>
-              ))}
+              {counties.map((county) => {
+                const active = filters.county === county;
+                return (
+                  <li key={county}>
+                    <button
+                      type="button"
+                      onClick={() => applyLocation({ county: active ? '' : county })}
+                      aria-pressed={active}
+                      aria-label={`${county} ${countyCounts[county] || 0} — ${
+                        active ? 'remove county filter' : 'filter by county'
+                      }`}
+                      className={cn(locationChipBase, active ? locationChipActive : locationChipIdle)}
+                    >
+                      <span className="truncate">{county}</span>
+                      {' '}
+                      <span
+                        className={cn(
+                          'text-[10px] font-bold',
+                          active ? 'text-zinc-900' : 'text-zinc-500 dark:text-zinc-400'
+                        )}
+                      >
+                        {countyCounts[county] || 0}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -740,52 +861,117 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
             <h3 className="text-[10px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
               Cities ({cities.length})
             </h3>
-            <ul className="flex flex-wrap gap-2 max-h-[144px] md:max-h-[184px] overflow-y-auto pr-1">
-              {cities.map((city) => (
-                <li key={city}>
-                  <Link
-                    href={`/breweries?city=${encodeURIComponent(city)}`}
-                    className="inline-flex min-h-[38px] items-center rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-amber-500"
-                  >
-                    {city}
-                  </Link>
-                </li>
-              ))}
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[144px] md:max-h-[184px] overflow-y-auto pr-1">
+              {cities.map((city) => {
+                const active = filters.city === city;
+                return (
+                  <li key={city}>
+                    <button
+                      type="button"
+                      onClick={() => applyLocation({ city: active ? '' : city })}
+                      aria-pressed={active}
+                      aria-label={`${city} ${cityCounts[city] || 0} — ${
+                        active ? 'remove city filter' : 'filter by city'
+                      }`}
+                      className={cn(locationChipBase, active ? locationChipActive : locationChipIdle)}
+                    >
+                      <span className="truncate">{city}</span>
+                      {' '}
+                      <span
+                        className={cn(
+                          'text-[10px] font-bold',
+                          active ? 'text-zinc-900' : 'text-zinc-500 dark:text-zinc-400'
+                        )}
+                      >
+                        {cityCounts[city] || 0}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
       </section>
 
-      {/* Directory Grid or Empty State */}
-      {filteredBreweries.length > 0 ? (
-        <>
-          <div id="brewery-results" role="region" aria-label="Brewery results" className="grid grid-cols-1 md:grid-cols-3 gap-8 scroll-mt-24">
-            {visibleBreweries.map((brewery) => (
-              <BreweryCard key={brewery.id} brewery={brewery} />
-            ))}
+      {/* Active filters stay next to the results so it is obvious why the list
+          is shorter than the full directory. */}
+      {activeFilterChips.length > 0 && (
+        <div
+          id="active-filters"
+          role="group"
+          aria-label="Active filters"
+          className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/[0.07] px-3 py-2.5 scroll-mt-24"
+        >
+          <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            Filtered by
+          </span>
+          {activeFilterChips.map((chip) => (
+            <button
+              key={chip.key}
+              type="button"
+              onClick={() => updateFilters(chip.patch)}
+              aria-label={`Remove filter ${chip.label}`}
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-amber-500/40 bg-white px-2.5 py-1 text-xs font-bold text-amber-800 transition-colors hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-amber-500 dark:bg-zinc-950 dark:text-amber-300 dark:hover:bg-amber-950/30"
+            >
+              {chip.label}
+              <X className="h-3 w-3" aria-hidden="true" />
+            </button>
+          ))}
+          <div className="ml-auto flex items-center gap-3">
+            {filters.county && (
+              <Link
+                href={`/breweries/county/${slugifyCounty(filters.county)}`}
+                className="inline-flex items-center gap-1 text-xs font-bold text-amber-800 underline decoration-dotted underline-offset-2 hover:no-underline dark:text-amber-300"
+              >
+                Read the {formatCountyLabel(filters.county)} guide
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex min-h-[32px] items-center gap-1 text-xs font-bold text-zinc-600 transition-colors hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Clear all
+            </button>
           </div>
-
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            totalItems={filteredBreweries.length}
-            pageSize={DIRECTORY_PAGE_SIZE}
-            itemNoun={filteredBreweries.length === 1 ? 'brewery' : 'breweries'}
-            label="Brewery directory pagination"
-            onPageChange={goToPage}
-            scrollTargetId="brewery-results"
-            showSummary={false}
-          />
-        </>
-      ) : (
-        <EmptyState
-          title="No Breweries Found"
-          description="We couldn't find any breweries matching your current search parameters. Try resetting your filters."
-          actionLabel="Reset All Filters"
-          onAction={resetFilters}
-          icon="beer"
-        />
+        </div>
       )}
+
+      {/* Directory Grid or Empty State */}
+      <div id="brewery-results" className="scroll-mt-24">
+        {filteredBreweries.length > 0 ? (
+          <>
+            <div role="region" aria-label="Brewery results" className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {visibleBreweries.map((brewery) => (
+                <BreweryCard key={brewery.id} brewery={brewery} />
+              ))}
+            </div>
+
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              totalItems={filteredBreweries.length}
+              pageSize={DIRECTORY_PAGE_SIZE}
+              itemNoun={filteredBreweries.length === 1 ? 'brewery' : 'breweries'}
+              label="Brewery directory pagination"
+              onPageChange={goToPage}
+              scrollTargetId="brewery-results"
+              showSummary={false}
+            />
+          </>
+        ) : (
+          <EmptyState
+            title="No Breweries Found"
+            description="We couldn't find any breweries matching your current search parameters. Try resetting your filters."
+            actionLabel="Reset All Filters"
+            onAction={resetFilters}
+            icon="beer"
+          />
+        )}
+      </div>
 
     </>
   );
