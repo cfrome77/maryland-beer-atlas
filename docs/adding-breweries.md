@@ -113,6 +113,8 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
 | `website` | Full URL, or an empty string |
 | `lat` / `lng` | Decimal degrees. Prefer the brewery's own address over a county centroid. |
 | `member` | `true` only for current Maryland Brewers Association members |
+| `amenities` | Optional array of values from `BREWERY_AMENITIES` in [`lib/constants/amenities.ts`](../lib/constants/amenities.ts). Omit when unknown. |
+| `beerStyles` | Optional array of values from `BEER_STYLES` in [`lib/constants/beer-styles.ts`](../lib/constants/beer-styles.ts). Omit when unknown. |
 | `status` | Optional operating status. Use `Permanently closed` for confirmed closures and `Seasonal` for seasonal taprooms. Defaults to `Open`. |
 | `statusUpdatedAt` | Date the status last changed or was confirmed. Defaults to `verifiedAt`. |
 | `statusNotes` | Required for `Permanently closed` and `Closed` records. Shown in the operating notice. |
@@ -159,8 +161,8 @@ Follow [`docs/data-operations.md`](./data-operations.md): status every 30 days, 
 ## Current coverage and known gaps
 
 - The directory covers 22 of Maryland's 24 county-level jurisdictions. Charles and Somerset have no operating brewery in the current sources. Both gaps are recorded in [`lib/constants/county-coverage.ts`](../lib/constants/county-coverage.ts) and summarized on the About page, so the missing county pages read as checked findings.
-- 69 of 125 records have hours: 37 from official brewery websites, 20 from OpenStreetMap, and 12 curated. The remaining 56 records still need hours.
-- Amenities and beer styles are empty for imported records.
+- 103 of 125 records have hours: 71 from official brewery websites, 20 from OpenStreetMap, and 12 curated. The remaining 22 records still need hours.
+- Amenities and beer styles are populated for 34 imported records; the remaining imported records still need them.
 - Records that share a building, such as Key Brewing and Monument City at 1 N Haven St, intentionally share coordinates.
 
 When a brewery opens in a gap county, add the record and delete the county from `COUNTY_COVERAGE_GAPS`. When a county loses its last operating brewery, add a gap entry with the reason, check date, and sources. `tests/county-coverage.test.ts` fails when a jurisdiction is neither represented in the directory nor documented as a gap.

@@ -6,6 +6,7 @@ import {
   validateBrewerySourceRecords,
   type BrewerySourceRecord,
 } from '../lib/data/breweries/build-directory';
+import { canonicalBreweries, mockTrails } from '../lib/data/mock-data';
 
 const records = sourceRecords as BrewerySourceRecord[];
 
@@ -171,6 +172,48 @@ describe('brewery directory source', () => {
 
     expect(brewery.hours).toEqual([{ day: 'Friday', hours: '4:00 PM - 9:00 PM' }]);
   });
+
+  it('passes amenities and beer styles through to generated records', () => {
+    const [brewery] = buildDirectoryBreweries([
+      makeRecord({
+        amenities: ['Outdoor Seating', 'Dog Friendly'],
+        beerStyles: ['IPA', 'Pilsner'],
+      }),
+    ]);
+
+    expect(brewery.amenities).toEqual(['Outdoor Seating', 'Dog Friendly']);
+    expect(brewery.beerStyles).toEqual(['IPA', 'Pilsner']);
+  });
+
+  it('defaults amenities and beer styles to empty arrays when omitted', () => {
+    const [brewery] = buildDirectoryBreweries([makeRecord()]);
+
+    expect(brewery.amenities).toEqual([]);
+    expect(brewery.beerStyles).toEqual([]);
+  });
+
+  it('keeps hours coverage at or above 80% of source records', () => {
+    const withHours = records.filter((record) => (record.hours?.length ?? 0) > 0);
+
+    expect(withHours.length / records.length).toBeGreaterThanOrEqual(0.8);
+  });
+
+  it('gives every featured brewery and trail stop hours and at least two amenities', () => {
+    const featured = canonicalBreweries.filter((brewery) => brewery.featured);
+    expect(featured.length).toBeGreaterThan(0);
+
+    for (const brewery of featured) {
+      expect(brewery.structuredHours?.length ?? 0).toBeGreaterThan(0);
+      expect(brewery.amenities.length).toBeGreaterThanOrEqual(2);
+    }
+
+    for (const trail of mockTrails) {
+      for (const stop of trail.stops) {
+        expect(stop.brewery.structuredHours?.length ?? 0).toBeGreaterThan(0);
+        expect(stop.brewery.amenities.length).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
 });
 
 describe('brewery source validation', () => {
@@ -242,6 +285,22 @@ describe('brewery source validation', () => {
         'Example Brewing: unknown verification status Checked',
         'Example Brewing: unknown verification source type Blog',
         'Example Brewing: unknown verification confidence Certain',
+      ])
+    );
+  });
+
+  it('rejects unknown amenities and beer styles', () => {
+    const errors = validateBrewerySourceRecords([
+      makeRecord({
+        amenities: ['Not An Amenity' as never],
+        beerStyles: ['Not A Style' as never],
+      }),
+    ]);
+
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        'Example Brewing: unknown amenity Not An Amenity',
+        'Example Brewing: unknown beer style Not A Style',
       ])
     );
   });

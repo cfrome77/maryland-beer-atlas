@@ -59,7 +59,7 @@ describe('Brewery Detail Page & Map Components', () => {
 
   it('shows identity-only verification for a directory import with unchecked hours', async () => {
     const pageJsx = await BreweryDetailPage({
-      params: Promise.resolve({ slug: '1623-brewing' }),
+      params: Promise.resolve({ slug: 'duclaw-brewing-company' }),
     });
 
     render(pageJsx);
