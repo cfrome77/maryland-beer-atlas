@@ -10,7 +10,6 @@ export class DirectoryPage {
   readonly trailSelect: Locator;
   readonly quickGuideSelect: Locator;
   readonly regionSelect: Locator;
-  readonly countySelect: Locator;
   readonly typeSelect: Locator;
   readonly statusSelect: Locator;
   readonly beerStyleSelect: Locator;
@@ -31,7 +30,6 @@ export class DirectoryPage {
     this.trailSelect = page.getByLabel('Filter by Regional Beer Trail');
     this.quickGuideSelect = page.getByLabel('Popular guides and presets');
     this.regionSelect = page.getByLabel('Filter by region');
-    this.countySelect = page.getByLabel('Filter by county');
     this.typeSelect = page.getByLabel('Filter by brewery type');
     this.statusSelect = page.getByLabel('Filter by operational status');
     this.beerStyleSelect = page.getByLabel('Filter by beer style');
@@ -69,10 +67,6 @@ export class DirectoryPage {
 
   async selectRegion(region: string) {
     await this.regionSelect.selectOption(region);
-  }
-
-  async selectCounty(county: string) {
-    await this.countySelect.selectOption(county);
   }
 
   async selectType(type: string) {

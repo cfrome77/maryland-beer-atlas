@@ -34,6 +34,29 @@ test.describe('Pagination', () => {
     await expect(nav).toContainText('Page 2 of');
   });
 
+  test('Map: paginating keeps the page position and restarts the list at the top', async ({
+    page,
+  }) => {
+    await page.goto('/map');
+
+    const nav = page.getByRole('navigation', { name: 'Map results pagination' });
+    await expect(nav).toBeVisible();
+    await nav.scrollIntoViewIfNeeded();
+    await page.evaluate(() => {
+      const list = document.getElementById('map-results-list');
+      if (list) list.scrollTop = 200;
+    });
+    const scrollYBefore = await page.evaluate(() => window.scrollY);
+
+    await nav.getByRole('button', { name: 'Next page' }).click();
+
+    await expect(nav).toContainText('Page 2 of');
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrollYBefore);
+    expect(
+      await page.evaluate(() => document.getElementById('map-results-list')?.scrollTop)
+    ).toBe(0);
+  });
+
   test('Guide: nearby beverage stops paginate instead of running long', async ({ page }) => {
     await page.goto('/guides/frederick-historic-brews');
 

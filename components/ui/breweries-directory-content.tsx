@@ -351,12 +351,18 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
     target.scrollIntoView?.({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }, []);
 
-  // Location chips start a fresh location search so a stale county, city, or
-  // search term cannot empty the results the visitor just asked for.
+  // County and city are alternative location scopes, so choosing one clears the
+  // other; every non-location filter (search, needs, type, …) is preserved.
   const applyLocation = (patch: { county?: string; city?: string }) => {
-    pushUrl({ ...DEFAULT_FILTERS, sort: filtersRef.current.sort, ...patch, page: 1 }, false, {
-      scroll: false,
-    });
+    const current = filtersRef.current;
+    const next: FilterState = {
+      ...current,
+      city: patch.county !== undefined ? '' : current.city,
+      county: patch.city !== undefined ? '' : current.county,
+      ...patch,
+      page: 1,
+    };
+    pushUrl(next, false, { scroll: false });
     scrollToResults();
   };
 
@@ -584,7 +590,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
         {/* Advanced filters stay collapsed until needed. */}
         <details className="pt-3 border-t border-zinc-100 dark:border-zinc-850">
           <summary className="cursor-pointer text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-400">
-            More filters (area, type, status, style, sort)
+            More filters (region, type, status, style, sort)
           </summary>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 pt-3">
             <div className="space-y-1.5">
@@ -602,50 +608,6 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
                   {(['Capital', 'Central', 'Eastern Shore', 'Southern', 'Western'] as MarylandRegion[]).map((region) => (
                     <option key={region} value={region}>
                       {region} Region
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 w-4 h-4 pointer-events-none" />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
-                County
-              </span>
-              <div className="relative">
-                <select
-                  value={filters.county}
-                  onChange={(e) => updateFilters({ county: e.target.value })}
-                  aria-label="Filter by county"
-                  className="appearance-none w-full pl-3.5 pr-9 py-2.5 sm:py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-xl text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[44px] truncate"
-                >
-                  <option value="">All Counties</option>
-                  {counties.map((county) => (
-                    <option key={county} value={county}>
-                      {formatCountyLabel(county)} ({countyCounts[county] || 0})
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 w-4 h-4 pointer-events-none" />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <span className="block text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
-                City
-              </span>
-              <div className="relative">
-                <select
-                  value={filters.city}
-                  onChange={(e) => updateFilters({ city: e.target.value })}
-                  aria-label="Filter by city"
-                  className="appearance-none w-full pl-3.5 pr-9 py-2.5 sm:py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-xl text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[44px] truncate"
-                >
-                  <option value="">All Cities</option>
-                  {cities.map((city) => (
-                    <option key={city} value={city}>
-                      {city}
                     </option>
                   ))}
                 </select>

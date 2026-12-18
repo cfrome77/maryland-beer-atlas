@@ -26,7 +26,8 @@ Every long list goes through `components/ui/pagination.tsx`:
   the `page` query param, so links and the back button work.
 - `/map` renders 12 results per page in the side panel (`MAP_RESULTS_PAGE_SIZE`,
   compact variant). Pins still show every match; selecting a brewery jumps the
-  list to that brewery's page.
+  list to that brewery's page. Paginating only resets the list's own `scrollTop`
+  — do not pass `scrollTargetId`, which would `scrollIntoView` and move the page.
 - Guide "Nearby Beverage Stops" paginate 6 at a time and county/category grids
   paginate at 24 via `components/ui/paginated-grid.tsx`, which renders the whole
   list when it fits on one page.
@@ -42,11 +43,12 @@ already shows that range).
 ## Directory location filters
 
 The "Browse by county or city" block in `components/ui/breweries-directory-content.tsx`
-filters the directory in place for both counties and cities — county chips write
-`?county=` and city chips write `?city=`, exactly like the selects under "More
-filters". Choosing a location starts from `DEFAULT_FILTERS` (keeping only the
-sort) and navigates with `{ scroll: false }`, then scrolls to `#brewery-results`
-so the visitor lands on results instead of the top of the page.
+is the single location control for the directory: county chips write `?county=`
+and city chips write `?city=`. Choosing a location keeps every other active
+filter (search, needs, region, type, status, style, trail, ZIP) and only clears
+the opposite scope — a city selection drops the county and vice versa — then
+navigates with `{ scroll: false }` and scrolls to `#brewery-results` so the
+visitor lands on results instead of the top of the page.
 
 The county editorial pages at `/breweries/county/<slug>` are still reachable from
 brewery detail pages and the footer, and an active county filter adds a

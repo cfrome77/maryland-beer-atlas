@@ -432,6 +432,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
   );
 
   const sidebarRef = useRef<HTMLDivElement>(null);
+  const resultsListRef = useRef<HTMLUListElement>(null);
 
   const handleSelectBrewery = useCallback((brewery: Brewery) => {
     setSelectedBrewery(brewery);
@@ -974,6 +975,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
 
               {visibleBreweries.length > 0 && (
                 <ul
+                  ref={resultsListRef}
                   id="map-results-list"
                   className="flex-1 overflow-y-auto p-2 space-y-1.5 scroll-mt-24"
                   aria-label="Breweries on the map"
@@ -1041,8 +1043,12 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
                   pageSize={MAP_RESULTS_PAGE_SIZE}
                   itemNoun={visibleBreweries.length === 1 ? 'brewery' : 'breweries'}
                   label="Map results pagination"
-                  onPageChange={(next) => setPageMemory({ signature: resultsSignature, page: next })}
-                  scrollTargetId="map-results-list"
+                  onPageChange={(next) => {
+                    setPageMemory({ signature: resultsSignature, page: next });
+                    // The list is its own scroll container inside a sticky panel;
+                    // start the new page at the top without moving the page.
+                    if (resultsListRef.current) resultsListRef.current.scrollTop = 0;
+                  }}
                 />
               )}
             </div>
