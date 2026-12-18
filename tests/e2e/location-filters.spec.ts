@@ -45,6 +45,14 @@ test.describe('Directory location filters', () => {
     await expect(summary).toBeHidden();
   });
 
+  test('county chips keep the other filters', async ({ page }) => {
+    await page.goto('/breweries?type=Brewpub');
+
+    await page.getByRole('button', { name: /^Frederick \d+ — filter by county$/ }).click();
+
+    await expect(page).toHaveURL(/\/breweries\?type=Brewpub&county=Frederick$/);
+  });
+
   test('choosing a location scrolls the results into view', async ({ page }) => {
     const directory = new DirectoryPage(page);
     await directory.goto();

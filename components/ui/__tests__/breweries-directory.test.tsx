@@ -115,12 +115,23 @@ describe('BreweriesDirectoryContent', () => {
   it('filters breweries based on county selection', () => {
     render(<BreweriesDirectoryContainer breweries={mockBreweries} />);
 
-    const countySelect = screen.getByDisplayValue('All Counties');
-    fireEvent.change(countySelect, { target: { value: 'Frederick' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Frederick 1 — filter by county' }));
 
     expect(screen.queryByText('Brewery One')).not.toBeInTheDocument();
     expect(screen.getByText('Brewery Two')).toBeInTheDocument();
-    expect(mockPush).toHaveBeenCalledWith('/breweries?county=Frederick');
+    expect(mockPush).toHaveBeenCalledWith('/breweries?county=Frederick', { scroll: false });
+  });
+
+  it('keeps the other filters when a county chip is selected', () => {
+    render(<BreweriesDirectoryContainer breweries={mockBreweries} />);
+
+    fireEvent.change(screen.getByDisplayValue('All Regions'), { target: { value: 'Western' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Frederick 1 — filter by county' }));
+
+    expect(mockPush).toHaveBeenLastCalledWith('/breweries?region=Western&county=Frederick', {
+      scroll: false,
+    });
+    expect(screen.getByText('Brewery Two')).toBeInTheDocument();
   });
 
   it('filters breweries based on brewery type selection', () => {
