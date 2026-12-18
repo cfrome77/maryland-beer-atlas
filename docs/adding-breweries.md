@@ -101,15 +101,18 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
    npm run build
    ```
 
-## Editorial images and descriptions
+## Editorial descriptions and images
 
-Priority records (the first directory page, the home page, and the first brewery on each county page) should carry a licensed image and original editorial copy instead of the placeholder.
+Priority records (the first directory page, the home page, and the first brewery on each county page) should carry original editorial copy. A licensed image is optional until a real brewery photo is available; records without one keep the placeholder.
 
-- Store images under `public/images/breweries/<slug>.jpg` and reference them as `/images/breweries/<slug>.jpg`.
+- Until a real brewery photo is available, omit `image` and the record falls back to `/images/brewery-placeholder.svg`. Do not substitute an unrelated stock photo.
+- When you have a licensed image, store it under `public/images/breweries/<slug>.jpg` and reference it as `/images/breweries/<slug>.jpg`.
 - Use a CC0, CC BY, or CC BY-SA image, or a brewery-supplied photo with permission. Do not copy an image without a compatible license.
-- Record `imageCredit`, `imageLicense`, `imageLicenseUrl`, and `imageSourceUrl` for every image, and add a row to [`public/images/breweries/ATTRIBUTION.md`](../public/images/breweries/ATTRIBUTION.md).
+- Record `imageCredit`, `imageLicense`, `imageLicenseUrl`, and `imageSourceUrl` for every image, and create or update `public/images/breweries/ATTRIBUTION.md`.
 - Write two to three sentences (140–700 characters) of original copy: what the brewery is known for, the taproom experience, and one practical tip. Do not repeat another record's description.
 - Set `imageIsRepresentative` to `true` when the photo is licensed stock photography rather than a photo of that brewery. The detail page labels representative images.
+
+When a licensed image is available, add it with complete attribution:
 
 ```json
 {
@@ -124,7 +127,7 @@ Priority records (the first directory page, the home page, and the first brewery
 }
 ```
 
-Descriptions and images must be added together. The generator rejects a description without a non-placeholder image, an image without a description, incomplete attribution, short or single-sentence copy, and duplicate descriptions or images.
+A description may exist without an image while a photo is pending. When an image is added it must include a description and complete attribution; the generator rejects images without a description, incomplete attribution, short or single-sentence copy, and duplicate descriptions or images.
 
 ## Field reference
 
@@ -144,7 +147,7 @@ Descriptions and images must be added together. The generator rejects a descript
 | `statusUpdatedAt` | Date the status last changed or was confirmed. Defaults to `verifiedAt`. |
 | `statusNotes` | Required for `Permanently closed` and `Closed` records. Shown in the operating notice. |
 | `description` | Optional editorial copy, 140–700 characters and at least two sentences. Required when `image` is set, and must be unique. |
-| `image` | Local path such as `/images/breweries/example-brewing.jpg` or a licensed remote URL. Must not be the placeholder when `description` is set. |
+| `image` | Optional. Omit to use the placeholder while a real photo is pending. When set, use a local path such as `/images/breweries/example-brewing.jpg` or a licensed remote URL. |
 | `imageAlt` | Descriptive alt text, at least 10 characters. Required when `image` is set. |
 | `imageCredit` | Photographer or image source. Required when `image` is set. |
 | `imageLicense` | One of `CC0`, `CC BY 2.0`, `CC BY 3.0`, `CC BY 4.0`, `CC BY-SA 2.0`, `CC BY-SA 3.0`, `CC BY-SA 4.0`, or `Public domain`. |

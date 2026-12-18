@@ -259,13 +259,9 @@ export function validateBrewerySourceRecords(records: unknown): string[] {
     const description = record.description?.trim() ?? '';
     const customImage = isEditorialImage(record.image);
 
-    if (description !== '' || customImage) {
-      if (!description) {
-        errors.push(`${label}: editorial images require a description`);
-      }
-      if (!customImage) {
-        errors.push(`${label}: editorial descriptions require a non-placeholder image`);
-      }
+    // Descriptions may ship before a licensed photo is available; the placeholder is intentional.
+    if (customImage && !description) {
+      errors.push(`${label}: editorial images require a description`);
     }
 
     if (description) {

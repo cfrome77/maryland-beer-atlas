@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import sourceRecords from '../data/brewery-directory.source.json';
 import {
@@ -14,7 +12,6 @@ import { canonicalBreweries, mockTrails } from '../lib/data/mock-data';
 const records = sourceRecords as BrewerySourceRecord[];
 const directory = buildDirectoryBreweries(records);
 const firstDirectoryPage = directory.slice(0, 24);
-const editorialBreweries = directory.filter((brewery) => brewery.image !== PLACEHOLDER_IMAGE);
 const firstBreweryByCounty = Array.from(
   directory.reduce((counties, brewery) => {
     if (!counties.has(brewery.county)) counties.set(brewery.county, brewery);
@@ -43,10 +40,11 @@ function makeRecord(overrides: Partial<BrewerySourceRecord> = {}): BrewerySource
   };
 }
 
-const completeEditorial = {
-  description:
-    'Example Brewing is a microbrewery on Main Street in Annapolis, a short walk from the city dock. Its taproom pours small-batch beer in a converted storefront with room for groups. Tip: confirm current hours on the brewery website before visiting.',
-  image: '/images/breweries/example-brewing.jpg',
+const editorialDescription =
+  'Example Brewing is a microbrewery on Main Street in Annapolis, a short walk from the city dock. Its taproom pours small-batch beer in a converted storefront with room for groups. Tip: confirm current hours on the brewery website before visiting.';
+
+const completeImage = {
+  image: 'https://example.com/brewery.jpg',
   imageAlt: 'Brewery taproom with wooden tables and a bar',
   imageCredit: 'Example Photographer',
   imageLicense: 'CC BY 4.0' as const,
@@ -55,13 +53,15 @@ const completeEditorial = {
   imageIsRepresentative: true,
 };
 
-function isJpeg(filePath: string): boolean {
-  const buffer = fs.readFileSync(filePath);
-  return buffer.length > 1024 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+function hasFullDescription(brewery: (typeof directory)[number]): boolean {
+  const description = brewery.description.trim();
+  const sentenceCount = description.match(/[.!?](?:\s|$)/g)?.length ?? 0;
+
+  return description.length >= 140 && sentenceCount >= 2;
 }
 
 describe('editorial content for the prioritized directory breweries', () => {
-  it('gives every brewery on the first directory page a real image and a unique description', () => {
+  it('gives every brewery on the first directory page a unique description', () => {
     expect(firstDirectoryPage).toHaveLength(24);
 
     const descriptions = new Set<string>();
@@ -69,72 +69,21 @@ describe('editorial content for the prioritized directory breweries', () => {
     for (const brewery of firstDirectoryPage) {
       const description = brewery.description.trim();
 
-      expect(brewery.image, brewery.slug).not.toBe(PLACEHOLDER_IMAGE);
       expect(description, brewery.slug).not.toMatch(
         /^.+ is a (microbrewery|brewpub|production brewery|farm brewery) located in .+, Maryland\.$/
       );
-      expect(description.length, brewery.slug).toBeGreaterThanOrEqual(140);
-      expect(description.match(/[.!?](?:\s|$)/g)?.length ?? 0, brewery.slug).toBeGreaterThanOrEqual(2);
+      expect(hasFullDescription(brewery), brewery.slug).toBe(true);
       expect(descriptions.has(description), `duplicate description for ${brewery.slug}`).toBe(false);
 
       descriptions.add(description);
     }
   });
 
-  it('records a credit and compatible license for every editorial image', () => {
-    expect(editorialBreweries.length).toBeGreaterThanOrEqual(24);
-
-    for (const brewery of editorialBreweries) {
-      expect(brewery.imageAlt?.trim().length ?? 0, brewery.slug).toBeGreaterThanOrEqual(10);
-      expect(brewery.imageCredit?.trim(), brewery.slug).toBeTruthy();
-      expect(brewery.imageLicense, brewery.slug).toBeTruthy();
-      expect(EDITORIAL_IMAGE_LICENSES, brewery.slug).toContain(brewery.imageLicense);
-      expect(brewery.imageLicenseUrl, brewery.slug).toMatch(/^https:\/\//);
-      expect(brewery.imageSourceUrl, brewery.slug).toMatch(/^https:\/\//);
-      expect(brewery.imageIsRepresentative, brewery.slug).toBe(true);
-    }
-  });
-
-  it('keeps editorial descriptions and images unique', () => {
-    const descriptions = new Set<string>();
-    const images = new Set<string>();
-
-    for (const brewery of editorialBreweries) {
-      expect(descriptions.has(brewery.description), `duplicate description for ${brewery.slug}`).toBe(false);
-      expect(images.has(brewery.image), `duplicate image for ${brewery.slug}`).toBe(false);
-
-      descriptions.add(brewery.description);
-      images.add(brewery.image);
-    }
-  });
-
-  it('gives the first brewery on every county page a real image and a full description', () => {
+  it('gives the first brewery on every county page a full description', () => {
     expect(firstBreweryByCounty.length).toBeGreaterThan(0);
 
     for (const brewery of firstBreweryByCounty) {
-      const description = brewery.description.trim();
-
-      expect(brewery.image, `${brewery.county}: ${brewery.slug}`).not.toBe(PLACEHOLDER_IMAGE);
-      expect(description.length, `${brewery.county}: ${brewery.slug}`).toBeGreaterThanOrEqual(140);
-      expect(
-        description.match(/[.!?](?:\s|$)/g)?.length ?? 0,
-        `${brewery.county}: ${brewery.slug}`
-      ).toBeGreaterThanOrEqual(2);
-    }
-  });
-
-  it('ships a local JPEG for every editorial image', () => {
-    for (const brewery of editorialBreweries) {
-      expect(brewery.image.startsWith('/images/breweries/'), brewery.slug).toBe(true);
-
-      const filePath = path.join(
-        process.cwd(),
-        'public',
-        brewery.image.replace(/^\//, '')
-      );
-
-      expect(fs.existsSync(filePath), `missing image file for ${brewery.slug}`).toBe(true);
-      expect(isJpeg(filePath), `${brewery.slug} is not a valid JPEG`).toBe(true);
+      expect(hasFullDescription(brewery), `${brewery.county}: ${brewery.slug}`).toBe(true);
     }
   });
 
@@ -163,19 +112,31 @@ describe('editorial content for the prioritized directory breweries', () => {
       descriptions.add(brewery.description);
     }
   });
+
+  it('keeps the placeholder when no licensed image is assigned', () => {
+    const [brewery] = buildDirectoryBreweries([makeRecord({ description: editorialDescription })]);
+
+    expect(brewery.image).toBe(PLACEHOLDER_IMAGE);
+    expect(brewery.description).toBe(editorialDescription);
+  });
 });
 
 describe('editorial content validation', () => {
-  it('accepts a complete editorial record', () => {
-    expect(validateBrewerySourceRecords([makeRecord(completeEditorial)])).toEqual([]);
+  it('accepts a description without an image', () => {
+    expect(validateBrewerySourceRecords([makeRecord({ description: editorialDescription })])).toEqual([]);
+  });
+
+  it('accepts a complete image with attribution', () => {
+    expect(
+      validateBrewerySourceRecords([
+        makeRecord({ description: editorialDescription, ...completeImage }),
+      ])
+    ).toEqual([]);
   });
 
   it('requires attribution fields for editorial images', () => {
     const errors = validateBrewerySourceRecords([
-      makeRecord({
-        description: completeEditorial.description,
-        image: completeEditorial.image,
-      }),
+      makeRecord({ description: editorialDescription, image: completeImage.image }),
     ]);
 
     expect(errors).toEqual(
@@ -189,26 +150,22 @@ describe('editorial content validation', () => {
     );
   });
 
-  it('rejects descriptions that are not paired with a non-placeholder image', () => {
-    const errors = validateBrewerySourceRecords([
-      makeRecord({ description: completeEditorial.description }),
-    ]);
-
-    expect(errors).toContain('Example Brewing: editorial descriptions require a non-placeholder image');
-  });
-
   it('rejects images that are not paired with a description', () => {
-    const errors = validateBrewerySourceRecords([
-      makeRecord({ ...completeEditorial, description: undefined }),
-    ]);
+    const errors = validateBrewerySourceRecords([makeRecord({ ...completeImage })]);
 
     expect(errors).toContain('Example Brewing: editorial images require a description');
   });
 
   it('rejects duplicate descriptions and duplicate images', () => {
     const errors = validateBrewerySourceRecords([
-      makeRecord({ ...completeEditorial }),
-      makeRecord({ id: 'second-brewing', slug: 'second-brewing', name: 'Second Brewing', ...completeEditorial }),
+      makeRecord({ description: editorialDescription, ...completeImage }),
+      makeRecord({
+        id: 'second-brewing',
+        slug: 'second-brewing',
+        name: 'Second Brewing',
+        description: editorialDescription,
+        ...completeImage,
+      }),
     ]);
 
     expect(errors).toEqual(
@@ -221,10 +178,7 @@ describe('editorial content validation', () => {
 
   it('rejects short, single-sentence descriptions', () => {
     const errors = validateBrewerySourceRecords([
-      makeRecord({
-        ...completeEditorial,
-        description: 'Example Brewing is a small taproom.',
-      }),
+      makeRecord({ description: 'Example Brewing is a small taproom.' }),
     ]);
 
     expect(errors).toEqual(
@@ -238,11 +192,18 @@ describe('editorial content validation', () => {
   it('rejects licenses that are not on the compatible list', () => {
     const errors = validateBrewerySourceRecords([
       makeRecord({
-        ...completeEditorial,
+        description: editorialDescription,
+        ...completeImage,
         imageLicense: 'All rights reserved' as BrewerySourceRecord['imageLicense'],
       }),
     ]);
 
     expect(errors).toContain('Example Brewing: editorial images require a compatible license');
+  });
+
+  it('lists the licenses the atlas can republish', () => {
+    expect(EDITORIAL_IMAGE_LICENSES).toEqual(
+      expect.arrayContaining(['CC0', 'CC BY 4.0', 'CC BY-SA 4.0', 'Public domain'])
+    );
   });
 });
