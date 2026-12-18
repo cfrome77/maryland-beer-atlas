@@ -175,7 +175,7 @@ export default async function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.10),transparent_42%)]" aria-hidden="true" />
 
         <div className="container relative z-10 mx-auto max-w-6xl px-4 py-16 md:py-24">
-          <div className="max-w-3xl space-y-6">
+          <div className="mx-auto max-w-3xl space-y-6 text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
               <Beer className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
               Maryland Craft Beer Guide
@@ -188,7 +188,7 @@ export default async function Home() {
               </span>
             </h1>
 
-            <p className="max-w-2xl text-lg font-normal leading-relaxed text-zinc-300 md:text-xl">
+            <p className="mx-auto max-w-2xl text-lg font-normal leading-relaxed text-zinc-300 md:text-xl">
               Find breweries across Maryland by city, county, region, or map. Every taproom is
               verified, mapped, and paired with curated trails and travel guides so you know what
               to expect before you arrive.
@@ -198,7 +198,7 @@ export default async function Home() {
               action="/breweries"
               method="get"
               role="search"
-              className="flex w-full max-w-xl flex-col gap-2 sm:flex-row"
+              className="mx-auto flex w-full max-w-xl flex-col gap-2 sm:flex-row"
             >
               <label htmlFor="home-brewery-search" className="sr-only">
                 Search Maryland breweries by name, city, or beer style
@@ -224,7 +224,7 @@ export default async function Home() {
               </button>
             </form>
 
-            <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+            <div className="flex flex-col justify-center gap-3 pt-1 sm:flex-row">
               <Link
                 href="/breweries"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:w-auto"
@@ -241,7 +241,7 @@ export default async function Home() {
               </Link>
             </div>
 
-            <dl className="grid max-w-xl grid-cols-2 gap-2 pt-4 sm:grid-cols-4">
+            <dl className="mx-auto grid max-w-xl grid-cols-2 gap-2 pt-4 sm:grid-cols-4">
               <Stat value={allBreweries.length} label="Breweries" />
               <Stat value={countyCount} label="Counties" />
               <Stat value={allTrails.length} label="Beer Trails" />
