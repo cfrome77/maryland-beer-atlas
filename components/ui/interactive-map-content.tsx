@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
   MapPin,
-  Info,
+  ArrowLeft,
   Phone,
   Globe,
   SlidersHorizontal,
@@ -24,8 +24,11 @@ import { BreweryStatusBadge } from '@/components/ui/brewery-status-badge';
 import { BreweryDirectionsAction } from '@/components/ui/brewery-directions-action';
 import { AmenityNeedChips } from '@/components/ui/amenity-needs';
 import { AddToTripButton } from '@/components/trip/add-to-trip-button';
+import { Pagination } from '@/components/ui/pagination';
 import { toTripWaypoint } from '@/lib/trip/trip';
 import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
+
+const MAP_RESULTS_PAGE_SIZE = 12;
 import {
   calculateHaversineDistance,
   GeographicCoordinates,
@@ -267,6 +270,10 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
   const [locationError, setLocationError] = useState<string | null>(null);
 
   const [selectedBrewery, setSelectedBrewery] = useState<Brewery | null>(null);
+  const [pageMemory, setPageMemory] = useState<{ signature: string; page: number }>({
+    signature: '',
+    page: 1,
+  });
   const [activeTrailId, setActiveTrailId] = useState<string | null>(
     () => searchParams.get('trail')
   );
@@ -382,9 +389,72 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
     });
   }, [breweries, searchQuery, selectedStatus, selectedNeeds, selectedBeerStyles, selectedRegions, selectedTypes, selectedCounties, activeTrailId, trails, selectedSort, userLocation, radiusPostalCode, radiusMiles]);
 
+  // The stored page only applies to the filter combination it was chosen for,
+  // so any filter change falls back to page 1 without an extra effect.
+  const resultsSignature = useMemo(
+    () =>
+      [
+        searchQuery,
+        selectedStatus,
+        selectedRegions.join(','),
+        selectedTypes.join(','),
+        selectedCounties.join(','),
+        selectedNeeds.join(','),
+        selectedBeerStyles.join(','),
+        selectedSort,
+        radiusPostalCode,
+        radiusMiles,
+        activeTrailId ?? '',
+        visibleBreweries.length,
+      ].join('|'),
+    [
+      searchQuery,
+      selectedStatus,
+      selectedRegions,
+      selectedTypes,
+      selectedCounties,
+      selectedNeeds,
+      selectedBeerStyles,
+      selectedSort,
+      radiusPostalCode,
+      radiusMiles,
+      activeTrailId,
+      visibleBreweries.length,
+    ]
+  );
+
+  const resultsPage = pageMemory.signature === resultsSignature ? pageMemory.page : 1;
+  const resultsPageCount = Math.max(1, Math.ceil(visibleBreweries.length / MAP_RESULTS_PAGE_SIZE));
+  const currentResultsPage = Math.min(resultsPage, resultsPageCount);
+  const pagedBreweries = visibleBreweries.slice(
+    (currentResultsPage - 1) * MAP_RESULTS_PAGE_SIZE,
+    currentResultsPage * MAP_RESULTS_PAGE_SIZE
+  );
+
+  const sidebarRef = useRef<HTMLDivElement>(null);
+
   const handleSelectBrewery = useCallback((brewery: Brewery) => {
     setSelectedBrewery(brewery);
-  }, []);
+    // Jump the results list to the page that holds the selected brewery.
+    const index = visibleBreweries.findIndex((item) => item.id === brewery.id);
+    if (index >= 0) {
+      setPageMemory({
+        signature: resultsSignature,
+        page: Math.floor(index / MAP_RESULTS_PAGE_SIZE) + 1,
+      });
+    }
+    // Below the lg breakpoint the inspector replaces the results list further
+    // down the page, so bring it into view after the tap.
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      if (window.matchMedia('(max-width: 1023px)').matches) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        sidebarRef.current?.scrollIntoView?.({
+          behavior: reduceMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      }
+    }
+  }, [visibleBreweries, resultsSignature]);
 
   const handleClearAllFilters = () => {
     setSearchQuery('');
@@ -435,8 +505,8 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
           <div className="bg-white dark:bg-zinc-950 p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-850 shadow-sm space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-850 pb-3">
               <div className="flex items-center gap-2 text-zinc-800 dark:text-zinc-200 font-bold text-sm sm:text-base">
-                <SlidersHorizontal className="w-4 h-4 text-amber-500" />
-                <span>Find a brewery</span>
+                <SlidersHorizontal className="w-4 h-4 text-amber-500" aria-hidden="true" />
+                <h2 className="text-sm sm:text-base font-bold">Find a brewery</h2>
               </div>
               <div className="flex items-center gap-3">
                 <Link
@@ -758,84 +828,25 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
             />
           </div>
 
-          {/* Matching breweries */}
-          <div className="bg-white dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-850 p-4 sm:p-6 space-y-3">
-            <div aria-live="polite" aria-atomic="true" className="flex items-center justify-between gap-2">
-              <h3 className="font-bold text-lg text-zinc-900 dark:text-zinc-50">
-                Matching Breweries ({visibleBreweries.length})
-              </h3>
-              <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
-                Tap a row to inspect
-              </span>
-            </div>
-            {visibleBreweries.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-[300px] overflow-y-auto pr-1">
-                {visibleBreweries.map((brewery) => {
-                  const isActive = selectedBrewery?.id === brewery.id;
-
-                  const distanceMiles =
-                    userLocation &&
-                    typeof brewery.coordinates?.lat === 'number' &&
-                    typeof brewery.coordinates?.lng === 'number' &&
-                    !isNaN(brewery.coordinates.lat) &&
-                    !isNaN(brewery.coordinates.lng)
-                      ? calculateHaversineDistance(
-                          userLocation.lat,
-                          userLocation.lng,
-                          brewery.coordinates.lat,
-                          brewery.coordinates.lng,
-                          'miles'
-                        )
-                      : null;
-
-                  return (
-                    <div
-                      key={brewery.id}
-                      className={`flex items-center gap-1 rounded-xl border transition-all ${
-                        isActive
-                          ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-500'
-                          : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-850'
-                      }`}
-                    >
-                      <button
-                        onClick={() => handleSelectBrewery(brewery)}
-                        className="min-w-0 flex-1 text-left p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[44px]"
-                      >
-                        <div className="flex items-center gap-1.5 justify-between">
-                          <span className="font-bold text-sm truncate">{brewery.name}</span>
-                          {distanceMiles !== null && distanceMiles !== Infinity && (
-                            <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded flex items-center gap-0.5 shrink-0">
-                              <Navigation className="w-2.5 h-2.5 fill-current shrink-0" />
-                              {distanceMiles.toFixed(1)} mi
-                            </span>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-2 flex-wrap mt-1">
-                          <span className="text-[10px] text-zinc-500 dark:text-zinc-400">{brewery.city} • {brewery.type}</span>
-                          <BreweryStatusBadge brewery={brewery} size="sm" />
-                        </div>
-                      </button>
-                      <AddToTripButton
-                        waypoint={toTripWaypoint(brewery)}
-                        variant="compact"
-                        label="Add"
-                        selectedLabel="Added"
-                        className="mr-2"
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="p-8 text-center text-zinc-500 dark:text-zinc-400 text-sm">
-                No breweries match your selected filters. Try broadening your search.
-              </div>
-            )}
+          {/* Results summary and hand-off to the directory */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-zinc-200 dark:border-zinc-850 bg-white dark:bg-zinc-950 px-4 py-3">
+            <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+              <span className="font-bold text-zinc-900 dark:text-zinc-50">{visibleBreweries.length}</span>{' '}
+              {visibleBreweries.length === 1 ? 'brewery' : 'breweries'} on the map. Tap a pin or open
+              the results panel for details.
+            </p>
+            <Link
+              href={listHref}
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-850 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:border-amber-400 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+            >
+              <List className="w-3.5 h-3.5" aria-hidden="true" />
+              View as a list
+            </Link>
           </div>
         </div>
 
         {/* Sidebar Inspector Panel (RHS) */}
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 scroll-mt-20" ref={sidebarRef}>
           {selectedBrewery ? (
             <div className="bg-white dark:bg-zinc-950 rounded-3xl border border-zinc-200 dark:border-zinc-850 overflow-hidden shadow-lg sticky top-24 flex flex-col h-[calc(100vh-140px)] max-h-[640px]">
               {/* Photo Header */}
@@ -859,6 +870,14 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
 
               {/* Details */}
               <div className="p-6 space-y-4 overflow-y-auto flex-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedBrewery(null)}
+                  className="inline-flex items-center gap-1.5 rounded text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-amber-500"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  Back to results ({visibleBreweries.length})
+                </button>
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">{selectedBrewery.region} Region</span>
@@ -932,12 +951,100 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
               </div>
             </div>
           ) : (
-            <div className="bg-white dark:bg-zinc-950 rounded-3xl border border-zinc-200 dark:border-zinc-850 p-8 text-center space-y-3 shadow-md lg:sticky lg:top-24">
-              <Info className="w-10 h-10 text-zinc-400" />
-              <h3 className="font-bold text-lg text-zinc-900 dark:text-zinc-50">No Brewery Selected</h3>
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm max-w-[200px]">
-                Select a marker or list row to see taproom details.
-              </p>
+            <div
+              role="region"
+              aria-labelledby="map-results-heading"
+              className="bg-white dark:bg-zinc-950 rounded-3xl border border-zinc-200 dark:border-zinc-850 overflow-hidden shadow-lg lg:sticky lg:top-24 flex flex-col h-[calc(100vh-140px)] max-h-[640px]"
+            >
+              <div className="p-4 sm:p-5 border-b border-zinc-100 dark:border-zinc-850 space-y-1 shrink-0">
+                <h3
+                  id="map-results-heading"
+                  aria-live="polite"
+                  aria-atomic="true"
+                  className="font-bold text-lg text-zinc-900 dark:text-zinc-50"
+                >
+                  Matching Breweries ({visibleBreweries.length})
+                </h3>
+                <p className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                  {visibleBreweries.length > 0
+                    ? 'Select a row to see taproom details.'
+                    : 'No breweries match your selected filters. Try broadening your search.'}
+                </p>
+              </div>
+
+              {visibleBreweries.length > 0 && (
+                <ul
+                  id="map-results-list"
+                  className="flex-1 overflow-y-auto p-2 space-y-1.5 scroll-mt-24"
+                  aria-label="Breweries on the map"
+                >
+                  {pagedBreweries.map((brewery) => {
+                    const distanceMiles =
+                      userLocation &&
+                      typeof brewery.coordinates?.lat === 'number' &&
+                      typeof brewery.coordinates?.lng === 'number' &&
+                      !isNaN(brewery.coordinates.lat) &&
+                      !isNaN(brewery.coordinates.lng)
+                        ? calculateHaversineDistance(
+                            userLocation.lat,
+                            userLocation.lng,
+                            brewery.coordinates.lat,
+                            brewery.coordinates.lng,
+                            'miles'
+                          )
+                        : null;
+
+                    return (
+                      <li
+                        key={brewery.id}
+                        className="flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-850 bg-zinc-50 dark:bg-zinc-900"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => handleSelectBrewery(brewery)}
+                          className="min-w-0 flex-1 text-left p-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer min-h-[44px]"
+                        >
+                          <div className="flex items-center gap-1.5 justify-between">
+                            <span className="font-bold text-sm truncate">{brewery.name}</span>
+                            {distanceMiles !== null && distanceMiles !== Infinity && (
+                              <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded flex items-center gap-0.5 shrink-0">
+                                <Navigation className="w-2.5 h-2.5 fill-current shrink-0" aria-hidden="true" />
+                                {distanceMiles.toFixed(1)} mi
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 flex-wrap mt-1">
+                            <span className="text-[10px] text-zinc-500 dark:text-zinc-400">{brewery.city} • {brewery.type}</span>
+                            <BreweryStatusBadge brewery={brewery} size="sm" />
+                          </div>
+                        </button>
+                        <AddToTripButton
+                          waypoint={toTripWaypoint(brewery)}
+                          variant="compact"
+                          label="Add"
+                          selectedLabel="Added"
+                          className="mr-2"
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+
+              {visibleBreweries.length > 0 && (
+                <Pagination
+                  variant="compact"
+                  className="shrink-0"
+                  currentPage={currentResultsPage}
+                  totalPages={resultsPageCount}
+                  totalItems={visibleBreweries.length}
+                  pageSize={MAP_RESULTS_PAGE_SIZE}
+                  itemNoun={visibleBreweries.length === 1 ? 'brewery' : 'breweries'}
+                  label="Map results pagination"
+                  onPageChange={(next) => setPageMemory({ signature: resultsSignature, page: next })}
+                  scrollTargetId="map-results-list"
+                />
+              )}
             </div>
           )}
         </div>

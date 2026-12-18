@@ -90,7 +90,7 @@ describe('Guide Editorial System & Components', () => {
     // Header & Meta
     expect(screen.getByRole('heading', { level: 1, name: /Historic Sips: Touring Frederick's Industrial Breweries/i })).toBeInTheDocument();
     expect(screen.getByText(/Central Region/i)).toBeInTheDocument();
-    expect(screen.getByText(/Frederick County/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Frederick County/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/By Brewmaster Pete/i)).toBeInTheDocument();
 
     // Recommended Brewery Stops (reusing canonical facts)

@@ -33,9 +33,8 @@ export function AddTrailToTripButton({
   const allSelected =
     waypoints.length > 0 && waypoints.every((waypoint) => selectedIds.has(waypoint.id));
 
-  const actionLabel = allSelected
-    ? `Remove ${trailName} stops from trail`
-    : `Add ${trailName} stops to trail`;
+  // WCAG 2.5.3: keep the visible label ("Add all stops" / "All stops added") in the name.
+  const actionLabel = `${allSelected ? 'All stops added' : 'Add all stops'}: ${trailName}`;
 
   const handleClick = () => {
     if (allSelected) {

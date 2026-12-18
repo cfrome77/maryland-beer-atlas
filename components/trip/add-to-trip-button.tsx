@@ -36,9 +36,8 @@ export function AddToTripButton({
 
   const selected = trip.some((stop) => stop.id === waypoint.id);
   const full = !selected && trip.length >= MAX_TRIP_WAYPOINTS;
-  const actionLabel = selected
-    ? `Remove ${waypoint.name} from trail`
-    : `Add ${waypoint.name} to trail`;
+  // WCAG 2.5.3: keep the visible label ("Add to Trail" / "In Trail") in the name.
+  const actionLabel = `${selected ? selectedLabel : label}: ${waypoint.name}`;
 
   return (
     <button

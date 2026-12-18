@@ -62,14 +62,14 @@ describe('AddToTripButton', () => {
     render(<AddToTripButton waypoint={flyingDog} />);
 
     const addButton = screen.getByRole('button', {
-      name: 'Add Flying Dog Brewery to trail',
+      name: 'Add to Trail: Flying Dog Brewery',
     });
     expect(addButton).toHaveAttribute('aria-pressed', 'false');
 
     fireEvent.click(addButton);
 
     const removeButton = screen.getByRole('button', {
-      name: 'Remove Flying Dog Brewery from trail',
+      name: 'In Trail: Flying Dog Brewery',
     });
     expect(removeButton).toHaveAttribute('aria-pressed', 'true');
     expect(removeButton).toHaveTextContent('In Trail');
@@ -79,7 +79,7 @@ describe('AddToTripButton', () => {
 
     expect(readStoredTrip()).toEqual([]);
     expect(
-      screen.getByRole('button', { name: 'Add Flying Dog Brewery to trail' })
+      screen.getByRole('button', { name: 'Add to Trail: Flying Dog Brewery' })
     ).toHaveAttribute('aria-pressed', 'false');
   });
 
@@ -89,7 +89,7 @@ describe('AddToTripButton', () => {
     render(<AddToTripButton waypoint={flyingDog} />);
 
     const button = screen.getByRole('button', {
-      name: 'Add Flying Dog Brewery to trail',
+      name: 'Add to Trail: Flying Dog Brewery',
     });
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute(
@@ -113,7 +113,7 @@ describe('TripDrawer', () => {
     seedTrip([flyingDog, monocacy]);
     render(<TripDrawer />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open trail planner (2 stops)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'My Trail 2 stops saved — open trail planner' }));
 
     const panel = screen.getByRole('region', { name: 'Custom trail planner' });
     expect(within(panel).getByText('Flying Dog Brewery')).toBeInTheDocument();
@@ -137,14 +137,14 @@ describe('TripDrawer', () => {
     );
 
     expect(
-      screen.queryByRole('button', { name: /Open trail planner/ })
+      screen.queryByRole('button', { name: /open trail planner/ })
     ).not.toBeInTheDocument();
 
     fireEvent.click(
-      screen.getByRole('button', { name: 'Add Flying Dog Brewery to trail' })
+      screen.getByRole('button', { name: 'Add to Trail: Flying Dog Brewery' })
     );
     fireEvent.click(
-      screen.getByRole('button', { name: 'Open trail planner (1 stop)' })
+      screen.getByRole('button', { name: 'My Trail 1 stop saved — open trail planner' })
     );
 
     const panel = screen.getByRole('region', { name: 'Custom trail planner' });
@@ -169,7 +169,7 @@ describe('TripDrawer', () => {
     seedTrip([flyingDog]);
     render(<TripDrawer />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open trail planner (1 stop)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'My Trail 1 stop saved — open trail planner' }));
     const panel = screen.getByRole('region', { name: 'Custom trail planner' });
 
     fireEvent.click(within(panel).getByRole('button', { name: 'Clear trail' }));
@@ -207,7 +207,7 @@ describe('TripDrawer', () => {
     seedTrip([flyingDog]);
     render(<TripDrawer />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open trail planner (1 stop)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'My Trail 1 stop saved — open trail planner' }));
 
     act(() => {
       seedTrip([flyingDog, monocacy]);
@@ -236,7 +236,7 @@ describe('AddTrailToTripButton', () => {
     );
 
     const addButton = screen.getByRole('button', {
-      name: 'Add Frederick Taproom Walk stops to trail',
+      name: 'Add all stops: Frederick Taproom Walk',
     });
     expect(addButton).toHaveAttribute('aria-pressed', 'false');
 
@@ -244,7 +244,7 @@ describe('AddTrailToTripButton', () => {
 
     expect(readStoredTrip()).toEqual([flyingDog, monocacy]);
     const removeButton = screen.getByRole('button', {
-      name: 'Remove Frederick Taproom Walk stops from trail',
+      name: 'All stops added: Frederick Taproom Walk',
     });
     expect(removeButton).toHaveAttribute('aria-pressed', 'true');
     expect(removeButton).toHaveTextContent('All stops added');
@@ -265,7 +265,7 @@ describe('AddTrailToTripButton', () => {
 
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Add Frederick Taproom Walk stops to trail',
+        name: 'Add all stops: Frederick Taproom Walk',
       })
     );
 
@@ -278,7 +278,7 @@ describe('AddTrailToTripButton', () => {
     );
 
     expect(
-      screen.getByRole('button', { name: 'Add Empty Trail stops to trail' })
+      screen.getByRole('button', { name: 'Add all stops: Empty Trail' })
     ).toBeDisabled();
   });
 });
@@ -293,7 +293,7 @@ describe('BreweryCard trip integration', () => {
     render(<BreweryCard brewery={brewery} />);
 
     fireEvent.click(
-      screen.getByRole('button', { name: `Add ${brewery.name} to trail` })
+      screen.getByRole('button', { name: `Add to Trail: ${brewery.name}` })
     );
 
     expect(readStoredTrip()).toEqual([toTripWaypoint(brewery)]);

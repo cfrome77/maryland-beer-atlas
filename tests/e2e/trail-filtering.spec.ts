@@ -65,9 +65,11 @@ test.describe('Trail Filtering & Itinerary Navigation', () => {
     await expect(mapPage.matchingBreweryItems.filter({ hasText: 'Idiom Brewing' })).toBeVisible();
     await expect(mapPage.matchingBreweryItems.filter({ hasText: 'Monocacy Brewing' })).toBeVisible();
 
-    // Click Clear All Filters
+    // Click Clear All Filters - the full result set returns (paginated list)
     await mapPage.clearAllFiltersButton.click();
-    await expect(mapPage.matchingBreweryItems.filter({ hasText: 'Burley Oak Brewing' })).toBeVisible();
+    await expect(
+      page.getByRole('navigation', { name: 'Map results pagination' })
+    ).toContainText('Showing 1–12 of 125 breweries');
   });
 
   test('Trails directory and detail page: Explore itinerary metrics and sequential stops', async ({ page }) => {
