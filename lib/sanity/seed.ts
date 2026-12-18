@@ -72,6 +72,58 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+function isSafeLinkHref(href: string): boolean {
+  const trimmed = href.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('/')) return true;
+  const scheme = trimmed.match(/^([a-z][a-z0-9+.-]*):/i);
+  return Boolean(scheme && ['http', 'https', 'mailto', 'tel'].includes(scheme[1].toLowerCase()));
+}
+
+/**
+ * Splits one HTML line into Portable Text spans, keeping inline anchors as
+ * link mark definitions so seeded guides still point at brewery detail pages.
+ */
+function buildInlineSpans(line: string, blockKey: string): { children: any[]; markDefs: any[] } {
+  const children: any[] = [];
+  const markDefs: any[] = [];
+  const anchorPattern = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let spanIndex = 0;
+  let cursor = 0;
+  let match: RegExpExecArray | null;
+
+  const pushText = (text: string) => {
+    const cleaned = text.replace(/<[^>]*>?/gm, '');
+    if (cleaned) {
+      children.push({ _type: 'span', _key: `${blockKey}_span_${spanIndex++}`, text: cleaned });
+    }
+  };
+
+  while ((match = anchorPattern.exec(line)) !== null) {
+    pushText(line.slice(cursor, match.index));
+
+    const href = match[1].trim();
+    const label = match[2].replace(/<[^>]*>?/gm, '').trim();
+    if (label && isSafeLinkHref(href)) {
+      const linkKey = `${blockKey}_link_${markDefs.length}`;
+      markDefs.push({ _key: linkKey, _type: 'link', href });
+      children.push({
+        _type: 'span',
+        _key: `${blockKey}_span_${spanIndex++}`,
+        text: label,
+        marks: [linkKey],
+      });
+    } else {
+      pushText(match[2]);
+    }
+
+    cursor = anchorPattern.lastIndex;
+  }
+
+  pushText(line.slice(cursor));
+  return { children, markDefs };
+}
+
 export function htmlStringToPortableText(html: string): any[] {
   const blocks: any[] = [];
   const lines = html
@@ -88,32 +140,18 @@ export function htmlStringToPortableText(html: string): any[] {
   let keyCount = 0;
   for (const line of lines) {
     keyCount++;
+    const blockKey = `block_${keyCount}`;
+
     if (line.startsWith('## ')) {
-      blocks.push({
-        _type: 'block',
-        _key: `block_${keyCount}`,
-        style: 'h2',
-        markDefs: [],
-        children: [{ _type: 'span', _key: `span_${keyCount}`, text: line.replace('## ', '') }],
-      });
+      const { children, markDefs } = buildInlineSpans(line.replace('## ', ''), blockKey);
+      blocks.push({ _type: 'block', _key: blockKey, style: 'h2', markDefs, children });
     } else if (line.startsWith('### ')) {
-      blocks.push({
-        _type: 'block',
-        _key: `block_${keyCount}`,
-        style: 'h3',
-        markDefs: [],
-        children: [{ _type: 'span', _key: `span_${keyCount}`, text: line.replace('### ', '') }],
-      });
+      const { children, markDefs } = buildInlineSpans(line.replace('### ', ''), blockKey);
+      blocks.push({ _type: 'block', _key: blockKey, style: 'h3', markDefs, children });
     } else {
-      const text = line.replace(/<[^>]*>?/gm, '');
-      if (text) {
-        blocks.push({
-          _type: 'block',
-          _key: `block_${keyCount}`,
-          style: 'normal',
-          markDefs: [],
-          children: [{ _type: 'span', _key: `span_${keyCount}`, text }],
-        });
+      const { children, markDefs } = buildInlineSpans(line, blockKey);
+      if (children.length > 0) {
+        blocks.push({ _type: 'block', _key: blockKey, style: 'normal', markDefs, children });
       }
     }
   }

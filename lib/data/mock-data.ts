@@ -706,13 +706,14 @@ export const mockTrails: BeerTrail[] = [
     region: 'Central',
     trailType: 'regional_trail',
     categories: ['Regional County Trail', 'Mountain Views'],
-    distance: '4.5 miles',
+    distance: '6 miles',
     duration: 'Half Day',
     image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800',
-    highlight: 'Sip bold IPAs at Flying Dog\'s legendary tasting room and experience Monocacy\'s historic warehouse brewery tour.',
+    highlight: 'Sip bold IPAs at Flying Dog\'s legendary tasting room, tour Monocacy\'s historic warehouse brewhouse, and finish downtown at Attaboy Beer.',
     highlights: [
       'Sip bold IPAs at Flying Dog\'s legendary tasting room',
       'Experience Monocacy\'s historic warehouse brewery tour',
+      'Downtown patio pours and rotating food trucks at Attaboy Beer',
     ],
     stops: [
       {
@@ -733,15 +734,26 @@ export const mockTrails: BeerTrail[] = [
         recommendedDuration: '1 - 1.5 Hours',
         attractions: ['Monocacy National Battlefield'],
       },
+      {
+        order: 3,
+        brewery: canonicalBreweries.find(b => b.id === 'attaboy-beer')!,
+        isOptional: false,
+        notes: 'Finish downtown at Attaboy Beer, a neighborhood taproom with outdoor seating, rotating food trucks, and a family-friendly patio near Carroll Creek.',
+        highlight: 'Downtown Patio & Rotating Food Trucks',
+        recommendedDuration: '1 - 1.5 Hours',
+        attractions: ['Carroll Creek Linear Park', 'Baker Park'],
+      },
     ],
     breweries: [
       canonicalBreweries.find(b => b.id === 'flying-dog')!,
-      canonicalBreweries.find(b => b.id === 'monocacy')!
+      canonicalBreweries.find(b => b.id === 'monocacy')!,
+      canonicalBreweries.find(b => b.id === 'attaboy-beer')!
     ],
     nearbyAttractions: [
       'Historic Downtown Frederick',
       'Carroll Creek Linear Park',
-      'Monocacy National Battlefield'
+      'Monocacy National Battlefield',
+      'Baker Park'
     ],
     difficulty: 'Easy',
     notes: 'A compact, highly accessible itinerary in historic Frederick. Rideshares or designated drivers recommended between stops.',
@@ -754,12 +766,13 @@ export const mockTrails: BeerTrail[] = [
     region: 'Capital',
     trailType: 'walkable_loop',
     categories: ['Walkable Loop', 'Downtown District', 'Deaf-Friendly'],
-    distance: '1.2 miles',
+    distance: '1.5 miles',
     duration: '3-4 Hours',
     image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800',
-    highlight: 'Walk between Prince George\'s first microbrewery and a vibrant Deaf-owned neighbourhood taproom.',
+    highlight: 'Walk or bike between Prince George\'s first microbrewery, a Deaf-owned neighbourhood taproom, and the Riverdale Park beer hall at Denizens.',
     highlights: [
       'Walk between Prince George\'s first microbrewery and a vibrant Deaf-owned neighbourhood taproom',
+      'Riverdale Park dining and a spacious taproom at Denizens Brewing',
     ],
     stops: [
       {
@@ -780,18 +793,29 @@ export const mockTrails: BeerTrail[] = [
         recommendedDuration: '1.5 - 2 Hours',
         attractions: ['Anacostia River Trail'],
       },
+      {
+        order: 3,
+        brewery: canonicalBreweries.find(b => b.id === 'denizens-brewing')!,
+        isOptional: false,
+        notes: 'Walk or bike north to Riverdale Park for Denizens Brewing, a spacious taproom with a full dining menu and a relaxed neighborhood crowd.',
+        highlight: 'Riverdale Park Taproom & Full Dining Menu',
+        recommendedDuration: '1.5 - 2 Hours',
+        attractions: ['Riverdale Park Station', 'Northwestern High School Mural'],
+      },
     ],
     breweries: [
       canonicalBreweries.find(b => b.id === 'streetcar82')!,
-      canonicalBreweries.find(b => b.id === 'franklins')!
+      canonicalBreweries.find(b => b.id === 'franklins')!,
+      canonicalBreweries.find(b => b.id === 'denizens-brewing')!
     ],
     nearbyAttractions: [
       'Hyattsville Arts District',
       'Anacostia River Trail',
-      'University of Maryland Campus'
+      'University of Maryland Campus',
+      'Riverdale Park Station'
     ],
     difficulty: 'Easy',
-    notes: 'Extremely walkable and bike-friendly Route 1 corridor itinerary.',
+    notes: 'Extremely walkable and bike-friendly Route 1 corridor itinerary, with a short riverside ride north to Riverdale Park.',
   },
   {
     id: 'baltimore-craft-loop',
@@ -850,6 +874,151 @@ export const mockTrails: BeerTrail[] = [
     ],
     difficulty: 'Easy',
     notes: 'Short rideshare or bike trip connecting Baltimore City\'s finest urban microbreweries.',
+  },
+  {
+    id: 'western-maryland-canal-mountain-trail',
+    slug: 'western-maryland-canal-mountain-trail',
+    name: 'Western Maryland Canal & Mountain Trail',
+    description: 'Follow the old C&O Canal corridor from Williamsport into the Appalachian ridges of Washington and Allegany counties. This full-day drive pairs a canal-side brewhouse with a Civil War-era taproom, a working farm brewery, and a mountain farm taproom on the road to Cumberland.',
+    region: 'Western',
+    trailType: 'scenic_drive',
+    categories: ['Scenic Drive', 'Regional County Trail', 'Farm Breweries'],
+    distance: '78 miles',
+    duration: 'Full Day',
+    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=800',
+    highlight: 'Trace the C&O Canal from Williamsport to Cumberland, with stops at a canal-side brewhouse, a Hagerstown taproom, a working farm brewery, and a 100-acre mountain farm.',
+    highlights: [
+      'Canal-side lagers and fruited sours at Cushwa Brewing in Williamsport',
+      'Civil War heritage and easy-drinking ales at Antietam Brewery in Hagerstown',
+      'Estate-grown grain, hops, and fruit at Upper Stem Brewery',
+      'A 100-acre farm taproom with live music on the road to Cumberland',
+    ],
+    stops: [
+      {
+        order: 1,
+        brewery: canonicalBreweries.find(b => b.id === 'cushwa')!,
+        isOptional: false,
+        notes: 'Start beside the C&O Canal in Williamsport, where Cushwa pours clean lagers, hazy IPAs, and thick fruited sours. Fill a growler before heading west.',
+        highlight: 'Canal-Side Lagers & Fruited Sours',
+        recommendedDuration: '1 - 1.5 Hours',
+        attractions: ['C&O Canal National Historical Park', 'Williamsport Town Museum'],
+      },
+      {
+        order: 2,
+        brewery: canonicalBreweries.find(b => b.id === 'antietam-brewery')!,
+        isOptional: false,
+        notes: 'Continue to Hagerstown for a taproom stop near Antietam National Battlefield. Request a brewery tour and sample the year-round lineup.',
+        highlight: 'Civil War Heritage & Brewery Tours',
+        recommendedDuration: '1 - 1.5 Hours',
+        attractions: ['Antietam National Battlefield', 'Hagerstown City Park'],
+      },
+      {
+        order: 3,
+        brewery: canonicalBreweries.find(b => b.id === 'upper-stem-brewery')!,
+        isOptional: false,
+        notes: 'Head northeast of Hagerstown to this Maryland farm brewery, where the estate grows the grain, hops, herbs, and fruit used in the beer. Grab a seat indoors or outdoors.',
+        highlight: 'Estate-Grown Farm Brewery',
+        recommendedDuration: '1 - 1.5 Hours',
+        attractions: ['Hagerstown Premium Outlets', 'South Mountain State Park'],
+      },
+      {
+        order: 4,
+        brewery: canonicalBreweries.find(b => b.id === '1812-brewery')!,
+        isOptional: false,
+        notes: 'Finish the day on the road to Cumberland at 1812 Brewery, a 100-acre farm with a patio, live music, food truck nights, and a playground for the kids.',
+        highlight: '100-Acre Farm Taproom & Live Music',
+        recommendedDuration: '1.5 - 2 Hours',
+        attractions: ['Rocky Gap State Park', 'Great Allegheny Passage'],
+      },
+    ],
+    breweries: [
+      canonicalBreweries.find(b => b.id === 'cushwa')!,
+      canonicalBreweries.find(b => b.id === 'antietam-brewery')!,
+      canonicalBreweries.find(b => b.id === 'upper-stem-brewery')!,
+      canonicalBreweries.find(b => b.id === '1812-brewery')!,
+    ],
+    nearbyAttractions: [
+      'C&O Canal National Historical Park',
+      'Antietam National Battlefield',
+      'South Mountain State Park',
+      'Rocky Gap State Park',
+      'Great Allegheny Passage',
+    ],
+    difficulty: 'Moderate',
+    notes: 'A long but straightforward drive on I-70 and I-68. Plan a designated driver or an overnight stay in Cumberland, and confirm each taproom schedule before setting out.',
+  },
+  {
+    id: 'eastern-shore-farm-coast-trail',
+    slug: 'eastern-shore-farm-coast-trail',
+    name: 'Eastern Shore Farm & Coast Trail',
+    description: 'Cross the Chesapeake and link Cambridge, Salisbury, and Berlin on one relaxed Eastern Shore drive. The route moves from a lively Cambridge brewpub to a Salisbury production brewery, then finishes among Berlin farm breweries a short hop from Ocean City.',
+    region: 'Eastern Shore',
+    trailType: 'scenic_drive',
+    categories: ['Scenic Drive', 'Regional County Trail', 'Farm Breweries'],
+    distance: '82 miles',
+    duration: 'Full Day',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800',
+    highlight: 'Pair a Cambridge brewpub, a Salisbury production brewery, and two Berlin farm breweries with the rivers, farms, and beaches of Maryland\'s Eastern Shore.',
+    highlights: [
+      'Live music and a full food menu at RAR Brewing in Cambridge',
+      'Tasting room, restaurant, and daily tours at Evolution Craft Brewing',
+      'Farmhouse ales and outdoor seating at Sinepuxent Brewing',
+      'The J.R.E.A.M. sour series at Burley Oak in Berlin',
+    ],
+    stops: [
+      {
+        order: 1,
+        brewery: canonicalBreweries.find(b => b.id === 'rar-brewing')!,
+        isOptional: false,
+        notes: 'Begin in Cambridge at RAR Brewing, a downtown taproom with a full food menu and live music. It is a comfortable first stop after crossing the Bay Bridge.',
+        highlight: 'Downtown Brewpub & Live Music',
+        recommendedDuration: '1.5 - 2 Hours',
+        attractions: ['Harriet Tubman Underground Railroad Visitor Center', 'Blackwater National Wildlife Refuge'],
+      },
+      {
+        order: 2,
+        brewery: canonicalBreweries.find(b => b.id === 'evolution-craft-brewing')!,
+        isOptional: false,
+        notes: 'Drive south to Salisbury for the Evolution public house. Take a brewery tour, then settle in for a full restaurant meal alongside the core lineup.',
+        highlight: 'Production Brewery, Restaurant & Daily Tours',
+        recommendedDuration: '1.5 - 2 Hours',
+        attractions: ['Salisbury Zoo', 'Ward Museum of Wildfowl Art'],
+      },
+      {
+        order: 3,
+        brewery: canonicalBreweries.find(b => b.id === 'sinepuxent-brewing-company')!,
+        isOptional: false,
+        notes: 'Continue east to Berlin and this farm brewery just outside town. Look for farmhouse ales, IPAs, and pilsners, plus live music and outdoor seating on select days.',
+        highlight: 'Farmhouse Ales & Outdoor Seating',
+        recommendedDuration: '1 - 1.5 Hours',
+        attractions: ['Berlin Commercial Historic District', 'Assateague Island National Seashore'],
+      },
+      {
+        order: 4,
+        brewery: canonicalBreweries.find(b => b.id === 'burley-oak')!,
+        isOptional: false,
+        notes: 'Finish in downtown Berlin at Burley Oak, the region\'s best-known farm brewery. Check the release schedule for the J.R.E.A.M. sour series before you arrive.',
+        highlight: 'J.R.E.A.M. Sours & Rustic Taproom',
+        recommendedDuration: '1.5 - 2 Hours',
+        attractions: ['Ocean City Boardwalk', 'Assateague Island National Seashore'],
+      },
+    ],
+    breweries: [
+      canonicalBreweries.find(b => b.id === 'rar-brewing')!,
+      canonicalBreweries.find(b => b.id === 'evolution-craft-brewing')!,
+      canonicalBreweries.find(b => b.id === 'sinepuxent-brewing-company')!,
+      canonicalBreweries.find(b => b.id === 'burley-oak')!,
+    ],
+    nearbyAttractions: [
+      'Harriet Tubman Underground Railroad Visitor Center',
+      'Blackwater National Wildlife Refuge',
+      'Salisbury Zoo',
+      'Berlin Commercial Historic District',
+      'Assateague Island National Seashore',
+      'Ocean City Boardwalk',
+    ],
+    difficulty: 'Easy',
+    notes: 'Flat, easy driving on US-50 and US-113. Summer beach traffic can slow the Berlin and Ocean City stretch, so start early and use a designated driver.',
   }
 ];
 
@@ -858,7 +1027,7 @@ export const mockGuides: TravelGuide[] = [
     slug: 'beers-of-eastern-shore',
     title: 'A Weekend Beer Guide to Maryland\'s Eastern Shore',
     guideType: 'regional_guide',
-    description: 'Sun, sand, and sours! Discover how to pair a perfect coastal getaway with the legendary brewing community of Maryland\'s Eastern Shore, from historic Berlin to the boardwalk of Ocean City.',
+    description: 'Sun, sand, and sours! Discover how to pair a perfect coastal getaway with the brewing community of Maryland\'s Eastern Shore, from Cambridge and Salisbury to the farm breweries of Berlin and the boardwalk of Ocean City.',
     author: 'Maryland Explorer',
     publishDate: 'May 14, 2025',
     region: 'Eastern Shore',
@@ -866,35 +1035,46 @@ export const mockGuides: TravelGuide[] = [
     categories: ['Day Trips', 'Waterfront Breweries', 'Fruited Sours'],
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
+      canonicalBreweries.find(b => b.id === 'rar-brewing')!,
+      canonicalBreweries.find(b => b.id === 'evolution-craft-brewing')!,
+      canonicalBreweries.find(b => b.id === 'sinepuxent-brewing-company')!,
       canonicalBreweries.find(b => b.id === 'burley-oak')!
     ],
+    relatedTrails: [
+      mockTrails.find(t => t.id === 'eastern-shore-farm-coast-trail')!
+    ],
     tips: [
-      'Stop in Berlin, MD—voted "America\'s Coolest Small Town"—and stroll the historic streets prior to visiting Burley Oak.',
-      'Check the taproom releases ahead of time: the J.R.E.A.M. sour series is highly coveted and can sell out early.',
+      'Start in Cambridge at RAR Brewing, then follow US-50 east to Salisbury and Berlin. The drive is flat and easy, but the distances add up.',
+      'Check the taproom releases ahead of time: the J.R.E.A.M. sour series at Burley Oak is highly coveted and can sell out early.',
       'Always have a designated driver or use rideshare services when traveling between Berlin and Ocean City.'
     ],
     seo: {
       metaTitle: 'Maryland Eastern Shore Craft Beer & Beach Weekend Guide',
-      metaDescription: 'Explore the best coastal breweries, taprooms, and seaside sights on Maryland\'s Eastern Shore.',
-      keywords: ['Eastern Shore Breweries', 'Burley Oak', 'Ocean City Beer', 'Maryland Craft Beer'],
+      metaDescription: 'Explore the best coastal breweries, taprooms, and seaside sights from Cambridge and Salisbury to Berlin on Maryland\'s Eastern Shore.',
+      keywords: ['Eastern Shore Breweries', 'RAR Brewing', 'Evolution Craft Brewing', 'Sinepuxent Brewing', 'Burley Oak', 'Ocean City Beer', 'Maryland Craft Beer'],
       noIndex: false,
     },
     content: `
       <p>Maryland's Eastern Shore is famous for its blue crabs, sandy beaches, and relaxed, slow-paced lifestyle. But over the last decade, it has also quietly transformed into an international beacon for craft beer lovers.</p>
 
-      <h2>The Gem of Berlin: Burley Oak</h2>
-      <p>Your journey begins in Berlin, Maryland, located just fifteen minutes west of Ocean City's bustling boardwalk. Berlin represents classic Eastern Shore architecture and hospitality. At the heart of this town is Burley Oak Brewing Company.</p>
-      <p>Burley Oak operates on a simple philosophy: produce high-quality, craft beverages using local ingredients and sustainable practices. They have built an incredibly loyal, global following around their fruited sours, but their traditional IPAs and pilsners are equally exceptional.</p>
+      <h2>Cambridge: RAR Brewing</h2>
+      <p>Start your weekend in Cambridge at <a href="/breweries/rar-brewing">RAR Brewing</a>, a downtown taproom with a full food menu, live music, and an easygoing neighborhood feel. It is a natural first stop after the drive across the Chesapeake.</p>
+
+      <h2>Salisbury: Evolution Craft Brewing</h2>
+      <p>Continue south to Salisbury, where <a href="/breweries/evolution-craft-brewing-company">Evolution Craft Brewing Company</a> combines a tasting room, a full restaurant, and brewery tours. Order a flight of Primal Pale Ale, Exile ESB, Lucky 7 Porter, Lot No. 3 IPA, and Rise Up Stout to taste the core lineup.</p>
+
+      <h2>Berlin: Sinepuxent and Burley Oak</h2>
+      <p>Head east to Berlin, voted "America's Coolest Small Town," and stop at <a href="/breweries/sinepuxent-brewing-company">Sinepuxent Brewing Company</a> for farmhouse ales, IPAs, and pilsners with outdoor seating. Finish downtown at <a href="/breweries/burley-oak-brewing-company">Burley Oak Brewing Company</a>, the region's best-known farm brewery and the source of the coveted J.R.E.A.M. sour series.</p>
 
       <h2>Beaches and Beyond</h2>
-      <p>After sampling the local drafts in Berlin, make your way to the coast. Ocean City offers miles of clean beaches and a world-renowned boardwalk. The sea air pairs perfectly with Maryland's crisp craft pilsners and fruity ales. It makes for an unbeatable weekend escape.</p>
+      <p>After sampling the local drafts, make your way to the coast. Ocean City offers miles of clean beaches and a world-renowned boardwalk. The sea air pairs perfectly with Maryland's crisp craft pilsners and fruity ales. It makes for an unbeatable weekend escape.</p>
     `
   },
   {
     slug: 'frederick-historic-brews',
     title: 'Historic Sips: Touring Frederick\'s Industrial Breweries',
     guideType: 'brewery_guide',
-    description: 'Dive deep into the rich historic and industrial craft beer hub of Frederick, MD. Home to massive production spaces and amazing mountain vistas.',
+    description: 'Dive deep into the rich historic and industrial craft beer hub of Frederick, MD. Home to massive production spaces, a converted warehouse brewhouse, a downtown patio, and amazing mountain vistas.',
     author: 'Brewmaster Pete',
     publishDate: 'June 2, 2025',
     region: 'Central',
@@ -903,7 +1083,8 @@ export const mockGuides: TravelGuide[] = [
     image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
       canonicalBreweries.find(b => b.id === 'flying-dog')!,
-      canonicalBreweries.find(b => b.id === 'monocacy')!
+      canonicalBreweries.find(b => b.id === 'monocacy')!,
+      canonicalBreweries.find(b => b.id === 'attaboy-beer')!
     ],
     relatedTrails: [
       mockTrails.find(t => t.id === 'frederick-beer-adventure')!
@@ -915,7 +1096,7 @@ export const mockGuides: TravelGuide[] = [
     seo: {
       metaTitle: 'Frederick Maryland Craft Brewery Tour Guide',
       metaDescription: 'Discover historic taprooms, craft beer tours, and mountain scenery in Frederick, MD.',
-      keywords: ['Frederick Breweries', 'Flying Dog Brewery', 'Monocacy Brewing', 'Frederick Beer Trail'],
+      keywords: ['Frederick Breweries', 'Flying Dog Brewery', 'Monocacy Brewing', 'Attaboy Beer', 'Frederick Beer Trail'],
     },
     content: `
       <p>Frederick, Maryland holds a legendary place in East Coast brewing history. It blends a gorgeous, historic downtown canal with expansive industrial facilities that supply delicious beer across the entire Mid-Atlantic.</p>
@@ -925,13 +1106,16 @@ export const mockGuides: TravelGuide[] = [
 
       <h2>Heading West to Monocacy</h2>
       <p>A short drive takes you to Monocacy Brewing. Monocacy is situated inside a beautifully converted historic warehouse building, producing crisp beers using locally grown Maryland hops and malts.</p>
+
+      <h2>Downtown at Attaboy Beer</h2>
+      <p>Finish the loop at <a href="/breweries/attaboy-beer">Attaboy Beer</a>, a neighborhood taproom near Carroll Creek with outdoor seating, rotating food trucks, and a family-friendly patio.</p>
     `
   },
   {
     slug: 'capital-route-1-craft-road-trip',
     title: 'Capital Region Craft Road Trip: Route 1 & Hyattsville',
     guideType: 'trip_planning',
-    description: 'Plan an unforgettable 1-day craft beer road trip through Maryland\'s Capital Region along historic Route 1, featuring Deaf-owned microbreweries and retro toy-store brewpubs.',
+    description: 'Plan an unforgettable 1-day craft beer road trip through Maryland\'s Capital Region along historic Route 1, featuring Deaf-owned microbreweries, retro toy-store brewpubs, and the Riverdale Park taproom at Denizens.',
     author: 'Elena Rostova',
     publishDate: 'July 10, 2025',
     region: 'Capital',
@@ -940,19 +1124,21 @@ export const mockGuides: TravelGuide[] = [
     image: 'https://images.unsplash.com/photo-1518176258769-f227c798150e?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
       canonicalBreweries.find(b => b.id === 'streetcar82')!,
-      canonicalBreweries.find(b => b.id === 'franklins')!
+      canonicalBreweries.find(b => b.id === 'franklins')!,
+      canonicalBreweries.find(b => b.id === 'denizens-brewing')!
     ],
     relatedTrails: [
       mockTrails.find(t => t.id === 'hyattsville-beer-trail')!
     ],
     tips: [
       'Take advantage of the Anacostia River Trail bike paths for an eco-friendly craft tour.',
-      'Franklin\'s offers a full dinner menu and an incredible general store—save time to browse vintage toys and local hot sauces!'
+      'Franklin\'s offers a full dinner menu and an incredible general store—save time to browse vintage toys and local hot sauces!',
+      'Denizens in Riverdale Park has a full dining menu, so plan this stop around a meal rather than a quick tasting.'
     ],
     seo: {
       metaTitle: 'Hyattsville & Route 1 Beer Road Trip Guide',
-      metaDescription: 'Complete 1-day itinerary for exploring Prince George\'s County breweries and local spots.',
-      keywords: ['Hyattsville Beer', 'Streetcar 82', 'Franklins Brewery', 'Route 1 Craft Beer'],
+      metaDescription: 'Complete 1-day itinerary for exploring Prince George\'s County breweries and local spots, from Hyattsville to Riverdale Park.',
+      keywords: ['Hyattsville Beer', 'Streetcar 82', 'Franklins Brewery', 'Denizens Brewing', 'Route 1 Craft Beer'],
     },
     content: `
       <p>Just minutes north of Washington D.C., Prince George's County boasts one of the most vibrant, walkable craft beer corridors in the State of Maryland.</p>
@@ -962,6 +1148,9 @@ export const mockGuides: TravelGuide[] = [
 
       <h2>Stop 2: Franklin's Brewery</h2>
       <p>Continue down Baltimore Avenue to Franklin's, Prince George's County's original microbrewery and the world's only brewery-meets-toy-store!</p>
+
+      <h2>Stop 3: Denizens Brewing Co.</h2>
+      <p>Walk or bike north to Riverdale Park for <a href="/breweries/denizens-brewing">Denizens Brewing Co.</a>, a spacious taproom with a full dining menu and a relaxed neighborhood crowd.</p>
     `
   },
   {
@@ -976,7 +1165,8 @@ export const mockGuides: TravelGuide[] = [
     categories: ['Farm Breweries', 'Agritourism', 'Local Ingredients'],
     image: 'https://images.unsplash.com/photo-1584225065152-4a1454aa3d4e?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
-      canonicalBreweries.find(b => b.id === 'elder-pine')!
+      canonicalBreweries.find(b => b.id === 'elder-pine')!,
+      canonicalBreweries.find(b => b.id === 'upper-stem-brewery')!
     ],
     tips: [
       'Farm breweries are active agricultural sites—dress comfortably for outdoor pine groves and open fields.',
@@ -985,13 +1175,16 @@ export const mockGuides: TravelGuide[] = [
     seo: {
       metaTitle: 'Maryland Farm Brewery Law & Agricultural Craft Beer Guide',
       metaDescription: 'Educational deep-dive into Maryland farm brewing history, agritourism, and local malts.',
-      keywords: ['Maryland Farm Brewery', 'Elder Pine', 'Agritourism Maryland', 'Farm to Glass Beer'],
+      keywords: ['Maryland Farm Brewery', 'Elder Pine', 'Upper Stem Brewery', 'Agritourism Maryland', 'Farm to Glass Beer'],
     },
     content: `
       <p>In 2012, Maryland enacted landmark Class 8 Farm Brewery legislation that transformed the state's craft beverage industry. This license allowed farmers to craft beer on agricultural land using home-grown grains and hops.</p>
 
       <h2>Soil-to-Glass Innovation at Elder Pine</h2>
       <p>Elder Pine Brewing & Blending in Gaithersburg embodies the pinnacle of farm brewing. Situated on an active pine farm, they blend traditional wood-aging techniques with estate-grown botanical ingredients.</p>
+
+      <h2>Western Maryland: Upper Stem Brewery</h2>
+      <p>The farm brewery model reaches across the state. <a href="/breweries/upper-stem-brewery">Upper Stem Brewery</a> northeast of Hagerstown grows grain, hops, herbs, and fruit on its own land and serves the results in a sample room with indoor and outdoor seating.</p>
     `
   },
   {
@@ -1008,7 +1201,8 @@ export const mockGuides: TravelGuide[] = [
     recommendedStops: [
       canonicalBreweries.find(b => b.id === 'union-craft')!,
       canonicalBreweries.find(b => b.id === 'peabody')!,
-      canonicalBreweries.find(b => b.id === 'elder-pine')!
+      canonicalBreweries.find(b => b.id === 'elder-pine')!,
+      canonicalBreweries.find(b => b.id === 'sinepuxent-brewing-company')!
     ],
     relatedTrails: [
       mockTrails.find(t => t.id === 'baltimore-craft-loop')!
@@ -1020,7 +1214,7 @@ export const mockGuides: TravelGuide[] = [
     seo: {
       metaTitle: 'Best Outdoor Dog-Friendly Breweries & Beer Gardens in Maryland',
       metaDescription: 'Hand-picked selection of the finest dog-friendly taprooms and outdoor spaces in MD.',
-      keywords: ['Dog Friendly Breweries Maryland', 'Union Collective', 'Peabody Heights', 'Outdoor Beer Gardens'],
+      keywords: ['Dog Friendly Breweries Maryland', 'Union Collective', 'Peabody Heights', 'Sinepuxent Brewing', 'Outdoor Beer Gardens'],
     },
     content: `
       <p>Nothing beats enjoying a cold, locally brewed craft beer in the fresh outdoor air with your favorite four-legged friend by your side.</p>
@@ -1030,6 +1224,9 @@ export const mockGuides: TravelGuide[] = [
 
       <h2>2. Peabody Heights Beer Garden (Baltimore City)</h2>
       <p>Located on the historic site of Old Oriole Park, Peabody Heights offers a vibrant, historic outdoor garden space surrounded by Baltimore history.</p>
+
+      <h2>3. Sinepuxent Brewing Company (Berlin)</h2>
+      <p><a href="/breweries/sinepuxent-brewing-company">Sinepuxent Brewing Company</a> is a dog-friendly farm brewery outside Berlin, with outdoor seating and live music on select days, making it an easy coastal stop with your pup.</p>
     `
   }
 ];

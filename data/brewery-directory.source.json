@@ -173,7 +173,14 @@
       }
     ],
     "hoursSource": "http://1812brewery.com/",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "amenities": [
+      "Tasting Room",
+      "Outdoor Seating",
+      "Live Music",
+      "Food Trucks",
+      "Kid Friendly"
+    ]
   },
   {
     "id": "5th-company-brewing",
@@ -428,7 +435,11 @@
       }
     ],
     "hoursSource": "http://www.antietambrewery.com",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "amenities": [
+      "Tasting Room",
+      "Brewery Tours"
+    ]
   },
   {
     "id": "attaboy-beer",
@@ -2264,7 +2275,11 @@
       }
     ],
     "hoursSource": "http://www.denizensbrewingco.com",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "amenities": [
+      "Tasting Room",
+      "Full Food Menu"
+    ]
   },
   {
     "id": "diamondback-brewing-company",
@@ -2910,7 +2925,8 @@
       "Pale Ale",
       "Stout"
     ],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "description": "Evolution Craft Brewing Company is a production brewery and public house in Salisbury, with a tasting room, full restaurant, and brewery tours offered daily. Its core lineup includes Primal Pale Ale, Exile ESB, Lucky 7 Porter, Lot No. 3 IPA, and Rise Up Stout, alongside rotating seasonals. Tip: check the pub hours and tour schedule on the brewery website before making the trip to the Eastern Shore."
   },
   {
     "id": "falling-branch-brewery",
@@ -7188,7 +7204,8 @@
     "verificationSource": "Official brewery website",
     "verificationSourceType": "Official Website",
     "verificationSourceUrl": "https://www.sinbrewing.com/",
-    "verificationConfidence": "Medium"
+    "verificationConfidence": "Medium",
+    "description": "Sinepuxent Brewing Company is a farm brewery on Stephen Decatur Highway just outside Berlin, a short drive from the Ocean City beaches. The taproom pours small-batch farmhouse ales, IPAs, and pilsners, with live music and outdoor seating on select days. Tip: confirm the seasonal hours on sinbrewing.com before planning a stop on an Eastern Shore brewery crawl."
   },
   {
     "id": "slate-farm-brewery",
@@ -8063,7 +8080,8 @@
       "IPA",
       "Pilsner"
     ],
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-17",
+    "description": "Upper Stem Brewery is a Maryland-designated farm brewery northeast of Hagerstown, where the family farm grows the grain, hops, herbs, and fruit used in its small-batch beer. The sample room offers indoor and outdoor seating on a first-come, first-served basis, and private events can be booked in advance. Tip: order take-away four-packs online and confirm the seasonal hours before driving out."
   },
   {
     "id": "valhalla-brewing-company",
