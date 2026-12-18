@@ -1,5 +1,7 @@
 import type {
+  BeerStyle,
   Brewery,
+  BreweryAmenity,
   BreweryOperatingStatus,
   BreweryType,
   DailyHours,
@@ -7,6 +9,8 @@ import type {
   VerificationSourceType,
   VerificationStatus,
 } from '../../types';
+import { BEER_STYLES } from '../../constants/beer-styles';
+import { BREWERY_AMENITIES } from '../../constants/amenities';
 
 const REGION_BY_COUNTY: Record<string, string> = {
   Garrett: 'Western',
@@ -70,6 +74,9 @@ const VERIFICATION_SOURCE_TYPES: VerificationSourceType[] = [
 
 const VERIFICATION_CONFIDENCES: VerificationConfidence[] = ['Low', 'Medium', 'High'];
 
+const KNOWN_AMENITIES = new Set<string>(BREWERY_AMENITIES);
+const KNOWN_BEER_STYLES = new Set<string>(BEER_STYLES);
+
 const MAB_SOURCE = 'Maryland Brewers Association current member directory';
 const IMPORTED_SOURCE = 'Open Brewery DB and official brewery website';
 export const PLACEHOLDER_IMAGE = '/images/brewery-placeholder.svg';
@@ -107,6 +114,8 @@ export interface BrewerySourceRecord {
   member: boolean;
   hours?: DailyHours[];
   hoursSource?: string;
+  amenities?: BreweryAmenity[];
+  beerStyles?: BeerStyle[];
   verifiedAt?: string;
   status?: BreweryOperatingStatus;
   statusUpdatedAt?: string;
@@ -194,6 +203,30 @@ export function validateBrewerySourceRecords(records: unknown): string[] {
 
     if (record?.verificationConfidence && !VERIFICATION_CONFIDENCES.includes(record.verificationConfidence)) {
       errors.push(`${label}: unknown verification confidence ${record.verificationConfidence}`);
+    }
+
+    if (record?.amenities !== undefined) {
+      if (!Array.isArray(record.amenities)) {
+        errors.push(`${label}: amenities must be an array`);
+      } else {
+        for (const amenity of record.amenities) {
+          if (!KNOWN_AMENITIES.has(amenity)) {
+            errors.push(`${label}: unknown amenity ${amenity}`);
+          }
+        }
+      }
+    }
+
+    if (record?.beerStyles !== undefined) {
+      if (!Array.isArray(record.beerStyles)) {
+        errors.push(`${label}: beerStyles must be an array`);
+      } else {
+        for (const style of record.beerStyles) {
+          if (!KNOWN_BEER_STYLES.has(style)) {
+            errors.push(`${label}: unknown beer style ${style}`);
+          }
+        }
+      }
     }
 
     if (seenIds.has(record?.id)) errors.push(`${label}: duplicate id ${record.id}`);
@@ -368,8 +401,8 @@ export function buildDirectoryBreweries(records: BrewerySourceRecord[]): Brewery
         featured: false,
         hours: formatHours(structuredHours),
         structuredHours,
-        beerStyles: [],
-        amenities: [],
+        beerStyles: record.beerStyles ?? [],
+        amenities: record.amenities ?? [],
         lastVerified: verifiedAt,
         verificationSource,
         verificationStatus,

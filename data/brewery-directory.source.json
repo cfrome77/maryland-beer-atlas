@@ -10,7 +10,7 @@
     "zipCode": "21784",
     "phone": "443-218-1410",
     "website": "https://1623brewing.com",
-    "description": "A brewpub in Eldersburg, 1623 Brewing operates at 5975 Exchange Drive in southern Carroll County, within reach of Sykesville and Mount Airy. It is a current Maryland Brewers Association member and brews on site for its taproom. Tip: the atlas does not list taproom hours for this location, so check 1623brewing.com before you drive out.",
+    "description": "A brewpub in Eldersburg, 1623 Brewing operates at 5975 Exchange Drive in southern Carroll County, within reach of Sykesville and Mount Airy. Its taproom serves a full food menu and has outdoor seating, and the brewery is a current Maryland Brewers Association member. Tip: it is closed Monday, opens at 2 p.m. Tuesday through Thursday, and opens at 10 a.m. on weekends, so check 1623brewing.com before you drive out.",
     "image": "/images/breweries/1623-brewing.jpg",
     "imageAlt": "Stainless steel fermentation tanks beside a brewery bar",
     "imageCredit": "Andy Li",
@@ -21,7 +21,85 @@
     "lat": 39.416402,
     "lng": -76.977357,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "10:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "10:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://1623brewing.com",
+    "amenities": [
+      "Tasting Room",
+      "Full Food Menu",
+      "Merch Shop",
+      "Outdoor Seating"
+    ],
+    "beerStyles": [
+      "Hazy IPA",
+      "Sour",
+      "Pilsner"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -398,7 +476,7 @@
     "zipCode": "21701",
     "phone": "301-338-8229",
     "website": "http://www.attaboybeer.com/",
-    "description": "Attaboy Beer is a microbrewery at 400 Sagner Avenue in Frederick, part of the city's growing brewery district. It is a Maryland Brewers Association member with a taproom in the Sagner complex. Tip: the atlas does not list taproom hours here, so check attaboybeer.com before you go.",
+    "description": "Attaboy Beer is a microbrewery at 400 Sagner Avenue in Frederick, part of the city's growing brewery district. The taproom is open daily except Monday from noon to 10 p.m., with food trucks, outdoor seating, and a dog- and kid-friendly setup. Tip: check attaboybeer.com for the current food-truck lineup before you go.",
     "image": "/images/breweries/attaboy-beer.jpg",
     "imageAlt": "Row of bright beer tanks in a brewery",
     "imageCredit": "cliff1066",
@@ -409,7 +487,85 @@
     "lat": 39.412116,
     "lng": -77.402445,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.attaboybeer.com/visit-us",
+    "amenities": [
+      "Food Trucks",
+      "Outdoor Seating",
+      "Dog Friendly",
+      "Kid Friendly"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Stout"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -1382,7 +1538,7 @@
     "zipCode": "20833",
     "phone": "301-260-1000",
     "website": "http://www.brookevillebeerfarm.com",
-    "description": "Brookeville Beer Farm is a farm brewery on Georgia Avenue in Brookeville, Montgomery County. It is a Maryland Brewers Association member and one of the few farm-brewery stops north of Washington, D.C. Tip: the atlas does not list taproom hours here, so check brookevillebeerfarm.com before you visit.",
+    "description": "Brookeville Beer Farm is a farm brewery on Georgia Avenue in Brookeville, Montgomery County. It is a Maryland Brewers Association member with outdoor seating, food trucks, and a dog- and kid-friendly taproom. Tip: hours run from noon to 8 p.m. Monday through Thursday, with later Friday and earlier weekend openings, so check brookevillebeerfarm.com before you visit.",
     "image": "/images/breweries/brookeville-beer-farm.jpg",
     "imageAlt": "Brewery and taproom interior",
     "imageCredit": "Matthew Black",
@@ -1393,7 +1549,90 @@
     "lat": 39.178089,
     "lng": -77.057925,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.brookevillebeerfarm.com",
+    "amenities": [
+      "Outdoor Seating",
+      "Dog Friendly",
+      "Kid Friendly",
+      "Food Trucks"
+    ],
+    "beerStyles": [
+      "Farmhouse Ale",
+      "Saison",
+      "Pilsner"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -1695,7 +1934,7 @@
     "zipCode": "21114",
     "phone": "410-630-1212",
     "website": "http://www.brewcrab.com",
-    "description": "Chesepiooc Real Ale Brewery is a microbrewery on Crofton Boulevard in Crofton, Anne Arundel County. The brewery focuses on real ale and is listed by its official website as operating, though the atlas notes that events are temporarily canceled. Tip: confirm current taproom hours on brewcrab.com before you visit.",
+    "description": "Chesepiooc Real Ale Brewery is a microbrewery on Crofton Boulevard in Crofton, Anne Arundel County. The taproom focuses on real ale and has outdoor seating, food trucks, and live music. Tip: it opens at 4 p.m. Tuesday through Thursday and at midday on weekends, but the atlas notes that events are temporarily canceled, so check brewcrab.com before you visit.",
     "image": "/images/breweries/chesepiooc-real-ale-brewery.jpg",
     "imageAlt": "Brewery taproom interior",
     "imageCredit": "Dave Pickersgill",
@@ -1706,7 +1945,85 @@
     "lat": 39.016872,
     "lng": -76.698047,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.brewcrab.com",
+    "amenities": [
+      "Tasting Room",
+      "Outdoor Seating",
+      "Food Trucks",
+      "Live Music"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Stout"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists the Crofton taproom and current hours; recent social posts confirm it is operating as of 2026-12-17. Events are temporarily canceled.",
@@ -1725,8 +2042,8 @@
     "county": "Anne Arundel",
     "zipCode": "21113",
     "phone": "443-569-9187",
-    "website": "http://www.cookedcrabbrewing.com",
-    "description": "Crooked Crab Brewing Company is a microbrewery on Telegraph Road in Odenton, Anne Arundel County. It is a Maryland Brewers Association member with a taproom in the Telegraph Road business corridor. Tip: the atlas does not list taproom hours here, so check the brewery's website before you go.",
+    "website": "https://www.crookedcrabbrewing.com",
+    "description": "Crooked Crab Brewing Company is a microbrewery on Telegraph Road in Odenton, Anne Arundel County. It is a Maryland Brewers Association member with a taproom that serves pizza and sells cans to go. Tip: the taproom opens at 2 p.m. Monday through Wednesday and at noon Thursday through Sunday, so check the brewery's website before you go.",
     "image": "/images/breweries/crooked-crab-brewing-company.jpg",
     "imageAlt": "Brewery and taproom building",
     "imageCredit": "N Chadwick",
@@ -1737,7 +2054,90 @@
     "lat": 39.097292,
     "lng": -76.694824,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.crookedcrabbrewing.com",
+    "amenities": [
+      "Pizza Kitchen",
+      "Tasting Room",
+      "Cans To-Go",
+      "Merch Shop"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Stout"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -1751,7 +2151,7 @@
     "zipCode": "21666",
     "phone": "410-980-8097",
     "website": "http://www.cultclassicbrewing.com",
-    "description": "Cult Classic Brewing is a microbrewery on Shopping Center Drive in Stevensville, on Kent Island in Queen Anne's County. The brewery hosts events at its taproom and is a convenient stop on the way to the Eastern Shore. Tip: confirm current hours and event details on cultclassicbrewing.com before crossing the Bay Bridge.",
+    "description": "Cult Classic Brewing is a microbrewery on Shopping Center Drive in Stevensville, on Kent Island in Queen Anne's County. The taproom serves a full food menu and hosts live music and trivia nights, with outdoor seating available. Tip: it opens at 4 p.m. Monday and 11 a.m. the rest of the week, so confirm event details on cultclassicbrewing.com before crossing the Bay Bridge.",
     "image": "/images/breweries/cult-classic-brewing.jpg",
     "imageAlt": "Brewery taproom with tables and a bar",
     "imageCredit": "Downspec",
@@ -1762,7 +2162,90 @@
     "lat": 38.975701,
     "lng": -76.297885,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:59"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:59"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://cultclassicbrewing.com",
+    "amenities": [
+      "Full Food Menu",
+      "Outdoor Seating",
+      "Live Music",
+      "Trivia Nights"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists December 2026 events at the Stevensville taproom.",
@@ -2178,7 +2661,7 @@
     "zipCode": "21663",
     "phone": "410-714-1999",
     "website": "http://www.easternshorebrewing.com",
-    "description": "Eastern Shore Brewing is a microbrewery on South Talbot Street in Saint Michaels, Talbot County. Its official website lists the Saint Michaels taproom and current hours. Tip: the atlas does not list taproom hours here, so check easternshorebrewing.com before you visit.",
+    "description": "Eastern Shore Brewing is a microbrewery on South Talbot Street in Saint Michaels, Talbot County. Its taproom has outdoor seating and a merch shop, and its official website lists current hours. Tip: it is closed Tuesday and Wednesday, opens at noon other days, and stays open until 9 p.m. on Saturday, so check easternshorebrewing.com before you visit.",
     "image": "/images/breweries/eastern-shore-brewing.jpg",
     "imageAlt": "Brewery tasting room and beer shop",
     "imageCredit": "TheCatalyst31",
@@ -2189,7 +2672,79 @@
     "lat": 38.781136,
     "lng": -76.221994,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://easternshorebrewing.com",
+    "amenities": [
+      "Tasting Room",
+      "Merch Shop",
+      "Outdoor Seating"
+    ],
+    "beerStyles": [
+      "Pale Ale",
+      "IPA",
+      "Stout"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists the Saint Michaels taproom and current hours as of 2026-12-17.",
@@ -2209,7 +2764,7 @@
     "zipCode": "21629",
     "phone": "443-448-7506",
     "website": "https://www.edentownbrewing.com/",
-    "description": "Eden Town Brewing Company is a microbrewery on North 8th Street in Denton, the seat of Caroline County. It is a Maryland Brewers Association member serving Maryland's Upper Eastern Shore. Tip: the atlas does not list taproom hours here, so check edentownbrewing.com before you go.",
+    "description": "Eden Town Brewing Company is a microbrewery on North 8th Street in Denton, the seat of Caroline County. It is a Maryland Brewers Association member with outdoor seating, food trucks, and a dog- and kid-friendly taproom. Tip: it opens at 2 p.m. Thursday, noon Friday through Sunday, and is closed Monday through Wednesday, so check edentownbrewing.com before you go.",
     "image": "/images/breweries/eden-town-brewing-company.jpg",
     "imageAlt": "Brewery tasting room with brewing equipment",
     "imageCredit": "Ben P L",
@@ -2220,7 +2775,75 @@
     "lat": 38.885025,
     "lng": -75.82267,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.edentownbrewing.com",
+    "amenities": [
+      "Food Trucks",
+      "Kid Friendly",
+      "Outdoor Seating",
+      "Dog Friendly"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pilsner",
+      "Sour"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -2399,7 +3022,90 @@
     "lat": 38.360471,
     "lng": -75.595628,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "10:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.evolutioncraftbrewing.com/location-hours",
+    "amenities": [
+      "Full Food Menu",
+      "Outdoor Seating",
+      "Tasting Room",
+      "Merch Shop"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Stout"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -2416,7 +3122,75 @@
     "lat": 39.66665,
     "lng": -76.370817,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.fallingbranch.beer",
+    "amenities": [
+      "Food Trucks",
+      "Live Music",
+      "Outdoor Seating",
+      "Dog Friendly"
+    ],
+    "beerStyles": [
+      "Farmhouse Ale",
+      "IPA",
+      "Stout"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists the Street taproom and current hours as of 2026-12-17.",
@@ -2751,7 +3525,80 @@
     "lat": 39.308303,
     "lng": -76.612064,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.guilfordhall.com",
+    "amenities": [
+      "Full Food Menu",
+      "Outdoor Seating",
+      "Large Beer Hall",
+      "Live Music"
+    ],
+    "beerStyles": [
+      "Lager",
+      "Pilsner",
+      "IPA"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -2873,7 +3720,90 @@
     "lat": 39.539861,
     "lng": -76.356478,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.independentbrew.com",
+    "amenities": [
+      "Tasting Room",
+      "Food Trucks",
+      "Live Music",
+      "Trivia Nights"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -3234,7 +4164,90 @@
     "lat": 39.377486,
     "lng": -77.154185,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://liquidityaleworks.com",
+    "amenities": [
+      "Dog Friendly",
+      "Outdoor Seating",
+      "Tasting Room",
+      "Merch Shop"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -3247,11 +4260,74 @@
     "county": "Allegany",
     "zipCode": "21766",
     "phone": "301-697-3519",
-    "website": "http://www.locustpostbrewery.com/",
+    "website": "https://locustpostbrewery.com",
     "lat": 39.703205,
     "lng": -78.38974,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://locustpostbrewery.com",
+    "amenities": [
+      "Dog Friendly",
+      "Kid Friendly",
+      "Outdoor Seating",
+      "Tasting Room"
+    ],
+    "beerStyles": [
+      "Farmhouse Ale",
+      "Saison",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -3347,7 +4423,84 @@
     "lat": 39.274457,
     "lng": -76.620401,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.m8beer.com",
+    "amenities": [
+      "Full Food Menu",
+      "Tasting Room",
+      "Live Music"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Lager",
+      "Pilsner"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -3528,7 +4681,79 @@
     "lat": 39.42677,
     "lng": -77.402699,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "17:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.midnightrunbrewing.com",
+    "amenities": [
+      "Tasting Room",
+      "Merch Shop",
+      "Outdoor Seating"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Stout",
+      "Porter"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists the Frederick taproom and current hours as of 2026-12-17.",
@@ -3880,7 +5105,7 @@
     "zipCode": "20678",
     "phone": "443-968-9426",
     "website": "http://www.mullysbrewery.com",
-    "description": "Mully's Brewery is a microbrewery on Schooner Lane in Prince Frederick, the seat of Calvert County. It is a Maryland Brewers Association member and one of the southern Maryland stops on the route toward Solomons. Tip: the atlas does not list taproom hours here, so check mullysbrewery.com before you visit.",
+    "description": "Mully's Brewery is a microbrewery on Schooner Lane in Prince Frederick, the seat of Calvert County. It is a Maryland Brewers Association member with a taproom, merch shop, live music, and trivia nights. Tip: it opens at 3 p.m. Wednesday through Friday and at noon on weekends, so check mullysbrewery.com before you visit.",
     "image": "/images/breweries/mullys-brewery.jpg",
     "imageAlt": "Brewery taproom with tables and a bar",
     "imageCredit": "Downspec",
@@ -3891,7 +5116,80 @@
     "lat": 38.510429,
     "lng": -76.647814,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.mullysbrewery.com",
+    "amenities": [
+      "Live Music",
+      "Trivia Nights",
+      "Tasting Room",
+      "Merch Shop"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -3908,7 +5206,75 @@
     "lat": 39.283118,
     "lng": -76.631484,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://mystiquebarrelbrewing.com",
+    "amenities": [
+      "Full Food Menu",
+      "Dog Friendly",
+      "Kid Friendly",
+      "Live Music"
+    ],
+    "beerStyles": [
+      "Lager",
+      "Pilsner",
+      "Wild Ale"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists the Baltimore brewery and kitchen as of 2026-12-17.",
@@ -4115,7 +5481,89 @@
     "lat": 39.40928,
     "lng": -77.391214,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://oldemother.com",
+    "amenities": [
+      "Full Food Menu",
+      "Tasting Room",
+      "Merch Shop"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Stout",
+      "Pale Ale"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -4229,7 +5677,84 @@
     "lat": 39.027608,
     "lng": -76.685576,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "14:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://phermbrewing.com",
+    "amenities": [
+      "Food Trucks",
+      "Live Music",
+      "Tasting Room"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -4499,7 +6024,84 @@
     "lat": 39.438037,
     "lng": -77.792663,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.potomacridgebrewing.com/about",
+    "amenities": [
+      "Tasting Room",
+      "Outdoor Seating",
+      "Merch Shop"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Stout"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website confirms the Sharpsburg brewery is operating as of 2026-12-17.",
@@ -4518,17 +6120,99 @@
     "county": "Baltimore City",
     "zipCode": "21201",
     "phone": "410-244-8900",
-    "website": "http://www.oliverales.com",
+    "website": "https://www.prattstreetalehouse.com",
     "lat": 39.286591,
     "lng": -76.618154,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.prattstreetalehouse.com",
+    "amenities": [
+      "Full Food Menu",
+      "Outdoor Seating",
+      "Tasting Room"
+    ],
+    "beerStyles": [
+      "English Pale Ale",
+      "ESB",
+      "Porter"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
-    "verificationNotes": "Official Oliver Brewing site confirms Pratt Street Ale House is operating as of 2026-12-17.",
+    "verificationNotes": "Official Pratt Street Ale House website confirms the brewpub is operating as of 2026-12-17.",
     "verificationSource": "Official brewery website",
     "verificationSourceType": "Official Website",
-    "verificationSourceUrl": "http://www.oliverales.com",
+    "verificationSourceUrl": "https://www.prattstreetalehouse.com",
     "verificationConfidence": "Medium"
   },
   {
@@ -4545,7 +6229,79 @@
     "lat": 39.386584,
     "lng": -77.476992,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.prospectpointbrewing.com",
+    "amenities": [
+      "Tasting Room",
+      "Outdoor Seating",
+      "Merch Shop"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Stout"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -4562,7 +6318,81 @@
     "lat": 39.550452,
     "lng": -77.052298,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://pubdog.com/pub-dog-brewing/tap-room/",
+    "amenities": [
+      "Full Food Menu",
+      "Outdoor Seating",
+      "Dog Friendly",
+      "Kid Friendly",
+      "Brewery Tours"
+    ],
+    "beerStyles": [
+      "Lager",
+      "Pale Ale",
+      "Porter"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -4665,7 +6495,7 @@
     "zipCode": "21613",
     "phone": "410-725-7922",
     "website": "http://www.rarbrewing.com",
-    "description": "RAR Brewing is a microbrewery on Poplar Street in Cambridge, Dorchester County, on Maryland's Eastern Shore. Its official website lists the Cambridge taproom as operating. Tip: the atlas does not list taproom hours here, so check rarbrewing.com before you visit.",
+    "description": "RAR Brewing is a microbrewery on Poplar Street in Cambridge, Dorchester County, on Maryland's Eastern Shore. The taproom serves a full food menu and hosts live music, with a merch shop on site. Tip: it opens at 11 a.m. daily and stays open until 11 p.m. on Friday and Saturday, so check rarbrewing.com before you visit.",
     "image": "/images/breweries/rar-brewing.jpg",
     "imageAlt": "Brewery taproom with communal seating",
     "imageCredit": "Ewan Munro",
@@ -4676,7 +6506,90 @@
     "lat": 38.570229,
     "lng": -76.077455,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://rarbrewing.com/location/taproom/",
+    "amenities": [
+      "Full Food Menu",
+      "Tasting Room",
+      "Merch Shop",
+      "Live Music"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists the Cambridge taproom as of 2026-12-17.",
@@ -4699,7 +6612,90 @@
     "lat": 39.187729,
     "lng": -76.821059,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "01:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "01:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://recklessshepherd.com",
+    "amenities": [
+      "Full Food Menu",
+      "Live Music",
+      "Large Beer Hall",
+      "Trivia Nights"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -4854,7 +6850,89 @@
     "lat": 38.350501,
     "lng": -76.45795,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:30"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:30"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:30"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "20:30"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:30"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "21:30"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:30",
+            "closes": "19:30"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://ruddyduckbrewery.com",
+    "amenities": [
+      "Full Food Menu",
+      "Outdoor Seating",
+      "Tasting Room"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website and December 2026 Yelp listing confirm the Dowell brewpub is operating; automated access to the site is blocked.",
@@ -4989,7 +7067,90 @@
     "lat": 39.424873,
     "lng": -77.40282,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:30"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:30"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:30"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:30"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:30"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:30"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.sandboxbrewhouse.com/visit",
+    "amenities": [
+      "Food Trucks",
+      "Trivia Nights",
+      "Outdoor Seating",
+      "Tasting Room"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -5154,7 +7315,90 @@
     "lat": 38.302502,
     "lng": -75.139801,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "19:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.sinbrewing.com",
+    "amenities": [
+      "Live Music",
+      "Outdoor Seating",
+      "Tasting Room",
+      "Dog Friendly"
+    ],
+    "beerStyles": [
+      "Farmhouse Ale",
+      "IPA",
+      "Pilsner"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists the Berlin taproom and current hours as of 2026-12-17.",
@@ -5177,7 +7421,80 @@
     "lat": 39.703689,
     "lng": -76.336975,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "10:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "10:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.slatefarmbrewery.com",
+    "amenities": [
+      "Outdoor Seating",
+      "Tasting Room",
+      "Dog Friendly",
+      "Food Trucks"
+    ],
+    "beerStyles": [
+      "Farmhouse Ale",
+      "IPA",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -5194,7 +7511,79 @@
     "lat": 39.313651,
     "lng": -77.630293,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.smoketownbrewing.com/contact",
+    "amenities": [
+      "Full Food Menu",
+      "Live Music",
+      "Tasting Room"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Stout"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -5637,7 +8026,89 @@
     "lat": 38.992136,
     "lng": -77.026963,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "16:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "20:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://www.thirdhillbrewing.com",
+    "amenities": [
+      "Tasting Room",
+      "Outdoor Seating",
+      "Merch Shop"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists the Silver Spring taproom and current hours as of 2026-12-17.",
@@ -5740,7 +8211,75 @@
     "lat": 39.685615,
     "lng": -77.668518,
     "member": true,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "15:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "13:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "http://www.upperstembrewery.com",
+    "amenities": [
+      "Outdoor Seating",
+      "Tasting Room",
+      "Dog Friendly",
+      "Kid Friendly"
+    ],
+    "beerStyles": [
+      "Farmhouse Ale",
+      "IPA",
+      "Pilsner"
+    ],
     "verifiedAt": "2026-12-17"
   },
   {
@@ -5757,7 +8296,79 @@
     "lat": 39.655214,
     "lng": -75.851498,
     "member": false,
-    "hours": [],
+    "hours": [
+      {
+        "day": "Monday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Tuesday",
+        "isClosed": true,
+        "periods": []
+      },
+      {
+        "day": "Wednesday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      {
+        "day": "Thursday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      {
+        "day": "Friday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Saturday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ]
+      },
+      {
+        "day": "Sunday",
+        "isClosed": false,
+        "periods": [
+          {
+            "opens": "12:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    ],
+    "hoursSource": "https://valhallabrewco.com",
+    "amenities": [
+      "Full Food Menu",
+      "Trivia Nights",
+      "Tasting Room"
+    ],
+    "beerStyles": [
+      "IPA",
+      "Pale Ale",
+      "Lager"
+    ],
     "verifiedAt": "2026-12-17",
     "verificationStatus": "Verified",
     "verificationNotes": "Official website lists the Elkton taproom and current hours as of 2026-12-17.",

@@ -101,6 +101,31 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
    npm run build
    ```
 
+## Editorial images and descriptions
+
+Priority records (the first directory page, the home page, and the first brewery on each county page) should carry a licensed image and original editorial copy instead of the placeholder.
+
+- Store images under `public/images/breweries/<slug>.jpg` and reference them as `/images/breweries/<slug>.jpg`.
+- Use a CC0, CC BY, or CC BY-SA image, or a brewery-supplied photo with permission. Do not copy an image without a compatible license.
+- Record `imageCredit`, `imageLicense`, `imageLicenseUrl`, and `imageSourceUrl` for every image, and add a row to [`public/images/breweries/ATTRIBUTION.md`](../public/images/breweries/ATTRIBUTION.md).
+- Write two to three sentences (140–700 characters) of original copy: what the brewery is known for, the taproom experience, and one practical tip. Do not repeat another record's description.
+- Set `imageIsRepresentative` to `true` when the photo is licensed stock photography rather than a photo of that brewery. The detail page labels representative images.
+
+```json
+{
+  "description": "Example Brewing is a microbrewery on Main Street in Annapolis, a short walk from the city dock. Its taproom pours small-batch beer in a converted storefront with room for groups. Tip: confirm current hours on the brewery website before visiting.",
+  "image": "/images/breweries/example-brewing.jpg",
+  "imageAlt": "Brewery taproom with wooden tables and a bar",
+  "imageCredit": "Example Photographer",
+  "imageLicense": "CC BY 4.0",
+  "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Example_brewery.jpg",
+  "imageIsRepresentative": true
+}
+```
+
+Descriptions and images must be added together. The generator rejects a description without a non-placeholder image, an image without a description, incomplete attribution, short or single-sentence copy, and duplicate descriptions or images.
+
 ## Field reference
 
 | Field | Rules |
@@ -113,9 +138,19 @@ Do not add cideries, meaderies, wineries, distilleries, homebrew shops, contract
 | `website` | Full URL, or an empty string |
 | `lat` / `lng` | Decimal degrees. Prefer the brewery's own address over a county centroid. |
 | `member` | `true` only for current Maryland Brewers Association members |
+| `amenities` | Optional array of values from `BREWERY_AMENITIES` in [`lib/constants/amenities.ts`](../lib/constants/amenities.ts). Omit when unknown. |
+| `beerStyles` | Optional array of values from `BEER_STYLES` in [`lib/constants/beer-styles.ts`](../lib/constants/beer-styles.ts). Omit when unknown. |
 | `status` | Optional operating status. Use `Permanently closed` for confirmed closures and `Seasonal` for seasonal taprooms. Defaults to `Open`. |
 | `statusUpdatedAt` | Date the status last changed or was confirmed. Defaults to `verifiedAt`. |
 | `statusNotes` | Required for `Permanently closed` and `Closed` records. Shown in the operating notice. |
+| `description` | Optional editorial copy, 140–700 characters and at least two sentences. Required when `image` is set, and must be unique. |
+| `image` | Local path such as `/images/breweries/example-brewing.jpg` or a licensed remote URL. Must not be the placeholder when `description` is set. |
+| `imageAlt` | Descriptive alt text, at least 10 characters. Required when `image` is set. |
+| `imageCredit` | Photographer or image source. Required when `image` is set. |
+| `imageLicense` | One of `CC0`, `CC BY 2.0`, `CC BY 3.0`, `CC BY 4.0`, `CC BY-SA 2.0`, `CC BY-SA 3.0`, `CC BY-SA 4.0`, or `Public domain`. |
+| `imageLicenseUrl` | Link to the license deed. Required when `image` is set. |
+| `imageSourceUrl` | Link to the source file page. Required when `image` is set. |
+| `imageIsRepresentative` | `true` when the image is licensed stock photography rather than a photo of that brewery. |
 | `verificationStatus` | `Verified`, `Needs Review`, or `Community Submitted`. Defaults to `Verified` for members and `Needs Review` for imported records. |
 | `verificationNotes` | The evidence used or the reason a record remains `Needs Review`. Required for every imported record and every `Needs Review` record. |
 | `verificationSource` | Human-readable source name, such as `Official brewery website`. |
@@ -159,8 +194,8 @@ Follow [`docs/data-operations.md`](./data-operations.md): status every 30 days, 
 ## Current coverage and known gaps
 
 - The directory covers 22 of Maryland's 24 county-level jurisdictions. Charles and Somerset have no operating brewery in the current sources. Both gaps are recorded in [`lib/constants/county-coverage.ts`](../lib/constants/county-coverage.ts) and summarized on the About page, so the missing county pages read as checked findings.
-- 69 of 125 records have hours: 37 from official brewery websites, 20 from OpenStreetMap, and 12 curated. The remaining 56 records still need hours.
-- Amenities and beer styles are empty for imported records.
+- 103 of 125 records have hours: 71 from official brewery websites, 20 from OpenStreetMap, and 12 curated. The remaining 22 records still need hours.
+- Amenities and beer styles are populated for 34 imported records; the remaining imported records still need them.
 - Records that share a building, such as Key Brewing and Monument City at 1 N Haven St, intentionally share coordinates.
 
 When a brewery opens in a gap county, add the record and delete the county from `COUNTY_COVERAGE_GAPS`. When a county loses its last operating brewery, add a gap entry with the reason, check date, and sources. `tests/county-coverage.test.ts` fails when a jurisdiction is neither represented in the directory nor documented as a gap.

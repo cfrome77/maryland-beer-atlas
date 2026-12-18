@@ -28,7 +28,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.416402,
       lng: -76.977357,
     },
-    description: 'A brewpub in Eldersburg, 1623 Brewing operates at 5975 Exchange Drive in southern Carroll County, within reach of Sykesville and Mount Airy. It is a current Maryland Brewers Association member and brews on site for its taproom. Tip: the atlas does not list taproom hours for this location, so check 1623brewing.com before you drive out.',
+    description: 'A brewpub in Eldersburg, 1623 Brewing operates at 5975 Exchange Drive in southern Carroll County, within reach of Sykesville and Mount Airy. Its taproom serves a full food menu and has outdoor seating, and the brewery is a current Maryland Brewers Association member. Tip: it is closed Monday, opens at 2 p.m. Tuesday through Thursday, and opens at 10 a.m. on weekends, so check 1623brewing.com before you drive out.',
     image: '/images/breweries/1623-brewing.jpg',
     imageAlt: 'Stainless steel fermentation tanks beside a brewery bar',
     imageCredit: 'Andy Li',
@@ -37,10 +37,101 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:At_the_counter_of_Beak_Brewery_Taproom_2026-05-29.jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Tuesday',
+        hours: '2:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '2:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '2:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:30 AM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '10:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '10:00 AM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '14:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '14:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '14:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:30',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '10:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '10:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Hazy IPA', 'Sour', 'Pilsner'],
+    amenities: ['Tasting Room', 'Full Food Menu', 'Merch Shop', 'Outdoor Seating'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -57,6 +148,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://1623brewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -685,7 +784,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.412116,
       lng: -77.402445,
     },
-    description: 'Attaboy Beer is a microbrewery at 400 Sagner Avenue in Frederick, part of the city\'s growing brewery district. It is a Maryland Brewers Association member with a taproom in the Sagner complex. Tip: the atlas does not list taproom hours here, so check attaboybeer.com before you go.',
+    description: 'Attaboy Beer is a microbrewery at 400 Sagner Avenue in Frederick, part of the city\'s growing brewery district. The taproom is open daily except Monday from noon to 10 p.m., with food trucks, outdoor seating, and a dog- and kid-friendly setup. Tip: check attaboybeer.com for the current food-truck lineup before you go.',
     image: '/images/breweries/attaboy-beer.jpg',
     imageAlt: 'Row of bright beer tanks in a brewery',
     imageCredit: 'cliff1066',
@@ -694,10 +793,101 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Bright_tanks_of_Appalachian_Brewing_Company.jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Tuesday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Stout'],
+    amenities: ['Food Trucks', 'Outdoor Seating', 'Dog Friendly', 'Kid Friendly'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -714,6 +904,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.attaboybeer.com/visit-us',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -2284,7 +2482,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.178089,
       lng: -77.057925,
     },
-    description: 'Brookeville Beer Farm is a farm brewery on Georgia Avenue in Brookeville, Montgomery County. It is a Maryland Brewers Association member and one of the few farm-brewery stops north of Washington, D.C. Tip: the atlas does not list taproom hours here, so check brookevillebeerfarm.com before you visit.',
+    description: 'Brookeville Beer Farm is a farm brewery on Georgia Avenue in Brookeville, Montgomery County. It is a Maryland Brewers Association member with outdoor seating, food trucks, and a dog- and kid-friendly taproom. Tip: hours run from noon to 8 p.m. Monday through Thursday, with later Friday and earlier weekend openings, so check brookevillebeerfarm.com before you visit.',
     image: '/images/breweries/brookeville-beer-farm.jpg',
     imageAlt: 'Brewery and taproom interior',
     imageCredit: 'Matthew Black',
@@ -2293,10 +2491,110 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Oedipus_Brewing_brewery_and_taproom.jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 9:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Farmhouse Ale', 'Saison', 'Pilsner'],
+    amenities: ['Outdoor Seating', 'Dog Friendly', 'Kid Friendly', 'Food Trucks'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -2313,6 +2611,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.brookevillebeerfarm.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -2799,7 +3105,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 39.016872,
       lng: -76.698047,
     },
-    description: 'Chesepiooc Real Ale Brewery is a microbrewery on Crofton Boulevard in Crofton, Anne Arundel County. The brewery focuses on real ale and is listed by its official website as operating, though the atlas notes that events are temporarily canceled. Tip: confirm current taproom hours on brewcrab.com before you visit.',
+    description: 'Chesepiooc Real Ale Brewery is a microbrewery on Crofton Boulevard in Crofton, Anne Arundel County. The taproom focuses on real ale and has outdoor seating, food trucks, and live music. Tip: it opens at 4 p.m. Tuesday through Thursday and at midday on weekends, but the atlas notes that events are temporarily canceled, so check brewcrab.com before you visit.',
     image: '/images/breweries/chesepiooc-real-ale-brewery.jpg',
     imageAlt: 'Brewery taproom interior',
     imageCredit: 'Dave Pickersgill',
@@ -2808,10 +3114,101 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:St._Mars_of_the_Desert_Brewery_Taproom_-_geograph.org.uk_-_7939892.jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Tuesday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '3:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '1:00 PM - 6:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '13:00',
+            closes: '18:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Stout'],
+    amenities: ['Tasting Room', 'Outdoor Seating', 'Food Trucks', 'Live Music'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -2829,6 +3226,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'http://www.brewcrab.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -2848,13 +3253,13 @@ export const directoryBreweries: Brewery[] = [
     state: 'MD',
     zipCode: '21113',
     phone: '443-569-9187',
-    website: 'http://www.cookedcrabbrewing.com',
+    website: 'https://www.crookedcrabbrewing.com',
     socialLinks: {},
     coordinates: {
       lat: 39.097292,
       lng: -76.694824,
     },
-    description: 'Crooked Crab Brewing Company is a microbrewery on Telegraph Road in Odenton, Anne Arundel County. It is a Maryland Brewers Association member with a taproom in the Telegraph Road business corridor. Tip: the atlas does not list taproom hours here, so check the brewery\'s website before you go.',
+    description: 'Crooked Crab Brewing Company is a microbrewery on Telegraph Road in Odenton, Anne Arundel County. It is a Maryland Brewers Association member with a taproom that serves pizza and sells cans to go. Tip: the taproom opens at 2 p.m. Monday through Wednesday and at noon Thursday through Sunday, so check the brewery\'s website before you go.',
     image: '/images/breweries/crooked-crab-brewing-company.jpg',
     imageAlt: 'Brewery and taproom building',
     imageCredit: 'N Chadwick',
@@ -2863,10 +3268,110 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Stroud_Brewery_%5E_Taproom_-_geograph.org.uk_-_8218919.jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '2:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '2:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '2:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '14:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '14:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '14:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Stout'],
+    amenities: ['Pizza Kitchen', 'Tasting Room', 'Cans To-Go', 'Merch Shop'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -2883,6 +3388,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.crookedcrabbrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -2908,7 +3421,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.975701,
       lng: -76.297885,
     },
-    description: 'Cult Classic Brewing is a microbrewery on Shopping Center Drive in Stevensville, on Kent Island in Queen Anne\'s County. The brewery hosts events at its taproom and is a convenient stop on the way to the Eastern Shore. Tip: confirm current hours and event details on cultclassicbrewing.com before crossing the Bay Bridge.',
+    description: 'Cult Classic Brewing is a microbrewery on Shopping Center Drive in Stevensville, on Kent Island in Queen Anne\'s County. The taproom serves a full food menu and hosts live music and trivia nights, with outdoor seating available. Tip: it opens at 4 p.m. Monday and 11 a.m. the rest of the week, so confirm event details on cultclassicbrewing.com before crossing the Bay Bridge.',
     image: '/images/breweries/cult-classic-brewing.jpg',
     imageAlt: 'Brewery taproom with tables and a bar',
     imageCredit: 'Downspec',
@@ -2917,10 +3430,110 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Cercis_Brewing_Company_140_N_Dickason_Blvd,_Columbus,_WI_53925_(12).jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:00 AM - 11:59 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 11:59 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:59',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:59',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Full Food Menu', 'Outdoor Seating', 'Live Music', 'Trivia Nights'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -2938,6 +3551,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://cultclassicbrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -3656,7 +4277,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.781136,
       lng: -76.221994,
     },
-    description: 'Eastern Shore Brewing is a microbrewery on South Talbot Street in Saint Michaels, Talbot County. Its official website lists the Saint Michaels taproom and current hours. Tip: the atlas does not list taproom hours here, so check easternshorebrewing.com before you visit.',
+    description: 'Eastern Shore Brewing is a microbrewery on South Talbot Street in Saint Michaels, Talbot County. Its taproom has outdoor seating and a merch shop, and its official website lists current hours. Tip: it is closed Tuesday and Wednesday, opens at noon other days, and stays open until 9 p.m. on Saturday, so check easternshorebrewing.com before you visit.',
     image: '/images/breweries/eastern-shore-brewing.jpg',
     imageAlt: 'Brewery tasting room and beer shop',
     imageCredit: 'TheCatalyst31',
@@ -3665,10 +4286,92 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Tasting_room_and_beer_store,_New_Glarus_Brewery.jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '12:00 PM - 7:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '12:00 PM - 7:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 7:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '19:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '19:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '19:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Pale Ale', 'IPA', 'Stout'],
+    amenities: ['Tasting Room', 'Merch Shop', 'Outdoor Seating'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -3686,6 +4389,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://easternshorebrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -3711,7 +4422,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.885025,
       lng: -75.82267,
     },
-    description: 'Eden Town Brewing Company is a microbrewery on North 8th Street in Denton, the seat of Caroline County. It is a Maryland Brewers Association member serving Maryland\'s Upper Eastern Shore. Tip: the atlas does not list taproom hours here, so check edentownbrewing.com before you go.',
+    description: 'Eden Town Brewing Company is a microbrewery on North 8th Street in Denton, the seat of Caroline County. It is a Maryland Brewers Association member with outdoor seating, food trucks, and a dog- and kid-friendly taproom. Tip: it opens at 2 p.m. Thursday, noon Friday through Sunday, and is closed Monday through Wednesday, so check edentownbrewing.com before you go.',
     image: '/images/breweries/eden-town-brewing-company.jpg',
     imageAlt: 'Brewery tasting room with brewing equipment',
     imageCredit: 'Ben P L',
@@ -3720,10 +4431,83 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Strap_Tank_Brewery_(39788001450).jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Thursday',
+        hours: '2:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '14:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pilsner', 'Sour'],
+    amenities: ['Food Trucks', 'Kid Friendly', 'Outdoor Seating', 'Dog Friendly'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -3740,6 +4524,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.edentownbrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -4033,10 +4825,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Evolution Craft Brewing Company is a production brewery located in Salisbury, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '11:30 AM - 10:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '11:30 AM - 10:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '11:30 AM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '11:30 AM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:30 AM - 11:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:30 AM - 11:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '10:00 AM - 9:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:30',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:30',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:30',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:30',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:30',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:30',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '10:00',
+            closes: '21:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Stout'],
+    amenities: ['Full Food Menu', 'Outdoor Seating', 'Tasting Room', 'Merch Shop'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -4053,6 +4945,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.evolutioncraftbrewing.com/location-hours',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -4081,10 +4981,83 @@ export const directoryBreweries: Brewery[] = [
     description: 'Falling Branch Brewery is a farm brewery located in Street, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Thursday',
+        hours: '5:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '1:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 7:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '17:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '13:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '19:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Farmhouse Ale', 'IPA', 'Stout'],
+    amenities: ['Food Trucks', 'Live Music', 'Outdoor Seating', 'Dog Friendly'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -4102,6 +5075,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.fallingbranch.beer',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -4692,10 +5673,92 @@ export const directoryBreweries: Brewery[] = [
     description: 'Guilford Hall Brewery is a brewpub located in Baltimore, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Wednesday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 9:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '21:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Lager', 'Pilsner', 'IPA'],
+    amenities: ['Full Food Menu', 'Outdoor Seating', 'Large Beer Hall', 'Live Music'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -4712,6 +5775,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.guilfordhall.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -4927,10 +5998,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Independent Brewing Company is a microbrewery located in Bel Air, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 9:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '21:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Tasting Room', 'Food Trucks', 'Live Music', 'Trivia Nights'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -4947,6 +6118,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.independentbrew.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -5586,10 +6765,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Liquidity Aleworks is a microbrewery located in Mount Airy, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Dog Friendly', 'Outdoor Seating', 'Tasting Room', 'Merch Shop'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -5606,6 +6885,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://liquidityaleworks.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -5625,7 +6912,7 @@ export const directoryBreweries: Brewery[] = [
     state: 'MD',
     zipCode: '21766',
     phone: '301-697-3519',
-    website: 'http://www.locustpostbrewery.com/',
+    website: 'https://locustpostbrewery.com',
     socialLinks: {},
     coordinates: {
       lat: 39.703205,
@@ -5634,10 +6921,74 @@ export const directoryBreweries: Brewery[] = [
     description: 'Locust Post Brewery is a microbrewery located in Little Orleans, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 6:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Thursday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '18:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Farmhouse Ale', 'Saison', 'Lager'],
+    amenities: ['Dog Friendly', 'Kid Friendly', 'Outdoor Seating', 'Tasting Room'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -5654,6 +7005,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://locustpostbrewery.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -5820,10 +7179,101 @@ export const directoryBreweries: Brewery[] = [
     description: 'M8 Beer is a microbrewery located in Baltimore, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Tuesday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Lager', 'Pilsner'],
+    amenities: ['Full Food Menu', 'Tasting Room', 'Live Music'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -5840,6 +7290,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.m8beer.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -6145,10 +7603,92 @@ export const directoryBreweries: Brewery[] = [
     description: 'Midnight Run Brewing is a microbrewery located in Frederick, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Wednesday',
+        hours: '5:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '5:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '17:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '17:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Stout', 'Porter'],
+    amenities: ['Tasting Room', 'Merch Shop', 'Outdoor Seating'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -6166,6 +7706,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.midnightrunbrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -6762,7 +8310,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.510429,
       lng: -76.647814,
     },
-    description: 'Mully\'s Brewery is a microbrewery on Schooner Lane in Prince Frederick, the seat of Calvert County. It is a Maryland Brewers Association member and one of the southern Maryland stops on the route toward Solomons. Tip: the atlas does not list taproom hours here, so check mullysbrewery.com before you visit.',
+    description: 'Mully\'s Brewery is a microbrewery on Schooner Lane in Prince Frederick, the seat of Calvert County. It is a Maryland Brewers Association member with a taproom, merch shop, live music, and trivia nights. Tip: it opens at 3 p.m. Wednesday through Friday and at noon on weekends, so check mullysbrewery.com before you visit.',
     image: '/images/breweries/mullys-brewery.jpg',
     imageAlt: 'Brewery taproom with tables and a bar',
     imageCredit: 'Downspec',
@@ -6771,10 +8319,92 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Cercis_Brewing_Company_140_N_Dickason_Blvd,_Columbus,_WI_53925_(13).jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Wednesday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '3:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 6:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '18:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Live Music', 'Trivia Nights', 'Tasting Room', 'Merch Shop'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -6791,6 +8421,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.mullysbrewery.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -6819,10 +8457,83 @@ export const directoryBreweries: Brewery[] = [
     description: 'Mystique Barrel Brewing and Lager House is a brewpub located in Baltimore, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Thursday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Lager', 'Pilsner', 'Wild Ale'],
+    amenities: ['Full Food Menu', 'Dog Friendly', 'Kid Friendly', 'Live Music'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -6840,6 +8551,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://mystiquebarrelbrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -7181,10 +8900,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Olde Mother Brewing Co. is a microbrewery located in Frederick, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 7:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '19:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Stout', 'Pale Ale'],
+    amenities: ['Full Food Menu', 'Tasting Room', 'Merch Shop'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -7201,6 +9020,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://oldemother.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -7407,10 +9234,101 @@ export const directoryBreweries: Brewery[] = [
     description: 'Pherm Brewing is a microbrewery located in Gambrills, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Tuesday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '2:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 7:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '14:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '19:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Food Trucks', 'Live Music', 'Tasting Room'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -7427,6 +9345,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://phermbrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -7888,10 +9814,101 @@ export const directoryBreweries: Brewery[] = [
     description: 'Potomac Ridge Brewing is a brewpub located in Sharpsburg, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Tuesday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 6:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '18:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Stout'],
+    amenities: ['Tasting Room', 'Outdoor Seating', 'Merch Shop'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -7909,6 +9926,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.potomacridgebrewing.com/about',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -7928,7 +9953,7 @@ export const directoryBreweries: Brewery[] = [
     state: 'MD',
     zipCode: '21201',
     phone: '410-244-8900',
-    website: 'http://www.oliverales.com',
+    website: 'https://www.prattstreetalehouse.com',
     socialLinks: {},
     coordinates: {
       lat: 39.286591,
@@ -7937,10 +9962,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Pratt Street Ale House is a brewpub located in Baltimore, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['English Pale Ale', 'ESB', 'Porter'],
+    amenities: ['Full Food Menu', 'Outdoor Seating', 'Tasting Room'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -7950,14 +10075,22 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
-        sourceUrl: 'http://www.oliverales.com',
-        notes: 'Official Oliver Brewing site confirms Pratt Street Ale House is operating as of 2026-12-17.',
+        sourceUrl: 'https://www.prattstreetalehouse.com',
+        notes: 'Official Pratt Street Ale House website confirms the brewpub is operating as of 2026-12-17.',
       },
       address: {
         verified: true,
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.prattstreetalehouse.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -7986,10 +10119,92 @@ export const directoryBreweries: Brewery[] = [
     description: 'Prospect Point Brewing is a microbrewery located in Frederick, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Wednesday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 6:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '18:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Stout'],
+    amenities: ['Tasting Room', 'Outdoor Seating', 'Merch Shop'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -8006,6 +10221,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.prospectpointbrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -8034,10 +10257,92 @@ export const directoryBreweries: Brewery[] = [
     description: 'Pub Dog Brewing Company is a microbrewery located in Westminster, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Wednesday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Lager', 'Pale Ale', 'Porter'],
+    amenities: ['Full Food Menu', 'Outdoor Seating', 'Dog Friendly', 'Kid Friendly', 'Brewery Tours'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -8054,6 +10359,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://pubdog.com/pub-dog-brewing/tap-room/',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -8235,7 +10548,7 @@ export const directoryBreweries: Brewery[] = [
       lat: 38.570229,
       lng: -76.077455,
     },
-    description: 'RAR Brewing is a microbrewery on Poplar Street in Cambridge, Dorchester County, on Maryland\'s Eastern Shore. Its official website lists the Cambridge taproom as operating. Tip: the atlas does not list taproom hours here, so check rarbrewing.com before you visit.',
+    description: 'RAR Brewing is a microbrewery on Poplar Street in Cambridge, Dorchester County, on Maryland\'s Eastern Shore. The taproom serves a full food menu and hosts live music, with a merch shop on site. Tip: it opens at 11 a.m. daily and stays open until 11 p.m. on Friday and Saturday, so check rarbrewing.com before you visit.',
     image: '/images/breweries/rar-brewing.jpg',
     imageAlt: 'Brewery taproom with communal seating',
     imageCredit: 'Ewan Munro',
@@ -8244,10 +10557,110 @@ export const directoryBreweries: Brewery[] = [
     imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Crate,_Hackney_Wick,_E9_(7780413512).jpg',
     imageIsRepresentative: true,
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Full Food Menu', 'Tasting Room', 'Merch Shop', 'Live Music'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -8265,6 +10678,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://rarbrewing.com/location/taproom/',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -8293,10 +10714,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Reckless Shepherd Brewing Company is a brewpub located in Columbia, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '4:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:00 AM - 1:00 AM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 1:00 AM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '01:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '01:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Full Food Menu', 'Live Music', 'Large Beer Hall', 'Trivia Nights'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -8313,6 +10834,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://recklessshepherd.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -8604,10 +11133,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Ruddy Duck Brewery and Grill is a brewpub located in Dowell, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '4:00 PM - 8:30 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '4:00 PM - 8:30 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '4:00 PM - 8:30 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '4:00 PM - 8:30 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '4:00 PM - 9:30 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:30 AM - 9:30 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:30 AM - 7:30 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '20:30',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '20:30',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '20:30',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '20:30',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:30',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:30',
+            closes: '21:30',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:30',
+            closes: '19:30',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Full Food Menu', 'Outdoor Seating', 'Tasting Room'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official website and recent Yelp listing',
     verificationStatus: 'Verified',
@@ -8625,6 +11254,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://ruddyduckbrewery.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official website and recent Yelp listing',
@@ -8858,10 +11495,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Sandbox Brewhouse is a microbrewery located in Frederick, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '4:00 PM - 9:30 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '4:00 PM - 9:30 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '4:00 PM - 9:30 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '4:00 PM - 9:30 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '3:00 PM - 10:30 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:30 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:30',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:30',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:30',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:30',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '22:30',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:30',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Food Trucks', 'Trivia Nights', 'Outdoor Seating', 'Tasting Room'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -8878,6 +11615,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.sandboxbrewhouse.com/visit',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -9164,10 +11909,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Sinepuxent Brewing Company is a microbrewery located in Berlin, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '12:00 PM - 7:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '12:00 PM - 7:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '12:00 PM - 7:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '12:00 PM - 7:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '11:00 AM - 7:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '19:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '19:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '19:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '19:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '19:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Farmhouse Ale', 'IPA', 'Pilsner'],
+    amenities: ['Live Music', 'Outdoor Seating', 'Tasting Room', 'Dog Friendly'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -9185,6 +12030,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.sinbrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -9213,10 +12066,92 @@ export const directoryBreweries: Brewery[] = [
     description: 'Slate Farm Brewery is a farm brewery located in Whiteford, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Wednesday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '10:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '10:00 AM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '10:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '10:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Farmhouse Ale', 'IPA', 'Lager'],
+    amenities: ['Outdoor Seating', 'Tasting Room', 'Dog Friendly', 'Food Trucks'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -9233,6 +12168,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.slatefarmbrewery.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -9261,10 +12204,92 @@ export const directoryBreweries: Brewery[] = [
     description: 'Smoketown Brewing is a microbrewery located in Brunswick, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Wednesday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '3:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '12:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Stout'],
+    amenities: ['Full Food Menu', 'Live Music', 'Tasting Room'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -9281,6 +12306,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.smoketownbrewing.com/contact',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -10075,10 +13108,110 @@ export const directoryBreweries: Brewery[] = [
     description: 'Third Hill Brewing Co. is a brewpub located in Silver Spring, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Monday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Tuesday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Wednesday',
+        hours: '4:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '1:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '1:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '1:00 PM - 10:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '1:00 PM - 8:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '16:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '13:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '13:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '13:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '13:00',
+            closes: '20:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Tasting Room', 'Outdoor Seating', 'Merch Shop'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -10096,6 +13229,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://www.thirdhillbrewing.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
@@ -10254,10 +13395,83 @@ export const directoryBreweries: Brewery[] = [
     description: 'Upper Stem Brewery is a microbrewery located in Hagerstown, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Thursday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '3:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '1:00 PM - 9:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '1:00 PM - 6:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '15:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '13:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '13:00',
+            closes: '18:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['Farmhouse Ale', 'IPA', 'Pilsner'],
+    amenities: ['Outdoor Seating', 'Tasting Room', 'Dog Friendly', 'Kid Friendly'],
     lastVerified: '2026-12-17',
     verificationSource: 'Maryland Brewers Association current member directory',
     verificationStatus: 'Verified',
@@ -10274,6 +13488,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Other',
         checkedAt: '2026-12-17',
         confidence: 'High',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'http://www.upperstembrewery.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Maryland Brewers Association current member directory',
@@ -10302,10 +13524,92 @@ export const directoryBreweries: Brewery[] = [
     description: 'Valhalla Brewing Company is a brewpub located in Elkton, Maryland.',
     image: '/images/brewery-placeholder.svg',
     featured: false,
-    hours: [],
-    structuredHours: [],
-    beerStyles: [],
-    amenities: [],
+    hours: [
+      {
+        day: 'Wednesday',
+        hours: '11:00 AM - 9:00 PM',
+      },
+      {
+        day: 'Thursday',
+        hours: '11:00 AM - 10:00 PM',
+      },
+      {
+        day: 'Friday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Saturday',
+        hours: '11:00 AM - 11:00 PM',
+      },
+      {
+        day: 'Sunday',
+        hours: '12:00 PM - 9:00 PM',
+      },
+    ],
+    structuredHours: [
+      {
+        day: 'Monday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Tuesday',
+        isClosed: true,
+        periods: [],
+      },
+      {
+        day: 'Wednesday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '21:00',
+          },
+        ],
+      },
+      {
+        day: 'Thursday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '22:00',
+          },
+        ],
+      },
+      {
+        day: 'Friday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Saturday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '11:00',
+            closes: '23:00',
+          },
+        ],
+      },
+      {
+        day: 'Sunday',
+        isClosed: false,
+        periods: [
+          {
+            opens: '12:00',
+            closes: '21:00',
+          },
+        ],
+      },
+    ],
+    beerStyles: ['IPA', 'Pale Ale', 'Lager'],
+    amenities: ['Full Food Menu', 'Trivia Nights', 'Tasting Room'],
     lastVerified: '2026-12-17',
     verificationSource: 'Official brewery website',
     verificationStatus: 'Verified',
@@ -10323,6 +13627,14 @@ export const directoryBreweries: Brewery[] = [
         sourceType: 'Official Website',
         checkedAt: '2026-12-17',
         confidence: 'Medium',
+      },
+      hours: {
+        verified: true,
+        sourceType: 'Official Website',
+        checkedAt: '2026-12-17',
+        confidence: 'Medium',
+        sourceUrl: 'https://valhallabrewco.com',
+        notes: 'Hours taken from the official brewery website; confirm before publishing.',
       },
     },
     sourceInfo: 'Official brewery website',
