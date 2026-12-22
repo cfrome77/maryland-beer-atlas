@@ -8,6 +8,12 @@ updates:
       day: monday
       time: '06:00'
     open-pull-requests-limit: 10
+    # eslint-config-next and typescript-eslint both declare typescript ">=4.8.4 <6.1.0",
+    # so a 7.x bump makes `npm ci` fail with ERESOLVE. Revisit once they widen the range.
+    ignore:
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
     labels:
       - dependencies
     groups:
