@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@sanity/client": "^7.26.2",
+    "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^7.1.0",
     "@sentry/nextjs": "^11.28.0",
