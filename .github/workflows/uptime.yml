@@ -20,6 +20,7 @@ concurrency:
 
 env:
   HEALTHCHECK_URL: ${{ github.event.inputs.healthcheck_url || vars.HEALTHCHECK_URL }}
+  UPTIME_ALERT_ASSIGNEE: ${{ vars.UPTIME_ALERT_ASSIGNEE }}
   UPTIME_ALERT_WEBHOOK_URL: ${{ secrets.UPTIME_ALERT_WEBHOOK_URL }}
 
 jobs:
@@ -93,6 +94,8 @@ jobs:
           existing="$(gh issue list --label uptime-alert --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)"
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body "$body"
+          elif [ -n "${UPTIME_ALERT_ASSIGNEE:-}" ]; then
+            gh issue create --title "$title" --body "$body" --label uptime-alert --assignee "$UPTIME_ALERT_ASSIGNEE"
           else
             gh issue create --title "$title" --body "$body" --label uptime-alert
           fi

@@ -363,26 +363,36 @@ const curatedBreweries: Brewery[] = [
     image: 'https://images.unsplash.com/photo-1569937755861-22f34e3ce88f?auto=format&fit=crop&q=80&w=800',
     featured: false,
     hours: [
+      { day: 'Monday', hours: '4:00 PM - 9:00 PM' },
+      { day: 'Tuesday', hours: 'Closed' },
+      { day: 'Wednesday', hours: '3:00 PM - 10:00 PM' },
+      { day: 'Thursday', hours: '3:00 PM - 10:00 PM' },
       { day: 'Friday', hours: '3:00 PM - 10:00 PM' },
       { day: 'Saturday', hours: '12:00 PM - 10:00 PM' },
-      { day: 'Sunday', hours: '12:00 PM - 6:00 PM' },
+      { day: 'Sunday', hours: '12:00 PM - 8:00 PM' },
     ],
     structuredHours: [
+      { day: 'Monday', isClosed: false, periods: [{ opens: '16:00', closes: '21:00' }] },
+      { day: 'Tuesday', isClosed: true },
+      { day: 'Wednesday', isClosed: false, periods: [{ opens: '15:00', closes: '22:00' }] },
+      { day: 'Thursday', isClosed: false, periods: [{ opens: '15:00', closes: '22:00' }] },
       { day: 'Friday', isClosed: false, periods: [{ opens: '15:00', closes: '22:00' }] },
       { day: 'Saturday', isClosed: false, periods: [{ opens: '12:00', closes: '22:00' }] },
-      { day: 'Sunday', isClosed: false, periods: [{ opens: '12:00', closes: '18:00' }] },
-      { day: 'Monday', isClosed: true },
-      { day: 'Tuesday', isClosed: true },
-      { day: 'Wednesday', isClosed: true },
-      { day: 'Thursday', isClosed: true }
+      { day: 'Sunday', isClosed: false, periods: [{ opens: '12:00', closes: '20:00' }] }
     ],
     beerStyles: ['American IPA', 'Double IPA', 'Imperial Stout', 'English Pale Ale'],
-    amenities: ['Tasting Room', 'Merchandise', 'Outdoor Seating', 'Weekly Events'],
-    lastVerified: '2026-12-14',
-    verificationSource: 'Community Report',
-    verificationStatus: 'Community Submitted',
+    amenities: ['Tasting Room', 'Merchandise', 'Outdoor Seating', 'Weekly Events', 'Food Trucks'],
+    lastVerified: '2026-12-22',
+    verificationSource: 'Official Website',
+    verificationStatus: 'Verified',
     verification: {
-      general: { verified: true, sourceType: 'Community Report', checkedAt: '2026-12-14', confidence: 'Low' }
+      general: {
+        verified: true,
+        sourceType: 'Official Website',
+        sourceUrl: 'https://www.hsbeer.com/taproom',
+        checkedAt: '2026-12-22',
+        confidence: 'High'
+      }
     }
   },
   {

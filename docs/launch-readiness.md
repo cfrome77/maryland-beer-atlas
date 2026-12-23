@@ -53,6 +53,8 @@ Optional or deployment-specific:
 | `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Enables Plausible analytics after consent. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Required for shared rate limits on multiple instances. |
 | `HEALTHCHECK_URL` | GitHub repository variable. Set only after a deployed health endpoint exists. |
+| `UPTIME_ALERT_ASSIGNEE` | Optional GitHub username that owns uptime alert issues. |
+| `UPTIME_ALERT_WEBHOOK_URL` | Optional Slack- or Discord-compatible alert webhook. |
 
 ### 2. Sanity production content
 
@@ -102,14 +104,17 @@ and review non-blocking findings. The categories to expect are:
   informational, not duplicates.
 
 A launch-audit snapshot from 2026-12-22 found 22 breweries without discoverable
-social links, 3 records flagged for re-verification, 9 closed/inactive records,
-and one intentional co-located pair. Re-run the audit for current counts.
+social links, 2 records flagged for re-verification, 9 closed/inactive records,
+and one intentional co-located pair. Heavy Seas was re-verified against its
+official taproom page during this pass. Re-run the audit for current counts.
 
 ### 6. Operations
 
 - Record a rollback deployment or commit.
 - Configure Sanity backups and test an export.
 - Assign ownership for uptime alerts, error monitoring, and data corrections.
+  Set `UPTIME_ALERT_ASSIGNEE` to the uptime owner; configure Sentry alert
+  recipients in Sentry itself.
 - Set `HEALTHCHECK_URL` only after the health endpoint is live.
 
 ## Related documents

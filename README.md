@@ -411,6 +411,7 @@ The site supports cookieless analytics through Plausible. Set `NEXT_PUBLIC_ANALY
 
 - Set the repository variable `HEALTHCHECK_URL` to the deployed health endpoint, for example `https://<your-domain>/api/health`. The workflow has no default domain: while the variable is unset it exits successfully with a summary notice and does not create alerts.
 - Run the workflow manually with the `healthcheck_url` input to test a URL before saving it as a repository variable.
+- Set the optional repository variable `UPTIME_ALERT_ASSIGNEE` to a GitHub username to assign new uptime alert issues to the on-call owner.
 - Set the repository secret `UPTIME_ALERT_WEBHOOK_URL` to also send Slack-compatible (`text`) or Discord-compatible (`content`) alerts.
 
 ---

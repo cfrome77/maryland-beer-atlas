@@ -141,10 +141,11 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
-              OpenStreetMap
+              Stadia Maps
             </strong>{' '}
-            provides map tiles for the interactive maps. Tile requests are sent to
-            OpenStreetMap tile servers.
+            provides map tiles for the interactive maps by default, using OpenStreetMap
+            data. Tile requests are sent to Stadia Maps. If we configure a different tile
+            provider, requests go to that provider instead.
           </li>
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">

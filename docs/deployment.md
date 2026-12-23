@@ -188,6 +188,7 @@ production application host.
 | Name | Type | Purpose |
 |---|---|---|
 | `HEALTHCHECK_URL` | Repository variable | Optional. Deployed health endpoint, for example `https://<your-domain>/api/health`. The uptime workflow has no default URL: when this is unset it exits successfully without probing or alerting. Set it after deployment, or pass `healthcheck_url` to a manual workflow run. |
+| `UPTIME_ALERT_ASSIGNEE` | Repository variable | Optional GitHub username that receives new uptime alert issues. Leave unset to keep alerts unassigned. |
 | `UPTIME_ALERT_WEBHOOK_URL` | Repository secret | Optional Slack- or Discord-compatible alert webhook. |
 
 Store secrets in the host's encrypted environment settings, never in the
@@ -418,6 +419,7 @@ Copy this checklist into the release notes and check every item.
 - [ ] `npx playwright test --project=chromium` passes, including the strict critical/serious accessibility checks.
 - [ ] `npm run verify:launch -- --live` passes (or every warning is reviewed).
 - [ ] After deployment, set `HEALTHCHECK_URL` to the live health endpoint. The uptime workflow skips cleanly until then and does not assume a domain.
+- [ ] Set `UPTIME_ALERT_ASSIGNEE` to the GitHub username that owns uptime alerts, or document why alerts stay unassigned.
 - [ ] Legal pages are live and return HTTP 200: `/about`, `/contact`, `/privacy`, `/terms`.
 - [ ] `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_PRIVACY_EMAIL`, and `NEXT_PUBLIC_GITHUB_URL` point to real, monitored destinations.
 - [ ] Footer links to About, Contact, Privacy Policy, and Terms of Use work.

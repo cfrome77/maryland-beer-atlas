@@ -72,6 +72,10 @@ describe('Legal and trust pages', () => {
     expect(screen.getByText(/reporter name and email address/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Sanity/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/OpenStreetMap/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Stadia Maps/i).length).toBeGreaterThan(0);
+    expect(
+      screen.queryByText(/Tile requests are sent to OpenStreetMap tile servers/i)
+    ).not.toBeInTheDocument();
     expect(
       screen.getAllByText(/Maryland Online Data Privacy Act/i).length
     ).toBeGreaterThan(0);
