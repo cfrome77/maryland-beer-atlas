@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      healthcheck_url:
+        description: Optional health endpoint URL for this run
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -14,17 +19,47 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HEALTHCHECK_URL: ${{ vars.HEALTHCHECK_URL || 'https://marylandbeeratlas.com/api/health' }}
+  HEALTHCHECK_URL: ${{ github.event.inputs.healthcheck_url || vars.HEALTHCHECK_URL }}
+  UPTIME_ALERT_ASSIGNEE: ${{ vars.UPTIME_ALERT_ASSIGNEE }}
   UPTIME_ALERT_WEBHOOK_URL: ${{ secrets.UPTIME_ALERT_WEBHOOK_URL }}
 
 jobs:
   healthcheck:
-    name: Check /api/health
+    name: Check configured health endpoint
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check monitoring configuration
+        id: config
+        run: |
+          set -eu
+
+          if [ -z "$HEALTHCHECK_URL" ]; then
+            echo "HEALTHCHECK_URL is not set. Uptime monitoring is disabled until a deployed URL is configured."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Uptime monitoring skipped"
+              echo ""
+              echo "Set the repository variable \`HEALTHCHECK_URL\` after the site is deployed,"
+              echo "or dispatch this workflow with a \`healthcheck_url\` input."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          case "$HEALTHCHECK_URL" in
+            http://*|https://*) ;;
+            *)
+              echo "::error::HEALTHCHECK_URL must start with http:// or https://."
+              echo "enabled=false" >> "$GITHUB_OUTPUT"
+              exit 1
+              ;;
+          esac
+
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+
       - name: Probe health endpoint
         id: health
+        if: steps.config.outputs.enabled == 'true'
         run: |
           set -u
 
@@ -45,7 +80,7 @@ jobs:
           echo "healthy=true" >> "$GITHUB_OUTPUT"
 
       - name: Open or update uptime alert issue
-        if: failure()
+        if: failure() && steps.config.outputs.enabled == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -59,12 +94,14 @@ jobs:
           existing="$(gh issue list --label uptime-alert --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)"
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body "$body"
+          elif [ -n "${UPTIME_ALERT_ASSIGNEE:-}" ]; then
+            gh issue create --title "$title" --body "$body" --label uptime-alert --assignee "$UPTIME_ALERT_ASSIGNEE"
           else
             gh issue create --title "$title" --body "$body" --label uptime-alert
           fi
 
       - name: Send optional webhook alert
-        if: failure() && env.UPTIME_ALERT_WEBHOOK_URL != ''
+        if: failure() && steps.config.outputs.enabled == 'true' && env.UPTIME_ALERT_WEBHOOK_URL != ''
         run: |
           set -eu
 
@@ -72,7 +109,7 @@ jobs:
           curl -fsS -X POST -H 'Content-Type: application/json' -d "$payload" "$UPTIME_ALERT_WEBHOOK_URL"
 
       - name: Close uptime alerts after recovery
-        if: success()
+        if: success() && steps.config.outputs.enabled == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

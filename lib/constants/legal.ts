@@ -1,6 +1,20 @@
-export const SITE_CONTACT_EMAIL = 'contact@marylandbeeratlas.com';
-export const SITE_PRIVACY_EMAIL = 'privacy@marylandbeeratlas.com';
-export const SITE_GITHUB_URL = 'https://github.com/marylandbeeratlas/maryland-beer-atlas';
+function publicValue(value: string | undefined, fallback: string): string {
+  return value?.trim() || fallback;
+}
+
+export const SITE_CONTACT_EMAIL = publicValue(
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+  'contact@marylandbeeratlas.com'
+);
+export const SITE_PRIVACY_EMAIL = publicValue(
+  process.env.NEXT_PUBLIC_PRIVACY_EMAIL,
+  'privacy@marylandbeeratlas.com'
+);
+export const SITE_GITHUB_URL = publicValue(
+  process.env.NEXT_PUBLIC_GITHUB_URL,
+  'https://github.com/cfrome77/maryland-beer-atlas'
+).replace(/\/$/, '');
+export const SITE_GITHUB_LABEL = SITE_GITHUB_URL.replace(/^https?:\/\//, '');
 
 export const LEGAL_LAST_UPDATED = 'December 11, 2026';
 

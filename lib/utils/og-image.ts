@@ -11,6 +11,22 @@ export interface OgImageOptions {
 export const DEFAULT_OG_IMAGE = OG_IMAGE_URL;
 
 /**
+ * Social crawlers do not render SVG images. Treat local placeholders and any
+ * other SVG as missing so metadata can fall back to the PNG card instead.
+ */
+export function isSupportedOgImage(imageSource: unknown): boolean {
+  if (!imageSource) return false;
+
+  if (typeof imageSource === 'string') {
+    const trimmed = imageSource.trim();
+    if (!trimmed) return false;
+    return !/\.svg(?:[?#]|$)/i.test(trimmed);
+  }
+
+  return typeof imageSource === 'object';
+}
+
+/**
  * Transforms a Sanity image asset reference, Sanity CDN URL, or standard HTTP image URL
  * into an optimized dynamic Open Graph social sharing image asset URL.
  */
@@ -18,7 +34,7 @@ export function formatSanityOgImageUrl(
   imageSource: unknown,
   options: OgImageOptions = {}
 ): string {
-  if (!imageSource) {
+  if (!isSupportedOgImage(imageSource)) {
     return DEFAULT_OG_IMAGE;
   }
 

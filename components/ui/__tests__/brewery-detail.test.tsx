@@ -46,6 +46,9 @@ describe('Brewery Detail Page & Map Components', () => {
     expect(websiteLinks[0]).toHaveAttribute('href', 'https://www.flyingdogbrewery.com');
 
     expect(screen.getByRole('link', { name: /Call/i })).toHaveAttribute('href', 'tel:3016947899');
+    expect(screen.getByRole('link', { name: 'Facebook' })).toHaveAttribute('href', 'https://facebook.com/flyingdog');
+    expect(screen.getByRole('link', { name: 'Instagram' })).toHaveAttribute('href', 'https://instagram.com/flyingdogbrewery');
+    expect(screen.getByRole('link', { name: 'X' })).toHaveAttribute('href', 'https://twitter.com/flyingdog');
 
     // Sanity Editorial Content
     expect(screen.getByText(/Ralph Steadman Label Art Gallery/i)).toBeInTheDocument();

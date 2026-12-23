@@ -4,7 +4,12 @@ import {
   isWithinMarylandBounds,
   normalizeStreetAddress,
 } from './schemas';
-import { getDataFreshnessInfo, FreshnessCategory } from '../utils/freshness';
+import {
+  FRESH_THRESHOLD_DAYS,
+  STALE_THRESHOLD_DAYS,
+  getDataFreshnessInfo,
+  FreshnessCategory,
+} from '../utils/freshness';
 
 /**
  * Production Brewery Data Quality Standards & Audit Utilities
@@ -141,12 +146,86 @@ export function calculateHaversineDistanceMeters(
   return R * c;
 }
 
+const GENERIC_BREWERY_NAME_TOKENS = new Set([
+  'beer',
+  'brew',
+  'breweries',
+  'brewery',
+  'brewhouse',
+  'brewing',
+  'co',
+  'company',
+  'craft',
+  'inc',
+  'llc',
+  'project',
+  'taproom',
+  'the',
+  'works',
+]);
+
+function coreBreweryNameTokens(name: string): string[] {
+  const tokens = name
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const core = tokens.filter((token) => !GENERIC_BREWERY_NAME_TOKENS.has(token));
+  return core.length > 0 ? core : tokens;
+}
+
+/**
+ * Compares brewery names after dropping generic industry words such as
+ * "Brewing" and "Company". Distinct breweries that share a building (for
+ * example a production brewery and a separate taproom) should not be merged
+ * merely because their coordinates are close.
+ */
+export function namesLikelySameBrewery(first: string, second: string): boolean {
+  const firstTokens = coreBreweryNameTokens(first);
+  const secondTokens = coreBreweryNameTokens(second);
+  if (firstTokens.length === 0 || secondTokens.length === 0) return false;
+
+  const firstCore = firstTokens.join(' ');
+  const secondCore = secondTokens.join(' ');
+  if (firstCore === secondCore) return true;
+  if (firstCore.includes(secondCore) || secondCore.includes(firstCore)) return true;
+
+  const firstSet = new Set(firstTokens);
+  const shared = secondTokens.filter((token) => firstSet.has(token)).length;
+  return shared / Math.min(firstTokens.length, secondTokens.length) >= 0.75;
+}
+
+function normalizedPhone(phone: string | null | undefined): string {
+  return (phone ?? '').replace(/\D/g, '');
+}
+
+function websiteHost(website: string | null | undefined): string {
+  if (!website) return '';
+  try {
+    return new URL(website).hostname.replace(/^www\./i, '').toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+function sharesContactDetails(first: Brewery, second: Brewery): boolean {
+  const firstPhone = normalizedPhone(first.phone);
+  const secondPhone = normalizedPhone(second.phone);
+  if (firstPhone && secondPhone && firstPhone === secondPhone) return true;
+
+  const firstHost = websiteHost(first.website);
+  const secondHost = websiteHost(second.website);
+  return Boolean(firstHost && secondHost && firstHost === secondHost);
+}
+
 /**
  * Identifies potential duplicate brewery records within a dataset based on:
  * - Duplicate ID or slug
  * - Matching normalized name and city
  * - Matching normalized street address & ZIP code
- * - Geographic proximity (< 50 meters distance)
+ * - Geographic proximity (< 50 meters) plus a similar name or shared contact
  */
 export function findDuplicateBreweries(breweries: Brewery[]): DuplicateMatch[] {
   const matches: DuplicateMatch[] = [];
@@ -209,7 +288,7 @@ export function findDuplicateBreweries(breweries: Brewery[]): DuplicateMatch[] {
         continue;
       }
 
-      // 4. Check geographic proximity (< 50 meters)
+      // 4. Check geographic proximity (< 50 meters) with corroborating evidence
       if (b1.coordinates && b2.coordinates) {
         const distance = calculateHaversineDistanceMeters(
           b1.coordinates.lat,
@@ -219,6 +298,14 @@ export function findDuplicateBreweries(breweries: Brewery[]): DuplicateMatch[] {
         );
 
         if (distance <= 50) {
+          const sameName = namesLikelySameBrewery(b1.name, b2.name);
+          const sameContact = sharesContactDetails(b1, b2);
+          if (!sameName && !sameContact) {
+            // Co-located but distinct businesses still appear in the
+            // closeCoordinates report for manual review.
+            continue;
+          }
+
           seenMatches.add(pairKey);
           matches.push({
             breweryId: b2.id,
@@ -226,7 +313,9 @@ export function findDuplicateBreweries(breweries: Brewery[]): DuplicateMatch[] {
             duplicateOfId: b1.id,
             duplicateOfName: b1.name,
             matchReason: 'geographic_proximity',
-            details: `Coordinates located within ${Math.round(distance)} meters of each other`,
+            details: `Coordinates located within ${Math.round(distance)} meters of each other${
+              sameContact ? ' with matching contact details' : ''
+            }`,
           });
         }
       }
@@ -467,6 +556,26 @@ export function auditVerificationFreshness(
         issue: 'missing_date',
         details: 'No lastVerified date provided.',
       });
+    } else if (b.verificationStatus === 'Needs Review') {
+      reports.push({
+        breweryId: b.id,
+        breweryName: b.name,
+        lastVerified: b.lastVerified,
+        freshnessCategory: info.freshnessCategory,
+        daysSinceVerified: info.daysSinceVerified,
+        issue: 'needs_review',
+        details: info.freshnessSummary,
+      });
+    } else if (b.verificationStatus === 'Community Submitted') {
+      reports.push({
+        breweryId: b.id,
+        breweryName: b.name,
+        lastVerified: b.lastVerified,
+        freshnessCategory: info.freshnessCategory,
+        daysSinceVerified: info.daysSinceVerified,
+        issue: 'unverified_status',
+        details: info.freshnessSummary,
+      });
     } else if (info.freshnessCategory === 'stale') {
       reports.push({
         breweryId: b.id,
@@ -475,7 +584,7 @@ export function auditVerificationFreshness(
         freshnessCategory: 'stale',
         daysSinceVerified: info.daysSinceVerified,
         issue: 'stale_verification',
-        details: `Last verified ${info.daysSinceVerified} days ago (${b.lastVerified}). Exceeds 90-day fresh threshold.`,
+        details: `Last verified ${info.daysSinceVerified} days ago (${b.lastVerified}). Exceeds ${FRESH_THRESHOLD_DAYS}-day fresh threshold.`,
       });
     } else if (info.freshnessCategory === 'outdated') {
       reports.push({
@@ -485,17 +594,7 @@ export function auditVerificationFreshness(
         freshnessCategory: 'outdated',
         daysSinceVerified: info.daysSinceVerified,
         issue: 'outdated_verification',
-        details: `Last verified ${info.daysSinceVerified} days ago (${b.lastVerified}). Exceeds 180-day stale threshold.`,
-      });
-    } else if (b.verificationStatus === 'Needs Review') {
-      reports.push({
-        breweryId: b.id,
-        breweryName: b.name,
-        lastVerified: b.lastVerified,
-        freshnessCategory: info.freshnessCategory,
-        daysSinceVerified: info.daysSinceVerified,
-        issue: 'needs_review',
-        details: 'Data flagged with status "Needs Review".',
+        details: `Last verified ${info.daysSinceVerified} days ago (${b.lastVerified}). Exceeds ${STALE_THRESHOLD_DAYS}-day stale threshold.`,
       });
     }
   }

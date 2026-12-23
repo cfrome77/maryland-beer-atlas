@@ -38,7 +38,7 @@ export default function OfflinePage() {
   return (
     <div className="flex min-h-[75vh] flex-col justify-center bg-zinc-50 py-20 dark:bg-zinc-900">
       <PageContainer size="default" className="flex max-w-2xl flex-col items-center text-center">
-        <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-amber-500/20 bg-amber-500/10 text-amber-600 shadow-sm dark:text-amber-400">
+        <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-amber-500/20 bg-amber-500/10 text-amber-800 shadow-sm dark:text-amber-400">
           <WifiOff className="h-10 w-10" aria-hidden="true" />
         </div>
 
@@ -62,7 +62,7 @@ export default function OfflinePage() {
               href={href}
               className="flex items-start gap-3 rounded-2xl border border-zinc-200 bg-white p-4 text-left transition-all hover:border-amber-400 dark:border-zinc-800 dark:bg-zinc-950"
             >
-              <span className="shrink-0 rounded-xl bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">
+              <span className="shrink-0 rounded-xl bg-amber-500/10 p-2 text-amber-800 dark:text-amber-400">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <span>

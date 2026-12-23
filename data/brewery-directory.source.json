@@ -10,6 +10,11 @@
     "zipCode": "21784",
     "phone": "443-218-1410",
     "website": "https://1623brewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/1623brewing",
+      "instagram": "https://instagram.com/1623brewingco",
+      "twitter": "https://x.com/1623brewing"
+    },
     "description": "A brewpub in Eldersburg, 1623 Brewing operates at 5975 Exchange Drive in southern Carroll County, within reach of Sykesville and Mount Airy. Its taproom serves a full food menu and has outdoor seating, and the brewery is a current Maryland Brewers Association member. Tip: it is closed Monday, opens at 2 p.m. Tuesday through Thursday, and opens at 10 a.m. on weekends, so check 1623brewing.com before you drive out.",
     "lat": 39.416402,
     "lng": -76.977357,
@@ -106,6 +111,10 @@
     "zipCode": "21502",
     "phone": "301-338-2490",
     "website": "http://1812brewery.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/1812Brewery",
+      "instagram": "https://instagram.com/1812brewery"
+    },
     "description": "1812 Brewery is a microbrewery on Mason Road in Cumberland, in Maryland's western panhandle. Its taproom is open Wednesday through Sunday, with weekday evening hours and a Saturday opening at noon. Tip: western Maryland trips cover long distances, so confirm the current schedule on 1812brewery.com before setting out.",
     "lat": 39.702148,
     "lng": -78.700853,
@@ -193,6 +202,10 @@
     "zipCode": "21903",
     "phone": "410-618-2046",
     "website": "http://www.5thcompanybrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/5thcompanybrewing",
+      "instagram": "https://instagram.com/5thcobrewing"
+    },
     "description": "5th Company Brewing is a brewpub on Front Street in Perryville, a Cecil County town near the head of the Chesapeake Bay. The taproom opens Tuesday through Sunday and runs late on Friday and Saturday. Tip: check the brewery's website for current hours before visiting.",
     "lat": 39.558161,
     "lng": -76.076991,
@@ -278,6 +291,10 @@
     "zipCode": "20852",
     "phone": "301-841-7123",
     "website": "http://www.7locksbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/7LocksBrewing",
+      "instagram": "https://instagram.com/7LocksBrewing"
+    },
     "description": "7 Locks Brewing is a microbrewery on Wilkins Avenue in Rockville, close to the Shady Grove corridor in Montgomery County. The taproom is open Tuesday through Sunday, with earlier weekend openings and a Friday start at 3 p.m. Tip: confirm hours on 7locksbrewing.com, especially before a weekday visit.",
     "lat": 39.056124,
     "lng": -77.110342,
@@ -363,6 +380,10 @@
     "zipCode": "21740",
     "phone": "301-791-5915",
     "website": "http://www.antietambrewery.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/Antietam-Brewery-Western-Maryland-Pkwy-262514007583573",
+      "instagram": "https://instagram.com/antietambrewery"
+    },
     "description": "Antietam Brewery is a microbrewery on Western Maryland Parkway in Hagerstown, in Washington County. Its taproom opens Tuesday through Sunday, with afternoon hours on weekdays and a noon start on weekends. Tip: check antietambrewery.com for current hours and any event schedule before your visit.",
     "lat": 39.639784,
     "lng": -77.760977,
@@ -452,6 +473,10 @@
     "zipCode": "21701",
     "phone": "301-338-8229",
     "website": "http://www.attaboybeer.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/attaboybeer",
+      "instagram": "https://instagram.com/attaboybeer"
+    },
     "description": "Attaboy Beer is a microbrewery at 400 Sagner Avenue in Frederick, part of the city's growing brewery district. The taproom is open daily except Monday from noon to 10 p.m., with food trucks, outdoor seating, and a dog- and kid-friendly setup. Tip: check attaboybeer.com for the current food-truck lineup before you go.",
     "lat": 39.412116,
     "lng": -77.402445,
@@ -633,6 +658,9 @@
     "zipCode": "20814",
     "phone": "301-686-8211",
     "website": "https://babycatbrewery.com",
+    "socialLinks": {
+      "instagram": "https://instagram.com/babycatbrewery"
+    },
     "description": "BabyCat Brewery is a microbrewery on Rugby Avenue in Bethesda, Montgomery County. Its taproom runs Wednesday through Sunday, with afternoon hours on weekdays and a noon opening on Friday and Saturday. Tip: check babycatbrewery.com for current hours before visiting.",
     "lat": 38.991017,
     "lng": -77.098178,
@@ -713,6 +741,10 @@
     "zipCode": "21078",
     "phone": "443-417-0534",
     "website": "https://batteryislandbrewing.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/batteryislandbrewing",
+      "twitter": "https://x.com/BatteryIsland"
+    },
     "description": "Battery Island Brewing Company is a microbrewery on North Washington Street in Havre de Grace, Harford County. The brewery announced it will close its current location at the end of December 2026 and relocate within Havre de Grace, so the address in this listing is temporary. Tip: confirm the new address and opening date on batteryislandbrewing.com before planning a visit.",
     "lat": 39.547944,
     "lng": -76.089657,
@@ -740,6 +772,10 @@
     "zipCode": "21915",
     "phone": "",
     "website": "https://www.bayheadsbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/bayheadsbrewing",
+      "instagram": "https://instagram.com/bayheadsbrewing"
+    },
     "description": "Bayheads Brewing Company is a microbrewery on Second Street in Chesapeake City, a canal town in Cecil County. The taproom opens Wednesday through Sunday, with a Thursday start at 2 p.m. and late Friday and Saturday hours. Tip: check bayheadsbrewing.com for current hours before visiting.",
     "lat": 39.52732,
     "lng": -75.812928,
@@ -826,6 +862,10 @@
     "zipCode": "21811",
     "phone": "443-836-5199",
     "website": "https://www.berlinbeerco.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/berlinbeerco",
+      "instagram": "https://instagram.com/berlinbeerco"
+    },
     "description": "Berlin Beer Company is a microbrewery on Broad Street in Berlin, in Worcester County on Maryland's Eastern Shore. The taproom is open seven days a week, starting at 11 a.m. and staying open later Thursday through Saturday. Tip: confirm hours on berlinbeerco.com before a day trip to the beach towns.",
     "lat": 38.326084,
     "lng": -75.222262,
@@ -916,6 +956,9 @@
     "zipCode": "21120",
     "phone": "443-934-4231",
     "website": "http://www.bigtruckfarms.com",
+    "socialLinks": {
+      "instagram": "https://instagram.com/bigtruckfarms"
+    },
     "description": "Big Truck Farm Brewery is a farm brewery on Cameron Mill Road in Parkton, in northern Baltimore County. Its taproom is open Thursday through Sunday from noon to 8 p.m., leaving weekdays for a quieter farm visit. Tip: check bigtruckfarms.com for current hours before you go.",
     "lat": 39.671074,
     "lng": -76.660355,
@@ -1163,6 +1206,10 @@
     "zipCode": "21701",
     "phone": "301-631-0089",
     "website": "http://www.brewers-alley.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/brewers.alley",
+      "instagram": "https://instagram.com/brewersalley"
+    },
     "description": "Brewer's Alley Restaurant & Brewery is a brewpub on North Market Street in downtown Frederick, a fixture of the city's historic restaurant row. It is open daily from 11 a.m., with kitchen and bar hours running late on Friday and Saturday. Tip: reserve a table on brewers-alley.com if you want dinner with your beer, since downtown Frederick gets busy on weekends.",
     "lat": 39.416073,
     "lng": -77.410455,
@@ -1253,6 +1300,9 @@
     "zipCode": "21520",
     "phone": "301-691-2739",
     "website": "https://breweryandthebeastmd.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/breweryandthebeastmd"
+    },
     "description": "Brewery and the Beast is a brewpub on South Main Street in Accident, in Garrett County. The kitchen and taproom are open daily except Tuesday, with later hours on Friday and Saturday, and the company also runs a taproom in nearby Oakland. Tip: confirm hours and the Oakland taproom schedule on breweryandthebeastmd.com before a Deep Creek Lake trip.",
     "lat": 39.620503,
     "lng": -79.324889,
@@ -1344,6 +1394,9 @@
     "zipCode": "21787",
     "phone": "410-390-9016",
     "website": "http://www.breweryfire.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/Breweryfire"
+    },
     "description": "Brewery Fire is a microbrewery on Old Taneytown Road in Taneytown, Carroll County. Its taproom opens Wednesday through Sunday, with a 3 p.m. start on Wednesday and Thursday and noon openings on the weekend. Tip: check breweryfire.com for current hours before making the drive through northern Carroll County.",
     "lat": 39.64673,
     "lng": -77.155309,
@@ -1430,6 +1483,11 @@
     "zipCode": "20833",
     "phone": "301-260-1000",
     "website": "http://www.brookevillebeerfarm.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/brookevillebeerfarm",
+      "instagram": "https://instagram.com/brookevillebeerfarm",
+      "twitter": "https://x.com/brookevillebeer"
+    },
     "description": "Brookeville Beer Farm is a farm brewery on Georgia Avenue in Brookeville, Montgomery County. It is a Maryland Brewers Association member with outdoor seating, food trucks, and a dog- and kid-friendly taproom. Tip: hours run from noon to 8 p.m. Monday through Thursday, with later Friday and earlier weekend openings, so check brookevillebeerfarm.com before you visit.",
     "lat": 39.178089,
     "lng": -77.057925,
@@ -1531,6 +1589,9 @@
     "zipCode": "21617",
     "phone": "",
     "website": "http://www.bullandgoatbrewery.com",
+    "socialLinks": {
+      "instagram": "https://instagram.com/bullandgoatbrewery"
+    },
     "description": "Bull & Goat Brewery is a microbrewery on Banjo Lane in Centreville, the seat of Queen Anne's County. Its taproom is open Wednesday through Saturday, with afternoon hours on weekdays and a 2 p.m. start on Saturday. Tip: check bullandgoatbrewery.com for current hours before crossing the Bay Bridge.",
     "lat": 39.045172,
     "lng": -76.062715,
@@ -1612,6 +1673,10 @@
     "zipCode": "21801",
     "phone": "443-978-7320",
     "website": "http://www.burnishbeerco.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/burnishbeerco",
+      "instagram": "https://instagram.com/burnishbeerco"
+    },
     "description": "Burnish Beer Company is a brewpub on Northwood Drive in Salisbury, Wicomico County. The taproom is open daily, with a Sunday opening at 10 a.m. and evening hours through the week. Tip: confirm hours on burnishbeerco.com before a visit to Maryland's Lower Eastern Shore.",
     "lat": 38.408398,
     "lng": -75.575943,
@@ -1900,6 +1965,11 @@
     "zipCode": "21113",
     "phone": "443-569-9187",
     "website": "https://www.crookedcrabbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/crookedcrabbeer",
+      "instagram": "https://instagram.com/crookedcrabbeer",
+      "twitter": "https://x.com/crookedcrabbeer"
+    },
     "description": "Crooked Crab Brewing Company is a microbrewery on Telegraph Road in Odenton, Anne Arundel County. It is a Maryland Brewers Association member with a taproom that serves pizza and sells cans to go. Tip: the taproom opens at 2 p.m. Monday through Wednesday and at noon Thursday through Sunday, so check the brewery's website before you go.",
     "lat": 39.097292,
     "lng": -76.694824,
@@ -2001,6 +2071,10 @@
     "zipCode": "21666",
     "phone": "410-980-8097",
     "website": "http://www.cultclassicbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/cultclassicbrewing",
+      "instagram": "https://instagram.com/cultclassicbrewing"
+    },
     "description": "Cult Classic Brewing is a microbrewery on Shopping Center Drive in Stevensville, on Kent Island in Queen Anne's County. The taproom serves a full food menu and hosts live music and trivia nights, with outdoor seating available. Tip: it opens at 4 p.m. Monday and 11 a.m. the rest of the week, so confirm event details on cultclassicbrewing.com before crossing the Bay Bridge.",
     "lat": 38.975701,
     "lng": -76.297885,
@@ -2108,6 +2182,10 @@
     "zipCode": "21851",
     "phone": "443-437-0110",
     "website": "https://www.cypressrootsbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/cypressrootsbrewing",
+      "instagram": "https://instagram.com/cypressrootsbrewingco"
+    },
     "lat": 38.07507,
     "lng": -75.568421,
     "member": false,
@@ -2292,6 +2370,9 @@
     "zipCode": "21230",
     "phone": "443-400-0033",
     "website": "https://www.diamondbackbeer.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/diamondbackbrewingco"
+    },
     "lat": 39.268751,
     "lng": -76.597402,
     "member": true,
@@ -2399,6 +2480,10 @@
     "zipCode": "21050",
     "phone": "443-371-2354",
     "website": "http://www.doublegroovebrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/doublegroovebrewing",
+      "instagram": "https://instagram.com/doublegroovebrewing"
+    },
     "lat": 39.568627,
     "lng": -76.358559,
     "member": true,
@@ -2478,6 +2563,11 @@
     "zipCode": "21237",
     "phone": "443-559-9900",
     "website": "https://www.duclaw.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/DuClawBrewing",
+      "instagram": "https://instagram.com/duclawbrewingco",
+      "twitter": "https://x.com/duclawbrewing"
+    },
     "lat": 39.280595,
     "lng": -76.594377,
     "member": false,
@@ -2501,6 +2591,9 @@
     "zipCode": "21663",
     "phone": "410-714-1999",
     "website": "http://www.easternshorebrewing.com",
+    "socialLinks": {
+      "instagram": "https://instagram.com/eastern_shore_brewing"
+    },
     "description": "Eastern Shore Brewing is a microbrewery on South Talbot Street in Saint Michaels, Talbot County. Its taproom has outdoor seating and a merch shop, and its official website lists current hours. Tip: it is closed Tuesday and Wednesday, opens at noon other days, and stays open until 9 p.m. on Saturday, so check easternshorebrewing.com before you visit.",
     "lat": 38.781136,
     "lng": -76.221994,
@@ -2597,6 +2690,10 @@
     "zipCode": "21629",
     "phone": "443-448-7506",
     "website": "https://www.edentownbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/edentownbrewing",
+      "instagram": "https://instagram.com/edentownbrewing"
+    },
     "description": "Eden Town Brewing Company is a microbrewery on North 8th Street in Denton, the seat of Caroline County. It is a Maryland Brewers Association member with outdoor seating, food trucks, and a dog- and kid-friendly taproom. Tip: it opens at 2 p.m. Thursday, noon Friday through Sunday, and is closed Monday through Wednesday, so check edentownbrewing.com before you go.",
     "lat": 38.885025,
     "lng": -75.82267,
@@ -2683,6 +2780,10 @@
     "zipCode": "21921",
     "phone": "443-207-8454",
     "website": "https://www.elkriverbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/elkriverbrewing",
+      "instagram": "https://instagram.com/elkriverbrewing"
+    },
     "lat": 39.607805,
     "lng": -75.829369,
     "member": false,
@@ -2768,6 +2869,10 @@
     "zipCode": "20650",
     "phone": "",
     "website": "https://www.everydaysaintbrewhouse.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/EverydaySaintBrewhouse",
+      "instagram": "https://instagram.com/everydaysaintbrewhouse"
+    },
     "description": "Everyday Saint Brewhouse is a microbrewery on Washington Street in Leonardtown, the seat of St. Mary's County. The taproom is open Thursday through Saturday, with a 3 p.m. start on Thursday and noon openings on Friday and Saturday. Tip: confirm hours on everydaysaintbrewhouse.com before making the drive to southern Maryland.",
     "lat": 38.291914,
     "lng": -76.635533,
@@ -2838,6 +2943,11 @@
     "zipCode": "21804",
     "phone": "443-260-2337",
     "website": "http://www.evolutioncraftbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/259430286959",
+      "instagram": "https://instagram.com/evolutioncraftbrewing",
+      "twitter": "https://x.com/evolutionbeer"
+    },
     "lat": 38.360471,
     "lng": -75.595628,
     "member": true,
@@ -2939,6 +3049,10 @@
     "zipCode": "21154",
     "phone": "",
     "website": "http://fallingbranchbeer.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/fallingbranchbeer",
+      "instagram": "https://instagram.com/fallingbranchbeer"
+    },
     "lat": 39.66665,
     "lng": -76.370817,
     "member": false,
@@ -3030,6 +3144,10 @@
     "zipCode": "21136",
     "phone": "",
     "website": "http://www.farmacybrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/farmacybrewing",
+      "instagram": "https://instagram.com/farmacybrewing"
+    },
     "lat": 39.551433,
     "lng": -76.753232,
     "member": false,
@@ -3105,6 +3223,11 @@
     "zipCode": "21842",
     "phone": "240-472-4120",
     "website": "https://www.fincitybrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/fincity.brewingcompany",
+      "instagram": "https://instagram.com/fincitybrews",
+      "twitter": "https://x.com/FinCityBrews"
+    },
     "lat": 38.335872,
     "lng": -75.103547,
     "member": false,
@@ -3128,6 +3251,10 @@
     "zipCode": "21791",
     "phone": "443-937-6170",
     "website": "http://www.floodzonebrewery.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/thefloodzoneub",
+      "instagram": "https://instagram.com/floodzoneub"
+    },
     "lat": 39.571931,
     "lng": -77.175889,
     "member": true,
@@ -3207,6 +3334,10 @@
     "zipCode": "21403",
     "phone": "443-221-7277",
     "website": "https://www.forwardeastport.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/forwardbrewing",
+      "instagram": "https://instagram.com/forwardbrewing"
+    },
     "lat": 38.970991,
     "lng": -76.482159,
     "member": true,
@@ -3296,6 +3427,10 @@
     "zipCode": "21771",
     "phone": "301-639-7146",
     "website": "http://www.freysbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/FreysBrewing",
+      "instagram": "https://instagram.com/freysbrewing"
+    },
     "lat": 39.470699,
     "lng": -77.203461,
     "member": false,
@@ -3342,6 +3477,10 @@
     "zipCode": "21202",
     "phone": "410-305-9953",
     "website": "http://www.guilfordhall.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/guilfordhallbrewery",
+      "instagram": "https://instagram.com/guilfordhallbrewery"
+    },
     "lat": 39.308303,
     "lng": -76.612064,
     "member": true,
@@ -3458,6 +3597,10 @@
     "zipCode": "21078",
     "phone": "410-914-5727",
     "website": "http://www.hopkinsfarmbrewery.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/hopkinsfarmbrewery",
+      "instagram": "https://instagram.com/hopkinsfarmbrewery"
+    },
     "lat": 39.570405,
     "lng": -76.180626,
     "member": true,
@@ -3537,6 +3680,11 @@
     "zipCode": "21014",
     "phone": "410-937-0108",
     "website": "https://www.independentbrew.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/independentbrew",
+      "instagram": "https://instagram.com/independent_brewing_co",
+      "twitter": "https://x.com/IndependentBCO"
+    },
     "lat": 39.539861,
     "lng": -76.356478,
     "member": true,
@@ -3801,6 +3949,10 @@
     "zipCode": "21157",
     "phone": "410-876-0101",
     "website": "http://www.johanssonsdininghouse.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/Johanssons-Dining-House-195179113868069",
+      "instagram": "https://instagram.com/johanssonsdininghouse"
+    },
     "lat": 39.57539,
     "lng": -76.995931,
     "member": false,
@@ -3827,6 +3979,9 @@
     "zipCode": "20650",
     "phone": "240-498-1109",
     "website": "https://www.jubileefarmfermentations.com",
+    "socialLinks": {
+      "instagram": "https://instagram.com/jubileefarmfermentations"
+    },
     "lat": 38.212606,
     "lng": -76.555451,
     "member": false,
@@ -3853,6 +4008,11 @@
     "zipCode": "21224",
     "phone": "410-477-2337",
     "website": "http://www.keybrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/Key-Brewing-Co-175680109145072",
+      "instagram": "https://instagram.com/keybrewing",
+      "twitter": "https://x.com/Keybrewing"
+    },
     "lat": 39.292972,
     "lng": -76.562202,
     "member": false,
@@ -3964,6 +4124,11 @@
     "zipCode": "20613",
     "phone": "240-476-3822",
     "website": "https://www.libcobeer.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/liquidintrusionbrewingco",
+      "instagram": "https://instagram.com/liquidintrusionbrewingco",
+      "twitter": "https://x.com/liquidintrusion"
+    },
     "lat": 38.680293,
     "lng": -76.879511,
     "member": true,
@@ -3981,6 +4146,11 @@
     "zipCode": "21771",
     "phone": "301-703-1165",
     "website": "http://www.liquidityaleworks.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/liquidityaleworks",
+      "instagram": "https://instagram.com/liquidityaleworks",
+      "twitter": "https://x.com/liquidityales"
+    },
     "lat": 39.377486,
     "lng": -77.154185,
     "member": true,
@@ -4081,6 +4251,10 @@
     "zipCode": "21766",
     "phone": "301-697-3519",
     "website": "https://locustpostbrewery.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/locustpostbrewery",
+      "instagram": "https://instagram.com/locustpostbrewery"
+    },
     "lat": 39.703205,
     "lng": -78.38974,
     "member": true,
@@ -4161,6 +4335,9 @@
     "zipCode": "20832",
     "phone": "240-261-4967",
     "website": "https://loneoakbrewingco.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/loneoakbrewingco"
+    },
     "lat": 39.176506,
     "lng": -77.101776,
     "member": true,
@@ -4240,6 +4417,9 @@
     "zipCode": "21230",
     "phone": "",
     "website": "https://www.m8beer.com",
+    "socialLinks": {
+      "instagram": "https://instagram.com/m8beerco"
+    },
     "lat": 39.274457,
     "lng": -76.620401,
     "member": true,
@@ -4334,6 +4514,11 @@
     "zipCode": "21042",
     "phone": "410-997-7771",
     "website": "http://www.manorhillbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/manorhillbrew",
+      "instagram": "https://instagram.com/Manorhillbrew",
+      "twitter": "https://x.com/Manorhillbrew"
+    },
     "lat": 39.250241,
     "lng": -76.884996,
     "member": true,
@@ -4403,6 +4588,11 @@
     "zipCode": "21629",
     "phone": "410-479-4720",
     "website": "http://www.marketstreet.pub",
+    "socialLinks": {
+      "facebook": "https://facebook.com/marketstreetpublichouse",
+      "instagram": "https://instagram.com/marketstreetpub",
+      "twitter": "https://x.com/MarketStreetPub"
+    },
     "lat": 38.886037,
     "lng": -75.831804,
     "member": false,
@@ -4498,6 +4688,10 @@
     "zipCode": "21701",
     "phone": "240-651-1424",
     "website": "http://www.midnightrunbrew.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/MidnightRunBrew",
+      "instagram": "https://instagram.com/midnightrunbrew"
+    },
     "lat": 39.42677,
     "lng": -77.402699,
     "member": false,
@@ -4756,6 +4950,10 @@
     "zipCode": "21224",
     "phone": "667-309-3653",
     "website": "http://www.mobtownbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/MobtownBrewing",
+      "instagram": "https://instagram.com/mobtownbrewing"
+    },
     "lat": 39.28385,
     "lng": -76.5625,
     "member": false,
@@ -4846,6 +5044,11 @@
     "zipCode": "21224",
     "phone": "410-599-3008",
     "website": "http://www.monumentcitybrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/monumentcitybrewing",
+      "instagram": "https://instagram.com/monumentcitybrewing",
+      "twitter": "https://x.com/MonumentBrewing"
+    },
     "lat": 39.292567,
     "lng": -76.562127,
     "member": true,
@@ -4925,6 +5128,10 @@
     "zipCode": "20678",
     "phone": "443-968-9426",
     "website": "http://www.mullysbrewery.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/mullysbrewery",
+      "instagram": "https://instagram.com/mullysbrewery"
+    },
     "description": "Mully's Brewery is a microbrewery on Schooner Lane in Prince Frederick, the seat of Calvert County. It is a Maryland Brewers Association member with a taproom, merch shop, live music, and trivia nights. Tip: it opens at 3 p.m. Wednesday through Friday and at noon on weekends, so check mullysbrewery.com before you visit.",
     "lat": 38.510429,
     "lng": -76.647814,
@@ -5016,6 +5223,9 @@
     "zipCode": "21230",
     "phone": "516-375-4633",
     "website": "https://mystiquebarrelbrewing.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/mystiquebarrelbrewing"
+    },
     "lat": 39.283118,
     "lng": -76.631484,
     "member": false,
@@ -5107,6 +5317,11 @@
     "zipCode": "21211",
     "phone": "443-438-4846",
     "website": "https://www.nepenthebrewingco.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/NepentheBrewingCo",
+      "instagram": "https://instagram.com/nepenthebrewingco",
+      "twitter": "https://x.com/nepenthebrewco"
+    },
     "lat": 39.331394,
     "lng": -76.635368,
     "member": true,
@@ -5196,6 +5411,10 @@
     "zipCode": "20701",
     "phone": "301-960-3333",
     "website": "https://www.notch8brewery.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/notch8brewery",
+      "instagram": "https://instagram.com/notch8_brewery"
+    },
     "lat": 39.124639,
     "lng": -76.793854,
     "member": false,
@@ -5291,6 +5510,10 @@
     "zipCode": "21701",
     "phone": "301-624-1700",
     "website": "http://OldeMother.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/OldeMother",
+      "instagram": "https://instagram.com/oldemotherbrewing"
+    },
     "lat": 39.40928,
     "lng": -77.391214,
     "member": true,
@@ -5390,6 +5613,11 @@
     "zipCode": "21213",
     "phone": "410-483-3302",
     "website": "http://www.oliverbrewingco.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/oliverbrewingco",
+      "instagram": "https://instagram.com/oliverbrewingco",
+      "twitter": "https://x.com/oliverbrewingco"
+    },
     "lat": 39.314883,
     "lng": -76.553179,
     "member": true,
@@ -5407,6 +5635,10 @@
     "zipCode": "21668",
     "phone": "410-708-5424",
     "website": "http://www.patriotacresfarmbrewery.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/pg/patriotfarmbrew",
+      "instagram": "https://instagram.com/patriotacresfarmbrewery"
+    },
     "lat": 39.222283,
     "lng": -75.867361,
     "member": false,
@@ -5487,6 +5719,10 @@
     "zipCode": "21054",
     "phone": "443-302-2535",
     "website": "http://phermbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/phermbrewingco",
+      "instagram": "https://instagram.com/phermbrewing"
+    },
     "lat": 39.027608,
     "lng": -76.685576,
     "member": true,
@@ -5581,6 +5817,9 @@
     "zipCode": "21230",
     "phone": "443-438-6058",
     "website": "https://pickettbrewingco.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/pickettbrewing"
+    },
     "lat": 39.278812,
     "lng": -76.627809,
     "member": true,
@@ -5670,6 +5909,9 @@
     "zipCode": "21074",
     "phone": "443-639-2980",
     "website": "http://www.pipethesidebrewingcompany.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/pipethesidebrewing"
+    },
     "lat": 39.593685,
     "lng": -76.843584,
     "member": false,
@@ -5755,6 +5997,10 @@
     "zipCode": "21220",
     "phone": "410-630-9164",
     "website": "https://www.poolesbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/poolesIslandbrewery",
+      "instagram": "https://instagram.com/poolesislandbrewery"
+    },
     "lat": 39.352561,
     "lng": -76.400825,
     "member": true,
@@ -5934,6 +6180,10 @@
     "zipCode": "21201",
     "phone": "410-244-8900",
     "website": "https://www.prattstreetalehouse.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/prattstreetalehouse",
+      "instagram": "https://instagram.com/prattstreetalehouse"
+    },
     "lat": 39.286591,
     "lng": -76.618154,
     "member": false,
@@ -6039,6 +6289,10 @@
     "zipCode": "21703",
     "phone": "240-490-8943",
     "website": "http://prospectpointbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/prospectpointbrew",
+      "instagram": "https://instagram.com/prospect_point_brewing"
+    },
     "lat": 39.386584,
     "lng": -77.476992,
     "member": true,
@@ -6128,6 +6382,10 @@
     "zipCode": "21158",
     "phone": "410-848-3993",
     "website": "http://www.pubdog.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/pubdogfh",
+      "twitter": "https://x.com/pubdog"
+    },
     "lat": 39.550452,
     "lng": -77.052298,
     "member": true,
@@ -6219,6 +6477,10 @@
     "zipCode": "21701",
     "phone": "240-446-9034",
     "website": "https://rakbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/RAKBrewingCo",
+      "instagram": "https://instagram.com/rakbrewingco"
+    },
     "lat": 39.412217,
     "lng": -77.40337,
     "member": true,
@@ -6308,6 +6570,11 @@
     "zipCode": "21613",
     "phone": "410-725-7922",
     "website": "http://www.rarbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/rarbrew",
+      "instagram": "https://instagram.com/rarbrew",
+      "twitter": "https://x.com/rarbrew"
+    },
     "description": "RAR Brewing is a microbrewery on Poplar Street in Cambridge, Dorchester County, on Maryland's Eastern Shore. The taproom serves a full food menu and hosts live music, with a merch shop on site. Tip: it opens at 11 a.m. daily and stays open until 11 p.m. on Friday and Saturday, so check rarbrewing.com before you visit.",
     "lat": 38.570229,
     "lng": -76.077455,
@@ -6415,6 +6682,10 @@
     "zipCode": "21045",
     "phone": "410-312-4907",
     "website": "https://recklessshepherd.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/RECKLESSSHEPHERD",
+      "instagram": "https://instagram.com/reckless_shepherd"
+    },
     "lat": 39.187729,
     "lng": -76.821059,
     "member": true,
@@ -6515,6 +6786,9 @@
     "zipCode": "21771",
     "phone": "301-831-5889",
     "website": "http://www.redshedman.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/RedShedman"
+    },
     "lat": 39.422899,
     "lng": -77.1925,
     "member": true,
@@ -6603,6 +6877,10 @@
     "zipCode": "21701",
     "phone": "301-732-4880",
     "website": "http://www.rockwellbrewery.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/rockwellbrewery",
+      "instagram": "https://instagram.com/rockwellbrewery"
+    },
     "lat": 39.440182,
     "lng": -77.380882,
     "member": true,
@@ -6646,6 +6924,10 @@
     "zipCode": "20629",
     "phone": "410-394-3825",
     "website": "http://www.ruddyduckbrewery.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/Ruddyduckbrewery",
+      "instagram": "https://instagram.com/ruddyduckbrewery"
+    },
     "lat": 38.350501,
     "lng": -76.45795,
     "member": false,
@@ -6863,6 +7145,9 @@
     "zipCode": "21701",
     "phone": "301-664-2618",
     "website": "http://sandboxbrewhouse.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/sandboxbrewhouse"
+    },
     "lat": 39.424873,
     "lng": -77.40282,
     "member": true,
@@ -6963,6 +7248,11 @@
     "zipCode": "21045",
     "phone": "443-542-9304",
     "website": "https://sapwoodcellars.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/sapwoodcellars",
+      "instagram": "https://instagram.com/sapwoodcellars",
+      "twitter": "https://x.com/sapwoodcellars"
+    },
     "lat": 39.229395,
     "lng": -76.823077,
     "member": true,
@@ -7047,6 +7337,11 @@
     "zipCode": "20910",
     "phone": "301-288-1112",
     "website": "https://www.silverbranchbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/silverbranchus",
+      "instagram": "https://instagram.com/silverbranchus",
+      "twitter": "https://x.com/silverbranchus"
+    },
     "lat": 38.99499,
     "lng": -77.031295,
     "member": true,
@@ -7218,6 +7513,10 @@
     "zipCode": "21160",
     "phone": "410-231-3317",
     "website": "http://www.slatefarmbrewery.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/slatefarmbrewery",
+      "instagram": "https://instagram.com/slatefarmbrewery"
+    },
     "lat": 39.703689,
     "lng": -76.336975,
     "member": true,
@@ -7308,6 +7607,10 @@
     "zipCode": "21716",
     "phone": "301-834-4828",
     "website": "http://www.smoketownbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/smoketownbrewing",
+      "instagram": "https://instagram.com/smoketownbrewing"
+    },
     "lat": 39.313651,
     "lng": -77.630293,
     "member": true,
@@ -7397,6 +7700,10 @@
     "zipCode": "21701",
     "phone": "",
     "website": "http://www.steinhardtbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/pages/category/Brewery/Steinhardt-Brewing-Company-107845457649900",
+      "instagram": "https://instagram.com/steinhardt_brewing_co"
+    },
     "lat": 39.391045,
     "lng": -77.512519,
     "member": true,
@@ -7476,6 +7783,9 @@
     "zipCode": "20872",
     "phone": "301-256-3118",
     "website": "http://stonesilobrewery.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/stonesilobrewery"
+    },
     "lat": 39.32792,
     "lng": -77.21319,
     "member": true,
@@ -7550,6 +7860,9 @@
     "zipCode": "21903",
     "phone": "610-496-5605",
     "website": "https://www.suskyriver.com",
+    "socialLinks": {
+      "instagram": "https://instagram.com/suskyriver"
+    },
     "lat": 39.580977,
     "lng": -76.085369,
     "member": false,
@@ -7601,6 +7914,9 @@
     "zipCode": "21658",
     "phone": "813-477-7249",
     "website": "http://teneyckbrewing.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/teneyckbrewing"
+    },
     "lat": 38.956215,
     "lng": -76.077209,
     "member": true,
@@ -7716,6 +8032,10 @@
     "zipCode": "21842",
     "phone": "484-459-9008",
     "website": "https://www.theotheronebrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/theotheronebrewingcompany",
+      "instagram": "https://instagram.com/theotheronebrewingco"
+    },
     "lat": 38.353283,
     "lng": -75.077379,
     "member": false,
@@ -7739,6 +8059,10 @@
     "zipCode": "21740",
     "phone": "240-366-4147",
     "website": "https://thickandthinbrewery.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/Thick-Thin-Brewing-Co-108608568460573",
+      "instagram": "https://instagram.com/thicknthinbrewery"
+    },
     "lat": 39.601363,
     "lng": -77.733827,
     "member": true,
@@ -7823,6 +8147,10 @@
     "zipCode": "20910",
     "phone": "301-755-2090",
     "website": "https://www.thirdhillbrewing.com/",
+    "socialLinks": {
+      "facebook": "https://facebook.com/ThirdHillBrewing",
+      "instagram": "https://instagram.com/thirdhillbrewing"
+    },
     "lat": 38.992136,
     "lng": -77.026963,
     "member": false,
@@ -7928,6 +8256,9 @@
     "zipCode": "20714",
     "phone": "",
     "website": "https://unauthorizedbrewing.com/",
+    "socialLinks": {
+      "instagram": "https://instagram.com/unauthorizedbrewing"
+    },
     "lat": 38.708433,
     "lng": -76.531402,
     "member": false,
@@ -8094,6 +8425,9 @@
     "zipCode": "21921",
     "phone": "443-207-8059",
     "website": "https://www.valhallabrewco.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/valhallabrewingco"
+    },
     "lat": 39.655214,
     "lng": -75.851498,
     "member": false,
@@ -8189,6 +8523,11 @@
     "zipCode": "20882",
     "phone": "240-432-2255",
     "website": "http://www.waredacabrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/WaredacaBrewingCompany",
+      "instagram": "https://instagram.com/waredacabrewing",
+      "twitter": "https://x.com/WaredacaBrewing"
+    },
     "lat": 39.225068,
     "lng": -77.07484,
     "member": true,
@@ -8263,6 +8602,10 @@
     "zipCode": "21001",
     "phone": "410-487-0000",
     "website": "https://www.watchtowerbrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/WatchtowerBrewing",
+      "instagram": "https://instagram.com/watchtowerbrewingcompany"
+    },
     "lat": 39.510726,
     "lng": -76.163917,
     "member": true,
@@ -8342,6 +8685,10 @@
     "zipCode": "21211",
     "phone": "443-438-5765",
     "website": "http://www.waverlybrewingcompany.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/waverlybrewingcompany",
+      "instagram": "https://instagram.com/waverlybrewingcompany"
+    },
     "lat": 39.331376,
     "lng": -76.641365,
     "member": false,
@@ -8365,6 +8712,11 @@
     "zipCode": "21201",
     "phone": "443-873-6699",
     "website": "https://www.wetcitybrewing.com",
+    "socialLinks": {
+      "facebook": "https://facebook.com/wetcitybaltimore",
+      "instagram": "https://instagram.com/wet_city",
+      "twitter": "https://x.com/Wet_City"
+    },
     "lat": 39.301614,
     "lng": -76.618947,
     "member": false,

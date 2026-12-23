@@ -10,14 +10,17 @@ const KEY_PAGES = [
   { name: 'trail detail', path: '/trails/downtown-frederick-taproom-walk' },
   { name: 'guides', path: '/guides' },
   { name: 'guide detail', path: '/guides/frederick-historic-brews' },
+  { name: 'about', path: '/about' },
+  { name: 'contact', path: '/contact' },
+  { name: 'privacy', path: '/privacy' },
+  { name: 'terms', path: '/terms' },
+  { name: 'offline', path: '/offline' },
 ];
 
-// Serious violations (currently contrast/label-name issues tracked in #142) are
-// reported but do not block until the accessibility remediation lands.
-const BLOCKING_IMPACTS = new Set(['critical']);
+const BLOCKING_IMPACTS = new Set(['critical', 'serious']);
 
 for (const { name, path } of KEY_PAGES) {
-  test(`${name} page has no critical axe violations`, async ({ page }) => {
+  test(`${name} page has no critical or serious axe violations @a11y`, async ({ page }) => {
     await page.goto(path);
 
     const results = await new AxeBuilder({ page })
@@ -27,15 +30,6 @@ for (const { name, path } of KEY_PAGES) {
     const blocking = results.violations.filter(
       (violation) => violation.impact && BLOCKING_IMPACTS.has(violation.impact)
     );
-    const serious = results.violations.filter((violation) => violation.impact === 'serious');
-
-    if (serious.length > 0) {
-      console.warn(
-        `[a11y] ${name} has ${serious.length} serious violation(s) tracked in #142: ${serious
-          .map((violation) => violation.id)
-          .join(', ')}`
-      );
-    }
 
     const summary = blocking
       .map(

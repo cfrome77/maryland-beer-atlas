@@ -70,7 +70,7 @@ export function BreweryCard({ brewery }: BreweryCardProps) {
           </div>
           <Link
             href={`/breweries/${brewery.slug}`}
-            className="font-bold text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors inline-flex items-center gap-1 shrink-0 text-xs"
+            className="font-bold text-amber-800 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors inline-flex items-center gap-1 shrink-0 text-xs"
             aria-label={`View Taproom details for ${brewery.name}`}
           >
             Details

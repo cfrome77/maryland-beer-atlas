@@ -1,7 +1,18 @@
 import React from 'react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { PageContainer } from '@/components/layout/page-container';
 import { Compass, Beer, Map, Search } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'Page Not Found | Maryland Beer Atlas',
+  description:
+    'The brewery, trail, guide, or route you requested could not be found. Browse the Maryland brewery directory or interactive map instead.',
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function NotFound() {
   return (

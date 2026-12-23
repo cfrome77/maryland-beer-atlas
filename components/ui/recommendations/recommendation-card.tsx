@@ -50,7 +50,7 @@ export function RecommendationCard({ r }: { r: Recommendation }) {
           )}
         </div>
         {r.distanceMiles != null && (
-          <span className="font-semibold text-amber-600 dark:text-amber-400 text-xs">
+          <span className="font-semibold text-amber-800 dark:text-amber-400 text-xs">
             {r.distanceMiles} mi away
           </span>
         )}

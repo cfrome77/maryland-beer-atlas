@@ -59,7 +59,7 @@ export function Header() {
             <Beer className="w-5 h-5 fill-current" />
           </div>
           <span className="font-extrabold text-lg tracking-tight">
-            Maryland <span className="text-amber-700 dark:text-amber-400">Beer Atlas</span>
+            Maryland <span className="text-amber-800 dark:text-amber-400">Beer Atlas</span>
           </span>
         </Link>
 
@@ -75,12 +75,12 @@ export function Header() {
                   className={cn(
                     'flex items-center space-x-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-amber-500',
                     active
-                      ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-b-2 border-amber-500 rounded-b-none'
+                      ? 'bg-amber-500/10 text-amber-800 dark:text-amber-400 border-b-2 border-amber-500 rounded-b-none'
                       : 'text-zinc-600 hover:bg-zinc-50 hover:text-emerald-800 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
                   )}
                   aria-current={active ? 'page' : undefined}
                 >
-                  <span className={cn(active ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-400 group-hover:text-emerald-800')}>{link.icon}</span>
+                  <span className={cn(active ? 'text-amber-800 dark:text-amber-400' : 'text-zinc-400 group-hover:text-emerald-800')}>{link.icon}</span>
                   <span>{link.label}</span>
                 </Link>
               );
@@ -139,12 +139,12 @@ export function Header() {
                 className={cn(
                   'flex items-center space-x-3 px-4 py-3 rounded-xl text-base font-bold transition-all',
                   active
-                    ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
+                    ? 'bg-amber-500/10 text-amber-800 dark:text-amber-400'
                     : 'text-zinc-600 hover:bg-zinc-50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50'
                 )}
                 aria-current={active ? 'page' : undefined}
               >
-                <span className={active ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-400'}>{link.icon}</span>
+                <span className={active ? 'text-amber-800 dark:text-amber-400' : 'text-zinc-400'}>{link.icon}</span>
                 <span>{link.label}</span>
               </Link>
             );

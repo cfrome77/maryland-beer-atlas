@@ -7,6 +7,7 @@ origins, host configuration, the go-live checklist, and rollback.
 
 Related documents:
 
+- [Launch readiness](./launch-readiness.md): repository-enforced checks, production-only inputs, and opt-in services.
 - [Data operations runbook](./data-operations.md): verification cadence, seeding, backup, and recovery.
 - [README](../README.md): architecture, local setup, and environment variable reference.
 - [`.env.example`](../.env.example): canonical list of environment variables.
@@ -25,11 +26,17 @@ Related documents:
 
 The app is stateless. It does not need a database or persistent disk: canonical
 brewery facts live in the repository and editorial content lives in Sanity. The
-public API rate limiter is in-memory and scoped to one server process
-(`lib/utils/rate-limit.ts`), so a multi-instance deployment enforces limits per
-instance.
+public API rate limiter uses Upstash Redis when `UPSTASH_REDIS_REST_URL` and
+`UPSTASH_REDIS_REST_TOKEN` are set; otherwise it falls back to an in-memory
+limiter scoped to one server process (`lib/utils/rate-limit.ts`). Set both
+variables when running multiple instances or serverless functions.
 
 ## 2. Production domain and DNS
+
+A domain is not required to deploy a preview. Until one is purchased, use the
+host's HTTPS preview URL as `NEXT_PUBLIC_SITE_URL` and skip the DNS, TLS, and
+`www` redirect steps below. Replace `marylandbeeratlas.com` with the actual
+domain once it exists.
 
 The canonical host is the apex domain. `NEXT_PUBLIC_SITE_URL` must match it
 because it drives canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs,
@@ -132,19 +139,23 @@ at **runtime**, but changing them still requires a restart or redeploy.
 
 | Variable | Scope | Value / notes |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Client & server | `https://marylandbeeratlas.com` |
+| `NEXT_PUBLIC_SITE_URL` | Client & server | Deployed HTTPS origin. Use the host preview URL until a domain exists; replace the example `https://marylandbeeratlas.com` with the real origin. |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & server | Real Sanity project ID. Placeholder values fail startup validation. |
 | `NEXT_PUBLIC_SANITY_DATASET` | Client & server | `production` |
-| `USE_MOCK_DATA` | Server | `false`. Never enable mock data for the public production site. |
-| `NEXT_PUBLIC_MAP_TILE_KEY` | Client & server | Production tile provider key. Stadia Maps only allows keyless requests from localhost. |
+| `USE_MOCK_DATA` | Server | `false`. Production rejects `true` unless `ALLOW_PRODUCTION_MOCK_DATA=true`. |
+| `ALLOW_PRODUCTION_MOCK_DATA` | Server | `false`. Escape hatch for intentional demo/staging builds only; never enable on the public site. |
+| `NEXT_PUBLIC_MAP_TILE_KEY` | Client & server | Production tile provider key. Stadia Maps only allows keyless requests from localhost, and startup logs a warning when it is missing. |
+| `SANITY_API_WRITE_TOKEN` | Server only | Required for community report submissions. Without it, `/api/health` reports `degraded` and report writes fail. |
 
 ### Optional or feature-specific
 
 | Variable | Scope | Notes |
 |---|---|---|
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Client & server | Defaults to `2026-03-01`. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & server | Public general-contact address. Defaults to `contact@marylandbeeratlas.com`; set it to a mailbox you monitor. |
+| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & server | Public privacy-request address. Defaults to `privacy@marylandbeeratlas.com`; set it to a mailbox you monitor. |
+| `NEXT_PUBLIC_GITHUB_URL` | Client & server | Repository link shown on the contact page. Defaults to `https://github.com/cfrome77/maryland-beer-atlas`. |
 | `SANITY_API_READ_TOKEN` | Server only | Required only for private datasets or draft previews. |
-| `SANITY_API_WRITE_TOKEN` | Server only / CLI | Used by seeding and report writes. Keep secret; do not expose to the client. |
 | `SANITY_API_TOKEN` | Server only / CI | Alias recognized by the Sanity client and seed scripts. The release workflow uses it for audits. |
 | `SANITY_REVALIDATE_SECRET` | Server only | Shared secret for `POST /api/revalidate`. Production returns 503 when unset. |
 | `NEXT_PUBLIC_MAP_TILE_URL` | Client & server | Defaults to Stadia Maps `alidade_smooth` raster tiles. Must include `{z}/{x}/{y}`. The CSP allows this URL's origin for map tiles. |
@@ -154,6 +165,8 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` | Client & server | `0`–`1`, defaults to `0`. |
 | `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Enables Plausible analytics after visitor consent. Leave blank to disable. |
 | `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | Client | Defaults to `https://plausible.io/js/script.js`. |
+| `NEXT_PUBLIC_ENABLE_SERVICE_WORKER` | Client | Optional. Production registers the service worker automatically. Set to `true` only for development or E2E runs that need offline behavior. |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Server | Optional. Set both to share rate-limit counters across instances or serverless functions. Without them the limiter is per-process. |
 
 ### CI-only staging variables
 
@@ -174,13 +187,16 @@ production application host.
 
 | Name | Type | Purpose |
 |---|---|---|
-| `HEALTHCHECK_URL` | Repository variable | Overrides the default `https://marylandbeeratlas.com/api/health` in `.github/workflows/uptime.yml`. |
+| `HEALTHCHECK_URL` | Repository variable | Optional. Deployed health endpoint, for example `https://<your-domain>/api/health`. The uptime workflow has no default URL: when this is unset it exits successfully without probing or alerting. Set it after deployment, or pass `healthcheck_url` to a manual workflow run. |
+| `UPTIME_ALERT_ASSIGNEE` | Repository variable | Optional GitHub username that receives new uptime alert issues. Leave unset to keep alerts unassigned. |
 | `UPTIME_ALERT_WEBHOOK_URL` | Repository secret | Optional Slack- or Discord-compatible alert webhook. |
 
 Store secrets in the host's encrypted environment settings, never in the
 repository. The production startup check in `instrumentation.ts` calls
 `assertProductionConfig()`; a missing or placeholder Sanity project ID aborts
-startup instead of serving mock content.
+startup instead of serving mock content. Production also rejects
+`USE_MOCK_DATA=true` unless `ALLOW_PRODUCTION_MOCK_DATA=true` is set for an
+intentional demo deployment.
 
 ## 5. Sanity CORS origins
 
@@ -252,7 +268,9 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST \
    public traffic to that port.
 
 5. Configure the platform health check to `GET /api/health` and expect HTTP 200
-   with `"status":"healthy"`.
+   with `"status":"healthy"`. A `degraded` status means the app is serving
+   requests but mock data is active, Sanity is unconfigured, or report writes
+   have no token.
 6. Forward `X-Forwarded-Proto: https` (or the host equivalent) and terminate TLS
    at the load balancer or reverse proxy. The app sets HSTS, CSP, and the other
    hardening headers in `next.config.ts`.
@@ -301,11 +319,23 @@ npm ci
 npx tsc --noEmit
 npm run lint
 npm run test
+npm run verify:launch
 USE_MOCK_DATA=true npm run build
 ```
 
+`npm run verify:launch` reads the production environment and fails on missing
+credentials, placeholder Sanity values, an `http` or localhost site URL, or mock
+data without the explicit escape hatch. It does not contact production.
+
 The CI pipeline (`.github/workflows/ci.yml`) runs the same typecheck, lint, unit
 test, E2E, accessibility, and build jobs. Do not deploy a red `main`.
+
+### Release quality gate
+
+`.github/workflows/release.yml` runs on `v*` tag pushes, before a GitHub release
+is published. Push the tag, wait for the strict production data audit and
+dependency audit to pass, then publish the release or promote the deployment.
+Do not publish first and audit afterward.
 
 ### Prepare production content
 
@@ -324,7 +354,9 @@ The seed creates missing documents with `createIfNotExists` and refreshes
 canonical identity, location, and county fields on existing documents. It never
 replaces a document and never overwrites editorial content. `verify:sanity:prod`
 fails when a canonical brewery or expected county document is missing or
-duplicated.
+duplicated. Because the seed preserves editorial content, image changes in
+`lib/data/mock-data.ts` must also be applied to the matching production Sanity
+documents (Studio or a one-off patch) before launch.
 
 ### Deploy and verify
 
@@ -336,7 +368,8 @@ duplicated.
    ```
 
    Expect HTTP 200, `"status":"healthy"`, `"mockData":false`,
-   `"sanityConfigured":true`, and non-zero brewery, trail, and guide counts.
+   `"sanityConfigured":true`, `"reportWritesConfigured":true`, and non-zero
+   brewery, trail, and guide counts. `degraded` is not launch-ready.
 
 3. Smoke-test the primary routes:
 
@@ -347,7 +380,17 @@ duplicated.
    done
    ```
 
-4. Confirm `robots.txt` and `sitemap.xml` use the apex origin:
+4. Run the automated public smoke checks:
+
+   ```bash
+   npm run verify:launch -- --live
+   ```
+
+   This checks the health endpoint, `robots.txt`, `sitemap.xml`, homepage
+   canonical and Open Graph tags, a brewery page, the 404 response, and the
+   `www` redirect. Add `--strict` to treat warnings as failures.
+
+5. Confirm `robots.txt` and `sitemap.xml` use the apex origin:
 
    ```bash
    curl -fsS https://marylandbeeratlas.com/robots.txt
@@ -363,15 +406,22 @@ Copy this checklist into the release notes and check every item.
 - [ ] TLS certificate is valid for both `marylandbeeratlas.com` and `www.marylandbeeratlas.com`.
 - [ ] `https://www.marylandbeeratlas.com/<path>` returns a permanent redirect to the apex and preserves the path.
 - [ ] All required environment variables are set; no placeholder Sanity project ID remains.
-- [ ] `USE_MOCK_DATA` is `false`.
+- [ ] `USE_MOCK_DATA` is `false` and `ALLOW_PRODUCTION_MOCK_DATA` is unset or `false`.
+- [ ] `SANITY_API_WRITE_TOKEN` is set so community report submissions work.
 - [ ] Production Sanity dataset is seeded and contains the expected breweries, trails, and guides.
+- [ ] Production brewery images were refreshed in Sanity after the stock-photo curation pass.
 - [ ] `npm run verify:sanity:prod` reports every canonical brewery and expected county exactly once.
 - [ ] `npm run verify:freshness` and `npm run audit:data -- --strict` pass.
 - [ ] Sanity CORS origins include the apex and `www` hosts; stale origins are removed.
 - [ ] Sanity revalidation webhook points at `/api/revalidate` with the configured secret.
 - [ ] `GET /api/health` returns HTTP 200 with `"status":"healthy"` and non-zero record counts.
-- [ ] The uptime workflow has `HEALTHCHECK_URL` set (or uses the default) and is running.
+- [ ] On a multi-instance host, `/api/health` reports `"rateLimitBackend":"shared"`.
+- [ ] `npx playwright test --project=chromium` passes, including the strict critical/serious accessibility checks.
+- [ ] `npm run verify:launch -- --live` passes (or every warning is reviewed).
+- [ ] After deployment, set `HEALTHCHECK_URL` to the live health endpoint. The uptime workflow skips cleanly until then and does not assume a domain.
+- [ ] Set `UPTIME_ALERT_ASSIGNEE` to the GitHub username that owns uptime alerts, or document why alerts stay unassigned.
 - [ ] Legal pages are live and return HTTP 200: `/about`, `/contact`, `/privacy`, `/terms`.
+- [ ] `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_PRIVACY_EMAIL`, and `NEXT_PUBLIC_GITHUB_URL` point to real, monitored destinations.
 - [ ] Footer links to About, Contact, Privacy Policy, and Terms of Use work.
 - [ ] `robots.txt` and `sitemap.xml` reference the apex origin and disallow `/api/` and `/studio`.
 - [ ] Map tiles load in production with `NEXT_PUBLIC_MAP_TILE_KEY` and retain OpenStreetMap attribution.

@@ -265,7 +265,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                 {/* Expert Advice / Tips */}
                 {Array.isArray(guide.tips) && guide.tips.length > 0 && (
                   <div className="p-6 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-4">
-                    <h3 className="font-bold text-sm text-amber-600 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <h3 className="font-bold text-sm text-amber-800 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                       <Star className="w-4.5 h-4.5 fill-current" />
                       Expert Advice
                     </h3>
@@ -317,7 +317,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                             <AddToTripButton waypoint={toTripWaypoint(brewery)} variant="compact" label="Add to Trail" selectedLabel="In Trail" />
                             <Link
                               href={`/breweries/${brewery.slug}`}
-                              className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
+                              className="text-xs font-semibold text-amber-800 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
                             >
                               View Details &rarr;
                             </Link>
@@ -393,7 +393,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
             data-testid="guide-nearby-breweries-section"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span className="rounded-md border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                 Extended Route Exploration
               </span>
               <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
@@ -428,7 +428,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <span className="mb-1 inline-block rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400">
+                          <span className="mb-1 inline-block rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-400">
                             {distanceMiles} miles away
                           </span>
                           <h3 className="text-base font-bold leading-snug text-zinc-900 dark:text-zinc-100">
@@ -472,7 +472,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                       </div>
                       <Link
                         href={`/breweries/${brewery.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:underline dark:text-amber-400"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 hover:underline dark:text-amber-400"
                       >
                         View details <span aria-hidden="true">&rarr;</span>
                       </Link>

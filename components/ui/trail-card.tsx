@@ -47,7 +47,7 @@ export function TrailCard({ trail }: TrailCardProps) {
       <CardContent className="p-8 flex-1 flex flex-col justify-between gap-6">
         <div className="space-y-4">
           {/* Quick stats (Distance & Duration & Difficulty) */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
             <span className="flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
               {trail.distance}

@@ -141,10 +141,11 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
-              OpenStreetMap
+              Stadia Maps
             </strong>{' '}
-            provides map tiles for the interactive maps. Tile requests are sent to
-            OpenStreetMap tile servers.
+            provides map tiles for the interactive maps by default, using OpenStreetMap
+            data. Tile requests are sent to Stadia Maps. If we configure a different tile
+            provider, requests go to that provider instead.
           </li>
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
@@ -216,7 +217,7 @@ export default function PrivacyPolicyPage() {
           as defined by MODPA, so there is currently nothing to opt out of. To exercise any
           other right, email{' '}
           <a
-            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href={`mailto:${SITE_PRIVACY_EMAIL}`}
           >
             {SITE_PRIVACY_EMAIL}
@@ -256,14 +257,14 @@ export default function PrivacyPolicyPage() {
         <p>
           Questions about this policy or your personal information? Email{' '}
           <a
-            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href={`mailto:${SITE_PRIVACY_EMAIL}`}
           >
             {SITE_PRIVACY_EMAIL}
           </a>{' '}
           or visit our{' '}
           <Link
-            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href="/contact"
           >
             contact page

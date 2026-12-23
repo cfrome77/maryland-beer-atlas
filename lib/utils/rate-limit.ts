@@ -82,16 +82,39 @@ export function checkRateLimit(
   }
 
   bucket.count += 1;
+  return decisionFromCount(bucket.count, bucket.resetAt, options, now);
+}
 
-  const allowed = bucket.count <= options.limit;
-  const remaining = Math.max(0, options.limit - bucket.count);
-  const secondsUntilReset = Math.max(0, Math.ceil((bucket.resetAt - now) / 1000));
+interface SharedRateLimitConfig {
+  url: string;
+  token: string;
+}
+
+function getSharedRateLimitConfig(): SharedRateLimitConfig | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  return url && token ? { url: url.replace(/\/$/, ''), token } : null;
+}
+
+export function getRateLimitBackend(): 'shared' | 'memory' {
+  return getSharedRateLimitConfig() ? 'shared' : 'memory';
+}
+
+function decisionFromCount(
+  count: number,
+  resetAt: number,
+  options: RateLimitOptions,
+  now: number
+): RateLimitDecision {
+  const allowed = count <= options.limit;
+  const remaining = Math.max(0, options.limit - count);
+  const secondsUntilReset = Math.max(0, Math.ceil((resetAt - now) / 1000));
 
   return {
     allowed,
     limit: options.limit,
     remaining,
-    resetAt: bucket.resetAt,
+    resetAt,
     retryAfterSeconds: allowed ? 0 : Math.max(1, secondsUntilReset),
     headers: {
       'RateLimit-Limit': String(options.limit),
@@ -99,17 +122,71 @@ export function checkRateLimit(
       'RateLimit-Reset': String(secondsUntilReset),
       'X-RateLimit-Limit': String(options.limit),
       'X-RateLimit-Remaining': String(remaining),
-      'X-RateLimit-Reset': String(Math.ceil(bucket.resetAt / 1000)),
+      'X-RateLimit-Reset': String(Math.ceil(resetAt / 1000)),
     },
   };
 }
 
-export function checkRequestRateLimit(
+let lastSharedFailureAt = 0;
+
+async function checkSharedRateLimit(
+  key: string,
+  options: RateLimitOptions,
+  config: SharedRateLimitConfig,
+  now: number
+): Promise<RateLimitDecision | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 2_000);
+
+  try {
+    const response = await fetch(`${config.url}/pipeline`, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        authorization: `Bearer ${config.token}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify([
+        ['SET', key, 0, 'PX', options.windowMs, 'NX'],
+        ['INCR', key],
+        ['PTTL', key],
+      ]),
+    });
+
+    if (!response.ok) throw new Error(`Upstash returned ${response.status}`);
+    const payload = (await response.json()) as Array<{ result?: unknown; error?: string }>;
+    const count = Number(payload[0]?.result);
+    const ttlMs = Number(payload[2]?.result);
+    if (!Number.isFinite(count) || count <= 0) throw new Error('Upstash returned an invalid counter');
+
+    const resetAt = now + (Number.isFinite(ttlMs) && ttlMs > 0 ? ttlMs : options.windowMs);
+    return decisionFromCount(count, resetAt, options, now);
+  } catch (error) {
+    if (now - lastSharedFailureAt > 60_000) {
+      lastSharedFailureAt = now;
+      console.warn('[rate-limit] Shared rate-limit store unavailable; using in-memory fallback.', error);
+    }
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export async function checkRequestRateLimit(
   req: Request,
   route: string,
   options: RateLimitOptions = RATE_LIMITS.publicGet
-): RateLimitDecision {
-  return checkRateLimit(`${route}:${getClientIp(req)}`, options);
+): Promise<RateLimitDecision> {
+  const clientKey = hashClientIdentifier(getClientIp(req));
+  const key = `${route}:${clientKey}`;
+  const config = getSharedRateLimitConfig();
+
+  if (config) {
+    const shared = await checkSharedRateLimit(key, options, config, Date.now());
+    if (shared) return shared;
+  }
+
+  return checkRateLimit(key, options);
 }
 
 export function rateLimitExceededResponse(decision: RateLimitDecision): NextResponse {

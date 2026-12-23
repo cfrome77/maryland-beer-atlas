@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { formatSanityOgImageUrl, DEFAULT_OG_IMAGE } from "../og-image";
+import {
+  formatSanityOgImageUrl,
+  isSupportedOgImage,
+  DEFAULT_OG_IMAGE,
+} from "../og-image";
 
 describe("formatSanityOgImageUrl Utility", () => {
   it("returns default fallback image URL when image source is null or undefined", () => {
@@ -12,6 +16,14 @@ describe("formatSanityOgImageUrl Utility", () => {
   it("preserves standard external HTTP image URLs", () => {
     const externalUrl = "https://images.unsplash.com/photo-1550345332-09e3ac987658";
     expect(formatSanityOgImageUrl(externalUrl)).toBe(externalUrl);
+  });
+
+  it("falls back to the PNG card for SVG placeholders", () => {
+    const placeholder = "/images/brewery-placeholder.svg";
+    expect(isSupportedOgImage(placeholder)).toBe(false);
+    expect(formatSanityOgImageUrl(placeholder)).toBe(DEFAULT_OG_IMAGE);
+    expect(formatSanityOgImageUrl(`${placeholder}?v=2`)).toBe(DEFAULT_OG_IMAGE);
+    expect(isSupportedOgImage("https://example.com/photo.jpg")).toBe(true);
   });
 
   it("formats Sanity CDN URLs with custom width, height, fit, and quality parameters", () => {

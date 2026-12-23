@@ -12,6 +12,7 @@ import {
 import {
   findDuplicateBreweries,
   findCloseDuplicateCoordinates,
+  namesLikelySameBrewery,
   checkBreweryCoordinates,
   checkBreweryHoursValidity,
   checkBreweryContactAndMedia,
@@ -222,6 +223,37 @@ describe('Brewery Data Quality Standards', () => {
       expect(reports.length).toBe(1);
       expect(reports[0].freshnessCategory).toBe('outdated');
     });
+
+    it('reports recent community submissions as unverified without threshold copy', () => {
+      const community: Brewery = {
+        ...canonicalBreweries[0],
+        id: 'community-record',
+        lastVerified: '2025-05-28',
+        verificationStatus: 'Community Submitted',
+      };
+
+      const reports = auditVerificationFreshness([community], new Date('2025-06-01'));
+      expect(reports).toHaveLength(1);
+      expect(reports[0].issue).toBe('unverified_status');
+      expect(reports[0].freshnessCategory).toBe('unverified');
+      expect(reports[0].details).toContain('Community-submitted data last checked');
+      expect(reports[0].details).not.toContain('Exceeds');
+    });
+
+    it('reports needs-review records without a misleading stale threshold', () => {
+      const needsReview: Brewery = {
+        ...canonicalBreweries[0],
+        id: 'needs-review-record',
+        lastVerified: '2025-05-30',
+        verificationStatus: 'Needs Review',
+      };
+
+      const reports = auditVerificationFreshness([needsReview], new Date('2025-06-01'));
+      expect(reports).toHaveLength(1);
+      expect(reports[0].issue).toBe('needs_review');
+      expect(reports[0].details).toContain('Data flagged for review');
+      expect(reports[0].details).not.toContain('Exceeds');
+    });
   });
 
   describe('Duplicate Brewery Detection', () => {
@@ -263,6 +295,88 @@ describe('Brewery Data Quality Standards', () => {
       const duplicates = findDuplicateBreweries([b1, b2]);
       expect(duplicates.length).toBe(1);
       expect(duplicates[0].matchReason).toBe('matching_street_address');
+    });
+
+    it('does not merge distinct breweries that share a building', () => {
+      const keyBrewing: Brewery = {
+        ...canonicalBreweries[0],
+        id: 'key-brewing',
+        slug: 'key-brewing',
+        name: 'Key Brewing Co',
+        address: '1 N Haven St',
+        zipCode: '21224',
+        phone: '410-555-0101',
+        website: 'https://keybrewing.com',
+        coordinates: { lat: 39.2725, lng: -76.5731 },
+      };
+      const monumentCity: Brewery = {
+        ...keyBrewing,
+        id: 'monument-city',
+        slug: 'monument-city',
+        name: 'Monument City Brewing Co',
+        address: '1 N Haven St Unit B',
+        phone: '410-555-0102',
+        website: 'https://monumentcitybrewing.com',
+      };
+
+      expect(findDuplicateBreweries([keyBrewing, monumentCity])).toEqual([]);
+      expect(findCloseDuplicateCoordinates([keyBrewing, monumentCity])).toHaveLength(1);
+    });
+
+    it('flags same-name breweries at the same coordinates as duplicates', () => {
+      const first: Brewery = {
+        ...canonicalBreweries[0],
+        id: 'duplicate-one',
+        slug: 'duplicate-one',
+        name: 'Harbor Brewing Co',
+        address: '10 Dock St',
+        zipCode: '21202',
+        phone: '410-555-0103',
+        website: 'https://harborbrewing.example',
+        coordinates: { lat: 39.2904, lng: -76.6122 },
+      };
+      const second: Brewery = {
+        ...first,
+        id: 'duplicate-two',
+        slug: 'duplicate-two',
+        name: 'Harbor Brewery',
+        address: '12 Dock Street',
+      };
+
+      const duplicates = findDuplicateBreweries([first, second]);
+      expect(duplicates).toHaveLength(1);
+      expect(duplicates[0].matchReason).toBe('geographic_proximity');
+    });
+
+    it('flags co-located breweries that share a phone number', () => {
+      const first: Brewery = {
+        ...canonicalBreweries[0],
+        id: 'shared-phone-one',
+        slug: 'shared-phone-one',
+        name: 'North Pier Brewing',
+        address: '20 Pier Ave',
+        zipCode: '21230',
+        phone: '410-555-0199',
+        website: 'https://northpier.example',
+        coordinates: { lat: 39.2687, lng: -76.6132 },
+      };
+      const second: Brewery = {
+        ...first,
+        id: 'shared-phone-two',
+        slug: 'shared-phone-two',
+        name: 'South Pier Ales',
+        address: '22 Pier Avenue',
+        website: 'https://southpier.example',
+      };
+
+      const duplicates = findDuplicateBreweries([first, second]);
+      expect(duplicates).toHaveLength(1);
+      expect(duplicates[0].details).toContain('matching contact details');
+    });
+
+    it('ignores generic industry words when comparing brewery names', () => {
+      expect(namesLikelySameBrewery('Key Brewing Co', 'Monument City Brewing Co')).toBe(false);
+      expect(namesLikelySameBrewery('Harbor Brewing Co', 'Harbor Brewery')).toBe(true);
     });
   });
 

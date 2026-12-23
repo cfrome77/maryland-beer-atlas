@@ -512,7 +512,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
               <div className="flex items-center gap-3">
                 <Link
                   href={listHref}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 hover:text-amber-800 dark:text-zinc-400 dark:hover:text-amber-400"
                 >
                   <List className="w-3.5 h-3.5" aria-hidden="true" />
                   List view
@@ -520,7 +520,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
                 {hasActiveFilters && (
                   <button
                     onClick={handleClearAllFilters}
-                    className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-amber-800 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     Clear All Filters
                   </button>
@@ -677,7 +677,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
                         setActiveTrailId(val || null);
                         setSelectedBrewery(null);
                       }}
-                      className="appearance-none w-full py-2.5 pl-3 pr-8 bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[42px] truncate"
+                      className="appearance-none w-full py-2.5 pl-3 pr-8 bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 rounded-xl text-xs font-bold text-amber-800 dark:text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[42px] truncate"
                     >
                       <option value="" className="text-zinc-900 dark:text-zinc-100">
                         Show all breweries
@@ -695,7 +695,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
 
               {/* Advanced filters */}
               <details className="pt-3 border-t border-zinc-100 dark:border-zinc-850">
-                <summary className="cursor-pointer text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-400">
+                <summary className="cursor-pointer text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-amber-800 dark:hover:text-amber-400">
                   More filters (area, type, styles, sort)
                 </summary>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3">
@@ -759,7 +759,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
 
               {/* Location feedback / ZIP callouts */}
               {userLocation && (
-                <div className="flex items-center justify-between text-xs px-3.5 py-2 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-700 dark:text-amber-400">
+                <div className="flex items-center justify-between text-xs px-3.5 py-2 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-800 dark:text-amber-400">
                   <span className="flex items-center gap-1.5 font-semibold">
                     <Navigation className="w-3.5 h-3.5 text-amber-500 shrink-0 fill-current" />
                     Showing distance relative to your current location ({userLocation.lat.toFixed(4)}, {userLocation.lng.toFixed(4)})
@@ -788,7 +788,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
                     </button>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-between text-xs px-3.5 py-2 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-700 dark:text-amber-400">
+                  <div className="flex items-center justify-between text-xs px-3.5 py-2 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-800 dark:text-amber-400">
                     <span className="flex items-center gap-1.5 font-semibold">
                       <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                       Filtered within {radiusMiles} miles of ZIP Code <span className="underline font-bold">{radiusPostalCode}</span>
@@ -838,7 +838,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
             </p>
             <Link
               href={listHref}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-850 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:border-amber-400 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-850 px-3 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:border-amber-400 hover:text-amber-800 dark:hover:text-amber-400 transition-colors"
             >
               <List className="w-3.5 h-3.5" aria-hidden="true" />
               View as a list
@@ -874,7 +874,7 @@ export function InteractiveMapContent({ breweries, trails = [] }: InteractiveMap
                 <button
                   type="button"
                   onClick={() => setSelectedBrewery(null)}
-                  className="inline-flex items-center gap-1.5 rounded text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-amber-500"
+                  className="inline-flex items-center gap-1.5 rounded text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-amber-800 dark:hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-amber-500"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   Back to results ({visibleBreweries.length})

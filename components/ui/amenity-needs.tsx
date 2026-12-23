@@ -59,7 +59,7 @@ export function AmenityNeedChips({
               {isSelected ? (
                 <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               ) : (
-                <Icon className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <Icon className="h-3.5 w-3.5 shrink-0 text-amber-800 dark:text-amber-400" aria-hidden="true" />
               )}
               <span>{group.label}</span>
             </button>

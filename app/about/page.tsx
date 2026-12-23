@@ -154,14 +154,14 @@ export default function AboutPage() {
         <p>
           Have a correction, a trail suggestion, or a question? Visit our{' '}
           <Link
-            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href="/contact"
           >
             contact page
           </Link>{' '}
           or review our{' '}
           <Link
-            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href="/privacy"
           >
             privacy policy

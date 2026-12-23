@@ -80,9 +80,9 @@ export function BreweryDirectionsAction({
     secondary:
       'bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700',
     outline:
-      'bg-transparent hover:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 hover:border-amber-500/60',
+      'bg-transparent hover:bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/30 hover:border-amber-500/60',
     ghost:
-      'bg-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800 text-amber-700 dark:text-amber-400 font-semibold',
+      'bg-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800 text-amber-800 dark:text-amber-400 font-semibold',
     compact:
       'bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[11px] py-1 px-2.5 rounded-lg gap-1 border border-amber-500/20',
   };

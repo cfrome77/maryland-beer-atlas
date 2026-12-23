@@ -42,7 +42,7 @@ export function RecommendationsPanel({ recommendations }: { recommendations: Rec
                 <div className="flex items-center gap-2 flex-wrap">
                   <a
                     href={`/breweries/${r.brewery.slug}`}
-                    className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-50 hover:text-amber-600 dark:hover:text-amber-400 transition-colors line-clamp-1"
+                    className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-50 hover:text-amber-800 dark:hover:text-amber-400 transition-colors line-clamp-1"
                   >
                     {r.brewery.name}
                   </a>

@@ -138,7 +138,7 @@ export function Footer() {
           </div>
         </div>
 
-        <DataAttributionNotice className="mt-3 border-zinc-800 bg-zinc-900/60 text-zinc-400" />
+        <DataAttributionNotice tone="dark" className="mt-3 border-zinc-800 bg-zinc-900/60 text-zinc-400" />
 
         {/* Divider */}
         <div className="border-t border-zinc-800 my-10" />

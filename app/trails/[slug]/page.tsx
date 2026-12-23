@@ -107,7 +107,7 @@ function BreweryStopCard({ brewery, index, stop }: BreweryStopCardProps) {
           <div className="space-y-0.5">
             <span className="font-bold block">Trail Stop Operational Notice</span>
             <p className="text-zinc-600 dark:text-zinc-400 text-[11px] leading-relaxed">
-              {brewery.name} is currently flagged as <strong className="text-amber-600 dark:text-amber-400">{brewery.status}</strong>. Please check their official site or social channels before visiting on your trip.
+              {brewery.name} is currently flagged as <strong className="text-amber-800 dark:text-amber-400">{brewery.status}</strong>. Please check their official site or social channels before visiting on your trip.
             </p>
           </div>
         </div>
@@ -135,7 +135,7 @@ function BreweryStopCard({ brewery, index, stop }: BreweryStopCardProps) {
         <div className="md:col-span-8 min-w-0 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20">
                 {brewery.type}
               </span>
               <span className="flex items-center gap-1 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
@@ -167,7 +167,7 @@ function BreweryStopCard({ brewery, index, stop }: BreweryStopCardProps) {
             {(stop?.highlight || stop?.notes) && (
               <div className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/15 dark:border-amber-500/20 space-y-2">
                 {stop.highlight && (
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-400">
                     <Star className="w-3.5 h-3.5 fill-current shrink-0" />
                     <span>Stop Highlight: {stop.highlight}</span>
                   </div>
@@ -475,7 +475,7 @@ export default async function TrailDetailPage({ params }: TrailDetailPageProps) 
               <div className="space-y-6 pt-10 border-t border-zinc-200 dark:border-zinc-800" data-testid="nearby-breweries-section">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    <span className="px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20">
                       Extended Route Exploration
                     </span>
                     <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
@@ -501,7 +501,7 @@ export default async function TrailDetailPage({ params }: TrailDetailPageProps) 
                       <div className="space-y-3">
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 mb-1">
+                            <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20 mb-1">
                               {distanceMiles} miles from trail
                             </span>
                             <h3 className="font-bold text-base text-zinc-900 dark:text-zinc-100 leading-snug">

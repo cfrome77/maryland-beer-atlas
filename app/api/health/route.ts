@@ -3,6 +3,7 @@ import { getSanityConfigStatus, validateConfig } from '@/lib/config';
 import { contentService } from '@/lib/services/content.service';
 import { getLastSuccessfulFetchAt } from '@/lib/sanity/health';
 import { captureException } from '@/lib/monitoring/error';
+import { getRateLimitBackend } from '@/lib/utils/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,6 +26,7 @@ export async function GET() {
         config,
         records,
         lastSuccessfulFetchAt: getLastSuccessfulFetchAt(),
+        rateLimitBackend: getRateLimitBackend(),
         error: validation.errors.join('; '),
       },
       {
@@ -48,18 +50,28 @@ export async function GET() {
     records.trails = trails.length;
     records.guides = guides.length;
 
+    const degradedReasons: string[] = [];
+    if (config.mockData) degradedReasons.push('Bundled mock data is serving requests.');
+    if (!config.sanityConfigured) degradedReasons.push('Sanity is not configured.');
+    if (!config.reportWritesConfigured) {
+      degradedReasons.push('Community report writes are disabled (no Sanity write token).');
+    }
+    const status = degradedReasons.length > 0 ? 'degraded' : 'healthy';
+
     return NextResponse.json(
       {
-        status: 'healthy',
+        status,
         timestamp: new Date().toISOString(),
         config,
         records,
         lastSuccessfulFetchAt: getLastSuccessfulFetchAt(),
+        rateLimitBackend: getRateLimitBackend(),
+        degradedReasons,
       },
       {
         headers: {
           'Cache-Control': 'no-store, no-cache, must-revalidate',
-          'X-Health-Status': 'healthy',
+          'X-Health-Status': status,
         },
       }
     );
@@ -74,6 +86,7 @@ export async function GET() {
         config,
         records,
         lastSuccessfulFetchAt: getLastSuccessfulFetchAt(),
+        rateLimitBackend: getRateLimitBackend(),
         error: message,
       },
       {

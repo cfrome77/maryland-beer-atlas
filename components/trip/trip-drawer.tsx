@@ -148,7 +148,7 @@ export function TripDrawer() {
           )}
 
           {atCapacity && (
-            <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+            <p className="text-[11px] font-semibold text-amber-800 dark:text-amber-400">
               Google Maps supports up to {MAX_TRIP_WAYPOINTS} stops per route.
             </p>
           )}

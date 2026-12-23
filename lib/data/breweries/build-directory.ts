@@ -77,6 +77,12 @@ const VERIFICATION_CONFIDENCES: VerificationConfidence[] = ['Low', 'Medium', 'Hi
 const KNOWN_AMENITIES = new Set<string>(BREWERY_AMENITIES);
 const KNOWN_BEER_STYLES = new Set<string>(BEER_STYLES);
 
+const SOCIAL_LINK_HOSTS = {
+  facebook: new Set(['facebook.com', 'www.facebook.com', 'm.facebook.com']),
+  instagram: new Set(['instagram.com', 'www.instagram.com']),
+  twitter: new Set(['twitter.com', 'www.twitter.com', 'x.com', 'www.x.com']),
+} as const;
+
 const MAB_SOURCE = 'Maryland Brewers Association current member directory';
 const IMPORTED_SOURCE = 'Open Brewery DB and official brewery website';
 export const PLACEHOLDER_IMAGE = '/images/brewery-placeholder.svg';
@@ -109,6 +115,11 @@ export interface BrewerySourceRecord {
   zipCode: string;
   phone: string;
   website: string;
+  socialLinks?: {
+    facebook?: string;
+    instagram?: string;
+    twitter?: string;
+  };
   lat: number;
   lng: number;
   member: boolean;
@@ -225,6 +236,27 @@ export function validateBrewerySourceRecords(records: unknown): string[] {
           if (!KNOWN_BEER_STYLES.has(style)) {
             errors.push(`${label}: unknown beer style ${style}`);
           }
+        }
+      }
+    }
+
+    if (record?.socialLinks !== undefined) {
+      for (const [platform, url] of Object.entries(record.socialLinks)) {
+        if (!(platform in SOCIAL_LINK_HOSTS)) {
+          errors.push(`${label}: unknown social platform ${platform}`);
+          continue;
+        }
+        if (typeof url !== 'string' || url.trim() === '') {
+          errors.push(`${label}: empty ${platform} social link`);
+          continue;
+        }
+        try {
+          const host = new URL(url).hostname.toLowerCase();
+          if (!SOCIAL_LINK_HOSTS[platform as keyof typeof SOCIAL_LINK_HOSTS].has(host)) {
+            errors.push(`${label}: ${platform} social link uses an unsupported host ${host}`);
+          }
+        } catch {
+          errors.push(`${label}: invalid ${platform} social link ${url}`);
         }
       }
     }
@@ -378,7 +410,7 @@ export function buildDirectoryBreweries(records: BrewerySourceRecord[]): Brewery
         zipCode: record.zipCode,
         phone: record.phone,
         website: record.website,
-        socialLinks: {},
+        socialLinks: record.socialLinks ?? {},
         coordinates: { lat: record.lat, lng: record.lng },
         description:
           record.description?.trim() ||

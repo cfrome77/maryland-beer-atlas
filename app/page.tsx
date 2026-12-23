@@ -22,6 +22,8 @@ import { PageContainer } from '@/components/layout/page-container';
 import { matchesAmenityGroup } from '@/lib/constants/amenity-groups';
 import { LOGO_URL, OG_IMAGE_PATH, SITE_NAME, SITE_URL } from '@/lib/seo/brand';
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Maryland Beer Atlas | Best MD Craft Breweries, Trails & Dog-Friendly Taprooms",
   description: "Discover the best breweries in Maryland. Explore curated Maryland beer trails, search dog-friendly taprooms in Frederick, Baltimore, and beyond, and map your next craft beer adventure.",
@@ -87,15 +89,15 @@ function ActionCard({ href, title, description, meta, icon: Icon }: ActionCardPr
       className="group flex h-full flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-6 transition-all hover:border-amber-400 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-zinc-850 dark:bg-zinc-950 dark:hover:border-amber-500/50"
     >
       <div className="space-y-3">
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400">
+        <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-800 dark:text-amber-400">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
-        <h3 className="text-lg font-bold text-zinc-900 group-hover:text-amber-700 dark:text-zinc-50 dark:group-hover:text-amber-400">
+        <h3 className="text-lg font-bold text-zinc-900 group-hover:text-amber-800 dark:text-zinc-50 dark:group-hover:text-amber-400">
           {title}
         </h3>
         <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{description}</p>
       </div>
-      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400">
+      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-400">
         {meta}
         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
       </span>
@@ -295,7 +297,7 @@ export default async function Home() {
         <PageContainer size="default" className="py-0 md:py-0">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                 Statewide coverage
               </span>
               <h2 id="maryland-guide-heading" className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -339,7 +341,7 @@ export default async function Home() {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="group flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-zinc-700 transition-colors hover:bg-white hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-amber-500 dark:text-zinc-300 dark:hover:bg-zinc-950 dark:hover:text-amber-400"
+                        className="group flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-zinc-700 transition-colors hover:bg-white hover:text-amber-800 focus-visible:outline-2 focus-visible:outline-amber-500 dark:text-zinc-300 dark:hover:bg-zinc-950 dark:hover:text-amber-400"
                       >
                         {item.label}
                         <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -375,7 +377,7 @@ export default async function Home() {
                   <li key={city}>
                     <Link
                       href={`/breweries?city=${encodeURIComponent(city)}`}
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-amber-400 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-amber-500/50 dark:hover:text-amber-400"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-amber-400 hover:text-amber-800 focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-amber-500/50 dark:hover:text-amber-400"
                     >
                       {city}
                       <span className="rounded-full bg-zinc-100 px-1.5 text-[10px] font-bold text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
@@ -407,7 +409,7 @@ export default async function Home() {
                       href={`/breweries?region=${encodeURIComponent(region)}`}
                       className="group flex h-full flex-col justify-between gap-2 rounded-2xl border border-zinc-200 bg-white p-5 text-center transition-all hover:border-amber-400 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-zinc-850 dark:bg-zinc-950 dark:hover:border-amber-500/50 dark:hover:bg-amber-950/20"
                     >
-                      <span className="text-sm font-bold text-zinc-900 transition-colors group-hover:text-amber-700 dark:text-zinc-50 dark:group-hover:text-amber-400">
+                      <span className="text-sm font-bold text-zinc-900 transition-colors group-hover:text-amber-800 dark:text-zinc-50 dark:group-hover:text-amber-400">
                         {region}
                       </span>
                       <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
@@ -442,12 +444,12 @@ export default async function Home() {
                   href={`/breweries/category/${slug}`}
                   className="group flex h-full items-start gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-all hover:border-amber-400 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-zinc-850 dark:bg-zinc-900 dark:hover:border-amber-500/50 dark:hover:bg-amber-950/20"
                 >
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-amber-700 shadow-sm dark:bg-zinc-950 dark:text-amber-400">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-amber-800 shadow-sm dark:bg-zinc-950 dark:text-amber-400">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 space-y-0.5">
                     <span className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-sm font-bold text-zinc-900 group-hover:text-amber-700 dark:text-zinc-50 dark:group-hover:text-amber-400">
+                      <span className="text-sm font-bold text-zinc-900 group-hover:text-amber-800 dark:text-zinc-50 dark:group-hover:text-amber-400">
                         {label}
                       </span>
                       <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
@@ -478,7 +480,7 @@ export default async function Home() {
                   Curated routes and editorial guides turn a single stop into a full itinerary.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-4 text-sm font-bold text-amber-700 dark:text-amber-400">
+              <div className="flex flex-wrap gap-4 text-sm font-bold text-amber-800 dark:text-amber-400">
                 <Link href="/trails" className="inline-flex items-center gap-1.5 hover:underline">
                   All trails
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

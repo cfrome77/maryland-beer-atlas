@@ -7,6 +7,8 @@ import { PageHeader } from '@/components/ui/page-header';
 import { BreweriesDirectoryContainer } from '@/components/ui/breweries-directory-content';
 import { SITE_URL } from '@/lib/seo/brand';
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Maryland Brewery Directory | Find Local MD Craft Breweries",
   description: "Browse and filter Maryland craft breweries by region, county, brewery type, and amenities. Search for dog-friendly breweries or find your new favorite taproom.",
