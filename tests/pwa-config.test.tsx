@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import nextConfig from '../next.config';
 import manifest from '../app/manifest';
-import OfflinePage from '../app/offline/page';
+import OfflinePage from '../app/(site)/offline/page';
 
 describe('PWA configuration', () => {
   it('serves the service worker without HTTP caching and at root scope', async () => {

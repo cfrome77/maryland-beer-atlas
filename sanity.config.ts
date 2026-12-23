@@ -15,6 +15,7 @@ import {structure} from './sanity/structure'
 
 export default defineConfig({
   basePath: '/studio',
+  title: 'Maryland Beer Atlas Studio',
   projectId,
   dataset,
   // Add and edit the content schema in the './sanity/schemaTypes' folder

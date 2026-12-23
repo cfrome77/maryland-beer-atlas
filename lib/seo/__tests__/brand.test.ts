@@ -110,8 +110,8 @@ describe('Configured site URL propagation', () => {
   });
 
   it('updates canonical, Open Graph, and JSON-LD URLs', async () => {
-    const { default: Home } = await import('@/app/page');
-    const { generateMetadata } = await import('@/app/breweries/[slug]/page');
+    const { default: Home } = await import('@/app/(site)/page');
+    const { generateMetadata } = await import('@/app/(site)/breweries/[slug]/page');
 
     const metadata = await generateMetadata({
       params: Promise.resolve({ slug: 'flying-dog-brewery' }),

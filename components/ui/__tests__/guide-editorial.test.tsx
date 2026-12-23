@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
-import TravelGuidesDirectoryPage from '@/app/guides/page';
-import GuideDetailPage from '@/app/guides/[slug]/page';
+import TravelGuidesDirectoryPage from '@/app/(site)/guides/page';
+import GuideDetailPage from '@/app/(site)/guides/[slug]/page';
 import { portableTextToHtml } from '@/lib/repositories/sanity/guide';
 import { MockGuideRepository } from '@/lib/repositories/mock';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, within } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
-import sitemap from '../sitemap';
+import sitemap from '../../sitemap';
 import { Footer } from '@/components/layout/footer';
 import PrivacyPolicyPage, { metadata as privacyMetadata } from '../privacy/page';
 import TermsOfUsePage, { metadata as termsMetadata } from '../terms/page';

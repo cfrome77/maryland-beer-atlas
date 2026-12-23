@@ -13,6 +13,7 @@ import {
   MapPin,
   RotateCcw,
   Search,
+  Tag,
   SlidersHorizontal,
   X,
 } from 'lucide-react';
@@ -28,9 +29,10 @@ import { BreweryCard } from '@/components/ui/brewery-card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { AmenityNeedChips } from '@/components/ui/amenity-needs';
 import { AMENITY_GROUPS, getAmenityGroupByLabel } from '@/lib/constants/amenity-groups';
+import { CATEGORY_MAP } from '@/lib/constants/categories';
 import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
 import { validatePostalCode } from '@/lib/utils/geocoding';
-import { formatCountyLabel } from '@/lib/utils/county';
+import { formatCountyLabel, slugifyCounty } from '@/lib/utils/county';
 import { Pagination } from '@/components/ui/pagination';
 import { cn } from '@/lib/utils';
 
@@ -179,14 +181,6 @@ function serializeParams(params: SearchParamsLike): string {
     .join('|');
 }
 
-function slugifyCounty(countyName: string): string {
-  return countyName
-    .toLowerCase()
-    .replace(/'/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)+/g, '');
-}
-
 function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirectoryContentProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -276,6 +270,17 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
     });
     return counts;
   }, [breweries]);
+
+  const categoryLinks = useMemo(
+    () =>
+      Object.entries(CATEGORY_MAP).map(([slug, category]) => ({
+        slug,
+        name: category.name,
+        icon: category.icon,
+        count: breweries.filter(category.filterFn).length,
+      })),
+    [breweries]
+  );
 
   const postalCodeValidation = useMemo(() => {
     if (!filters.postalCode.trim()) return null;
@@ -854,6 +859,67 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
             </ul>
           </div>
         </div>
+
+        <details className="group rounded-xl border border-zinc-200 bg-zinc-50/60 px-3 py-2 dark:border-zinc-850 dark:bg-zinc-900/40">
+          <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-bold text-zinc-700 dark:text-zinc-300">
+            <ChevronDown
+              className="h-3.5 w-3.5 transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+            Read a county guide ({counties.length})
+          </summary>
+          <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-xs font-semibold">
+            {counties.map((county) => (
+              <li key={county}>
+                <Link
+                  href={`/breweries/county/${slugifyCounty(county)}`}
+                  className="text-amber-800 underline decoration-dotted underline-offset-2 hover:no-underline dark:text-amber-400"
+                >
+                  {formatCountyLabel(county)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+
+      <section
+        id="browse-by-category"
+        aria-labelledby="browse-by-category-heading"
+        className="bg-white dark:bg-zinc-950 p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-850 shadow-sm mb-8 space-y-4 scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-850 pb-3">
+          <h2
+            id="browse-by-category-heading"
+            className="flex items-center gap-2 text-sm sm:text-base font-bold text-zinc-800 dark:text-zinc-200"
+          >
+            <Tag className="w-4 h-4 text-amber-500" aria-hidden="true" />
+            Browse by category
+          </h2>
+          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+            Brewery types and amenities, with a guide for each
+          </span>
+        </div>
+
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+          {categoryLinks.map(({ slug, name, icon, count }) => (
+            <li key={slug}>
+              <Link
+                href={`/breweries/category/${slug}`}
+                className={cn(locationChipBase, locationChipIdle)}
+              >
+                <span className="flex min-w-0 items-center gap-1.5">
+                  {icon}
+                  <span className="truncate">{name}</span>
+                </span>
+                <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400">
+                  {count}
+                  <span className="sr-only"> breweries in this category guide</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Active filters stay next to the results so it is obvious why the list

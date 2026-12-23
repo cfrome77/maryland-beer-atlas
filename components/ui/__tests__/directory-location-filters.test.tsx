@@ -109,4 +109,36 @@ describe('Directory location filters', () => {
       screen.getByRole('link', { name: /Read the Frederick County guide/i })
     ).toHaveAttribute('href', '/breweries/county/frederick');
   });
+
+  it('exposes county guides outside the footer', () => {
+    render(<BreweriesDirectoryContainer breweries={breweries} />);
+
+    expect(screen.getByText(/Read a county guide/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Baltimore City' })).toHaveAttribute(
+      'href',
+      '/breweries/county/baltimore-city'
+    );
+    expect(screen.getByRole('link', { name: 'Frederick County' })).toHaveAttribute(
+      'href',
+      '/breweries/county/frederick'
+    );
+  });
+
+  it('links every category to its guide with a live brewery count', () => {
+    const categoryBreweries = [
+      makeBrewery({ id: '1', slug: 'dog-one', name: 'Dog One', amenities: ['Dog Friendly'] }),
+      makeBrewery({ id: '2', slug: 'dog-two', name: 'Dog Two', amenities: ['Dog Friendly'] }),
+      makeBrewery({ id: '3', slug: 'plain', name: 'Plain Brewing' }),
+    ];
+
+    render(<BreweriesDirectoryContainer breweries={categoryBreweries} />);
+
+    const dogFriendly = screen.getByRole('link', { name: /Dog Friendly/ });
+    expect(dogFriendly).toHaveAttribute('href', '/breweries/category/dog-friendly');
+    expect(dogFriendly).toHaveTextContent('2');
+
+    const microbrewery = screen.getByRole('link', { name: /Microbrewery/ });
+    expect(microbrewery).toHaveAttribute('href', '/breweries/category/microbrewery');
+    expect(microbrewery).toHaveTextContent('3');
+  });
 });

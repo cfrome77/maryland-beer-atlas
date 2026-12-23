@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import TrailDetailPage from '@/app/trails/[slug]/page';
+import TrailDetailPage from '@/app/(site)/trails/[slug]/page';
 import { TrailCard } from '@/components/ui/trail-card';
 import { TrailMapView } from '@/components/ui/trail-map-view';
 import { BeerTrail, Brewery } from '@/lib/types';

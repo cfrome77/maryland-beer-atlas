@@ -50,9 +50,15 @@ the opposite scope — a city selection drops the county and vice versa — then
 navigates with `{ scroll: false }` and scrolls to `#brewery-results` so the
 visitor lands on results instead of the top of the page.
 
-The county editorial pages at `/breweries/county/<slug>` are still reachable from
-brewery detail pages and the footer, and an active county filter adds a
-"Read the … guide" link to the filter summary row.
+The county editorial pages at `/breweries/county/<slug>` are linked from brewery
+detail pages, from the "Read a county guide" disclosure inside the location
+block, and from the filter summary row while a county filter is active.
+Category guide pages at `/breweries/category/<slug>` are linked from the
+`#browse-by-category` grid above the results. `CATEGORY_MAP` lives in
+`lib/constants/categories.tsx` so both the directory and the category route can
+import it. The footer no longer hard-codes county or category link lists; it
+points at `#browse-by-county-or-city` and `#browse-by-category`, so keep those
+ids stable.
 
 `#active-filters` sits directly above the results grid and lists every applied
 filter as a removable chip ("County: Frederick County", "Need: Food", …). Keep
@@ -67,6 +73,17 @@ overlap on screen (including shared-building records such as Key Brewing and
 Monument City at 1 N Haven St) are fanned out with pixel `offset`s so both stay
 clickable. Selecting a brewery from the map list flies to `MAX_CLUSTER_ZOOM + 2`
 and opens that brewery's popup after markers rebuild.
+
+## Studio route isolation
+
+`/studio` lives outside the `app/(site)` route group, so it renders without the
+public header, footer, analytics, offline banner, or trip drawer. Public pages
+get their chrome from `app/(site)/layout.tsx`, which renders
+`components/layout/site-shell.tsx`. Keep new public routes inside
+`app/(site)/`; route handlers (`app/api/*`), `robots.ts`, `sitemap.ts`, and
+`manifest.ts` stay at the app root. The Studio keeps a fixed "Back to Maryland
+Beer Atlas" link in the corner and uses the workspace title from
+`sanity.config.ts`.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 
