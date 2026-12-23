@@ -10,7 +10,7 @@ vi.mock('@/lib/monitoring/error', () => ({
   captureException: mockCaptureException,
 }));
 
-import ErrorPage from '../error';
+import ErrorPage from '../../error';
 
 describe('app/error.tsx', () => {
   it('reports the thrown error to monitoring and shows accurate copy', () => {

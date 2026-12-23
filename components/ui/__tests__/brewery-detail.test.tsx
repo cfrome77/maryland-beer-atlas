@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import BreweryDetailPage from '@/app/breweries/[slug]/page';
+import BreweryDetailPage from '@/app/(site)/breweries/[slug]/page';
 import BreweryDetailMap from '@/components/ui/brewery-detail-map';
 import { Brewery } from '@/lib/types';
 

@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import React from 'react';
 import { BreweriesDirectoryContainer } from '@/components/ui/breweries-directory-content';
 import { InteractiveMapContent } from '@/components/ui/interactive-map-content';
-import BreweryDetailPage from '@/app/breweries/[slug]/page';
+import BreweryDetailPage from '@/app/(site)/breweries/[slug]/page';
 import { Brewery, BeerTrail, TravelGuide } from '@/lib/types';
 
 // Mock Next.js navigation hooks

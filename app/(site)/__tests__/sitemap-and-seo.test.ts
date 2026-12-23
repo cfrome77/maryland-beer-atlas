@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import sitemap from '../sitemap';
+import sitemap from '../../sitemap';
 import * as BreweryPageModule from '../breweries/[slug]/page';
 import { contentService } from '@/lib/services/content.service';
 

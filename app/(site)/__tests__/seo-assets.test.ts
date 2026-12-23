@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import robots from '../robots';
-import manifest from '../manifest';
+import robots from '../../robots';
+import manifest from '../../manifest';
 import { metadata as homeMetadata } from '../page';
-import { metadata as studioMetadata } from '../studio/[[...tool]]/page';
+import { metadata as studioMetadata } from '../../studio/[[...tool]]/page';
 import * as CategoryPage from '../breweries/category/[slug]/page';
 import * as CountyPage from '../breweries/county/[slug]/page';
 import { DEFAULT_OG_IMAGE } from '@/lib/utils/og-image';
@@ -80,7 +80,7 @@ describe('Self-hosted brand assets', () => {
   });
 
   it('does not hotlink Unsplash assets in home or guide structured data', () => {
-    for (const file of ['app/page.tsx', 'app/guides/[slug]/page.tsx']) {
+    for (const file of ['app/(site)/page.tsx', 'app/(site)/guides/[slug]/page.tsx']) {
       const source = fs.readFileSync(path.join(process.cwd(), file), 'utf8');
       expect(source).not.toContain('images.unsplash.com');
     }

@@ -19,7 +19,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
 
           {/* Brand Info */}
-          <div className="md:col-span-4 space-y-5">
+          <div className="md:col-span-5 space-y-5">
             <Link
               href="/"
               className="flex items-center space-x-2.5 text-zinc-50 group focus-visible:outline-2 focus-visible:outline-amber-500 rounded-lg w-fit"
@@ -42,7 +42,7 @@ export function Footer() {
           </div>
 
           {/* Core Navigation Links */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <h3 className="text-xs font-bold text-zinc-50 uppercase tracking-widest border-l-2 border-amber-500 pl-2.5">
               Explore Atlas
             </h3>
@@ -50,6 +50,16 @@ export function Footer() {
               <li>
                 <Link href="/breweries" className="text-zinc-400 hover:text-amber-400 transition-colors focus-visible:outline-2 focus-visible:outline-amber-500 rounded px-1 -mx-1 py-0.5">
                   Brewery Directory
+                </Link>
+              </li>
+              <li>
+                <Link href="/breweries#browse-by-county-or-city" className="text-zinc-400 hover:text-amber-400 transition-colors focus-visible:outline-2 focus-visible:outline-amber-500 rounded px-1 -mx-1 py-0.5">
+                  Browse by county
+                </Link>
+              </li>
+              <li>
+                <Link href="/breweries#browse-by-category" className="text-zinc-400 hover:text-amber-400 transition-colors focus-visible:outline-2 focus-visible:outline-amber-500 rounded px-1 -mx-1 py-0.5">
+                  Browse by category
                 </Link>
               </li>
               <li>
@@ -70,40 +80,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Popular Counties & Brewery Types SEO Links */}
-          <div className="md:col-span-4 space-y-4">
-            <h3 className="text-xs font-bold text-zinc-50 uppercase tracking-widest border-l-2 border-amber-500 pl-2.5">
-              Counties & Categories
-            </h3>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-medium text-zinc-400">
-              <div className="space-y-1.5">
-                <span className="block font-bold text-[10px] text-zinc-400 uppercase tracking-wider">Counties</span>
-                <ul className="space-y-1">
-                  <li><Link href="/breweries/county/frederick" className="hover:text-amber-400 transition-colors">Frederick</Link></li>
-                  <li><Link href="/breweries/county/baltimore-city" className="hover:text-amber-400 transition-colors">Baltimore City</Link></li>
-                  <li><Link href="/breweries/county/montgomery" className="hover:text-amber-400 transition-colors">Montgomery</Link></li>
-                  <li><Link href="/breweries/county/baltimore-county" className="hover:text-amber-400 transition-colors">Baltimore County</Link></li>
-                  <li><Link href="/breweries/county/prince-georges" className="hover:text-amber-400 transition-colors">Prince George&apos;s</Link></li>
-                </ul>
-              </div>
-              <div className="space-y-1.5">
-                <span className="block font-bold text-[10px] text-zinc-400 uppercase tracking-wider">Categories</span>
-                <ul className="space-y-1">
-                  <li><Link href="/breweries/category/dog-friendly" className="hover:text-amber-400 transition-colors">🐕 Dog-Friendly</Link></li>
-                  <li><Link href="/breweries/category/outdoor-seating" className="hover:text-amber-400 transition-colors">Outdoor Seating</Link></li>
-                  <li><Link href="/breweries/category/food" className="hover:text-amber-400 transition-colors">Food &amp; Trucks</Link></li>
-                  <li><Link href="/breweries/category/family-friendly" className="hover:text-amber-400 transition-colors">Family Friendly</Link></li>
-                  <li><Link href="/breweries/category/microbrewery" className="hover:text-amber-400 transition-colors">Microbreweries</Link></li>
-                  <li><Link href="/breweries/category/brewpub" className="hover:text-amber-400 transition-colors">Brewpubs</Link></li>
-                  <li><Link href="/breweries/category/farm-brewery" className="hover:text-amber-400 transition-colors">Farm Breweries</Link></li>
-                  <li><Link href="/breweries/category/production" className="hover:text-amber-400 transition-colors">Production</Link></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
           {/* Legal & Trust Links */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="md:col-span-3 space-y-4">
             <h3 className="text-xs font-bold text-zinc-50 uppercase tracking-widest border-l-2 border-amber-500 pl-2.5">
               Legal &amp; Trust
             </h3>

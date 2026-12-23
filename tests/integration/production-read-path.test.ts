@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { slugifyCounty } from '@/app/breweries/county/[slug]/page';
+import { slugifyCounty } from '@/lib/utils/county';
 import { canonicalBreweries } from '@/lib/data/mock-data';
 import {
   ALL_BREWERIES_QUERY,

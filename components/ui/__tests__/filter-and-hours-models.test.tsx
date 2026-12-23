@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import React from 'react';
 import { BreweriesDirectoryContainer } from '@/components/ui/breweries-directory-content';
-import BreweryDetailPage from '@/app/breweries/[slug]/page';
+import BreweryDetailPage from '@/app/(site)/breweries/[slug]/page';
 import { Brewery } from '@/lib/types';
 
 // Mock useRouter and useSearchParams

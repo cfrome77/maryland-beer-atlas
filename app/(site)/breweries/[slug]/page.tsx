@@ -56,17 +56,10 @@ import { getAmenityGroups, getUngroupedAmenities } from "@/lib/constants/amenity
 import { AMENITY_GROUP_ICONS } from "@/components/ui/amenity-icons";
 import BreweryDetailMap from "@/components/ui/brewery-detail-map";
 import { SuggestEditModal } from "@/components/ui/suggest-edit-modal";
+import { slugifyCounty } from "@/lib/utils/county";
 
 interface BreweryDetailPageProps {
   params: Promise<{ slug: string }>;
-}
-
-function slugifyCounty(countyName: string): string {
-  return countyName
-    .toLowerCase()
-    .replace(/'/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)+/g, "");
 }
 
 function FieldVerificationRow({

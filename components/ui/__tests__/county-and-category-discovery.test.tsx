@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { slugifyCounty } from '@/app/breweries/county/[slug]/page';
-import { CATEGORY_MAP } from '@/app/breweries/category/[slug]/page';
+import { slugifyCounty } from '@/lib/utils/county';
+import { CATEGORY_MAP } from '@/lib/constants/categories';
 import { Brewery } from '@/lib/types';
 
 const sampleBreweries: Brewery[] = [

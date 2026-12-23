@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import BreweryDetailPage from '@/app/breweries/[slug]/page';
+import BreweryDetailPage from '@/app/(site)/breweries/[slug]/page';
 import type { Brewery } from '@/lib/types';
 
 const { mockState } = vi.hoisted(() => ({

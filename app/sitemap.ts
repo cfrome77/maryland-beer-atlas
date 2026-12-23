@@ -1,8 +1,8 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo/brand';
 import { contentService } from '@/lib/services/content.service';
-import { CATEGORY_MAP } from '@/app/breweries/category/[slug]/page';
-import { slugifyCounty } from '@/app/breweries/county/[slug]/page';
+import { CATEGORY_MAP } from '@/lib/constants/categories';
+import { slugifyCounty } from '@/lib/utils/county';
 import { getOperationalCategory } from '@/lib/utils/hours';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

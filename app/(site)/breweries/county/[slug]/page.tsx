@@ -7,6 +7,7 @@ import { contentService } from '@/lib/services/content.service';
 import { PageContainer } from '@/components/layout/page-container';
 import { formatSanityOgImageUrl } from '@/lib/utils/og-image';
 import { SITE_URL } from '@/lib/seo/brand';
+import { slugifyCounty } from '@/lib/utils/county';
 
 export const revalidate = 60;
 
@@ -26,14 +27,7 @@ interface CountyPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Helper to convert County name to a URL slug
-export function slugifyCounty(countyName: string): string {
-  return countyName
-    .toLowerCase()
-    .replace(/'/g, '') // Prince George's -> prince-georges
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)+/g, '');
-}
+export { slugifyCounty };
 
 async function getCountyData(slug: string) {
   const breweries = await contentService.breweries.getAll();
