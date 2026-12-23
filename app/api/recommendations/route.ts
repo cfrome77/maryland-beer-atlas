@@ -11,7 +11,7 @@ import {
 import { captureException } from '@/lib/monitoring/error';
 
 export async function POST(req: Request) {
-  const rateLimit = checkRequestRateLimit(req, 'recommendations', RATE_LIMITS.publicPost);
+  const rateLimit = await checkRequestRateLimit(req, 'recommendations', RATE_LIMITS.publicPost);
   if (!rateLimit.allowed) {
     return rateLimitExceededResponse(rateLimit);
   }

@@ -25,7 +25,7 @@ const curatedBreweries: Brewery[] = [
     },
     coordinates: { lat: 39.3621, lng: -77.4245 },
     description: 'One of the largest craft breweries in Maryland, known for its bold, expressive beers and distinctive label art by Ralph Steadman. Flying Dog is an iconic fixture of the Frederick craft beer scene.',
-    image: 'https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1649798510566-4a52cd4fe463?auto=format&fit=crop&q=80&w=800',
     featured: true,
     hours: [
       { day: 'Thursday', hours: '4:00 PM - 9:00 PM' },
@@ -153,7 +153,7 @@ const curatedBreweries: Brewery[] = [
     },
     coordinates: { lat: 39.4140, lng: -77.4070 },
     description: 'Situated along Carroll Creek Linear Park in downtown Frederick, Idiom Brewing Co. crafts adventurous IPAs, fruited sours, and crisp lagers with a vibrant creek-front outdoor patio.',
-    image: 'https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=800',
     featured: true,
     hours: [
       { day: 'Wednesday', hours: '3:00 PM - 9:00 PM' },
@@ -360,7 +360,7 @@ const curatedBreweries: Brewery[] = [
     },
     coordinates: { lat: 39.2256, lng: -76.6575 },
     description: 'Founded by craft pioneer Hugh Sisson, Heavy Seas is famous for its pirate-themed beers, particularly Loose Cannon IPA. Located just outside Baltimore, their taproom has been a hub for over two decades.',
-    image: 'https://images.unsplash.com/photo-1566633806327-68e152aaf26d?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1569937755861-22f34e3ce88f?auto=format&fit=crop&q=80&w=800',
     featured: false,
     hours: [
       { day: 'Friday', hours: '3:00 PM - 10:00 PM' },
@@ -454,7 +454,7 @@ const curatedBreweries: Brewery[] = [
     },
     coordinates: { lat: 39.3248, lng: -76.6111 },
     description: 'Located on the historic site of Old Oriole Park in Baltimore\'s Charles Village/Abell neighborhood, Peabody Heights is a co-op style production brewery producing delicious, community-minded craft beers and retro-themed sours.',
-    image: 'https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1574096079513-d8259312b785?auto=format&fit=crop&q=80&w=800',
     featured: true,
     hours: [
       { day: 'Wednesday', hours: '4:00 PM - 9:00 PM' },
@@ -503,7 +503,7 @@ const curatedBreweries: Brewery[] = [
     },
     coordinates: { lat: 39.5985, lng: -77.8185 },
     description: 'Located in historical Williamsport, Maryland, near the C&O Canal, Cushwa has garnered a national reputation for stellar IPAs, thick fruited sours, and incredibly clean lagers.',
-    image: 'https://images.unsplash.com/photo-1518176258769-f227c798150e?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&q=80&w=800',
     featured: false,
     hours: [
       { day: 'Tuesday', hours: '3:00 PM - 9:00 PM' },
@@ -552,7 +552,7 @@ const curatedBreweries: Brewery[] = [
     },
     coordinates: { lat: 38.3228, lng: -75.2215 },
     description: 'Situated in the charming town of Berlin, Maryland near Ocean City, Burley Oak is internationally known for its legendary "J.R.E.A.M." sour series and its deep commitment to sustainable, local ingredients.',
-    image: 'https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&q=80&w=800',
     featured: true,
     hours: [
       { day: 'Monday', hours: '11:00 AM - 11:00 PM' },
@@ -603,7 +603,7 @@ const curatedBreweries: Brewery[] = [
     },
     coordinates: { lat: 38.8950, lng: -76.7325 },
     description: "Calvert Brewing is one of Southern Maryland's premiere production facilities. They balance consistent, reliable flagships with a rotation of fun, seasonal releases inside an expansive beer garden.",
-    image: 'https://images.unsplash.com/photo-1532634922-8fe0b757fb13?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1720694924759-2a2daaa98987?auto=format&fit=crop&q=80&w=800',
     featured: false,
     hours: [
       { day: 'Thursday', hours: '4:00 PM - 9:00 PM' },
@@ -647,7 +647,7 @@ export const mockTrails: BeerTrail[] = [
     categories: ['Walkable Loop', 'Downtown District', 'Urban Trail'],
     distance: '0.9 miles',
     duration: '2-3 Hours',
-    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1574096079513-d8259312b785?auto=format&fit=crop&q=80&w=800',
     highlight: 'Walk the picturesque Carroll Creek promenade between creek-front taproom patios and historic downtown Frederick sites.',
     highlights: [
       'Picturesque stroll along Carroll Creek Linear Park promenade',
@@ -708,7 +708,7 @@ export const mockTrails: BeerTrail[] = [
     categories: ['Regional County Trail', 'Mountain Views'],
     distance: '6 miles',
     duration: 'Half Day',
-    image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&q=80&w=800',
     highlight: 'Sip bold IPAs at Flying Dog\'s legendary tasting room, tour Monocacy\'s historic warehouse brewhouse, and finish downtown at Attaboy Beer.',
     highlights: [
       'Sip bold IPAs at Flying Dog\'s legendary tasting room',
@@ -768,7 +768,7 @@ export const mockTrails: BeerTrail[] = [
     categories: ['Walkable Loop', 'Downtown District', 'Deaf-Friendly'],
     distance: '1.5 miles',
     duration: '3-4 Hours',
-    image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1569937755861-22f34e3ce88f?auto=format&fit=crop&q=80&w=800',
     highlight: 'Walk or bike between Prince George\'s first microbrewery, a Deaf-owned neighbourhood taproom, and the Riverdale Park beer hall at Denizens.',
     highlights: [
       'Walk between Prince George\'s first microbrewery and a vibrant Deaf-owned neighbourhood taproom',
@@ -885,7 +885,7 @@ export const mockTrails: BeerTrail[] = [
     categories: ['Scenic Drive', 'Regional County Trail', 'Farm Breweries'],
     distance: '78 miles',
     duration: 'Full Day',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1720694924759-2a2daaa98987?auto=format&fit=crop&q=80&w=800',
     highlight: 'Trace the C&O Canal from Williamsport to Cumberland, with stops at a canal-side brewhouse, a Hagerstown taproom, a working farm brewery, and a 100-acre mountain farm.',
     highlights: [
       'Canal-side lagers and fruited sours at Cushwa Brewing in Williamsport',
@@ -957,7 +957,7 @@ export const mockTrails: BeerTrail[] = [
     categories: ['Scenic Drive', 'Regional County Trail', 'Farm Breweries'],
     distance: '82 miles',
     duration: 'Full Day',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1649798510566-4a52cd4fe463?auto=format&fit=crop&q=80&w=800',
     highlight: 'Pair a Cambridge brewpub, a Salisbury production brewery, and two Berlin farm breweries with the rivers, farms, and beaches of Maryland\'s Eastern Shore.',
     highlights: [
       'Live music and a full food menu at RAR Brewing in Cambridge',
@@ -1033,7 +1033,7 @@ export const mockGuides: TravelGuide[] = [
     region: 'Eastern Shore',
     county: 'Worcester',
     categories: ['Day Trips', 'Waterfront Breweries', 'Fruited Sours'],
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1532634922-8fe0b757fb13?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
       canonicalBreweries.find(b => b.id === 'rar-brewing')!,
       canonicalBreweries.find(b => b.id === 'evolution-craft-brewing')!,
@@ -1080,7 +1080,7 @@ export const mockGuides: TravelGuide[] = [
     region: 'Central',
     county: 'Frederick',
     categories: ['Historic Taprooms', 'IPAs & Ales', 'Mountain Views'],
-    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=800',
+    image: 'https://images.unsplash.com/photo-1569937755861-22f34e3ce88f?auto=format&fit=crop&q=80&w=800',
     recommendedStops: [
       canonicalBreweries.find(b => b.id === 'flying-dog')!,
       canonicalBreweries.find(b => b.id === 'monocacy')!,

@@ -10,6 +10,7 @@ import {
 
 interface TrustNoticeProps {
   className?: string;
+  tone?: 'light' | 'dark';
 }
 
 export function ResponsibleDrinkingNotice({ className }: TrustNoticeProps) {
@@ -21,13 +22,13 @@ export function ResponsibleDrinkingNotice({ className }: TrustNoticeProps) {
         className
       )}
     >
-      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-800 dark:text-amber-400" />
       <p className="leading-relaxed">{RESPONSIBLE_DRINKING_NOTICE}</p>
     </aside>
   );
 }
 
-export function DataAttributionNotice({ className }: TrustNoticeProps) {
+export function DataAttributionNotice({ className, tone = 'light' }: TrustNoticeProps) {
   return (
     <aside
       aria-label="Data attribution"
@@ -49,7 +50,12 @@ export function DataAttributionNotice({ className }: TrustNoticeProps) {
               href={source.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-amber-600 underline-offset-2 hover:underline"
+              className={cn(
+                'font-semibold underline-offset-2 hover:underline',
+                tone === 'dark'
+                  ? 'text-amber-400 hover:text-amber-300'
+                  : 'text-amber-800 dark:text-amber-300'
+              )}
             >
               {source.label}
             </a>

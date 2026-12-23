@@ -23,7 +23,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21784',
     phone: '443-218-1410',
     website: 'https://1623brewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/1623brewing',
+      instagram: 'https://instagram.com/1623brewingco',
+      twitter: 'https://x.com/1623brewing',
+    },
     coordinates: {
       lat: 39.416402,
       lng: -76.977357,
@@ -170,7 +174,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21502',
     phone: '301-338-2490',
     website: 'http://1812brewery.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/1812Brewery',
+      instagram: 'https://instagram.com/1812brewery',
+    },
     coordinates: {
       lat: 39.702148,
       lng: -78.700853,
@@ -308,7 +315,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21903',
     phone: '410-618-2046',
     website: 'http://www.5thcompanybrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/5thcompanybrewing',
+      instagram: 'https://instagram.com/5thcobrewing',
+    },
     coordinates: {
       lat: 39.558161,
       lng: -76.076991,
@@ -455,7 +465,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20852',
     phone: '301-841-7123',
     website: 'http://www.7locksbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/7LocksBrewing',
+      instagram: 'https://instagram.com/7LocksBrewing',
+    },
     coordinates: {
       lat: 39.056124,
       lng: -77.110342,
@@ -602,7 +615,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21740',
     phone: '301-791-5915',
     website: 'http://www.antietambrewery.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/Antietam-Brewery-Western-Maryland-Pkwy-262514007583573',
+      instagram: 'https://instagram.com/antietambrewery',
+    },
     coordinates: {
       lat: 39.639784,
       lng: -77.760977,
@@ -749,7 +765,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21701',
     phone: '301-338-8229',
     website: 'http://www.attaboybeer.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/attaboybeer',
+      instagram: 'https://instagram.com/attaboybeer',
+    },
     coordinates: {
       lat: 39.412116,
       lng: -77.402445,
@@ -1043,7 +1062,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20814',
     phone: '301-686-8211',
     website: 'https://babycatbrewery.com',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/babycatbrewery',
+    },
     coordinates: {
       lat: 38.991017,
       lng: -77.098178,
@@ -1181,7 +1202,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21078',
     phone: '443-417-0534',
     website: 'https://batteryislandbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/batteryislandbrewing',
+      twitter: 'https://x.com/BatteryIsland',
+    },
     coordinates: {
       lat: 39.547944,
       lng: -76.089657,
@@ -1230,7 +1254,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21915',
     phone: '',
     website: 'https://www.bayheadsbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/bayheadsbrewing',
+      instagram: 'https://instagram.com/bayheadsbrewing',
+    },
     coordinates: {
       lat: 39.52732,
       lng: -75.812928,
@@ -1369,7 +1396,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21811',
     phone: '443-836-5199',
     website: 'https://www.berlinbeerco.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/berlinbeerco',
+      instagram: 'https://instagram.com/berlinbeerco',
+    },
     coordinates: {
       lat: 38.326084,
       lng: -75.222262,
@@ -1525,7 +1555,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21120',
     phone: '443-934-4231',
     website: 'http://www.bigtruckfarms.com',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/bigtruckfarms',
+    },
     coordinates: {
       lat: 39.671074,
       lng: -76.660355,
@@ -1932,7 +1964,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21701',
     phone: '301-631-0089',
     website: 'http://www.brewers-alley.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/brewers.alley',
+      instagram: 'https://instagram.com/brewersalley',
+    },
     coordinates: {
       lat: 39.416073,
       lng: -77.410455,
@@ -2088,7 +2123,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21520',
     phone: '301-691-2739',
     website: 'https://breweryandthebeastmd.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/breweryandthebeastmd',
+    },
     coordinates: {
       lat: 39.620503,
       lng: -79.324889,
@@ -2236,7 +2273,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21787',
     phone: '410-390-9016',
     website: 'http://www.breweryfire.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/Breweryfire',
+    },
     coordinates: {
       lat: 39.64673,
       lng: -77.155309,
@@ -2375,7 +2414,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20833',
     phone: '301-260-1000',
     website: 'http://www.brookevillebeerfarm.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/brookevillebeerfarm',
+      instagram: 'https://instagram.com/brookevillebeerfarm',
+      twitter: 'https://x.com/brookevillebeer',
+    },
     coordinates: {
       lat: 39.178089,
       lng: -77.057925,
@@ -2531,7 +2574,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21617',
     phone: '',
     website: 'http://www.bullandgoatbrewery.com',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/bullandgoatbrewery',
+    },
     coordinates: {
       lat: 39.045172,
       lng: -76.062715,
@@ -2661,7 +2706,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21801',
     phone: '443-978-7320',
     website: 'http://www.burnishbeerco.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/burnishbeerco',
+      instagram: 'https://instagram.com/burnishbeerco',
+    },
     coordinates: {
       lat: 38.408398,
       lng: -75.575943,
@@ -3122,7 +3170,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21113',
     phone: '443-569-9187',
     website: 'https://www.crookedcrabbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/crookedcrabbeer',
+      instagram: 'https://instagram.com/crookedcrabbeer',
+      twitter: 'https://x.com/crookedcrabbeer',
+    },
     coordinates: {
       lat: 39.097292,
       lng: -76.694824,
@@ -3278,7 +3330,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21666',
     phone: '410-980-8097',
     website: 'http://www.cultclassicbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/cultclassicbrewing',
+      instagram: 'https://instagram.com/cultclassicbrewing',
+    },
     coordinates: {
       lat: 38.975701,
       lng: -76.297885,
@@ -3435,7 +3490,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21851',
     phone: '443-437-0110',
     website: 'https://www.cypressrootsbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/cypressrootsbrewing',
+      instagram: 'https://instagram.com/cypressrootsbrewingco',
+    },
     coordinates: {
       lat: 38.07507,
       lng: -75.568421,
@@ -3739,7 +3797,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21230',
     phone: '443-400-0033',
     website: 'https://www.diamondbackbeer.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/diamondbackbrewingco',
+    },
     coordinates: {
       lat: 39.268751,
       lng: -76.597402,
@@ -3935,7 +3995,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21050',
     phone: '443-371-2354',
     website: 'http://www.doublegroovebrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/doublegroovebrewing',
+      instagram: 'https://instagram.com/doublegroovebrewing',
+    },
     coordinates: {
       lat: 39.568627,
       lng: -76.358559,
@@ -4073,7 +4136,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21237',
     phone: '443-559-9900',
     website: 'https://www.duclaw.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/DuClawBrewing',
+      instagram: 'https://instagram.com/duclawbrewingco',
+      twitter: 'https://x.com/duclawbrewing',
+    },
     coordinates: {
       lat: 39.280595,
       lng: -76.594377,
@@ -4122,7 +4189,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21663',
     phone: '410-714-1999',
     website: 'http://www.easternshorebrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/eastern_shore_brewing',
+    },
     coordinates: {
       lat: 38.781136,
       lng: -76.221994,
@@ -4261,7 +4330,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21629',
     phone: '443-448-7506',
     website: 'https://www.edentownbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/edentownbrewing',
+      instagram: 'https://instagram.com/edentownbrewing',
+    },
     coordinates: {
       lat: 38.885025,
       lng: -75.82267,
@@ -4390,7 +4462,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21921',
     phone: '443-207-8454',
     website: 'https://www.elkriverbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/elkriverbrewing',
+      instagram: 'https://instagram.com/elkriverbrewing',
+    },
     coordinates: {
       lat: 39.607805,
       lng: -75.829369,
@@ -4529,7 +4604,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20650',
     phone: '',
     website: 'https://www.everydaysaintbrewhouse.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/EverydaySaintBrewhouse',
+      instagram: 'https://instagram.com/everydaysaintbrewhouse',
+    },
     coordinates: {
       lat: 38.291914,
       lng: -76.635533,
@@ -4649,7 +4727,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21804',
     phone: '443-260-2337',
     website: 'http://www.evolutioncraftbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/259430286959',
+      instagram: 'https://instagram.com/evolutioncraftbrewing',
+      twitter: 'https://x.com/evolutionbeer',
+    },
     coordinates: {
       lat: 38.360471,
       lng: -75.595628,
@@ -4805,7 +4887,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21154',
     phone: '',
     website: 'http://fallingbranchbeer.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/fallingbranchbeer',
+      instagram: 'https://instagram.com/fallingbranchbeer',
+    },
     coordinates: {
       lat: 39.66665,
       lng: -76.370817,
@@ -4935,7 +5020,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21136',
     phone: '',
     website: 'http://www.farmacybrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/farmacybrewing',
+      instagram: 'https://instagram.com/farmacybrewing',
+    },
     coordinates: {
       lat: 39.551433,
       lng: -76.753232,
@@ -5056,7 +5144,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21842',
     phone: '240-472-4120',
     website: 'https://www.fincitybrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/fincity.brewingcompany',
+      instagram: 'https://instagram.com/fincitybrews',
+      twitter: 'https://x.com/FinCityBrews',
+    },
     coordinates: {
       lat: 38.335872,
       lng: -75.103547,
@@ -5105,7 +5197,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21791',
     phone: '443-937-6170',
     website: 'http://www.floodzonebrewery.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/thefloodzoneub',
+      instagram: 'https://instagram.com/floodzoneub',
+    },
     coordinates: {
       lat: 39.571931,
       lng: -77.175889,
@@ -5243,7 +5338,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21403',
     phone: '443-221-7277',
     website: 'https://www.forwardeastport.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/forwardbrewing',
+      instagram: 'https://instagram.com/forwardbrewing',
+    },
     coordinates: {
       lat: 38.970991,
       lng: -76.482159,
@@ -5399,7 +5497,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21771',
     phone: '301-639-7146',
     website: 'http://www.freysbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/FreysBrewing',
+      instagram: 'https://instagram.com/freysbrewing',
+    },
     coordinates: {
       lat: 39.470699,
       lng: -77.203461,
@@ -5497,7 +5598,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21202',
     phone: '410-305-9953',
     website: 'http://www.guilfordhall.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/guilfordhallbrewery',
+      instagram: 'https://instagram.com/guilfordhallbrewery',
+    },
     coordinates: {
       lat: 39.308303,
       lng: -76.612064,
@@ -5684,7 +5788,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21078',
     phone: '410-914-5727',
     website: 'http://www.hopkinsfarmbrewery.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/hopkinsfarmbrewery',
+      instagram: 'https://instagram.com/hopkinsfarmbrewery',
+    },
     coordinates: {
       lat: 39.570405,
       lng: -76.180626,
@@ -5822,7 +5929,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21014',
     phone: '410-937-0108',
     website: 'https://www.independentbrew.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/independentbrew',
+      instagram: 'https://instagram.com/independent_brewing_co',
+      twitter: 'https://x.com/IndependentBCO',
+    },
     coordinates: {
       lat: 39.539861,
       lng: -76.356478,
@@ -6255,7 +6366,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21157',
     phone: '410-876-0101',
     website: 'http://www.johanssonsdininghouse.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/Johanssons-Dining-House-195179113868069',
+      instagram: 'https://instagram.com/johanssonsdininghouse',
+    },
     coordinates: {
       lat: 39.57539,
       lng: -76.995931,
@@ -6304,7 +6418,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20650',
     phone: '240-498-1109',
     website: 'https://www.jubileefarmfermentations.com',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/jubileefarmfermentations',
+    },
     coordinates: {
       lat: 38.212606,
       lng: -76.555451,
@@ -6353,7 +6469,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21224',
     phone: '410-477-2337',
     website: 'http://www.keybrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/Key-Brewing-Co-175680109145072',
+      instagram: 'https://instagram.com/keybrewing',
+      twitter: 'https://x.com/Keybrewing',
+    },
     coordinates: {
       lat: 39.292972,
       lng: -76.562202,
@@ -6541,7 +6661,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20613',
     phone: '240-476-3822',
     website: 'https://www.libcobeer.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/liquidintrusionbrewingco',
+      instagram: 'https://instagram.com/liquidintrusionbrewingco',
+      twitter: 'https://x.com/liquidintrusion',
+    },
     coordinates: {
       lat: 38.680293,
       lng: -76.879511,
@@ -6589,7 +6713,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21771',
     phone: '301-703-1165',
     website: 'http://www.liquidityaleworks.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/liquidityaleworks',
+      instagram: 'https://instagram.com/liquidityaleworks',
+      twitter: 'https://x.com/liquidityales',
+    },
     coordinates: {
       lat: 39.377486,
       lng: -77.154185,
@@ -6745,7 +6873,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21766',
     phone: '301-697-3519',
     website: 'https://locustpostbrewery.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/locustpostbrewery',
+      instagram: 'https://instagram.com/locustpostbrewery',
+    },
     coordinates: {
       lat: 39.703205,
       lng: -78.38974,
@@ -6865,7 +6996,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20832',
     phone: '240-261-4967',
     website: 'https://loneoakbrewingco.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/loneoakbrewingco',
+    },
     coordinates: {
       lat: 39.176506,
       lng: -77.101776,
@@ -7003,7 +7136,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21230',
     phone: '',
     website: 'https://www.m8beer.com',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/m8beerco',
+    },
     coordinates: {
       lat: 39.274457,
       lng: -76.620401,
@@ -7150,7 +7285,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21042',
     phone: '410-997-7771',
     website: 'http://www.manorhillbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/manorhillbrew',
+      instagram: 'https://instagram.com/Manorhillbrew',
+      twitter: 'https://x.com/Manorhillbrew',
+    },
     coordinates: {
       lat: 39.250241,
       lng: -76.884996,
@@ -7270,7 +7409,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21629',
     phone: '410-479-4720',
     website: 'http://www.marketstreet.pub',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/marketstreetpublichouse',
+      instagram: 'https://instagram.com/marketstreetpub',
+      twitter: 'https://x.com/MarketStreetPub',
+    },
     coordinates: {
       lat: 38.886037,
       lng: -75.831804,
@@ -7427,7 +7570,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21701',
     phone: '240-651-1424',
     website: 'http://www.midnightrunbrew.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/MidnightRunBrew',
+      instagram: 'https://instagram.com/midnightrunbrew',
+    },
     coordinates: {
       lat: 39.42677,
       lng: -77.402699,
@@ -7851,7 +7997,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21224',
     phone: '667-309-3653',
     website: 'http://www.mobtownbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/MobtownBrewing',
+      instagram: 'https://instagram.com/mobtownbrewing',
+    },
     coordinates: {
       lat: 39.28385,
       lng: -76.5625,
@@ -7999,7 +8148,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21224',
     phone: '410-599-3008',
     website: 'http://www.monumentcitybrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/monumentcitybrewing',
+      instagram: 'https://instagram.com/monumentcitybrewing',
+      twitter: 'https://x.com/MonumentBrewing',
+    },
     coordinates: {
       lat: 39.292567,
       lng: -76.562127,
@@ -8137,7 +8290,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20678',
     phone: '443-968-9426',
     website: 'http://www.mullysbrewery.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/mullysbrewery',
+      instagram: 'https://instagram.com/mullysbrewery',
+    },
     coordinates: {
       lat: 38.510429,
       lng: -76.647814,
@@ -8275,7 +8431,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21230',
     phone: '516-375-4633',
     website: 'https://mystiquebarrelbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/mystiquebarrelbrewing',
+    },
     coordinates: {
       lat: 39.283118,
       lng: -76.631484,
@@ -8405,7 +8563,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21211',
     phone: '443-438-4846',
     website: 'https://www.nepenthebrewingco.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/NepentheBrewingCo',
+      instagram: 'https://instagram.com/nepenthebrewingco',
+      twitter: 'https://x.com/nepenthebrewco',
+    },
     coordinates: {
       lat: 39.331394,
       lng: -76.635368,
@@ -8561,7 +8723,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20701',
     phone: '301-960-3333',
     website: 'https://www.notch8brewery.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/notch8brewery',
+      instagram: 'https://instagram.com/notch8_brewery',
+    },
     coordinates: {
       lat: 39.124639,
       lng: -76.793854,
@@ -8718,7 +8883,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21701',
     phone: '301-624-1700',
     website: 'http://OldeMother.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/OldeMother',
+      instagram: 'https://instagram.com/oldemotherbrewing',
+    },
     coordinates: {
       lat: 39.40928,
       lng: -77.391214,
@@ -8874,7 +9042,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21213',
     phone: '410-483-3302',
     website: 'http://www.oliverbrewingco.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/oliverbrewingco',
+      instagram: 'https://instagram.com/oliverbrewingco',
+      twitter: 'https://x.com/oliverbrewingco',
+    },
     coordinates: {
       lat: 39.314883,
       lng: -76.553179,
@@ -8922,7 +9094,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21668',
     phone: '410-708-5424',
     website: 'http://www.patriotacresfarmbrewery.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/pg/patriotfarmbrew',
+      instagram: 'https://instagram.com/patriotacresfarmbrewery',
+    },
     coordinates: {
       lat: 39.222283,
       lng: -75.867361,
@@ -9052,7 +9227,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21054',
     phone: '443-302-2535',
     website: 'http://phermbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/phermbrewingco',
+      instagram: 'https://instagram.com/phermbrewing',
+    },
     coordinates: {
       lat: 39.027608,
       lng: -76.685576,
@@ -9199,7 +9377,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21230',
     phone: '443-438-6058',
     website: 'https://pickettbrewingco.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/pickettbrewing',
+    },
     coordinates: {
       lat: 39.278812,
       lng: -76.627809,
@@ -9355,7 +9535,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21074',
     phone: '443-639-2980',
     website: 'http://www.pipethesidebrewingcompany.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/pipethesidebrewing',
+    },
     coordinates: {
       lat: 39.593685,
       lng: -76.843584,
@@ -9494,7 +9676,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21220',
     phone: '410-630-9164',
     website: 'https://www.poolesbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/poolesIslandbrewery',
+      instagram: 'https://instagram.com/poolesislandbrewery',
+    },
     coordinates: {
       lat: 39.352561,
       lng: -76.400825,
@@ -9780,7 +9965,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21201',
     phone: '410-244-8900',
     website: 'https://www.prattstreetalehouse.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/prattstreetalehouse',
+      instagram: 'https://instagram.com/prattstreetalehouse',
+    },
     coordinates: {
       lat: 39.286591,
       lng: -76.618154,
@@ -9937,7 +10125,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21703',
     phone: '240-490-8943',
     website: 'http://prospectpointbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/prospectpointbrew',
+      instagram: 'https://instagram.com/prospect_point_brewing',
+    },
     coordinates: {
       lat: 39.386584,
       lng: -77.476992,
@@ -10075,7 +10266,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21158',
     phone: '410-848-3993',
     website: 'http://www.pubdog.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/pubdogfh',
+      twitter: 'https://x.com/pubdog',
+    },
     coordinates: {
       lat: 39.550452,
       lng: -77.052298,
@@ -10213,7 +10407,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21701',
     phone: '240-446-9034',
     website: 'https://rakbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/RAKBrewingCo',
+      instagram: 'https://instagram.com/rakbrewingco',
+    },
     coordinates: {
       lat: 39.412217,
       lng: -77.40337,
@@ -10369,7 +10566,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21613',
     phone: '410-725-7922',
     website: 'http://www.rarbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/rarbrew',
+      instagram: 'https://instagram.com/rarbrew',
+      twitter: 'https://x.com/rarbrew',
+    },
     coordinates: {
       lat: 38.570229,
       lng: -76.077455,
@@ -10526,7 +10727,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21045',
     phone: '410-312-4907',
     website: 'https://recklessshepherd.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/RECKLESSSHEPHERD',
+      instagram: 'https://instagram.com/reckless_shepherd',
+    },
     coordinates: {
       lat: 39.187729,
       lng: -76.821059,
@@ -10682,7 +10886,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21771',
     phone: '301-831-5889',
     website: 'http://www.redshedman.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/RedShedman',
+    },
     coordinates: {
       lat: 39.422899,
       lng: -77.1925,
@@ -10842,7 +11048,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21701',
     phone: '301-732-4880',
     website: 'http://www.rockwellbrewery.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/rockwellbrewery',
+      instagram: 'https://instagram.com/rockwellbrewery',
+    },
     coordinates: {
       lat: 39.440182,
       lng: -77.380882,
@@ -10939,7 +11148,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20629',
     phone: '410-394-3825',
     website: 'http://www.ruddyduckbrewery.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/Ruddyduckbrewery',
+      instagram: 'https://instagram.com/ruddyduckbrewery',
+    },
     coordinates: {
       lat: 38.350501,
       lng: -76.45795,
@@ -11301,7 +11513,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21701',
     phone: '301-664-2618',
     website: 'http://sandboxbrewhouse.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/sandboxbrewhouse',
+    },
     coordinates: {
       lat: 39.424873,
       lng: -77.40282,
@@ -11457,7 +11671,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21045',
     phone: '443-542-9304',
     website: 'https://sapwoodcellars.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/sapwoodcellars',
+      instagram: 'https://instagram.com/sapwoodcellars',
+      twitter: 'https://x.com/sapwoodcellars',
+    },
     coordinates: {
       lat: 39.229395,
       lng: -76.823077,
@@ -11604,7 +11822,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20910',
     phone: '301-288-1112',
     website: 'https://www.silverbranchbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/silverbranchus',
+      instagram: 'https://instagram.com/silverbranchus',
+      twitter: 'https://x.com/silverbranchus',
+    },
     coordinates: {
       lat: 38.99499,
       lng: -77.031295,
@@ -11872,7 +12094,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21160',
     phone: '410-231-3317',
     website: 'http://www.slatefarmbrewery.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/slatefarmbrewery',
+      instagram: 'https://instagram.com/slatefarmbrewery',
+    },
     coordinates: {
       lat: 39.703689,
       lng: -76.336975,
@@ -12010,7 +12235,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21716',
     phone: '301-834-4828',
     website: 'http://www.smoketownbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/smoketownbrewing',
+      instagram: 'https://instagram.com/smoketownbrewing',
+    },
     coordinates: {
       lat: 39.313651,
       lng: -77.630293,
@@ -12148,7 +12376,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21701',
     phone: '',
     website: 'http://www.steinhardtbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/pages/category/Brewery/Steinhardt-Brewing-Company-107845457649900',
+      instagram: 'https://instagram.com/steinhardt_brewing_co',
+    },
     coordinates: {
       lat: 39.391045,
       lng: -77.512519,
@@ -12286,7 +12517,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20872',
     phone: '301-256-3118',
     website: 'http://stonesilobrewery.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/stonesilobrewery',
+    },
     coordinates: {
       lat: 39.32792,
       lng: -77.21319,
@@ -12415,7 +12648,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21903',
     phone: '610-496-5605',
     website: 'https://www.suskyriver.com',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/suskyriver',
+    },
     coordinates: {
       lat: 39.580977,
       lng: -76.085369,
@@ -12513,7 +12748,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21658',
     phone: '813-477-7249',
     website: 'http://teneyckbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/teneyckbrewing',
+    },
     coordinates: {
       lat: 38.956215,
       lng: -76.077209,
@@ -12718,7 +12955,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21842',
     phone: '484-459-9008',
     website: 'https://www.theotheronebrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/theotheronebrewingcompany',
+      instagram: 'https://instagram.com/theotheronebrewingco',
+    },
     coordinates: {
       lat: 38.353283,
       lng: -75.077379,
@@ -12767,7 +13007,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21740',
     phone: '240-366-4147',
     website: 'https://thickandthinbrewery.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/Thick-Thin-Brewing-Co-108608568460573',
+      instagram: 'https://instagram.com/thicknthinbrewery',
+    },
     coordinates: {
       lat: 39.601363,
       lng: -77.733827,
@@ -12914,7 +13157,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20910',
     phone: '301-755-2090',
     website: 'https://www.thirdhillbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/ThirdHillBrewing',
+      instagram: 'https://instagram.com/thirdhillbrewing',
+    },
     coordinates: {
       lat: 38.992136,
       lng: -77.026963,
@@ -13071,7 +13317,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20714',
     phone: '',
     website: 'https://unauthorizedbrewing.com/',
-    socialLinks: {},
+    socialLinks: {
+      instagram: 'https://instagram.com/unauthorizedbrewing',
+    },
     coordinates: {
       lat: 38.708433,
       lng: -76.531402,
@@ -13330,7 +13578,9 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21921',
     phone: '443-207-8059',
     website: 'https://www.valhallabrewco.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/valhallabrewingco',
+    },
     coordinates: {
       lat: 39.655214,
       lng: -75.851498,
@@ -13469,7 +13719,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '20882',
     phone: '240-432-2255',
     website: 'http://www.waredacabrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/WaredacaBrewingCompany',
+      instagram: 'https://instagram.com/waredacabrewing',
+      twitter: 'https://x.com/WaredacaBrewing',
+    },
     coordinates: {
       lat: 39.225068,
       lng: -77.07484,
@@ -13598,7 +13852,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21001',
     phone: '410-487-0000',
     website: 'https://www.watchtowerbrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/WatchtowerBrewing',
+      instagram: 'https://instagram.com/watchtowerbrewingcompany',
+    },
     coordinates: {
       lat: 39.510726,
       lng: -76.163917,
@@ -13736,7 +13993,10 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21211',
     phone: '443-438-5765',
     website: 'http://www.waverlybrewingcompany.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/waverlybrewingcompany',
+      instagram: 'https://instagram.com/waverlybrewingcompany',
+    },
     coordinates: {
       lat: 39.331376,
       lng: -76.641365,
@@ -13785,7 +14045,11 @@ export const directoryBreweries: Brewery[] = [
     zipCode: '21201',
     phone: '443-873-6699',
     website: 'https://www.wetcitybrewing.com',
-    socialLinks: {},
+    socialLinks: {
+      facebook: 'https://facebook.com/wetcitybaltimore',
+      instagram: 'https://instagram.com/wet_city',
+      twitter: 'https://x.com/Wet_City',
+    },
     coordinates: {
       lat: 39.301614,
       lng: -76.618947,

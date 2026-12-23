@@ -5,6 +5,8 @@ import { contentService } from '@/lib/services/content.service';
 import { GuidesDirectoryContent } from '@/components/ui/guides-directory-content';
 import { SITE_URL } from '@/lib/seo/brand';
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: 'Maryland Beer Travel Guides & Editorial Articles | Maryland Beer Atlas',
   description:

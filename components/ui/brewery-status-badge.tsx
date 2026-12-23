@@ -102,7 +102,7 @@ export function BreweryStatusBadge({
         className={`inline-flex max-w-full items-center font-bold rounded-full border bg-amber-500/15 text-amber-900 dark:text-amber-300 border-amber-500/30 backdrop-blur-xs ${sizeClasses} ${className}`}
         aria-label={`Status: ${displayLabel}. ${brewery.status}`}
       >
-        <Clock className={`text-amber-600 dark:text-amber-400 shrink-0 ${iconSizes}`} aria-hidden="true" />
+        <Clock className={`text-amber-800 dark:text-amber-400 shrink-0 ${iconSizes}`} aria-hidden="true" />
         <span>{displayLabel}</span>
       </span>
     );
@@ -159,7 +159,7 @@ export function BreweryFreshnessBadge({
         <ShieldCheck className={`shrink-0 text-emerald-600 dark:text-emerald-400 ${iconSizes}`} aria-hidden="true" />
       )}
       {(freshness.freshnessCategory === 'stale' || freshness.freshnessCategory === 'outdated') && (
-        <AlertTriangle className={`shrink-0 ${freshness.freshnessCategory === 'outdated' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'} ${iconSizes}`} aria-hidden="true" />
+        <AlertTriangle className={`shrink-0 ${freshness.freshnessCategory === 'outdated' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-800 dark:text-amber-400'} ${iconSizes}`} aria-hidden="true" />
       )}
       {freshness.freshnessCategory === 'unverified' && (
         <Users className={`shrink-0 text-zinc-500 dark:text-zinc-400 ${iconSizes}`} aria-hidden="true" />

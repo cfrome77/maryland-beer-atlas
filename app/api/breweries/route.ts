@@ -15,7 +15,7 @@ import {
 import { captureException } from '@/lib/monitoring/error';
 
 export async function GET(req: NextRequest) {
-  const rateLimit = checkRequestRateLimit(req, 'breweries', RATE_LIMITS.publicGet);
+  const rateLimit = await checkRequestRateLimit(req, 'breweries', RATE_LIMITS.publicGet);
   if (!rateLimit.allowed) {
     return rateLimitExceededResponse(rateLimit);
   }

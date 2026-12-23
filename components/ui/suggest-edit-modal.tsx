@@ -228,7 +228,7 @@ export function SuggestEditModal({
     if (variant === 'outline') {
       varStyle = 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800';
     } else if (variant === 'ghost') {
-      varStyle = 'text-amber-600 dark:text-amber-400 hover:bg-amber-500/10';
+      varStyle = 'text-amber-800 dark:text-amber-400 hover:bg-amber-500/10';
     } else if (variant === 'secondary') {
       varStyle = 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-700';
     }
@@ -269,7 +269,7 @@ export function SuggestEditModal({
             {/* Header */}
             <div className="flex items-center justify-between p-5 md:p-6 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50">
               <div className="flex items-center gap-2.5">
-                <span className="p-2 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                <span className="p-2 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-400">
                   <Flag className="w-5 h-5" />
                 </span>
                 <div>

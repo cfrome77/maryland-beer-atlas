@@ -4,7 +4,7 @@ import { BookOpen, Compass, Map, Route, Sparkles, GraduationCap } from 'lucide-r
 
 const GUIDE_TYPE_LABELS: Record<GuideType | 'all', { label: string; icon: React.ElementType; color: string }> = {
   all: { label: 'All Guides', icon: BookOpen, color: 'bg-zinc-850 text-white' },
-  brewery_guide: { label: 'Brewery Guides', icon: Compass, color: 'bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-500/30' },
+  brewery_guide: { label: 'Brewery Guides', icon: Compass, color: 'bg-amber-500/20 text-amber-800 dark:text-amber-400 border-amber-500/30' },
   regional_guide: { label: 'Regional Guides', icon: Map, color: 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' },
   trip_planning: { label: 'Trip Planning', icon: Route, color: 'bg-blue-500/20 text-blue-600 dark:text-blue-400 border-blue-500/30' },
   curated_recommendations: { label: 'Curated Picks', icon: Sparkles, color: 'bg-purple-500/20 text-purple-600 dark:text-purple-400 border-purple-500/30' },

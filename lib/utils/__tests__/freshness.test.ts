@@ -73,6 +73,20 @@ describe('Data Freshness Utility', () => {
     expect(result.freshnessSummary).toContain('Data flagged for review');
   });
 
+  it('treats a recent community submission as unverified rather than stale', () => {
+    const brewery: Partial<Brewery> = {
+      lastVerified: '2025-06-25', // 6 days ago
+      verificationStatus: 'Community Submitted',
+    };
+
+    const result = getDataFreshnessInfo(brewery, referenceDate);
+    expect(result.isStale).toBe(true);
+    expect(result.freshnessCategory).toBe('unverified');
+    expect(result.verificationBadge.label).toBe('Community Submitted');
+    expect(result.freshnessSummary).toContain('Community-submitted data last checked');
+    expect(result.freshnessSummary).not.toContain('Exceeds');
+  });
+
   it('handles missing or unparseable lastVerified date safely', () => {
     const brewery: Partial<Brewery> = {
       lastVerified: '',

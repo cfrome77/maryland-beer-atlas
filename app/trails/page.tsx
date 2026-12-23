@@ -8,6 +8,8 @@ import { LoadingGrid } from '@/components/ui/loading-state';
 import { SITE_URL } from '@/lib/seo/brand';
 import { DataAccuracyNotice, ResponsibleDrinkingNotice } from '@/components/ui/trust-notices';
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Maryland Beer Trails | Curated Craft Beer Itineraries & Road Trips",
   description: "Explore curated, self-guided Maryland beer trails. Plan craft beer road trips through historic Frederick, active hiking spots, and beautiful scenic coastal roads.",

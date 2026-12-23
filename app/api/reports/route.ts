@@ -25,7 +25,7 @@ function isHoneypotFilled(body: Record<string, unknown>): boolean {
 
 export function createReportsHandler(service: ReportService = reportService) {
   return async function POST(req: NextRequest) {
-    const rateLimit = checkRequestRateLimit(req, 'reports', RATE_LIMITS.publicPost);
+    const rateLimit = await checkRequestRateLimit(req, 'reports', RATE_LIMITS.publicPost);
 
     if (!rateLimit.allowed) {
       console.warn('[Brewery Report Rate Limited]', {

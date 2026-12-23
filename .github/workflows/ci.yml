@@ -38,9 +38,10 @@ jobs:
       - name: Execute ESLint Code Linting
         run: npm run lint
 
-      - name: Report Dependency Vulnerabilities
-        # Existing advisories are tracked by Dependabot; the release pipeline blocks on them.
-        continue-on-error: true
+      - name: Validate Bundled Brewery Data
+        run: npm run audit:breweries -- --mock --strict
+
+      - name: Audit Production Dependencies
         run: npm audit --omit=dev --audit-level=high
 
   unit-tests:

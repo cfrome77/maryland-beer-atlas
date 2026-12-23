@@ -15,6 +15,7 @@ import {
   LEGAL_LINKS,
   RESPONSIBLE_DRINKING_NOTICE,
   SITE_CONTACT_EMAIL,
+  SITE_GITHUB_URL,
   SITE_PRIVACY_EMAIL,
 } from '@/lib/constants/legal';
 
@@ -145,11 +146,8 @@ describe('Legal and trust pages', () => {
       screen.getByRole('link', { name: new RegExp(SITE_PRIVACY_EMAIL) })
     ).toHaveAttribute('href', `mailto:${SITE_PRIVACY_EMAIL}`);
     expect(
-      screen.getByRole('link', { name: /github.com\/marylandbeeratlas/i })
-    ).toHaveAttribute(
-      'href',
-      'https://github.com/marylandbeeratlas/maryland-beer-atlas'
-    );
+      screen.getByRole('link', { name: new RegExp(SITE_GITHUB_URL.replace(/^https?:\/\//, '')) })
+    ).toHaveAttribute('href', SITE_GITHUB_URL);
   });
 
   it('shows the responsible-drinking and data-accuracy notices on trail pages', async () => {

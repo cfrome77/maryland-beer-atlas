@@ -142,14 +142,14 @@ export default function TermsOfUsePage() {
         <p>
           Questions about these terms? Email{' '}
           <a
-            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href={`mailto:${SITE_CONTACT_EMAIL}`}
           >
             {SITE_CONTACT_EMAIL}
           </a>{' '}
           or visit our{' '}
           <Link
-            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href="/contact"
           >
             contact page

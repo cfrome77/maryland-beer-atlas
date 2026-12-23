@@ -25,7 +25,11 @@ import {
 } from "lucide-react";
 import { contentService } from "@/lib/services/content.service";
 import { safeValidateBrewery } from "@/lib/validations/schemas";
-import { formatSanityOgImageUrl } from "@/lib/utils/og-image";
+import {
+  DEFAULT_OG_IMAGE,
+  formatSanityOgImageUrl,
+  isSupportedOgImage,
+} from "@/lib/utils/og-image";
 import { SITE_URL } from "@/lib/seo/brand";
 
 export const revalidate = 60;
@@ -92,7 +96,7 @@ function FieldVerificationRow({
         className={`font-semibold ${
           state.verified
             ? "text-emerald-700 dark:text-emerald-300"
-            : "text-zinc-500 dark:text-zinc-400"
+            : "text-zinc-600 dark:text-zinc-400"
         }`}
       >
         {state.verified
@@ -133,7 +137,10 @@ export async function generateMetadata({
     ? `Specialty styles: ${brewery.beerStyles.join(", ")}. `
     : "";
 
-  const ogImageUrl = formatSanityOgImageUrl(brewery.image);
+  const hasBreweryImage = isSupportedOgImage(brewery.image);
+  const ogImageUrl = hasBreweryImage
+    ? formatSanityOgImageUrl(brewery.image)
+    : null;
 
   return {
     title: `${brewery.name} | ${brewery.city}, MD Craft Brewery Details`,
@@ -147,20 +154,24 @@ export async function generateMetadata({
       type: "website",
       siteName: "Maryland Beer Atlas",
       url: `${SITE_URL}/breweries/${slug}`,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: brewery.name,
-        },
-      ],
+      ...(ogImageUrl
+        ? {
+            images: [
+              {
+                url: ogImageUrl,
+                width: 1200,
+                height: 630,
+                alt: brewery.name,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: `${brewery.name} | ${brewery.city}, MD Brewery`,
       description: brewery.description,
-      images: [ogImageUrl],
+      ...(ogImageUrl ? { images: [ogImageUrl] } : {}),
     },
   };
 }
@@ -207,13 +218,17 @@ export default async function BreweryDetailPage({
   if (brewery.socialLinks?.twitter)
     socialSameAs.push(brewery.socialLinks.twitter);
 
+  const socialImageUrl = isSupportedOgImage(brewery.image)
+    ? formatSanityOgImageUrl(brewery.image)
+    : DEFAULT_OG_IMAGE;
+
   // Schema.org JSON-LD
   const brewerySchema = {
     "@context": "https://schema.org",
     "@type": ["Brewery", "LocalBusiness"],
     name: brewery.name,
     description: brewery.description,
-    image: brewery.image || undefined,
+    image: socialImageUrl,
     telephone: brewery.phone || undefined,
     url: brewery.website || undefined,
     sameAs: socialSameAs.length > 0 ? socialSameAs : undefined,
@@ -397,7 +412,7 @@ export default async function BreweryDetailPage({
                   href={brewery.imageLicenseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline decoration-dotted hover:text-amber-600 dark:hover:text-amber-400"
+                  className="underline decoration-dotted hover:text-amber-800 dark:hover:text-amber-400"
                 >
                   {brewery.imageLicense}
                 </a>
@@ -410,7 +425,7 @@ export default async function BreweryDetailPage({
                   href={brewery.imageSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline decoration-dotted hover:text-amber-600 dark:hover:text-amber-400"
+                  className="underline decoration-dotted hover:text-amber-800 dark:hover:text-amber-400"
                 >
                   Source
                 </a>
@@ -660,6 +675,16 @@ export default async function BreweryDetailPage({
                     Visit Official Website
                   </a>
                 )}
+                {brewery.socialLinks?.facebook && (
+                  <a
+                    href={brewery.socialLinks.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-750 text-zinc-800 dark:text-zinc-200 text-sm font-semibold border border-zinc-200 dark:border-zinc-700 transition-colors"
+                  >
+                    Facebook
+                  </a>
+                )}
                 {brewery.socialLinks?.instagram && (
                   <a
                     href={brewery.socialLinks.instagram}
@@ -667,7 +692,17 @@ export default async function BreweryDetailPage({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-750 text-zinc-800 dark:text-zinc-200 text-sm font-semibold border border-zinc-200 dark:border-zinc-700 transition-colors"
                   >
-                    Check Instagram
+                    Instagram
+                  </a>
+                )}
+                {brewery.socialLinks?.twitter && (
+                  <a
+                    href={brewery.socialLinks.twitter}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-750 text-zinc-800 dark:text-zinc-200 text-sm font-semibold border border-zinc-200 dark:border-zinc-700 transition-colors"
+                  >
+                    X
                   </a>
                 )}
               </div>
@@ -725,7 +760,7 @@ export default async function BreweryDetailPage({
                     </div>
                     {getUngroupedAmenities(brewery.amenities).length > 0 && (
                       <details className="pt-2">
-                        <summary className="cursor-pointer text-[11px] font-bold text-zinc-500 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-400">
+                        <summary className="cursor-pointer text-[11px] font-bold text-zinc-500 dark:text-zinc-400 hover:text-amber-800 dark:hover:text-amber-400">
                           All features
                         </summary>
                         <div className="flex flex-wrap gap-1.5 pt-2">

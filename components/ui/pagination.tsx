@@ -46,7 +46,7 @@ export interface PaginationProps {
 const buttonBase =
   'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-lg border px-2.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:cursor-not-allowed disabled:opacity-40';
 const idleStyles =
-  'border-zinc-200 bg-white text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-amber-500 dark:hover:text-amber-400';
+  'border-zinc-200 bg-white text-zinc-700 hover:border-amber-400 hover:text-amber-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-amber-500 dark:hover:text-amber-400';
 const activeStyles = 'border-amber-500 bg-amber-500 text-zinc-950';
 const disabledStyles =
   'inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 text-xs font-bold text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400';

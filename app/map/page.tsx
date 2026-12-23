@@ -4,6 +4,8 @@ import { contentService } from '@/lib/services/content.service';
 import { InteractiveMapContent } from '@/components/ui/interactive-map-content';
 import { SITE_URL } from '@/lib/seo/brand';
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Interactive Maryland Beer Map | Locate MD Craft Breweries",
   description: "Use our interactive map of Maryland to locate and explore craft breweries throughout the state. Filter by region to plan your perfect taproom tour.",

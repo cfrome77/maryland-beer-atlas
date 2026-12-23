@@ -23,6 +23,7 @@ describe('GET /api/health', () => {
     vi.clearAllMocks();
     process.env = { ...originalEnv };
     delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    delete process.env.ALLOW_PRODUCTION_MOCK_DATA;
     setNodeEnv('development');
     process.env.USE_MOCK_DATA = 'true';
     resetSanityHealthState();
@@ -33,16 +34,45 @@ describe('GET /api/health', () => {
     process.env = originalEnv;
   });
 
-  it('reports healthy with record counts when mock data is explicitly enabled', async () => {
+  it('reports degraded with record counts when mock data is explicitly enabled', async () => {
     const res = await GET();
     const json = await res.json();
 
     expect(res.status).toBe(200);
-    expect(json.status).toBe('healthy');
+    expect(res.headers.get('X-Health-Status')).toBe('degraded');
+    expect(json.status).toBe('degraded');
     expect(json.config.mockData).toBe(true);
+    expect(json.degradedReasons.join(' ')).toMatch(/mock data/i);
     expect(json.records.breweries).toBeGreaterThan(0);
     expect(json.records.trails).toBeGreaterThan(0);
     expect(json.records.guides).toBeGreaterThan(0);
+    expect(['memory', 'shared']).toContain(json.rateLimitBackend);
+  });
+
+  it('rejects mock data in production unless the escape hatch is set', async () => {
+    setNodeEnv('production');
+    process.env.USE_MOCK_DATA = 'true';
+
+    const res = await GET();
+    const json = await res.json();
+
+    expect(res.status).toBe(503);
+    expect(json.status).toBe('unhealthy');
+    expect(json.error).toMatch(/ALLOW_PRODUCTION_MOCK_DATA/);
+  });
+
+  it('reports degraded when production mock data is explicitly allowed', async () => {
+    setNodeEnv('production');
+    process.env.USE_MOCK_DATA = 'true';
+    process.env.ALLOW_PRODUCTION_MOCK_DATA = 'true';
+
+    const res = await GET();
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.status).toBe('degraded');
+    expect(json.config.production).toBe(true);
+    expect(json.config.mockData).toBe(true);
   });
 
   it('reports unhealthy in production when Sanity is unconfigured', async () => {

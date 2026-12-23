@@ -35,7 +35,7 @@ export function AmenityBadges({
             )}
             title={group.description}
           >
-            <Icon className="h-3 w-3 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <Icon className="h-3 w-3 shrink-0 text-amber-800 dark:text-amber-400" aria-hidden="true" />
             {group.label}
           </span>
         );

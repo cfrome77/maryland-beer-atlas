@@ -1,8 +1,8 @@
 name: Release Quality Gate
 
 on:
-  release:
-    types: [published]
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       dataset:

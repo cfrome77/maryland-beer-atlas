@@ -12,6 +12,14 @@ export function isMockDataEnabled(): boolean {
   return process.env.USE_MOCK_DATA === 'true';
 }
 
+/**
+ * Escape hatch for intentional demo or staging deployments that run the
+ * production build against bundled data. Public production must not use it.
+ */
+export function isProductionMockDataAllowed(): boolean {
+  return process.env.ALLOW_PRODUCTION_MOCK_DATA === 'true';
+}
+
 export function getSanityProjectId(): string | null {
   const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID?.trim();
   if (!projectId || PLACEHOLDER_PROJECT_IDS.has(projectId)) return null;
@@ -51,14 +59,38 @@ export function validateConfig(): ConfigValidationResult {
   const mock = isMockDataEnabled();
   const production = isProductionEnvironment();
 
+  if (mock && production && !isProductionMockDataAllowed()) {
+    errors.push(
+      'USE_MOCK_DATA=true is not allowed in production. Unset it and configure Sanity, or set ALLOW_PRODUCTION_MOCK_DATA=true for an intentional demo or staging deployment.'
+    );
+  }
+
   if (!mock && production && !isSanityConfigured()) {
     errors.push(
-      'NEXT_PUBLIC_SANITY_PROJECT_ID must be set to a real Sanity project ID in production (or set USE_MOCK_DATA=true explicitly).'
+      'NEXT_PUBLIC_SANITY_PROJECT_ID must be set to a real Sanity project ID in production.'
     );
   }
 
   if (!mock && production && !process.env.NEXT_PUBLIC_SANITY_DATASET?.trim()) {
     warnings.push("NEXT_PUBLIC_SANITY_DATASET is not set; defaulting to 'production'.");
+  }
+
+  if (!mock && production) {
+    const tileUrl = process.env.NEXT_PUBLIC_MAP_TILE_URL?.trim() ?? '';
+    const tileKey = process.env.NEXT_PUBLIC_MAP_TILE_KEY?.trim();
+    if (!tileKey && (!tileUrl || tileUrl.includes('stadiamaps.com'))) {
+      warnings.push(
+        'NEXT_PUBLIC_MAP_TILE_KEY is not set. Stadia Maps blocks keyless requests from production hosts, so the interactive map may fail to load.'
+      );
+    }
+
+    const writeToken =
+      process.env.SANITY_API_WRITE_TOKEN?.trim() || process.env.SANITY_API_TOKEN?.trim();
+    if (!writeToken) {
+      warnings.push(
+        'SANITY_API_WRITE_TOKEN is not set. Community brewery report submissions will fail until a write token is configured.'
+      );
+    }
   }
 
   return {
@@ -101,6 +133,7 @@ export interface SanityConfigStatus {
   projectId: string | null;
   dataset: string;
   apiVersion: string;
+  reportWritesConfigured: boolean;
   valid: boolean;
   errors: string[];
   warnings: string[];
@@ -117,6 +150,9 @@ export function getSanityConfigStatus(): SanityConfigStatus {
     projectId: getSanityProjectId(),
     dataset: getSanityDataset(),
     apiVersion: getSanityApiVersion(),
+    reportWritesConfigured: Boolean(
+      process.env.SANITY_API_WRITE_TOKEN?.trim() || process.env.SANITY_API_TOKEN?.trim()
+    ),
     valid: validation.valid,
     errors: validation.errors,
     warnings: validation.warnings,

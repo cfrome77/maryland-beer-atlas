@@ -19,6 +19,10 @@ function resetEnv() {
   delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
   delete process.env.NEXT_PUBLIC_SANITY_DATASET;
   delete process.env.NEXT_PUBLIC_SANITY_API_VERSION;
+  delete process.env.ALLOW_PRODUCTION_MOCK_DATA;
+  delete process.env.NEXT_PUBLIC_MAP_TILE_KEY;
+  delete process.env.SANITY_API_WRITE_TOKEN;
+  delete process.env.SANITY_API_TOKEN;
   setNodeEnv('development');
   process.env.USE_MOCK_DATA = 'false';
 }
@@ -66,15 +70,39 @@ describe('Runtime configuration validation', () => {
     expect(validateConfig().valid).toBe(false);
   });
 
-  it('accepts unconfigured production when mock data is explicitly enabled', () => {
+  it('rejects mock data in production by default', () => {
     setNodeEnv('production');
     process.env.USE_MOCK_DATA = 'true';
+
+    const result = validateConfig();
+
+    expect(result.valid).toBe(false);
+    expect(result.mode).toBe('mock');
+    expect(result.errors.join(' ')).toMatch(/ALLOW_PRODUCTION_MOCK_DATA/);
+    expect(() => assertProductionConfig()).toThrow(/Invalid production configuration/);
+  });
+
+  it('accepts production mock data only with the explicit escape hatch', () => {
+    setNodeEnv('production');
+    process.env.USE_MOCK_DATA = 'true';
+    process.env.ALLOW_PRODUCTION_MOCK_DATA = 'true';
 
     const result = validateConfig();
 
     expect(result.valid).toBe(true);
     expect(result.mode).toBe('mock');
     expect(() => assertProductionConfig()).not.toThrow();
+  });
+
+  it('warns about missing map tile and report write credentials in production', () => {
+    setNodeEnv('production');
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = 'abc123';
+
+    const result = validateConfig();
+
+    expect(result.valid).toBe(true);
+    expect(result.warnings.join(' ')).toMatch(/NEXT_PUBLIC_MAP_TILE_KEY/);
+    expect(result.warnings.join(' ')).toMatch(/SANITY_API_WRITE_TOKEN/);
   });
 
   it('only allows mock fallback outside production or when explicitly enabled', () => {

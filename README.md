@@ -120,9 +120,9 @@ Maryland Beer Atlas is built with a **dual-mode repository architecture** that o
 - **How it works**: Uses `SanityBreweryRepository`, `SanityTrailRepository`, and `SanityGuideRepository` to query Sanity CMS via GROQ.
 - **Editorial Layer Merging**: `mergeSanityEditorialWithCanonical` merges Sanity CMS editorial fields (descriptions, highlights, atmosphere, editorial recommendations) with canonical domain facts without duplicating facts. `ContentService` passes the `canonicalBreweries` dataset into the Sanity repositories, so production reads Sanity for editorial content while required domain facts come from the bundled directory. Sanity documents with no matching canonical record are skipped with a warning.
 - **Production Fails Loud**: In `NODE_ENV=production`, the Sanity repositories rethrow configuration and fetch errors instead of returning mock records. The root `app/error.tsx` boundary shows a maintenance/error state so users never see placeholder breweries, trails, or guides.
-- **Development/Test Fallback**: Outside production, or when `USE_MOCK_DATA=true` is explicitly set, the repositories fall back to mock data with a console warning so local development works without credentials.
-- **Startup Validation**: `instrumentation.ts` calls `assertProductionConfig()` at server startup. A production deployment without `NEXT_PUBLIC_SANITY_PROJECT_ID` (and without an explicit `USE_MOCK_DATA=true` opt-in) fails immediately instead of serving fake content.
-- **Health Check**: `GET /api/health` reports configuration validity, the active dataset, record counts, and the last successful Sanity fetch timestamp. It returns HTTP 503 when the app is unhealthy.
+- **Development/Test Fallback**: Outside production the repositories fall back to mock data with a console warning so local development works without credentials. Production requires both `USE_MOCK_DATA=true` and `ALLOW_PRODUCTION_MOCK_DATA=true` for that behavior.
+- **Startup Validation**: `instrumentation.ts` calls `assertProductionConfig()` at server startup. A production deployment without `NEXT_PUBLIC_SANITY_PROJECT_ID` fails immediately instead of serving fake content, and production rejects `USE_MOCK_DATA=true` unless `ALLOW_PRODUCTION_MOCK_DATA=true` is set deliberately.
+- **Health Check**: `GET /api/health` reports configuration validity, the active dataset, record counts, and the last successful Sanity fetch timestamp. It returns HTTP 503 when the app is unhealthy and `"status":"degraded"` when mock data is active, Sanity is unconfigured, or report writes have no token.
 
 ### 3. Development vs. Production Differences
 
@@ -132,7 +132,7 @@ Maryland Beer Atlas is built with a **dual-mode repository architecture** that o
 | **Sanity CDN Caching** | Disabled (`useCdn: false`) for instant CMS edit previews | Enabled (`useCdn: true`) for maximum edge performance |
 | **Incremental Static Regeneration (ISR)** | Page re-renders on every request | Pages pre-rendered with `revalidate = 60` seconds |
 | **Unconfigured Sanity Behavior** | Falls back to mock data with a warning | Startup validation fails; repositories rethrow instead of serving mock data |
-| **Sanity Project ID Fallback** | `placeholder-project-id` only as a build-evaluation shim | Real `NEXT_PUBLIC_SANITY_PROJECT_ID` required unless `USE_MOCK_DATA=true` is explicit |
+| **Sanity Project ID Fallback** | `placeholder-project-id` only as a build-evaluation shim | Real `NEXT_PUBLIC_SANITY_PROJECT_ID` required unless production mock data is explicitly allowed |
 | **Data Quality Audits** | Optional CLI audit | Mandatory pre-release gate (`npm run audit:breweries -- --strict`) |
 
 ---
@@ -147,12 +147,16 @@ cp .env.example .env.local
 
 | Variable | Environment | Required? | Default | Description |
 |---|---|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Client & Server | Optional | `https://marylandbeeratlas.com` | Canonical public origin for the site. Changing it updates canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs, and JSON-LD structured data. |
-| `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. This is the only supported way to serve mock data in production. |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | **Required in production** (unless `USE_MOCK_DATA=true`) | - | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). Placeholder values are rejected. |
+| `NEXT_PUBLIC_SITE_URL` | Client & Server | **Required in production** | `https://marylandbeeratlas.com` | Canonical public origin for the site. Set it to the deployed HTTPS origin, including a host preview URL before a domain exists. Changing it updates canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs, and JSON-LD structured data. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & Server | Optional | `contact@marylandbeeratlas.com` | Public general-contact address shown on the contact and terms pages. |
+| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & Server | Optional | `privacy@marylandbeeratlas.com` | Public privacy-request address shown on the contact and privacy pages. |
+| `NEXT_PUBLIC_GITHUB_URL` | Client & Server | Optional | `https://github.com/cfrome77/maryland-beer-atlas` | Repository link shown on the contact page. |
+| `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. In production this also requires `ALLOW_PRODUCTION_MOCK_DATA=true`. |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | **Required in production** | - | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). Placeholder values are rejected. |
 | `NEXT_PUBLIC_SANITY_DATASET` | Client & Server | Recommended in production | `development` (dev) / `production` (prod) | Sanity dataset name (`development` or `production`). |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Client & Server | Optional | `2026-03-01` | Sanity API version date (`YYYY-MM-DD`). |
-| `SANITY_API_WRITE_TOKEN` | Server Only | Required for Seeding | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding. |
+| `SANITY_API_WRITE_TOKEN` | Server Only | Required in production | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding and community report submissions. Without it, `/api/health` reports `degraded`. |
+| `ALLOW_PRODUCTION_MOCK_DATA` | Server Only | Optional | `false` | Escape hatch for intentional demo/staging builds. Production rejects `USE_MOCK_DATA=true` unless this is also `true`; never enable it on the public site. |
 | `SANITY_API_READ_TOKEN` | Server Only | Optional | - | Optional read token for fetching draft documents or private datasets. |
 | `SANITY_STAGING_PROJECT_ID` | CI Secret | Optional | - | Staging Sanity project ID used by the integration smoke test. The test is skipped when this or `SANITY_STAGING_API_TOKEN` is missing. |
 | `SANITY_STAGING_DATASET` | CI Secret | Optional | `staging` | Staging dataset name queried by the integration smoke test. |
@@ -168,7 +172,7 @@ cp .env.example .env.local
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Optional | - | Sentry organization, project, and auth token used to upload source maps during builds. |
 | `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Optional | - | Plausible domain for cookieless analytics. Analytics and the consent banner are disabled when blank. |
 
-> **Production requirement**: With `NODE_ENV=production` and `USE_MOCK_DATA=false`, the app validates configuration at startup. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or still a placeholder, startup fails and `GET /api/health` returns HTTP 503. The app will not silently serve mock breweries, trails, or guides.
+> **Production requirement**: With `NODE_ENV=production` and `USE_MOCK_DATA=false`, the app validates configuration at startup. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or still a placeholder, startup fails and `GET /api/health` returns HTTP 503. Production also rejects `USE_MOCK_DATA=true` unless `ALLOW_PRODUCTION_MOCK_DATA=true` is set deliberately. The app will not silently serve mock breweries, trails, or guides.
 
 > **Note on Map Tiles**: The app no longer loads tiles from `tile.openstreetmap.org`, whose usage policy does not permit public consumer apps at scale. Tile requests go to the provider configured by `NEXT_PUBLIC_MAP_TILE_URL` (Stadia Maps by default), with `© OpenStreetMap contributors` attribution preserved.
 
@@ -182,7 +186,7 @@ cp .env.example .env.local
 
 ### 2. Installation
 ```bash
-git clone https://github.com/marylandbeeratlas/maryland-beer-atlas.git
+git clone https://github.com/cfrome77/maryland-beer-atlas.git
 cd maryland-beer-atlas
 npm install
 ```
@@ -309,6 +313,21 @@ npm run audit:breweries -- --allow-unconfigured
 
 The production audit fails closed: a missing or placeholder `NEXT_PUBLIC_SANITY_PROJECT_ID`, an unreachable Sanity API, or an empty dataset exits non-zero. Do not pass `--allow-unconfigured` in CI or release scripts. See [`docs/data-operations.md`](docs/data-operations.md) for details.
 
+### Social Link Enrichment
+
+Directory records include `socialLinks` when a brewery's official site exposes them. To discover links from the remaining official websites:
+
+```bash
+# Preview proposals without changing the source data
+npm run data:social -- --verbose
+
+# Write high-confidence links, then regenerate the directory
+npm run data:social -- --write
+npm run data:breweries
+```
+
+The extractor reads JSON-LD `sameAs` values and footer anchors, rejects share buttons, post URLs, and unrelated accounts, and only accepts links whose handle matches the brewery name or website domain.
+
 ---
 
 ## Data Verification Cadence & Refresh Runbook
@@ -327,7 +346,7 @@ It checks the canonical `lastVerified` and `verification.*.checkedAt` dates agai
 
 ## Deployment & Launch Runbook
 
-The production deployment procedure is documented in [`docs/deployment.md`](docs/deployment.md). It covers:
+The production deployment procedure is documented in [`docs/deployment.md`](docs/deployment.md). The split between repository-enforced checks and production-only inputs is summarized in [`docs/launch-readiness.md`](docs/launch-readiness.md). The deployment runbook covers:
 
 - Production domain and DNS, including the permanent `www` → apex redirect.
 - Every `NEXT_PUBLIC_*` and server-only environment variable, including which values are baked in at build time.
@@ -335,6 +354,20 @@ The production deployment procedure is documented in [`docs/deployment.md`](docs
 - Host configuration for a Node server or Vercel, including the `/api/health` check.
 - The pre-deploy checks, go-live checklist (data seeded, health check green, legal pages live), and rollback procedure.
 - The external-link audit that enforces `rel="noopener noreferrer"` on every `target="_blank"` anchor.
+
+Before deploying, run the launch environment check against the production environment variables:
+
+```bash
+npm run verify:launch
+```
+
+After the deployment is live, run the public smoke checks:
+
+```bash
+npm run verify:launch -- --live
+```
+
+`--live` checks `/api/health`, `robots.txt`, `sitemap.xml`, the homepage canonical/OG tags, a brewery page, the 404 response, and the `www` redirect. Add `--strict` to fail on warnings.
 
 ---
 
@@ -376,7 +409,8 @@ The site supports cookieless analytics through Plausible. Set `NEXT_PUBLIC_ANALY
 ### Uptime alerting
 `.github/workflows/uptime.yml` probes `/api/health` every 15 minutes. On failure it opens or updates a GitHub issue labeled `uptime-alert`, optionally posts to a webhook, and closes the issue automatically after recovery.
 
-- Set the repository variable `HEALTHCHECK_URL` to override the default `https://marylandbeeratlas.com/api/health`.
+- Set the repository variable `HEALTHCHECK_URL` to the deployed health endpoint, for example `https://<your-domain>/api/health`. The workflow has no default domain: while the variable is unset it exits successfully with a summary notice and does not create alerts.
+- Run the workflow manually with the `healthcheck_url` input to test a URL before saving it as a repository variable.
 - Set the repository secret `UPTIME_ALERT_WEBHOOK_URL` to also send Slack-compatible (`text`) or Discord-compatible (`content`) alerts.
 
 ---

@@ -400,6 +400,23 @@ export function getDataFreshnessInfo(
     };
   }
 
+  // A recent community submission is still unverified. Age alone should not
+  // label it "stale" when nobody has independently checked the record.
+  if (status !== 'Verified' && daysSinceVerified <= STALE_THRESHOLD_DAYS) {
+    return {
+      isStale: true,
+      freshnessCategory: 'unverified',
+      daysSinceVerified,
+      verificationScope,
+      verificationBadge: {
+        label: 'Community Submitted',
+        variant: 'community',
+        colorClass: 'bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 border-zinc-500/30',
+      },
+      freshnessSummary: `Community-submitted data last checked ${verifiedAgo} (${brewery.lastVerified}). Not independently verified; confirm details before visiting.`,
+    };
+  }
+
   if (daysSinceVerified <= STALE_THRESHOLD_DAYS) {
     return {
       isStale: true,
@@ -407,8 +424,8 @@ export function getDataFreshnessInfo(
       daysSinceVerified,
       verificationScope,
       verificationBadge: {
-        label: status === 'Community Submitted' ? 'Community Submitted (Stale)' : 'Stale Data',
-        variant: status === 'Community Submitted' ? 'community' : 'stale',
+        label: 'Stale Data',
+        variant: 'stale',
         colorClass: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30',
       },
       freshnessSummary:
@@ -425,8 +442,11 @@ export function getDataFreshnessInfo(
     daysSinceVerified,
     verificationScope,
     verificationBadge: {
-      label: 'Outdated Verification',
-      variant: 'stale',
+      label:
+        status === 'Community Submitted'
+          ? 'Community Submitted (Outdated)'
+          : 'Outdated Verification',
+      variant: status === 'Community Submitted' ? 'community' : 'stale',
       colorClass: 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/30',
     },
     freshnessSummary:

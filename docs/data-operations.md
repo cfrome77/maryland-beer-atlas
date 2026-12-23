@@ -125,6 +125,8 @@ Edit editorial content in Sanity Studio. The seed refreshes canonical facts but 
 
 ## Before launch
 
+The repository-vs-production split, including the current known audit findings, is summarized in [`docs/launch-readiness.md`](./launch-readiness.md).
+
 1. Re-check every canonical record against its official source. Update `lastVerified` and each `verification.*.checkedAt` value in `lib/data/mock-data.ts` to the actual verification date.
 2. Run the freshness gate:
    ```bash
@@ -135,21 +137,30 @@ Edit editorial content in Sanity Studio. The seed refreshes canonical facts but 
    npm run audit:data -- --strict
    ```
    For a credential-free dry run of the same checks, use `npm run audit:data -- --mock --strict`.
-4. Export a backup before writing to Sanity:
+4. Fill missing social links from official brewery websites:
+   ```bash
+   npm run data:social -- --verbose
+   npm run data:social -- --write
+   npm run data:breweries
+   ```
+   Review the verbose output before writing. The extractor only accepts links whose
+   handle matches the brewery name or website domain, and it skips share buttons
+   and post URLs.
+5. Export a backup before writing to Sanity:
    ```bash
    npm run sanity:export production-backup.tar.gz
    ```
-5. Seed the production dataset:
+6. Seed the production dataset:
    ```bash
    npm run seed:sanity:prod
    ```
-6. Verify the seeded dataset:
+7. Verify the seeded dataset:
    ```bash
    npm run verify:sanity:prod
    ```
    The command must report every canonical brewery and expected county exactly once before you publish.
-7. Spot-check `/breweries`, `/breweries/county/baltimore-city`, and a few detail pages. Confirm badges show `Hours & Identity Verified` or `Identity Verified`, not `Stale Data` or `Outdated Verification`, and that no page returns a placeholder or 404.
-8. Record the review date and reviewer in the launch checklist or release notes.
+8. Spot-check `/breweries`, `/breweries/county/baltimore-city`, and a few detail pages. Confirm badges show `Hours & Identity Verified` or `Identity Verified`, not `Stale Data` or `Outdated Verification`, and that no page returns a placeholder or 404.
+9. Record the review date and reviewer in the launch checklist or release notes.
 
 ## After launch
 

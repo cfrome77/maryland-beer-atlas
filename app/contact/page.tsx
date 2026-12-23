@@ -6,6 +6,7 @@ import { SITE_URL } from '@/lib/seo/brand';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
 import {
   SITE_CONTACT_EMAIL,
+  SITE_GITHUB_LABEL,
   SITE_GITHUB_URL,
   SITE_PRIVACY_EMAIL,
 } from '@/lib/constants/legal';
@@ -44,7 +45,7 @@ export default function ContactPage() {
               <span className="block font-semibold text-zinc-900 dark:text-zinc-50">
                 General questions and suggestions
               </span>
-              <span className="text-sm text-amber-600 dark:text-amber-400">
+              <span className="text-sm text-amber-800 dark:text-amber-400">
                 {SITE_CONTACT_EMAIL}
               </span>
             </span>
@@ -58,7 +59,7 @@ export default function ContactPage() {
               <span className="block font-semibold text-zinc-900 dark:text-zinc-50">
                 Privacy requests
               </span>
-              <span className="text-sm text-amber-600 dark:text-amber-400">
+              <span className="text-sm text-amber-800 dark:text-amber-400">
                 {SITE_PRIVACY_EMAIL}
               </span>
             </span>
@@ -94,10 +95,10 @@ export default function ContactPage() {
           href={SITE_GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-semibold text-amber-600 hover:underline dark:text-amber-400"
+          className="inline-flex items-center gap-2 font-semibold text-amber-800 hover:underline dark:text-amber-400"
         >
           <Code2 className="h-4 w-4" />
-          github.com/marylandbeeratlas/maryland-beer-atlas
+          {SITE_GITHUB_LABEL}
         </a>
       </LegalSection>
 
@@ -116,14 +117,14 @@ export default function ContactPage() {
         <p>
           Read our{' '}
           <Link
-            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href="/privacy"
           >
             Privacy Policy
           </Link>{' '}
           for details on data collection and your rights, or our{' '}
           <Link
-            className="font-semibold text-amber-600 hover:underline dark:text-amber-400"
+            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href="/terms"
           >
             Terms of Use

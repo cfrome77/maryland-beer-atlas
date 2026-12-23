@@ -60,7 +60,7 @@ const DIRECTORY_PAGE_SIZE = 24;
 const locationChipBase =
   'flex min-h-[38px] w-full items-center justify-between gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-amber-500';
 const locationChipIdle =
-  'border-zinc-200 bg-white text-zinc-700 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-amber-500/60 dark:hover:text-amber-400';
+  'border-zinc-200 bg-white text-zinc-700 hover:border-amber-400 hover:text-amber-800 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-amber-500/60 dark:hover:text-amber-400';
 const locationChipActive =
   'border-amber-500 bg-amber-500 text-zinc-950 dark:border-amber-400 dark:bg-amber-500 dark:text-zinc-950';
 
@@ -450,7 +450,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
           <div className="flex items-center gap-3">
             <Link
               href={buildUrl(filters, '/map')}
-              className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400"
+              className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 hover:text-amber-800 dark:text-zinc-400 dark:hover:text-amber-400"
             >
               <Map className="w-3.5 h-3.5" aria-hidden="true" />
               Map view
@@ -459,7 +459,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400 cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600 hover:text-amber-800 dark:text-zinc-400 dark:hover:text-amber-400 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 Reset All Filters
@@ -571,7 +571,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
                 value={filters.trail}
                 onChange={(e) => updateFilters({ trail: e.target.value })}
                 aria-label="Filter by Regional Beer Trail"
-                className="appearance-none w-full pl-3.5 pr-9 py-2.5 sm:py-3 bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 rounded-xl text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[44px] truncate"
+                className="appearance-none w-full pl-3.5 pr-9 py-2.5 sm:py-3 bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 rounded-xl text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer min-h-[44px] truncate"
               >
                 <option value="" className="text-zinc-900 dark:text-zinc-100">
                   Select Regional Beer Trail...
@@ -589,7 +589,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
 
         {/* Advanced filters stay collapsed until needed. */}
         <details className="pt-3 border-t border-zinc-100 dark:border-zinc-850">
-          <summary className="cursor-pointer text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-400">
+          <summary className="cursor-pointer text-xs font-bold text-zinc-600 dark:text-zinc-400 hover:text-amber-800 dark:hover:text-amber-400">
             More filters (region, type, status, style, sort)
           </summary>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 pt-3">
@@ -720,7 +720,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
               </button>
             </div>
           ) : (
-            <div className="flex items-center justify-between text-xs px-3.5 py-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-700 dark:text-amber-400">
+            <div className="flex items-center justify-between text-xs px-3.5 py-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-800 dark:text-amber-400">
               <span className="flex items-center gap-1.5 font-semibold">
                 <MapPin className="w-4 h-4 text-amber-500 shrink-0" />
                 Searching within {filters.radius} miles of ZIP Code <span className="font-bold underline">{filters.postalCode}</span>
@@ -728,7 +728,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
               <button
                 type="button"
                 onClick={() => updateFilters({ postalCode: '' })}
-                className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-amber-800 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 Clear ZIP Filter <X className="w-3.5 h-3.5" />
               </button>
@@ -750,7 +750,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
             of {filteredBreweries.length} breweries
           </div>
           {activeFilterCount > 0 && (
-            <span className="text-amber-700 dark:text-amber-400 font-semibold flex items-center gap-1">
+            <span className="text-amber-800 dark:text-amber-400 font-semibold flex items-center gap-1">
               <Filter className="w-3 h-3 fill-current" />
               {activeFilterCount} {activeFilterCount === 1 ? 'filter' : 'filters'} applied
               <a
@@ -893,7 +893,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex min-h-[32px] items-center gap-1 text-xs font-bold text-zinc-600 transition-colors hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400"
+              className="inline-flex min-h-[32px] items-center gap-1 text-xs font-bold text-zinc-600 transition-colors hover:text-amber-800 dark:text-zinc-400 dark:hover:text-amber-400"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Clear all
