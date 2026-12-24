@@ -36,7 +36,7 @@ Required for a public production deployment:
 | `NEXT_PUBLIC_SITE_URL` | The deployed HTTPS origin. Used for canonical links, sitemap, robots, Open Graph, and JSON-LD. |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Real Sanity project ID, not a placeholder. |
 | `NEXT_PUBLIC_SANITY_DATASET` | `production`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_PRIVACY_EMAIL` | Public mailboxes shown on the legal pages. Defaults use the project domain; set them to addresses you actually monitor. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_PRIVACY_EMAIL` | Public mailboxes shown on the legal pages. Empty by default (the pages then link to GitHub issues); set them to addresses you actually monitor once the domain exists. |
 | `NEXT_PUBLIC_GITHUB_URL` | Repository link shown on the contact page. |
 | `SANITY_API_WRITE_TOKEN` | Required for community report submissions. |
 | `NEXT_PUBLIC_MAP_TILE_KEY` | Production map tile provider key. |

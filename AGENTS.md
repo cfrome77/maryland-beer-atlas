@@ -117,10 +117,33 @@ drawer render twice on 404s.
 ## Site URL copy
 
 Copy that names the domain reads `SITE_HOST` / `SITE_URL` from
-`lib/seo/brand.ts`, and the default contact and privacy addresses in
-`lib/constants/legal.ts` derive from `SITE_HOST`. Changing
-`NEXT_PUBLIC_SITE_URL` therefore updates canonicals, `sitemap.xml`,
-`robots.txt`, Open Graph, JSON-LD, and the legal pages together.
+`lib/seo/brand.ts`. Changing `NEXT_PUBLIC_SITE_URL` updates canonicals,
+`sitemap.xml`, `robots.txt`, Open Graph, JSON-LD, and the legal pages
+together.
+
+Contact addresses do not derive from the host: `SITE_CONTACT_EMAIL` and
+`SITE_PRIVACY_EMAIL` in `lib/constants/legal.ts` stay `undefined` until
+`NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_PRIVACY_EMAIL` are set, and the
+legal pages then link to `SITE_ISSUES_URL` through
+`components/layout/contact-link.tsx`. Publish a mailbox only when it is
+actually monitored; a preview host is not a mail domain.
+
+## Analytics
+
+`components/analytics/privacy-analytics.tsx` loads the Plausible script only
+when `NEXT_PUBLIC_ANALYTICS_DOMAIN` is set *and* the visitor has opted in
+(`mba-analytics-consent` in local storage). Without the domain there is no
+script and no consent banner, and the privacy policy renders the "no analytics
+service" branch instead of describing a banner. `/studio` sits outside
+`app/(site)/`, so staff sessions are not tracked. The Plausible dashboard
+itself is the admin view; the site publishes no analytics data.
+
+## Directory facet counts
+
+County and city chips in `components/ui/breweries-directory-content.tsx` count
+every active filter except the county/city scope, because choosing one clears
+the other. Each chip therefore shows the number of results the visitor gets
+after clicking it.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

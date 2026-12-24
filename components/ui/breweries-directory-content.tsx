@@ -30,7 +30,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { AmenityNeedChips } from '@/components/ui/amenity-needs';
 import { AMENITY_GROUPS, getAmenityGroupByLabel } from '@/lib/constants/amenity-groups';
 import { CATEGORY_MAP } from '@/lib/constants/categories';
-import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
+import { filterBreweries, BreweryFilterParams, BrewerySortOption } from '@/lib/utils/filter-breweries';
 import { validatePostalCode } from '@/lib/utils/geocoding';
 import { formatCountyLabel, slugifyCounty } from '@/lib/utils/county';
 import { Pagination } from '@/components/ui/pagination';
@@ -160,6 +160,36 @@ function areFiltersEqual(a: FilterState, b: FilterState): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+/** Every directory filter except the county/city location scope. */
+function locationNeutralFilters(
+  filters: FilterState,
+  trailBreweryKeys?: Iterable<string>
+): BreweryFilterParams {
+  return {
+    search: filters.search,
+    region: filters.region || undefined,
+    type: filters.type || undefined,
+    status: filters.status,
+    beerStyle: filters.beerStyle || undefined,
+    amenityGroups: filters.needs,
+    radiusPostalCode: filters.postalCode || undefined,
+    radiusMiles: filters.radius,
+    trailBreweryKeys,
+  };
+}
+
+function countByLocation(
+  entries: BreweryDirectoryEntry[],
+  keyOf: (brewery: BreweryDirectoryEntry) => string
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  entries.forEach((brewery) => {
+    const key = keyOf(brewery);
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  return counts;
+}
+
 function serializeParams(params: SearchParamsLike): string {
   return [
     'search',
@@ -256,21 +286,6 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
     () => Array.from(new Set(breweries.map((b) => b.city))).sort(),
     [breweries]
   );
-  const countyCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    breweries.forEach((b) => {
-      counts[b.county] = (counts[b.county] || 0) + 1;
-    });
-    return counts;
-  }, [breweries]);
-  const cityCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    breweries.forEach((b) => {
-      counts[b.city] = (counts[b.city] || 0) + 1;
-    });
-    return counts;
-  }, [breweries]);
-
   const categoryLinks = useMemo(
     () =>
       Object.entries(CATEGORY_MAP).map(([slug, category]) => ({
@@ -292,20 +307,21 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
     return trails.find((t) => t.id === filters.trail || t.slug === filters.trail)?.breweryKeys;
   }, [filters.trail, trails]);
 
+  const locationFilters = locationNeutralFilters(filters, trailBreweryKeys);
+
   const filteredBreweries = filterBreweries(breweries, {
-    search: filters.search,
-    region: filters.region || undefined,
-    type: filters.type || undefined,
+    ...locationFilters,
     county: filters.county,
     city: filters.city,
-    status: filters.status,
-    beerStyle: filters.beerStyle || undefined,
-    amenityGroups: filters.needs,
-    radiusPostalCode: filters.postalCode || undefined,
-    radiusMiles: filters.radius,
-    trailBreweryKeys,
     sort: filters.sort,
   });
+
+  // Each location chip shows how many breweries you get after choosing it, so
+  // it counts every active filter except the county/city scope (choosing one
+  // clears the other).
+  const locationFacetBreweries = filterBreweries(breweries, locationFilters);
+  const countyCounts = countByLocation(locationFacetBreweries, (brewery) => brewery.county);
+  const cityCounts = countByLocation(locationFacetBreweries, (brewery) => brewery.city);
 
   const totalPages = Math.max(1, Math.ceil(filteredBreweries.length / DIRECTORY_PAGE_SIZE));
   const currentPage = Math.min(filters.page, totalPages);

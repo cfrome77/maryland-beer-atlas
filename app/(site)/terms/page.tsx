@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
-import { SITE_CONTACT_EMAIL } from '@/lib/constants/legal';
+import { ContactLink } from '@/components/layout/contact-link';
 import { SITE_HOST, SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
@@ -140,14 +140,8 @@ export default function TermsOfUsePage() {
 
       <LegalSection title="Contact">
         <p>
-          Questions about these terms? Email{' '}
-          <a
-            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
-            href={`mailto:${SITE_CONTACT_EMAIL}`}
-          >
-            {SITE_CONTACT_EMAIL}
-          </a>{' '}
-          or visit our{' '}
+          Questions about these terms? Reach us at{' '}
+          <ContactLink channel="general" /> or visit our{' '}
           <Link
             className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href="/contact"

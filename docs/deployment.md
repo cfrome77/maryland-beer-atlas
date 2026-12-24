@@ -152,8 +152,8 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | Variable | Scope | Notes |
 |---|---|---|
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Client & server | Defaults to `2026-03-01`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & server | Public general-contact address. Defaults to `contact@marylandbeeratlas.com`; set it to a mailbox you monitor. |
-| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & server | Public privacy-request address. Defaults to `privacy@marylandbeeratlas.com`; set it to a mailbox you monitor. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & server | Public general-contact address. Unset by default; the legal pages link to the GitHub issue tracker until you publish a mailbox you monitor. |
+| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & server | Public privacy-request address. Unset by default; the legal pages link to the GitHub issue tracker until you publish a mailbox you monitor. |
 | `NEXT_PUBLIC_GITHUB_URL` | Client & server | Repository link shown on the contact page. Defaults to `https://github.com/cfrome77/maryland-beer-atlas`. |
 | `SANITY_API_READ_TOKEN` | Server only | Required only for private datasets or draft previews. |
 | `SANITY_API_TOKEN` | Server only / CI | Alias recognized by the Sanity client and seed scripts. The release workflow uses it for audits. |

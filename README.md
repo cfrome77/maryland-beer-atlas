@@ -148,8 +148,8 @@ cp .env.example .env.local
 | Variable | Environment | Required? | Default | Description |
 |---|---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Client & Server | **Required in production** | `https://marylandbeeratlas.com` | Canonical public origin for the site. Set it to the deployed HTTPS origin, including a host preview URL before a domain exists. Changing it updates canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs, and JSON-LD structured data. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & Server | Optional | `contact@marylandbeeratlas.com` | Public general-contact address shown on the contact and terms pages. |
-| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & Server | Optional | `privacy@marylandbeeratlas.com` | Public privacy-request address shown on the contact and privacy pages. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & Server | Optional | unset | Public general-contact address shown on the contact and terms pages. When unset, those pages link to the GitHub issue tracker. |
+| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & Server | Optional | unset | Public privacy-request address shown on the contact and privacy pages. When unset, those pages link to the GitHub issue tracker. |
 | `NEXT_PUBLIC_GITHUB_URL` | Client & Server | Optional | `https://github.com/cfrome77/maryland-beer-atlas` | Repository link shown on the contact page. |
 | `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. In production this also requires `ALLOW_PRODUCTION_MOCK_DATA=true`. |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | **Required in production** | - | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). Placeholder values are rejected. |

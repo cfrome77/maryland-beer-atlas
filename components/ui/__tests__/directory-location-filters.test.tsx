@@ -85,6 +85,44 @@ describe('Directory location filters', () => {
     );
   });
 
+  it('counts counties and cities against the other active filters', () => {
+    const facetBreweries = [
+      makeBrewery({ id: '1', slug: 'baltimore-dog', name: 'Baltimore Dog', city: 'Baltimore', county: 'Baltimore City', amenities: ['Dog Friendly'] }),
+      makeBrewery({ id: '2', slug: 'baltimore-plain', name: 'Baltimore Plain', city: 'Baltimore', county: 'Baltimore City', amenities: [] }),
+      makeBrewery({ id: '3', slug: 'frederick-dog', name: 'Frederick Dog', city: 'Frederick', county: 'Frederick', amenities: ['Dog Friendly'] }),
+    ];
+    render(<BreweriesDirectoryContainer breweries={facetBreweries} />);
+
+    expect(
+      screen.getByRole('button', { name: 'Baltimore City 2 — filter by county' })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Baltimore 2 — filter by city' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Dog Friendly' }));
+
+    expect(
+      screen.getByRole('button', { name: 'Baltimore City 1 — filter by county' })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Frederick 1 — filter by county' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Baltimore 1 — filter by city' })).toBeInTheDocument();
+  });
+
+  it('keeps city counts meaningful while a county filter is active', () => {
+    const facetBreweries = [
+      makeBrewery({ id: '1', slug: 'baltimore-one', name: 'Baltimore One', city: 'Baltimore', county: 'Baltimore City' }),
+      makeBrewery({ id: '2', slug: 'frederick-one', name: 'Frederick One', city: 'Frederick', county: 'Frederick' }),
+      makeBrewery({ id: '3', slug: 'frederick-two', name: 'Frederick Two', city: 'Frederick', county: 'Frederick' }),
+    ];
+    render(<BreweriesDirectoryContainer breweries={facetBreweries} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /^Frederick \d+ — filter by county$/ }));
+
+    // Choosing a city clears the county, so its chip counts the breweries that
+    // choice would reveal instead of dropping to zero.
+    expect(screen.getByRole('button', { name: 'Frederick 2 — filter by city' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Baltimore 1 — filter by city' })).toBeInTheDocument();
+  });
+
   it('spells out the active filters and lets each one be removed', () => {
     render(<BreweriesDirectoryContainer breweries={breweries} />);
 

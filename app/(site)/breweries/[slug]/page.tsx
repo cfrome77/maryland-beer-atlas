@@ -982,7 +982,7 @@ export default async function BreweryDetailPage({
                     Verification Badge
                   </span>
                   <span
-                    className={`font-bold px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider ${
+                    className={`inline-flex max-w-[65%] items-center justify-center rounded-full px-2.5 py-0.5 text-center text-[10px] font-bold uppercase leading-tight tracking-wider ${
                       freshness.freshnessCategory === "fresh"
                         ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
                         : freshness.freshnessCategory === "stale"
