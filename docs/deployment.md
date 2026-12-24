@@ -173,25 +173,20 @@ at **runtime**, but changing them still requires a restart or redeploy.
 ### Analytics (Plausible)
 
 Both analytics values are `NEXT_PUBLIC_*`, so they are frozen into the build:
-change them, then `npm run build` and redeploy. Nothing is collected until the
-visitor accepts the consent banner, and the choice lives in local storage under
-`mba-analytics-consent`.
+change them, then `npm run build` and redeploy.
 
 Hosted: create a site in [plausible.io](https://plausible.io) for the deployed
-domain, set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to that domain, leave
+hostname, set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to it, leave
 `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` at its default, and redeploy.
 
-Self-hosted ([Plausible Community Edition](https://github.com/plausible/community-edition),
-AGPL-3.0): run the Compose stack with `BASE_URL` set to the HTTPS origin you
-serve and `SECRET_KEY_BASE` at 64+ random bytes; add the atlas domain as a site;
-then set `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL=https://<your-instance>/js/script.js`
-and redeploy. Plan for backups, upgrades, and bot filtering yourself: CE is
-community supported and has no shared bot list.
+Self-hosted: run [Plausible Community Edition](https://github.com/plausible/community-edition)
+with `BASE_URL` set to the HTTPS origin you serve, add the atlas hostname as a
+site, then set `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL=https://<your-instance>/js/script.js`
+and redeploy.
 
-The dashboard is the admin view. Only accounts on the instance can sign in, and
-the public site never renders stats. A private route or Studio tool can call the
-[Stats API](https://plausible.io/docs/stats-api) with a server-only key if you
-want numbers inside the product.
+[`docs/analytics.md`](analytics.md) carries the full runbook — CE environment
+variables, the verification checklist, troubleshooting, backups, upgrades, and
+the hosted-versus-CE trade-offs.
 
 ### CI-only staging variables
 

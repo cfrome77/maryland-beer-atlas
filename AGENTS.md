@@ -138,6 +138,9 @@ service" branch instead of describing a banner. `/studio` sits outside
 `app/(site)/`, so staff sessions are not tracked. The Plausible dashboard
 itself is the admin view; the site publishes no analytics data.
 
+The operator-facing setup, verification, and CE maintenance steps live in
+`docs/analytics.md`; update that page when the analytics wiring changes.
+
 `NEXT_PUBLIC_ANALYTICS_DOMAIN` is the site host registered in Plausible, not a
 dashboard URL. `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` points at the tracker and its
 origin is what `lib/security/headers.ts` allows in `script-src` and

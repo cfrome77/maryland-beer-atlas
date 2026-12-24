@@ -407,35 +407,16 @@ Errors are reported to [Sentry](https://sentry.io) from `app/error.tsx`, `app/gl
 Sentry is configured with minimized `dataCollection` (user info, cookies, headers, bodies, and query params disabled), no session replay, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
 
 ### Analytics and consent
-The site ships with Plausible wired up but switched off. Two client variables turn it on, and both are inlined at build time, so change them and redeploy (a local `next dev` restart is enough):
+The site ships with Plausible wired up and switched off. Two client variables turn it on, and both are inlined at build time, so change them and redeploy:
 
 | Variable | Hosted (`plausible.io`) | Self-hosted (Plausible CE) |
 |---|---|---|
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | The site you added in the dashboard, e.g. `marylandbeeratlas.com` | The same value: the domain you add to your instance |
+| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | The hostname added in the dashboard, e.g. `marylandbeeratlas.com` | The hostname added to your instance |
 | `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | `https://plausible.io/js/script.js` (default) | `https://<your-instance>/js/script.js` |
 
-The tracker is only fetched after a visitor chooses "Accept analytics" in the consent banner, and the choice is stored in local storage under `mba-analytics-consent`. Declining keeps analytics off. The [Privacy Policy](/privacy) renders the matching text: with no `NEXT_PUBLIC_ANALYTICS_DOMAIN` it states that no analytics loads and no banner appears, so policy and behaviour cannot drift apart.
+The tracker is only fetched after a visitor chooses "Accept analytics", the choice lives in local storage under `mba-analytics-consent`, and `/studio` is never tracked. `lib/security/headers.ts` derives the CSP entries from the script URL, so a self-hosted instance needs no policy edit as long as the tracker and `/api/event` share a host.
 
-`lib/security/headers.ts` derives the CSP `script-src` and `connect-src` entries from `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL`, so a self-hosted instance works without editing the policy — as long as the tracker and its `/api/event` endpoint are served from the same origin. `/studio` is outside the public layout and never loads the tracker.
-
-**Hosted setup**
-
-1. Create a site in [plausible.io](https://plausible.io) with the domain you deploy to.
-2. Set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to that domain and redeploy.
-3. Open the site, accept the banner, and confirm the visit shows up in the dashboard within a minute.
-
-**Self-hosted setup (Plausible Community Edition, AGPL-3.0)**
-
-1. Follow the [Community Edition quickstart](https://github.com/plausible/community-edition): Docker plus Compose, a CPU with SSE 4.2 or NEON, and about 2 GB of RAM for ClickHouse and Plausible.
-2. Set `BASE_URL` to the public HTTPS origin you will serve (DNS must point at the server so the bundled Let's Encrypt certificate can be issued) and `SECRET_KEY_BASE` to at least 64 random bytes, then `docker compose up -d`.
-3. Visit the instance, create the first user, and add the atlas domain as a site.
-4. Set `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL=https://<your-instance>/js/script.js` alongside `NEXT_PUBLIC_ANALYTICS_DOMAIN`, and redeploy.
-
-Self-hosting moves backups, upgrades, bot filtering, and security patches onto you: there is no support contract and no shared bot list. Watch [releases](https://github.com/plausible/analytics/releases) and apply them, or use the hosted plan.
-
-**Reading the numbers**
-
-The Plausible dashboard is the admin view: only accounts on the instance can sign in, and nothing on the public site exposes stats. For numbers inside the product, add a private route or a Sanity Studio tool that queries the [Stats API](https://plausible.io/docs/stats-api) server-side with a server-only key, and never ship that key to the browser.
+[`docs/analytics.md`](docs/analytics.md) is the full runbook: hosted versus Community Edition, step-by-step setup for both, the verification checklist, a troubleshooting table, backups and upgrades, and the privacy notes. The Plausible dashboard is the admin view; nothing on the public site renders stats.
 
 ### Health endpoint
 `GET /api/health` returns `200` with `{"status":"healthy"}` when the app is running and its content source is configured. A misconfigured production deployment returns `503`.

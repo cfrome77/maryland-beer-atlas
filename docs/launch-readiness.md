@@ -51,7 +51,6 @@ Optional or deployment-specific:
 | `SANITY_REVALIDATE_SECRET` | Enables the Sanity revalidation webhook. Without it the endpoint returns 503. |
 | `NEXT_PUBLIC_ENABLE_SERVICE_WORKER` | Development/E2E only. Production registers the service worker automatically. |
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Enables error reporting. |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Enables Plausible analytics after consent. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Required for shared rate limits on multiple instances. |
 | `HEALTHCHECK_URL` | GitHub repository variable. Set only after a deployed health endpoint exists. |
 | `UPTIME_ALERT_ASSIGNEE` | Optional GitHub username that owns uptime alert issues. |
