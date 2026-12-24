@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SafeImage } from "@/components/ui/safe-image";
+import { PageContainer } from "@/components/layout/page-container";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -262,12 +263,12 @@ export default async function BreweryDetailPage({
   };
 
   return (
-    <article className="py-8 md:py-12 bg-zinc-50 dark:bg-zinc-900 min-h-screen text-zinc-900 dark:text-zinc-100">
+    <article className="bg-zinc-50 dark:bg-zinc-900 min-h-screen text-zinc-900 dark:text-zinc-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(brewerySchema) }}
       />
-      <div className="container mx-auto px-4 max-w-5xl space-y-6">
+      <PageContainer size="article" className="space-y-6">
         {/* Navigation / Breadcrumbs */}
         <nav
           aria-label="Breadcrumb"
@@ -1113,7 +1114,7 @@ export default async function BreweryDetailPage({
             </section>
           </aside>
         </div>
-      </div>
+      </PageContainer>
     </article>
   );
 }

@@ -80,9 +80,10 @@ and opens that brewery's popup after markers rebuild.
 `(studio)` route group so it renders full screen with no public header, footer,
 offline banner, or trip drawer around it. `NextStudio` sizes `#sanity` to the
 viewport (100vh, capped at 100dvh), so do not wrap it in a fixed-height panel.
-There is no back link inside the app; use the browser back button or any public
-page's header to leave the Studio. The workspace title comes from
-`sanity.config.ts`.
+The footer's "Content Studio" link (`components/layout/footer.tsx`) is the entry
+point from the public site; it opens in a new tab (`target="_blank"`) so editors
+keep the public site open to verify published changes. The Studio itself has no
+back link. The workspace title comes from `sanity.config.ts`.
 
 Keep public routes inside `app/(site)/`, which adds the shared chrome from
 `components/layout/site-shell.tsx`. Route handlers (`app/api/*`), `robots.ts`,
@@ -93,6 +94,33 @@ Sanity's reset is unlayered, so it outranks Tailwind's `utilities` layer. That
 is why the public chrome gets its inline geometry from the unlayered
 `.site-container` rule in `app/globals.css` instead of `mx-auto px-4 md:px-6`;
 keep using it for any new site-wide container.
+
+## Page layout spacing
+
+Public pages take their horizontal geometry from `PageContainer`
+(`components/layout/page-container.tsx`) instead of hand-rolled
+`container mx-auto px-4 max-w-*` wrappers. Sizes: `narrow` (`max-w-4xl`, legal
+copy), `default` (`max-w-6xl`, directories and the map), `article`
+(`max-w-5xl`, brewery/trail/guide detail), `wide` (`max-w-7xl`), and `full`.
+
+`PageContainer` already applies `py-8 md:py-12` plus the `site-container`
+gutter, so page shells add only the background and `min-h`; a second `py-*` on
+the outer wrapper doubles the space above the first heading. `PageHeader`
+centres on `max-w-6xl` so hero bands line up with `PageContainer`.
+
+`app/not-found.tsx` wraps `NotFoundContent` in `SiteShell` because unmatched
+URLs never enter the `(site)` layout. `app/(site)/not-found.tsx` renders the
+same content bare, since `notFound()` from a public route resolves to the
+nearest not-found boundary — without that file the header, footer, and trip
+drawer render twice on 404s.
+
+## Site URL copy
+
+Copy that names the domain reads `SITE_HOST` / `SITE_URL` from
+`lib/seo/brand.ts`, and the default contact and privacy addresses in
+`lib/constants/legal.ts` derive from `SITE_HOST`. Changing
+`NEXT_PUBLIC_SITE_URL` therefore updates canonicals, `sitemap.xml`,
+`robots.txt`, Open Graph, JSON-LD, and the legal pages together.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

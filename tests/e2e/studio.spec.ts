@@ -12,6 +12,31 @@ test.describe('Studio page', () => {
     ).toHaveCount(0);
   });
 
+  test('opens the Studio in a new tab from the footer entry point', async ({
+    page,
+    context,
+  }) => {
+    await page.goto('/');
+
+    const [studioPage] = await Promise.all([
+      context.waitForEvent('page'),
+      page
+        .getByRole('contentinfo')
+        .getByRole('link', { name: /Content Studio/ })
+        .click(),
+    ]);
+
+    await expect(studioPage).toHaveURL('/studio');
+    await expect(studioPage.locator('#sanity')).toBeVisible();
+    await expect(studioPage.locator('#main-content')).toHaveCount(0);
+
+    // The original tab keeps the public site open so editors can verify changes.
+    await expect(page).toHaveURL('/');
+    await expect(
+      page.getByRole('heading', { level: 1, name: /Explore Maryland's Craft Beer Scene/ })
+    ).toBeVisible();
+  });
+
   test('keeps the public site chrome on directory pages', async ({ request }) => {
     const response = await request.get('/breweries');
     const html = await response.text();

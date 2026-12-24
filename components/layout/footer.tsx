@@ -1,5 +1,13 @@
 import Link from 'next/link';
-import { AlertTriangle, Beer, Heart, MapPin, ShieldCheck } from 'lucide-react';
+import {
+  AlertTriangle,
+  Beer,
+  ExternalLink,
+  Heart,
+  MapPin,
+  PenLine,
+  ShieldCheck,
+} from 'lucide-react';
 import {
   DATA_ACCURACY_DISCLAIMER,
   LEGAL_LINKS,
@@ -117,6 +125,23 @@ export function Footer() {
         </div>
 
         <DataAttributionNotice tone="dark" className="mt-3 border-zinc-800 bg-zinc-900/60 text-zinc-400" />
+
+        {/* Staff entry point into the Sanity Studio. Opens in a new tab so the
+            public site stays available for verifying published changes. */}
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
+          <Link
+            href="/studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 font-semibold text-zinc-300 transition-colors hover:border-amber-500/40 hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          >
+            <PenLine className="h-3.5 w-3.5" aria-hidden="true" />
+            Content Studio
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </Link>
+          <span>Staff sign-in for managing breweries, trails, and guides.</span>
+        </div>
 
         {/* Divider */}
         <div className="border-t border-zinc-800 my-10" />

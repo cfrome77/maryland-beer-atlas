@@ -18,6 +18,7 @@ import {
   SITE_GITHUB_URL,
   SITE_PRIVACY_EMAIL,
 } from '@/lib/constants/legal';
+import { SITE_HOST } from '@/lib/seo/brand';
 
 const LEGAL_ROUTES = ['/about', '/contact', '/privacy', '/terms'];
 
@@ -49,6 +50,15 @@ describe('Legal and trust pages', () => {
       const links = screen.getAllByRole('link', { name: link.label });
       expect(links.some((anchor) => anchor.getAttribute('href') === link.href)).toBe(true);
     }
+  });
+
+  it('links staff to the Content Studio from the footer in a new tab', () => {
+    render(<Footer />);
+
+    const studioLink = screen.getByRole('link', { name: /Content Studio/ });
+    expect(studioLink).toHaveAttribute('href', '/studio');
+    expect(studioLink).toHaveAttribute('target', '_blank');
+    expect(studioLink.getAttribute('rel')).toContain('noopener');
   });
 
   it('shows responsible-drinking and data-accuracy notices in the footer', () => {
@@ -84,6 +94,16 @@ describe('Legal and trust pages', () => {
     expect(
       screen.getAllByRole('link', { name: SITE_PRIVACY_EMAIL })[0]
     ).toHaveAttribute('href', `mailto:${SITE_PRIVACY_EMAIL}`);
+  });
+
+  it('names the configured site host in legal copy without breaking the sentence spacing', () => {
+    render(<PrivacyPolicyPage />);
+
+    expect(
+      screen.getByText(new RegExp(`operates\\s+${SITE_HOST.replace(/\./g, '\\.')}\\.`))
+    ).toBeInTheDocument();
+    expect(SITE_CONTACT_EMAIL.endsWith(`@${SITE_HOST}`)).toBe(true);
+    expect(SITE_PRIVACY_EMAIL.endsWith(`@${SITE_HOST}`)).toBe(true);
   });
 
   it('renders terms with eligibility, responsible drinking, and accuracy disclaimers', () => {

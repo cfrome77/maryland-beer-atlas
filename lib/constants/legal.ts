@@ -1,14 +1,16 @@
+import { SITE_HOST } from '@/lib/seo/brand';
+
 function publicValue(value: string | undefined, fallback: string): string {
   return value?.trim() || fallback;
 }
 
 export const SITE_CONTACT_EMAIL = publicValue(
   process.env.NEXT_PUBLIC_CONTACT_EMAIL,
-  'contact@marylandbeeratlas.com'
+  `contact@${SITE_HOST}`
 );
 export const SITE_PRIVACY_EMAIL = publicValue(
   process.env.NEXT_PUBLIC_PRIVACY_EMAIL,
-  'privacy@marylandbeeratlas.com'
+  `privacy@${SITE_HOST}`
 );
 export const SITE_GITHUB_URL = publicValue(
   process.env.NEXT_PUBLIC_GITHUB_URL,

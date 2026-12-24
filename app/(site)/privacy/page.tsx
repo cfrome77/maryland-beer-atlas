@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
     >
       <LegalSection title="Overview">
         <p>
-          Maryland Beer Atlas (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates
+          Maryland Beer Atlas (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates{' '}
           {SITE_HOST}. This policy explains what information we collect, why we
           collect it, who we share it with, how long we keep it, and the rights you have
           under the Maryland Online Data Privacy Act (MODPA) and other applicable law.

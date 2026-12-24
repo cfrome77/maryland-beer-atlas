@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
+import { PageContainer } from '@/components/layout/page-container';
 import { contentService } from '@/lib/services/content.service';
 import { InteractiveMapContent } from '@/components/ui/interactive-map-content';
 import { SITE_URL } from '@/lib/seo/brand';
@@ -25,8 +26,8 @@ export default async function InteractiveMapPage() {
   const trails = await contentService.trails.getAll();
 
   return (
-    <div className="py-12 bg-zinc-50 dark:bg-zinc-900 min-h-screen">
-      <div className="container mx-auto px-4 max-w-6xl">
+    <div className="bg-zinc-50 dark:bg-zinc-900 min-h-screen">
+      <PageContainer size="default">
         {/* Page Title & Header */}
         <div className="text-left mb-8">
           <h1 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -41,7 +42,7 @@ export default async function InteractiveMapPage() {
         <Suspense fallback={<div className="py-12 text-center text-sm font-semibold text-zinc-500">Loading map...</div>}>
           <InteractiveMapContent breweries={breweries} trails={trails} />
         </Suspense>
-      </div>
+      </PageContainer>
     </div>
   );
 }
