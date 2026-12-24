@@ -74,28 +74,25 @@ Monument City at 1 N Haven St) are fanned out with pixel `offset`s so both stay
 clickable. Selecting a brewery from the map list flies to `MAX_CLUSTER_ZOOM + 2`
 and opens that brewery's popup after markers rebuild.
 
-## Studio in the site shell
+## Studio route
 
-`/studio` lives in `app/(site)/studio/[[...tool]]/page.tsx`, so it shares the
-public header, footer, analytics, offline banner, and trip drawer rendered by
-`app/(site)/layout.tsx` and `components/layout/site-shell.tsx`. Do not float a
-separate back link over the Studio; the header nav is the way back. The page
-opens with a compact "Content Studio" intro band and bounds the Studio to
-`70dvh` (with `#sanity` forced to fill it and keep scroll chaining) so the page
-scrolls naturally to the footer. Keep public routes inside `app/(site)/`; route
-handlers (`app/api/*`), `robots.ts`, `sitemap.ts`, and `manifest.ts` stay at the
-app root, and `/studio` keeps its own relaxed CSP rule. The workspace title
-comes from `sanity.config.ts`.
+`/studio` lives in `app/(studio)/studio/[[...tool]]/page.tsx`, in its own
+`(studio)` route group so it renders full screen with no public header, footer,
+offline banner, or trip drawer around it. `NextStudio` sizes `#sanity` to the
+viewport (100vh, capped at 100dvh), so do not wrap it in a fixed-height panel.
+There is no back link inside the app; use the browser back button or any public
+page's header to leave the Studio. The workspace title comes from
+`sanity.config.ts`.
 
-Sanity Studio ships CSS that targets the whole document, so the Studio page
-passes `unstable_globalStyles={false}` to `NextStudio`; without it Sanity
-restyles `html`/`body`, the page scrollbars, and `b`/`strong` weights, and the
-shared chrome stops matching the rest of the site. Sanity's reset is also
-unlayered, so it outranks Tailwind's `utilities` layer (which lost the header
-and footer their centering and padding). That is why the public chrome gets its
-inline geometry from the unlayered `.site-container` rule in `app/globals.css`
-instead of `mx-auto px-4 md:px-6`; keep using it for any new site-wide
-container.
+Keep public routes inside `app/(site)/`, which adds the shared chrome from
+`components/layout/site-shell.tsx`. Route handlers (`app/api/*`), `robots.ts`,
+`sitemap.ts`, and `manifest.ts` stay at the app root, and `/studio` keeps its
+own relaxed CSP rule in `next.config.ts`.
+
+Sanity's reset is unlayered, so it outranks Tailwind's `utilities` layer. That
+is why the public chrome gets its inline geometry from the unlayered
+`.site-container` rule in `app/globals.css` instead of `mx-auto px-4 md:px-6`;
+keep using it for any new site-wide container.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

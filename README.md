@@ -66,7 +66,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
    - Excludes permanently closed locations, marks non-open locations, and visually distinguishes editorial picks from computed suggestions.
 
 8. **Embedded Sanity Studio (`/studio`)**:
-   - Integrated Sanity Studio accessible directly at `/studio` for visual content editing, Vision GROQ querying, and schema management.
+   - Integrated Sanity Studio accessible directly at `/studio`, rendered full screen outside the public site chrome, for visual content editing, Vision GROQ querying, and schema management.
 
 9. **Offline PWA Mode**:
    - Installable manifest with a root-scoped service worker (`public/sw.js`) that keeps brewery hours, addresses, trail itineraries, and recently viewed map tiles available without a signal.
@@ -220,7 +220,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## Sanity CMS Studio & Seeding Workflow
 
 ### Embedded Sanity Studio
-The Sanity Studio is embedded directly within the Next.js App Router at `/studio`. When running locally, open `http://localhost:3000/studio` to log in, view content structures, test GROQ queries with the Vision tool, and publish edits.
+The Sanity Studio is embedded directly within the Next.js App Router at `/studio` and takes over the whole viewport, without the public header, footer, or trip drawer. When running locally, open `http://localhost:3000/studio` to log in, view content structures, test GROQ queries with the Vision tool, and publish edits.
 
 ### Studio Access & Content Trust
 Sanity Studio access **must be restricted to trusted editors**. Portable Text is rendered to HTML and, although attribute values and legacy HTML strings are escaped and sanitized, that defense only prevents markup injection. Anyone who can publish content can still control the editorial copy and links shown on the site. Grant Studio access through Sanity project members with the least privilege required, and review new editor invitations regularly.
