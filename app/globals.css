@@ -130,6 +130,27 @@
   }
 }
 
+/*
+ * Shared container for the public chrome (header, footer, page columns).
+ *
+ * Tailwind utilities live in the `utilities` cascade layer, so unlayered CSS
+ * always wins over them. The Studio at /studio ships Sanity's own unlayered
+ * reset (`margin: 0; padding: 0` on everything under a `sui-` element), which
+ * strips the centering and padding off the header and footer and collapses the
+ * page to the left. Keeping the chrome's inline geometry in an unlayered,
+ * class-scoped rule makes it survive embedded apps and user stylesheets.
+ */
+.site-container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .site-container {
+    padding-inline: 1.5rem;
+  }
+}
+
 [data-offline-banner] {
   display: none;
 }

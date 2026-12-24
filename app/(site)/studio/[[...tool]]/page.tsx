@@ -56,7 +56,10 @@ export default function StudioPage() {
         <PageContainer size="default" className="py-0 md:py-0">
           {/* NextStudio hard-codes #sanity to 100vh inline; fit it to this panel and let scroll chaining reach the footer. */}
           <div className="h-[70dvh] min-h-[560px] overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 [&>#sanity]:!h-full [&>#sanity]:!max-h-none [&>#sanity]:!overscroll-auto">
-            <NextStudio config={config} />
+            {/* Keep the Studio's styling inside this panel: its default global styles restyle the document
+                (html background, body scrollbar gutter, scrollbars, b/strong weights) and make the shared
+                header and footer render differently from the rest of the site. */}
+            <NextStudio config={config} unstable_globalStyles={false} />
           </div>
         </PageContainer>
       </div>
