@@ -4,7 +4,7 @@ import path from 'node:path';
 import robots from '../../robots';
 import manifest from '../../manifest';
 import { metadata as homeMetadata } from '../page';
-import { metadata as studioMetadata } from '../../studio/[[...tool]]/page';
+import { metadata as studioMetadata } from '../studio/[[...tool]]/page';
 import * as CategoryPage from '../breweries/category/[slug]/page';
 import * as CountyPage from '../breweries/county/[slug]/page';
 import { DEFAULT_OG_IMAGE } from '@/lib/utils/og-image';

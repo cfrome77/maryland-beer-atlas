@@ -74,16 +74,18 @@ Monument City at 1 N Haven St) are fanned out with pixel `offset`s so both stay
 clickable. Selecting a brewery from the map list flies to `MAX_CLUSTER_ZOOM + 2`
 and opens that brewery's popup after markers rebuild.
 
-## Studio route isolation
+## Studio in the site shell
 
-`/studio` lives outside the `app/(site)` route group, so it renders without the
-public header, footer, analytics, offline banner, or trip drawer. Public pages
-get their chrome from `app/(site)/layout.tsx`, which renders
-`components/layout/site-shell.tsx`. Keep new public routes inside
-`app/(site)/`; route handlers (`app/api/*`), `robots.ts`, `sitemap.ts`, and
-`manifest.ts` stay at the app root. The Studio keeps a fixed "Back to Maryland
-Beer Atlas" link in the corner and uses the workspace title from
-`sanity.config.ts`.
+`/studio` lives in `app/(site)/studio/[[...tool]]/page.tsx`, so it shares the
+public header, footer, analytics, offline banner, and trip drawer rendered by
+`app/(site)/layout.tsx` and `components/layout/site-shell.tsx`. Do not float a
+separate back link over the Studio; the header nav is the way back. The page
+opens with a compact "Content Studio" intro band and bounds the Studio to
+`70dvh` (with `#sanity` forced to fill it and keep scroll chaining) so the page
+scrolls naturally to the footer. Keep public routes inside `app/(site)/`; route
+handlers (`app/api/*`), `robots.ts`, `sitemap.ts`, and `manifest.ts` stay at the
+app root, and `/studio` keeps its own relaxed CSP rule. The workspace title
+comes from `sanity.config.ts`.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

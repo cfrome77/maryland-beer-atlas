@@ -20,7 +20,7 @@ export default defineConfig({
         '**/*.d.ts',
         'scripts/**',
         'sanity/**',
-        'app/studio/**',
+        'app/(site)/studio/**',
         'lib/sanity/schemas/**',
       ],
       thresholds: {

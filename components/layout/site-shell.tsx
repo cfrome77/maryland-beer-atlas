@@ -6,8 +6,7 @@ import { ServiceWorkerRegistration } from '@/components/pwa/service-worker-regis
 import { TripDrawer } from '@/components/trip/trip-drawer';
 
 /**
- * Chrome shared by every public page. The Studio route lives outside the
- * `(site)` route group, so it never picks this up.
+ * Chrome shared by every public page, including the Studio at `/studio`.
  */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
