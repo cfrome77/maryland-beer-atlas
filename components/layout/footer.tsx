@@ -15,7 +15,7 @@ export function Footer() {
       {/* Outdoor graphic line */}
       <div className="h-1.5 w-full bg-gradient-to-r from-emerald-800 via-amber-500 to-amber-700" />
 
-      <div className="container mx-auto px-4 md:px-6 py-16 max-w-6xl">
+      <div className="container site-container py-16 max-w-6xl">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
 
           {/* Brand Info */}

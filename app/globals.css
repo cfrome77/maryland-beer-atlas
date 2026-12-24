@@ -130,6 +130,53 @@
   }
 }
 
+/*
+ * Shared container for the public chrome (header, footer, page columns).
+ *
+ * Tailwind utilities live in the `utilities` cascade layer, so unlayered CSS
+ * always wins over them. The Studio at /studio ships Sanity's own unlayered
+ * reset (`margin: 0; padding: 0` on everything under a `sui-` element), which
+ * strips the centering and padding off the header and footer and collapses the
+ * page to the left. Keeping the chrome's inline geometry in an unlayered,
+ * class-scoped rule makes it survive embedded apps and user stylesheets.
+ */
+.site-container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .site-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+/*
+ * Sanity's static CSS paints `:where(body)` from `prefers-color-scheme`, but this
+ * theme switches on a `.dark` class, so an OS in dark mode turned the page body
+ * near-black on /studio only. Re-assert the layout's body background unlayered;
+ * keep these in sync with the `bg-zinc-50 dark:bg-zinc-900` utilities in app/layout.tsx.
+ */
+body {
+  background-color: var(--color-zinc-50);
+}
+
+.dark body {
+  background-color: var(--color-zinc-900);
+}
+
+/*
+ * With the Studio pinned to `scheme="light"`, Sanity still resolves this logo's
+ * fill from the OS colour scheme, so on a dark-mode OS it draws white on the light
+ * login screen. Let it follow the surrounding text colour instead; light mode is
+ * untouched.
+ */
+@media (prefers-color-scheme: dark) {
+  #sanity [data-sanity-icon='sanity-logo'] path {
+    fill: currentColor;
+  }
+}
+
 [data-offline-banner] {
   display: none;
 }

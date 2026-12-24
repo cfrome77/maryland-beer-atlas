@@ -48,7 +48,7 @@ export function Header() {
       {/* Visual Adventure Accent Line: Deep forest green to warm amber */}
       <div className="h-1 w-full bg-gradient-to-r from-emerald-700 via-amber-500 to-amber-600" />
 
-      <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between max-w-6xl">
+      <div className="container site-container h-16 flex items-center justify-between max-w-6xl">
         {/* Brand/Logo */}
         <Link
           href="/"

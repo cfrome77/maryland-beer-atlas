@@ -87,6 +87,16 @@ handlers (`app/api/*`), `robots.ts`, `sitemap.ts`, and `manifest.ts` stay at the
 app root, and `/studio` keeps its own relaxed CSP rule. The workspace title
 comes from `sanity.config.ts`.
 
+Sanity Studio ships CSS that targets the whole document, so the Studio page
+passes `unstable_globalStyles={false}` to `NextStudio`; without it Sanity
+restyles `html`/`body`, the page scrollbars, and `b`/`strong` weights, and the
+shared chrome stops matching the rest of the site. Sanity's reset is also
+unlayered, so it outranks Tailwind's `utilities` layer (which lost the header
+and footer their centering and padding). That is why the public chrome gets its
+inline geometry from the unlayered `.site-container` rule in `app/globals.css`
+instead of `mx-auto px-4 md:px-6`; keep using it for any new site-wide
+container.
+
 <!-- BEGIN:nextjs-agent-upgrade -->
 
 ## Next.js upgrade reminders

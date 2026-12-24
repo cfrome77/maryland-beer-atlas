@@ -24,7 +24,7 @@ export function PageContainer({
   return (
     <Component
       className={cn(
-        'container mx-auto px-4 md:px-6 py-8 md:py-12 w-full',
+        'container site-container py-8 md:py-12 w-full',
         sizeClasses[size],
         className
       )}
