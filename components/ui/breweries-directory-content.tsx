@@ -65,6 +65,59 @@ const locationChipIdle =
   'border-zinc-200 bg-white text-zinc-700 hover:border-amber-400 hover:text-amber-800 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-amber-500/60 dark:hover:text-amber-400';
 const locationChipActive =
   'border-amber-500 bg-amber-500 text-zinc-950 dark:border-amber-400 dark:bg-amber-500 dark:text-zinc-950';
+const locationChipEmpty =
+  'cursor-not-allowed border-dashed text-zinc-400 opacity-70 hover:border-zinc-200 hover:text-zinc-400 dark:border-zinc-850 dark:text-zinc-500 dark:hover:border-zinc-850 dark:hover:text-zinc-500';
+
+/**
+ * Location chips show the result count for the current filters, so a chip with
+ * no matches is disabled instead of sending the visitor to an empty list.
+ */
+function LocationChip({
+  label,
+  count,
+  active,
+  scope,
+  onSelect,
+}: {
+  label: string;
+  count: number;
+  active: boolean;
+  scope: 'county' | 'city';
+  onSelect: () => void;
+}) {
+  const unavailable = count === 0 && !active;
+  const action = active
+    ? `remove ${scope} filter`
+    : unavailable
+      ? 'no matches with the current filters'
+      : `filter by ${scope}`;
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      disabled={unavailable}
+      aria-pressed={active}
+      aria-label={`${label} ${count} — ${action}`}
+      title={unavailable ? 'No breweries match the current filters' : undefined}
+      className={cn(
+        locationChipBase,
+        active ? locationChipActive : locationChipIdle,
+        unavailable && locationChipEmpty
+      )}
+    >
+      <span className="truncate">{label}</span>{' '}
+      <span
+        className={cn(
+          'text-[10px] font-bold',
+          active ? 'text-zinc-900' : 'text-zinc-500 dark:text-zinc-400'
+        )}
+      >
+        {count}
+      </span>
+    </button>
+  );
+}
 
 const DEFAULT_FILTERS: FilterState = {
   search: '',
@@ -800,7 +853,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
             Browse by county or city
           </h2>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            Tap a county or city to filter the list below
+            Tap a county or city to filter the list below. Greyed entries have no matches.
           </span>
         </div>
 
@@ -814,26 +867,13 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
                 const active = filters.county === county;
                 return (
                   <li key={county}>
-                    <button
-                      type="button"
-                      onClick={() => applyLocation({ county: active ? '' : county })}
-                      aria-pressed={active}
-                      aria-label={`${county} ${countyCounts[county] || 0} — ${
-                        active ? 'remove county filter' : 'filter by county'
-                      }`}
-                      className={cn(locationChipBase, active ? locationChipActive : locationChipIdle)}
-                    >
-                      <span className="truncate">{county}</span>
-                      {' '}
-                      <span
-                        className={cn(
-                          'text-[10px] font-bold',
-                          active ? 'text-zinc-900' : 'text-zinc-500 dark:text-zinc-400'
-                        )}
-                      >
-                        {countyCounts[county] || 0}
-                      </span>
-                    </button>
+                    <LocationChip
+                      label={county}
+                      count={countyCounts[county] || 0}
+                      active={active}
+                      scope="county"
+                      onSelect={() => applyLocation({ county: active ? '' : county })}
+                    />
                   </li>
                 );
               })}
@@ -849,26 +889,13 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
                 const active = filters.city === city;
                 return (
                   <li key={city}>
-                    <button
-                      type="button"
-                      onClick={() => applyLocation({ city: active ? '' : city })}
-                      aria-pressed={active}
-                      aria-label={`${city} ${cityCounts[city] || 0} — ${
-                        active ? 'remove city filter' : 'filter by city'
-                      }`}
-                      className={cn(locationChipBase, active ? locationChipActive : locationChipIdle)}
-                    >
-                      <span className="truncate">{city}</span>
-                      {' '}
-                      <span
-                        className={cn(
-                          'text-[10px] font-bold',
-                          active ? 'text-zinc-900' : 'text-zinc-500 dark:text-zinc-400'
-                        )}
-                      >
-                        {cityCounts[city] || 0}
-                      </span>
-                    </button>
+                    <LocationChip
+                      label={city}
+                      count={cityCounts[city] || 0}
+                      active={active}
+                      scope="city"
+                      onSelect={() => applyLocation({ city: active ? '' : city })}
+                    />
                   </li>
                 );
               })}

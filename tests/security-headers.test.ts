@@ -77,6 +77,16 @@ describe('HTTP security headers', () => {
     expect(directives['connect-src']).toContain('https://*.ingest.us.sentry.io');
   });
 
+  it('allows a self-hosted Plausible origin in the CSP', () => {
+    vi.stubEnv('NEXT_PUBLIC_ANALYTICS_SCRIPT_URL', 'https://stats.example.com/js/script.js');
+
+    const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
+
+    expect(directives['script-src']).toContain('https://stats.example.com');
+    expect(directives['connect-src']).toContain('https://stats.example.com');
+    expect(directives['script-src']).not.toContain('https://plausible.io');
+  });
+
   it('keeps unsafe-eval out of non-studio routes in production', () => {
     const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
 

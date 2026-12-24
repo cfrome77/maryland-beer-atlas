@@ -158,6 +158,8 @@ cp .env.example .env.local
 | `SANITY_API_WRITE_TOKEN` | Server Only | Required in production | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding and community report submissions. Without it, `/api/health` reports `degraded`. |
 | `ALLOW_PRODUCTION_MOCK_DATA` | Server Only | Optional | `false` | Escape hatch for intentional demo/staging builds. Production rejects `USE_MOCK_DATA=true` unless this is also `true`; never enable it on the public site. |
 | `SANITY_API_READ_TOKEN` | Server Only | Optional | - | Optional read token for fetching draft documents or private datasets. |
+| `SANITY_API_TOKEN` | Server Only / CI | Optional | - | Alias accepted by the Sanity client and the release workflow wherever `SANITY_API_WRITE_TOKEN` / `SANITY_API_READ_TOKEN` apply. |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Server Only | Optional | - | Shared store for API rate limiting. Set both or neither: with neither the limiter stays in memory (per process), which drifts on serverless or multi-instance deploys. |
 | `SANITY_STAGING_PROJECT_ID` | CI Secret | Optional | - | Staging Sanity project ID used by the integration smoke test. The test is skipped when this or `SANITY_STAGING_API_TOKEN` is missing. |
 | `SANITY_STAGING_DATASET` | CI Secret | Optional | `staging` | Staging dataset name queried by the integration smoke test. |
 | `SANITY_STAGING_API_TOKEN` | CI Secret | Optional | - | Read token for the staging dataset used by the integration smoke test. |
@@ -170,7 +172,11 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & Server | Optional | `© Stadia Maps © OpenMapTiles © OpenStreetMap contributors` | Attribution text rendered in the MapLibre attribution control. Keep the `© OpenStreetMap contributors` credit required by the provider. |
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & Server | Optional | - | Sentry DSN for error monitoring. Reporting is disabled when blank. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Optional | - | Sentry organization, project, and auth token used to upload source maps during builds. |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Optional | - | Plausible domain for cookieless analytics. Analytics and the consent banner are disabled when blank. |
+| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Optional | - | Site domain registered in Plausible, written as a bare host (`marylandbeeratlas.com`). It is sent as the tracker's `data-domain`; it is not the Plausible dashboard URL. Analytics and the consent banner stay off while it is blank. |
+| `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | Client | Optional | `https://plausible.io/js/script.js` | Location of the Plausible tracker. Point it at `https://<your-instance>/js/script.js` for self-hosted Plausible CE. Its origin is what the CSP allows for scripts and event requests, so the tracker and its `/api/event` endpoint must share one host. |
+| `SEED_MODE` | Tooling | Optional | dataset-driven | `development` or `production`, overriding which dataset profile `scripts/seed-sanity.ts` seeds when the dataset name alone is ambiguous. |
+| `DRY_RUN` | Tooling | Optional | `false` | `true` prints the seed plan without writing. Same as passing `--dry-run`. |
+| `DISABLE_MOCK_FALLBACK` | Server Only | Optional | `false` | Forbids mock data as a fallback when Sanity fails. Set by the audit CLI so a broken CMS read can never be reported as a passing audit; leave it unset in normal deployments. |
 
 > **Production requirement**: With `NODE_ENV=production` and `USE_MOCK_DATA=false`, the app validates configuration at startup. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or still a placeholder, startup fails and `GET /api/health` returns HTTP 503. Production also rejects `USE_MOCK_DATA=true` unless `ALLOW_PRODUCTION_MOCK_DATA=true` is set deliberately. The app will not silently serve mock breweries, trails, or guides.
 
@@ -401,7 +407,35 @@ Errors are reported to [Sentry](https://sentry.io) from `app/error.tsx`, `app/gl
 Sentry is configured with minimized `dataCollection` (user info, cookies, headers, bodies, and query params disabled), no session replay, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
 
 ### Analytics and consent
-The site supports cookieless analytics through Plausible. Set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to the production domain to enable it. The analytics script is only loaded after the visitor accepts the consent banner; the choice is stored in local storage. Declining keeps analytics off. The [Privacy Policy](/privacy) documents this behavior.
+The site ships with Plausible wired up but switched off. Two client variables turn it on, and both are inlined at build time, so change them and redeploy (a local `next dev` restart is enough):
+
+| Variable | Hosted (`plausible.io`) | Self-hosted (Plausible CE) |
+|---|---|---|
+| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | The site you added in the dashboard, e.g. `marylandbeeratlas.com` | The same value: the domain you add to your instance |
+| `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | `https://plausible.io/js/script.js` (default) | `https://<your-instance>/js/script.js` |
+
+The tracker is only fetched after a visitor chooses "Accept analytics" in the consent banner, and the choice is stored in local storage under `mba-analytics-consent`. Declining keeps analytics off. The [Privacy Policy](/privacy) renders the matching text: with no `NEXT_PUBLIC_ANALYTICS_DOMAIN` it states that no analytics loads and no banner appears, so policy and behaviour cannot drift apart.
+
+`lib/security/headers.ts` derives the CSP `script-src` and `connect-src` entries from `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL`, so a self-hosted instance works without editing the policy — as long as the tracker and its `/api/event` endpoint are served from the same origin. `/studio` is outside the public layout and never loads the tracker.
+
+**Hosted setup**
+
+1. Create a site in [plausible.io](https://plausible.io) with the domain you deploy to.
+2. Set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to that domain and redeploy.
+3. Open the site, accept the banner, and confirm the visit shows up in the dashboard within a minute.
+
+**Self-hosted setup (Plausible Community Edition, AGPL-3.0)**
+
+1. Follow the [Community Edition quickstart](https://github.com/plausible/community-edition): Docker plus Compose, a CPU with SSE 4.2 or NEON, and about 2 GB of RAM for ClickHouse and Plausible.
+2. Set `BASE_URL` to the public HTTPS origin you will serve (DNS must point at the server so the bundled Let's Encrypt certificate can be issued) and `SECRET_KEY_BASE` to at least 64 random bytes, then `docker compose up -d`.
+3. Visit the instance, create the first user, and add the atlas domain as a site.
+4. Set `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL=https://<your-instance>/js/script.js` alongside `NEXT_PUBLIC_ANALYTICS_DOMAIN`, and redeploy.
+
+Self-hosting moves backups, upgrades, bot filtering, and security patches onto you: there is no support contract and no shared bot list. Watch [releases](https://github.com/plausible/analytics/releases) and apply them, or use the hosted plan.
+
+**Reading the numbers**
+
+The Plausible dashboard is the admin view: only accounts on the instance can sign in, and nothing on the public site exposes stats. For numbers inside the product, add a private route or a Sanity Studio tool that queries the [Stats API](https://plausible.io/docs/stats-api) server-side with a server-only key, and never ship that key to the browser.
 
 ### Health endpoint
 `GET /api/health` returns `200` with `{"status":"healthy"}` when the app is running and its content source is configured. A misconfigured production deployment returns `503`.

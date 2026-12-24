@@ -42,8 +42,10 @@ function getOrigin(value: string | undefined): string | undefined {
   }
 }
 
-const ANALYTICS_ORIGIN =
-  getOrigin(process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL) ?? 'https://plausible.io';
+/** Self-hosted Plausible serves the tracker from its own origin, which also receives events. */
+function getAnalyticsOrigin(): string {
+  return getOrigin(process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL) ?? 'https://plausible.io';
+}
 
 const SENTRY_CONNECT_SOURCES = [
   'https://*.ingest.sentry.io',
@@ -56,10 +58,11 @@ export function buildContentSecurityPolicy({
   isProduction = false,
   allowEval = false,
 }: CspOptions = {}): string {
+  const analyticsOrigin = getAnalyticsOrigin();
   const scriptSources = [
     "'self'",
     "'unsafe-inline'",
-    ANALYTICS_ORIGIN,
+    analyticsOrigin,
     ...SANITY_SCRIPT_SOURCES,
   ];
   if (allowEval || !isProduction) scriptSources.push("'unsafe-eval'");
@@ -69,7 +72,7 @@ export function buildContentSecurityPolicy({
 
   const connectSources = [
     "'self'",
-    ANALYTICS_ORIGIN,
+    analyticsOrigin,
     ...SENTRY_CONNECT_SOURCES,
     ...SANITY_CONNECT_SOURCES,
     ...mapTileSources,

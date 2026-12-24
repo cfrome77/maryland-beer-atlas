@@ -138,6 +138,15 @@ service" branch instead of describing a banner. `/studio` sits outside
 `app/(site)/`, so staff sessions are not tracked. The Plausible dashboard
 itself is the admin view; the site publishes no analytics data.
 
+`NEXT_PUBLIC_ANALYTICS_DOMAIN` is the site host registered in Plausible, not a
+dashboard URL. `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` points at the tracker and its
+origin is what `lib/security/headers.ts` allows in `script-src` and
+`connect-src`, so self-hosted Plausible CE works without touching the CSP as
+long as the tracker and `/api/event` share a host. Both are `NEXT_PUBLIC_*` and
+inlined at build time. `tests/env-documentation.test.ts` fails when source reads
+a `process.env` key that README or `.env.example` does not mention, or when
+`.env.example` assigns a value README never explains.
+
 ## Directory facet counts
 
 County and city chips in `components/ui/breweries-directory-content.tsx` count

@@ -107,6 +107,42 @@ describe('Directory location filters', () => {
     expect(screen.getByRole('button', { name: 'Baltimore 1 — filter by city' })).toBeInTheDocument();
   });
 
+  it('disables location chips that the current filters would empty', () => {
+    const facetBreweries = [
+      makeBrewery({ id: '1', slug: 'baltimore-plain', name: 'Baltimore Plain', city: 'Baltimore', county: 'Baltimore City', amenities: [] }),
+      makeBrewery({ id: '2', slug: 'frederick-dog', name: 'Frederick Dog', city: 'Frederick', county: 'Frederick', amenities: ['Dog Friendly'] }),
+    ];
+    render(<BreweriesDirectoryContainer breweries={facetBreweries} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Dog Friendly' }));
+
+    const emptiedCounty = screen.getByRole('button', {
+      name: 'Baltimore City 0 — no matches with the current filters',
+    });
+    const emptiedCity = screen.getByRole('button', {
+      name: 'Baltimore 0 — no matches with the current filters',
+    });
+    expect(emptiedCounty).toBeDisabled();
+    expect(emptiedCity).toBeDisabled();
+    expect(emptiedCounty).toHaveAttribute('title', 'No breweries match the current filters');
+
+    const pushesAfterNeed = mockPush.mock.calls.length;
+    fireEvent.click(emptiedCounty);
+    fireEvent.click(emptiedCity);
+    expect(mockPush).toHaveBeenCalledTimes(pushesAfterNeed);
+
+    expect(screen.getByRole('button', { name: 'Frederick 1 — filter by county' })).toBeEnabled();
+  });
+
+  it('keeps an active location chip clickable so the filter can be removed', () => {
+    render(<BreweriesDirectoryContainer breweries={breweries} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /^Frederick \d+ — filter by county$/ }));
+
+    const active = screen.getByRole('button', { name: /^Frederick \d+ — remove county filter$/ });
+    expect(active).toBeEnabled();
+  });
+
   it('keeps city counts meaningful while a county filter is active', () => {
     const facetBreweries = [
       makeBrewery({ id: '1', slug: 'baltimore-one', name: 'Baltimore One', city: 'Baltimore', county: 'Baltimore City' }),

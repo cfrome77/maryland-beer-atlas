@@ -163,10 +163,35 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & server | Enables Sentry reporting. Leave blank to disable. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Uploads source maps during the build. |
 | `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` | Client & server | `0`–`1`, defaults to `0`. |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Enables Plausible analytics after visitor consent. Leave blank to disable. |
-| `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | Client | Defaults to `https://plausible.io/js/script.js`. |
+| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Bare host registered in Plausible (`marylandbeeratlas.com`), sent as the tracker's `data-domain`. Not a dashboard URL. Blank disables both analytics and the consent banner. |
+| `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | Client | Tracker location, default `https://plausible.io/js/script.js`. Self-hosted Plausible CE uses `https://<your-instance>/js/script.js`. Its origin is added to the CSP `script-src` and `connect-src`, so serve the tracker and its `/api/event` endpoint from one host. |
 | `NEXT_PUBLIC_ENABLE_SERVICE_WORKER` | Client | Optional. Production registers the service worker automatically. Set to `true` only for development or E2E runs that need offline behavior. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Server | Optional. Set both to share rate-limit counters across instances or serverless functions. Without them the limiter is per-process. |
+| `DISABLE_MOCK_FALLBACK` | Server | `true` forbids mock data as a fallback when Sanity fails. The audit CLI sets it; leave unset on the deployed site. |
+| `SEED_MODE` / `DRY_RUN` | Tooling | Seed-script only: `SEED_MODE=development|production` overrides the dataset-driven profile, `DRY_RUN=true` prints the plan without writing. |
+
+### Analytics (Plausible)
+
+Both analytics values are `NEXT_PUBLIC_*`, so they are frozen into the build:
+change them, then `npm run build` and redeploy. Nothing is collected until the
+visitor accepts the consent banner, and the choice lives in local storage under
+`mba-analytics-consent`.
+
+Hosted: create a site in [plausible.io](https://plausible.io) for the deployed
+domain, set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to that domain, leave
+`NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` at its default, and redeploy.
+
+Self-hosted ([Plausible Community Edition](https://github.com/plausible/community-edition),
+AGPL-3.0): run the Compose stack with `BASE_URL` set to the HTTPS origin you
+serve and `SECRET_KEY_BASE` at 64+ random bytes; add the atlas domain as a site;
+then set `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL=https://<your-instance>/js/script.js`
+and redeploy. Plan for backups, upgrades, and bot filtering yourself: CE is
+community supported and has no shared bot list.
+
+The dashboard is the admin view. Only accounts on the instance can sign in, and
+the public site never renders stats. A private route or Studio tool can call the
+[Stats API](https://plausible.io/docs/stats-api) with a server-only key if you
+want numbers inside the product.
 
 ### CI-only staging variables
 
