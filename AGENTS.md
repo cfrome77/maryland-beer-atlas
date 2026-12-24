@@ -130,25 +130,29 @@ actually monitored; a preview host is not a mail domain.
 
 ## Analytics
 
-`components/analytics/privacy-analytics.tsx` loads the Plausible script only
-when `NEXT_PUBLIC_ANALYTICS_DOMAIN` is set *and* the visitor has opted in
-(`mba-analytics-consent` in local storage). Without the domain there is no
+`components/analytics/privacy-analytics.tsx` loads the Umami script only when
+`NEXT_PUBLIC_UMAMI_WEBSITE_ID` is set *and* the visitor has opted in
+(`mba-analytics-consent` in local storage). Without the website ID there is no
 script and no consent banner, and the privacy policy renders the "no analytics
 service" branch instead of describing a banner. `/studio` sits outside
-`app/(site)/`, so staff sessions are not tracked. The Plausible dashboard
-itself is the admin view; the site publishes no analytics data.
+`app/(site)/`, so staff sessions are not tracked. The Umami dashboard itself is
+the admin view; the site publishes no analytics data.
 
-The operator-facing setup, verification, and CE maintenance steps live in
+Umami detects App Router navigations by hooking `history.pushState` and
+`replaceState`, so do not add a pageview call on pathname changes — it would
+double count.
+
+The operator-facing setup, verification, and maintenance steps live in
 `docs/analytics.md`; update that page when the analytics wiring changes.
 
-`NEXT_PUBLIC_ANALYTICS_DOMAIN` is the site host registered in Plausible, not a
-dashboard URL. `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` points at the tracker and its
-origin is what `lib/security/headers.ts` allows in `script-src` and
-`connect-src`, so self-hosted Plausible CE works without touching the CSP as
-long as the tracker and `/api/event` share a host. Both are `NEXT_PUBLIC_*` and
-inlined at build time. `tests/env-documentation.test.ts` fails when source reads
-a `process.env` key that README or `.env.example` does not mention, or when
-`.env.example` assigns a value README never explains.
+`NEXT_PUBLIC_UMAMI_WEBSITE_ID` is the website UUID from the dashboard, not a
+domain. `NEXT_PUBLIC_UMAMI_SCRIPT_URL` points at the tracker and its origin is
+what `lib/security/headers.ts` allows in `script-src` and `connect-src`, so a
+self-hosted instance works without touching the CSP as long as the tracker and
+`/api/send` share a host. Both are `NEXT_PUBLIC_*` and inlined at build time.
+`tests/env-documentation.test.ts` fails when source reads a `process.env` key
+that README or `.env.example` does not mention, or when `.env.example` assigns a
+value README never explains.
 
 ## Running Playwright locally
 

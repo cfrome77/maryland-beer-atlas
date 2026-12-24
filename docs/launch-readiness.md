@@ -40,7 +40,7 @@ Required for a public production deployment:
 | `NEXT_PUBLIC_GITHUB_URL` | Repository link shown on the contact page. |
 | `SANITY_API_WRITE_TOKEN` | Required for community report submissions. |
 | `NEXT_PUBLIC_MAP_TILE_KEY` | Production map tile provider key. |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` / `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | Optional. Set both to collect Plausible traffic (hosted default, or your CE instance); leave blank and the site loads no analytics and shows no consent banner. |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` / `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Optional. Set the website UUID (and the script URL for a self-hosted instance) to collect Umami traffic; leave the ID blank and the site loads no analytics and shows no consent banner. |
 | `USE_MOCK_DATA` | `false`. |
 | `ALLOW_PRODUCTION_MOCK_DATA` | Unset or `false`. |
 

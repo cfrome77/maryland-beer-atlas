@@ -28,10 +28,10 @@ export function writeAnalyticsConsent(storage: StorageLike | null | undefined, c
 }
 
 export function shouldLoadAnalytics(
-  domain: string | undefined,
+  websiteId: string | undefined,
   consent: AnalyticsConsent | null
 ): boolean {
-  return Boolean(domain && consent === 'granted');
+  return Boolean(websiteId && consent === 'granted');
 }
 
 export function subscribeToAnalyticsConsent(listener: () => void): () => void {
@@ -56,13 +56,10 @@ export function setAnalyticsConsent(consent: AnalyticsConsent): void {
   consentListeners.forEach((listener) => listener());
 }
 
-export function getAnalyticsDomain(): string | undefined {
-  return process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN?.trim() || undefined;
+export function getAnalyticsWebsiteId(): string | undefined {
+  return process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim() || undefined;
 }
 
 export function getAnalyticsScriptUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL?.trim() ||
-    'https://plausible.io/js/script.js'
-  );
+  return process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL?.trim() || 'https://cloud.umami.is/script.js';
 }

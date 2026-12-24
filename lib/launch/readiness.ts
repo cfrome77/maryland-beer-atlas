@@ -131,11 +131,11 @@ export function checkLaunchEnvironment(env: Record<string, string | undefined>):
     });
   }
 
-  if (!valueOf(env, 'NEXT_PUBLIC_ANALYTICS_DOMAIN')) {
+  if (!valueOf(env, 'NEXT_PUBLIC_UMAMI_WEBSITE_ID')) {
     checks.push({
       level: 'info',
-      key: 'NEXT_PUBLIC_ANALYTICS_DOMAIN',
-      message: 'NEXT_PUBLIC_ANALYTICS_DOMAIN is unset; visitor analytics are disabled.',
+      key: 'NEXT_PUBLIC_UMAMI_WEBSITE_ID',
+      message: 'NEXT_PUBLIC_UMAMI_WEBSITE_ID is unset; visitor analytics are disabled.',
     });
   }
 

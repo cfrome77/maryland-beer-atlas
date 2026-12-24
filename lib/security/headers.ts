@@ -42,9 +42,9 @@ function getOrigin(value: string | undefined): string | undefined {
   }
 }
 
-/** Self-hosted Plausible serves the tracker from its own origin, which also receives events. */
+/** Umami sends events to the origin that served the tracker unless `data-host-url` overrides it. */
 function getAnalyticsOrigin(): string {
-  return getOrigin(process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL) ?? 'https://plausible.io';
+  return getOrigin(process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL) ?? 'https://cloud.umami.is';
 }
 
 const SENTRY_CONNECT_SOURCES = [

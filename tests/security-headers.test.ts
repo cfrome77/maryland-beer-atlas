@@ -71,20 +71,20 @@ describe('HTTP security headers', () => {
   it('allows configured analytics and error monitoring origins', () => {
     const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
 
-    expect(directives['script-src']).toContain('https://plausible.io');
-    expect(directives['connect-src']).toContain('https://plausible.io');
+    expect(directives['script-src']).toContain('https://cloud.umami.is');
+    expect(directives['connect-src']).toContain('https://cloud.umami.is');
     expect(directives['connect-src']).toContain('https://*.ingest.sentry.io');
     expect(directives['connect-src']).toContain('https://*.ingest.us.sentry.io');
   });
 
-  it('allows a self-hosted Plausible origin in the CSP', () => {
-    vi.stubEnv('NEXT_PUBLIC_ANALYTICS_SCRIPT_URL', 'https://stats.example.com/js/script.js');
+  it('allows a self-hosted Umami origin in the CSP', () => {
+    vi.stubEnv('NEXT_PUBLIC_UMAMI_SCRIPT_URL', 'https://stats.example.com/script.js');
 
     const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
 
     expect(directives['script-src']).toContain('https://stats.example.com');
     expect(directives['connect-src']).toContain('https://stats.example.com');
-    expect(directives['script-src']).not.toContain('https://plausible.io');
+    expect(directives['script-src']).not.toContain('https://cloud.umami.is');
   });
 
   it('keeps unsafe-eval out of non-studio routes in production', () => {

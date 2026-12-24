@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
 import { ContactLink } from '@/components/layout/contact-link';
-import { getAnalyticsDomain } from '@/lib/analytics/consent';
+import { getAnalyticsWebsiteId } from '@/lib/analytics/consent';
 import { SITE_HOST, SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  const analyticsEnabled = Boolean(getAnalyticsDomain());
+  const analyticsEnabled = Boolean(getAnalyticsWebsiteId());
 
   return (
     <LegalPageLayout
@@ -93,7 +93,7 @@ export default function PrivacyPolicyPage() {
           We do not use advertising cookies, advertising pixels, or cross-site tracking
           technologies.{' '}
           {analyticsEnabled
-            ? 'We use Plausible, a privacy-friendly analytics service, to understand which pages are useful. Plausible does not use cookies, does not build cross-site profiles, and does not collect personal information. Analytics loads only after you choose "Accept analytics" in the consent banner. If you decline, analytics stays off and the site works normally.'
+            ? 'We use Umami, a privacy-friendly, open-source analytics service, to understand which pages are useful. Umami does not use cookies, does not build cross-site profiles, and does not collect personal information. Analytics loads only after you choose "Accept analytics" in the consent banner. If you decline, analytics stays off and the site works normally.'
             : 'This deployment does not load any analytics service or analytics script, so nothing is measured and there is no banner to answer.'}
         </p>
         {analyticsEnabled && (
@@ -135,7 +135,7 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
-              Plausible
+              Umami
             </strong>{' '}
             provides cookieless, aggregate analytics when we enable it, and only after you
             grant consent.
@@ -193,7 +193,7 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             Error reports and aggregate analytics are retained according to Sentry&apos;s and
-            Plausible&apos;s standard retention periods and are not used for advertising.
+            Umami&apos;s standard retention periods and are not used for advertising.
           </li>
           <li>
             Emails you send us are kept while we handle your request and for up to 12
