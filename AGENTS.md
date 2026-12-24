@@ -147,6 +147,13 @@ inlined at build time. `tests/env-documentation.test.ts` fails when source reads
 a `process.env` key that README or `.env.example` does not mention, or when
 `.env.example` assigns a value README never explains.
 
+## Running Playwright locally
+
+`playwright.config.ts` starts its own dev server with
+`USE_MOCK_DATA=true NEXT_PUBLIC_ENABLE_SERVICE_WORKER=true`. Stop any dev server
+you started by hand first: the runner reuses a live server on port 3000 and the
+offline and service-worker specs then fail because those variables are missing.
+
 ## Directory facet counts
 
 County and city chips in `components/ui/breweries-directory-content.tsx` count
