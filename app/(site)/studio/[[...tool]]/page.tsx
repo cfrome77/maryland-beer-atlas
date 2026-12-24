@@ -59,7 +59,13 @@ export default function StudioPage() {
             {/* Keep the Studio's styling inside this panel: its default global styles restyle the document
                 (html background, body scrollbar gutter, scrollbars, b/strong weights) and make the shared
                 header and footer render differently from the rest of the site. */}
-            <NextStudio config={config} unstable_globalStyles={false} />
+            {/* The public site is light-only (`dark:` keys off a `.dark` class nothing sets), so pin the
+                Studio to the same scheme instead of letting it follow the OS. */}
+            <NextStudio
+              config={config}
+              scheme="light"
+              unstable_globalStyles={false}
+            />
           </div>
         </PageContainer>
       </div>

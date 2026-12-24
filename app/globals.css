@@ -151,6 +151,32 @@
   }
 }
 
+/*
+ * Sanity's static CSS paints `:where(body)` from `prefers-color-scheme`, but this
+ * theme switches on a `.dark` class, so an OS in dark mode turned the page body
+ * near-black on /studio only. Re-assert the layout's body background unlayered;
+ * keep these in sync with the `bg-zinc-50 dark:bg-zinc-900` utilities in app/layout.tsx.
+ */
+body {
+  background-color: var(--color-zinc-50);
+}
+
+.dark body {
+  background-color: var(--color-zinc-900);
+}
+
+/*
+ * With the Studio pinned to `scheme="light"`, Sanity still resolves this logo's
+ * fill from the OS colour scheme, so on a dark-mode OS it draws white on the light
+ * login screen. Let it follow the surrounding text colour instead; light mode is
+ * untouched.
+ */
+@media (prefers-color-scheme: dark) {
+  #sanity [data-sanity-icon='sanity-logo'] path {
+    fill: currentColor;
+  }
+}
+
 [data-offline-banner] {
   display: none;
 }
