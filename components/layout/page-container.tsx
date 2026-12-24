@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 interface PageContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  size?: 'default' | 'narrow' | 'wide' | 'full';
+  size?: 'default' | 'narrow' | 'article' | 'wide' | 'full';
   as?: React.ElementType;
 }
 
@@ -17,6 +17,7 @@ export function PageContainer({
   const sizeClasses = {
     narrow: 'max-w-4xl',
     default: 'max-w-6xl',
+    article: 'max-w-5xl',
     wide: 'max-w-7xl',
     full: 'max-w-full',
   };

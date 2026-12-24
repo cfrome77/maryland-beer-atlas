@@ -74,28 +74,99 @@ Monument City at 1 N Haven St) are fanned out with pixel `offset`s so both stay
 clickable. Selecting a brewery from the map list flies to `MAX_CLUSTER_ZOOM + 2`
 and opens that brewery's popup after markers rebuild.
 
-## Studio in the site shell
+## Studio route
 
-`/studio` lives in `app/(site)/studio/[[...tool]]/page.tsx`, so it shares the
-public header, footer, analytics, offline banner, and trip drawer rendered by
-`app/(site)/layout.tsx` and `components/layout/site-shell.tsx`. Do not float a
-separate back link over the Studio; the header nav is the way back. The page
-opens with a compact "Content Studio" intro band and bounds the Studio to
-`70dvh` (with `#sanity` forced to fill it and keep scroll chaining) so the page
-scrolls naturally to the footer. Keep public routes inside `app/(site)/`; route
-handlers (`app/api/*`), `robots.ts`, `sitemap.ts`, and `manifest.ts` stay at the
-app root, and `/studio` keeps its own relaxed CSP rule. The workspace title
-comes from `sanity.config.ts`.
+`/studio` lives in `app/(studio)/studio/[[...tool]]/page.tsx`, in its own
+`(studio)` route group so it renders full screen with no public header, footer,
+offline banner, or trip drawer around it. `NextStudio` sizes `#sanity` to the
+viewport (100vh, capped at 100dvh), so do not wrap it in a fixed-height panel.
+The footer's "Content Studio" link (`components/layout/footer.tsx`) is the entry
+point from the public site; it opens in a new tab (`target="_blank"`) so editors
+keep the public site open to verify published changes. The Studio itself has no
+back link. The workspace title comes from `sanity.config.ts`.
 
-Sanity Studio ships CSS that targets the whole document, so the Studio page
-passes `unstable_globalStyles={false}` to `NextStudio`; without it Sanity
-restyles `html`/`body`, the page scrollbars, and `b`/`strong` weights, and the
-shared chrome stops matching the rest of the site. Sanity's reset is also
-unlayered, so it outranks Tailwind's `utilities` layer (which lost the header
-and footer their centering and padding). That is why the public chrome gets its
-inline geometry from the unlayered `.site-container` rule in `app/globals.css`
-instead of `mx-auto px-4 md:px-6`; keep using it for any new site-wide
-container.
+Keep public routes inside `app/(site)/`, which adds the shared chrome from
+`components/layout/site-shell.tsx`. Route handlers (`app/api/*`), `robots.ts`,
+`sitemap.ts`, and `manifest.ts` stay at the app root, and `/studio` keeps its
+own relaxed CSP rule in `next.config.ts`.
+
+Sanity's reset is unlayered, so it outranks Tailwind's `utilities` layer. That
+is why the public chrome gets its inline geometry from the unlayered
+`.site-container` rule in `app/globals.css` instead of `mx-auto px-4 md:px-6`;
+keep using it for any new site-wide container.
+
+## Page layout spacing
+
+Public pages take their horizontal geometry from `PageContainer`
+(`components/layout/page-container.tsx`) instead of hand-rolled
+`container mx-auto px-4 max-w-*` wrappers. Sizes: `narrow` (`max-w-4xl`, legal
+copy), `default` (`max-w-6xl`, directories and the map), `article`
+(`max-w-5xl`, brewery/trail/guide detail), `wide` (`max-w-7xl`), and `full`.
+
+`PageContainer` already applies `py-8 md:py-12` plus the `site-container`
+gutter, so page shells add only the background and `min-h`; a second `py-*` on
+the outer wrapper doubles the space above the first heading. `PageHeader`
+centres on `max-w-6xl` so hero bands line up with `PageContainer`.
+
+`app/not-found.tsx` wraps `NotFoundContent` in `SiteShell` because unmatched
+URLs never enter the `(site)` layout. `app/(site)/not-found.tsx` renders the
+same content bare, since `notFound()` from a public route resolves to the
+nearest not-found boundary — without that file the header, footer, and trip
+drawer render twice on 404s.
+
+## Site URL copy
+
+Copy that names the domain reads `SITE_HOST` / `SITE_URL` from
+`lib/seo/brand.ts`. Changing `NEXT_PUBLIC_SITE_URL` updates canonicals,
+`sitemap.xml`, `robots.txt`, Open Graph, JSON-LD, and the legal pages
+together.
+
+Contact addresses do not derive from the host: `SITE_CONTACT_EMAIL` and
+`SITE_PRIVACY_EMAIL` in `lib/constants/legal.ts` stay `undefined` until
+`NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_PRIVACY_EMAIL` are set, and the
+legal pages then link to `SITE_ISSUES_URL` through
+`components/layout/contact-link.tsx`. Publish a mailbox only when it is
+actually monitored; a preview host is not a mail domain.
+
+## Analytics
+
+`components/analytics/privacy-analytics.tsx` loads the Umami script only when
+`NEXT_PUBLIC_UMAMI_WEBSITE_ID` is set *and* the visitor has opted in
+(`mba-analytics-consent` in local storage). Without the website ID there is no
+script and no consent banner, and the privacy policy renders the "no analytics
+service" branch instead of describing a banner. `/studio` sits outside
+`app/(site)/`, so staff sessions are not tracked. The Umami dashboard itself is
+the admin view; the site publishes no analytics data.
+
+Umami detects App Router navigations by hooking `history.pushState` and
+`replaceState`, so do not add a pageview call on pathname changes — it would
+double count.
+
+The operator-facing setup, verification, and maintenance steps live in
+`docs/analytics.md`; update that page when the analytics wiring changes.
+
+`NEXT_PUBLIC_UMAMI_WEBSITE_ID` is the website UUID from the dashboard, not a
+domain. `NEXT_PUBLIC_UMAMI_SCRIPT_URL` points at the tracker and its origin is
+what `lib/security/headers.ts` allows in `script-src` and `connect-src`, so a
+self-hosted instance works without touching the CSP as long as the tracker and
+`/api/send` share a host. Both are `NEXT_PUBLIC_*` and inlined at build time.
+`tests/env-documentation.test.ts` fails when source reads a `process.env` key
+that README or `.env.example` does not mention, or when `.env.example` assigns a
+value README never explains.
+
+## Running Playwright locally
+
+`playwright.config.ts` starts its own dev server with
+`USE_MOCK_DATA=true NEXT_PUBLIC_ENABLE_SERVICE_WORKER=true`. Stop any dev server
+you started by hand first: the runner reuses a live server on port 3000 and the
+offline and service-worker specs then fail because those variables are missing.
+
+## Directory facet counts
+
+County and city chips in `components/ui/breweries-directory-content.tsx` count
+every active filter except the county/city scope, because choosing one clears
+the other. Each chip therefore shows the number of results the visitor gets
+after clicking it.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

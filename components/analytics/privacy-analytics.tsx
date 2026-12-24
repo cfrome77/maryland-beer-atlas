@@ -1,32 +1,23 @@
 'use client';
 
-import React, { useEffect, useRef, useSyncExternalStore } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
-import { usePathname } from 'next/navigation';
 import {
   getAnalyticsConsentServerSnapshot,
   getAnalyticsConsentSnapshot,
-  getAnalyticsDomain,
   getAnalyticsScriptUrl,
+  getAnalyticsWebsiteId,
   setAnalyticsConsent,
   shouldLoadAnalytics,
   subscribeToAnalyticsConsent,
 } from '@/lib/analytics/consent';
 
-declare global {
-  interface Window {
-    plausible?: (event: string) => void;
-  }
-}
-
 const subscribeToHydration = () => () => {};
 
 export function PrivacyAnalytics() {
-  const domain = getAnalyticsDomain();
+  const websiteId = getAnalyticsWebsiteId();
   const scriptUrl = getAnalyticsScriptUrl();
-  const pathname = usePathname();
-  const lastPathname = useRef<string | null>(null);
   const isHydrated = useSyncExternalStore(
     subscribeToHydration,
     () => true,
@@ -37,36 +28,20 @@ export function PrivacyAnalytics() {
     getAnalyticsConsentSnapshot,
     getAnalyticsConsentServerSnapshot
   );
+  const analyticsEnabled = shouldLoadAnalytics(websiteId, consent);
 
-  useEffect(() => {
-    if (!shouldLoadAnalytics(domain, consent)) return;
-
-    // Plausible tracks the initial load itself; only report App Router navigations.
-    if (lastPathname.current === null) {
-      lastPathname.current = pathname;
-      return;
-    }
-
-    if (lastPathname.current !== pathname) {
-      lastPathname.current = pathname;
-      window.plausible?.('pageview');
-    }
-  }, [consent, domain, pathname]);
-
-  const decide = (nextConsent: 'granted' | 'denied') => {
-    setAnalyticsConsent(nextConsent);
-  };
-
-  if (!domain || !isHydrated) {
+  if (!websiteId || !isHydrated) {
     return null;
   }
 
   return (
     <>
-      {consent === 'granted' && (
+      {analyticsEnabled && (
+        // Umami hooks history.pushState/replaceState itself, so App Router navigations
+        // are counted without a pageview call from here.
         <Script
           src={scriptUrl}
-          data-domain={domain}
+          data-website-id={websiteId}
           strategy="afterInteractive"
           defer
         />
@@ -93,14 +68,14 @@ export function PrivacyAnalytics() {
             <div className="flex shrink-0 gap-2">
               <button
                 type="button"
-                onClick={() => decide('denied')}
+                onClick={() => setAnalyticsConsent('denied')}
                 className="cursor-pointer rounded-xl border border-zinc-300 px-4 py-2 text-sm font-bold text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
               >
                 Decline
               </button>
               <button
                 type="button"
-                onClick={() => decide('granted')}
+                onClick={() => setAnalyticsConsent('granted')}
                 className="cursor-pointer rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold text-zinc-950 transition-colors hover:bg-amber-600 focus-visible:outline-2 focus-visible:outline-amber-500"
               >
                 Accept analytics

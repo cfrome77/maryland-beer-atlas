@@ -16,10 +16,17 @@ import {
   RESPONSIBLE_DRINKING_NOTICE,
   SITE_CONTACT_EMAIL,
   SITE_GITHUB_URL,
+  SITE_ISSUES_URL,
   SITE_PRIVACY_EMAIL,
 } from '@/lib/constants/legal';
+import { ContactLink } from '@/components/layout/contact-link';
+import { SITE_HOST } from '@/lib/seo/brand';
+import { getAnalyticsWebsiteId } from '@/lib/analytics/consent';
 
 const LEGAL_ROUTES = ['/about', '/contact', '/privacy', '/terms'];
+
+const privacyContactHref = SITE_PRIVACY_EMAIL ? `mailto:${SITE_PRIVACY_EMAIL}` : SITE_ISSUES_URL;
+const privacyContactName = SITE_PRIVACY_EMAIL ?? /the GitHub issue tracker/i;
 
 describe('Legal and trust pages', () => {
   it('includes every legal page in the sitemap', async () => {
@@ -49,6 +56,15 @@ describe('Legal and trust pages', () => {
       const links = screen.getAllByRole('link', { name: link.label });
       expect(links.some((anchor) => anchor.getAttribute('href') === link.href)).toBe(true);
     }
+  });
+
+  it('links staff to the Content Studio from the footer in a new tab', () => {
+    render(<Footer />);
+
+    const studioLink = screen.getByRole('link', { name: /Content Studio/ });
+    expect(studioLink).toHaveAttribute('href', '/studio');
+    expect(studioLink).toHaveAttribute('target', '_blank');
+    expect(studioLink.getAttribute('rel')).toContain('noopener');
   });
 
   it('shows responsible-drinking and data-accuracy notices in the footer', () => {
@@ -81,9 +97,45 @@ describe('Legal and trust pages', () => {
     ).toBeGreaterThan(0);
     expect(screen.getByText(/Data retention/i)).toBeInTheDocument();
     expect(screen.getByText(/do not sell personal information/i)).toBeInTheDocument();
+    for (const link of screen.getAllByRole('link', { name: privacyContactName })) {
+      expect(link).toHaveAttribute('href', privacyContactHref);
+    }
+  });
+
+  it('names the configured site host in legal copy without breaking the sentence spacing', () => {
+    render(<PrivacyPolicyPage />);
+
     expect(
-      screen.getAllByRole('link', { name: SITE_PRIVACY_EMAIL })[0]
-    ).toHaveAttribute('href', `mailto:${SITE_PRIVACY_EMAIL}`);
+      screen.getByText(new RegExp(`operates\\s+${SITE_HOST.replace(/\./g, '\\.')}\\.`))
+    ).toBeInTheDocument();
+  });
+
+  it('describes analytics exactly as this deployment runs it', () => {
+    render(<PrivacyPolicyPage />);
+
+    if (getAnalyticsWebsiteId()) {
+      expect(screen.getByText(/Accept analytics/i)).toBeInTheDocument();
+      expect(screen.getByText(/mba-analytics-consent/i)).toBeInTheDocument();
+    } else {
+      expect(screen.getByText(/does not load any analytics service/i)).toBeInTheDocument();
+      expect(screen.queryByText(/Accept analytics/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/mba-analytics-consent/i)).not.toBeInTheDocument();
+    }
+  });
+
+  it('links legal copy to a mailbox when one is published and to issues otherwise', () => {
+    const { unmount } = render(<ContactLink channel="general" email="hello@example.com" />);
+    expect(screen.getByRole('link', { name: 'hello@example.com' })).toHaveAttribute(
+      'href',
+      'mailto:hello@example.com'
+    );
+    unmount();
+
+    render(<ContactLink channel="general" email={null} />);
+    expect(screen.getByRole('link', { name: /GitHub issue tracker/i })).toHaveAttribute(
+      'href',
+      SITE_ISSUES_URL
+    );
   });
 
   it('renders terms with eligibility, responsible drinking, and accuracy disclaimers', () => {
@@ -143,12 +195,24 @@ describe('Legal and trust pages', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: /Contact Maryland Beer Atlas/i })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: new RegExp(SITE_CONTACT_EMAIL) })
-    ).toHaveAttribute('href', `mailto:${SITE_CONTACT_EMAIL}`);
-    expect(
-      screen.getByRole('link', { name: new RegExp(SITE_PRIVACY_EMAIL) })
-    ).toHaveAttribute('href', `mailto:${SITE_PRIVACY_EMAIL}`);
+
+    if (SITE_CONTACT_EMAIL) {
+      expect(
+        screen.getByRole('link', { name: new RegExp(SITE_CONTACT_EMAIL) })
+      ).toHaveAttribute('href', `mailto:${SITE_CONTACT_EMAIL}`);
+    }
+    if (SITE_PRIVACY_EMAIL) {
+      expect(
+        screen.getByRole('link', { name: new RegExp(SITE_PRIVACY_EMAIL) })
+      ).toHaveAttribute('href', `mailto:${SITE_PRIVACY_EMAIL}`);
+    }
+    if (!SITE_CONTACT_EMAIL && !SITE_PRIVACY_EMAIL) {
+      expect(
+        screen.getByRole('link', { name: /Open an issue on GitHub/i })
+      ).toHaveAttribute('href', SITE_ISSUES_URL);
+      expect(screen.getByText(/have not published a mailbox yet/i)).toBeInTheDocument();
+    }
+
     expect(
       screen.getByRole('link', { name: new RegExp(SITE_GITHUB_URL.replace(/^https?:\/\//, '')) })
     ).toHaveAttribute('href', SITE_GITHUB_URL);

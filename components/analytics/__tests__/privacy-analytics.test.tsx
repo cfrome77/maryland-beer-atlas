@@ -3,10 +3,6 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { PrivacyAnalytics } from '../privacy-analytics';
 import { ANALYTICS_CONSENT_STORAGE_KEY } from '@/lib/analytics/consent';
 
-vi.mock('next/navigation', () => ({
-  usePathname: () => '/breweries',
-}));
-
 vi.mock('next/script', () => ({
   default: ({ src, ...props }: { src: string } & Record<string, unknown>) => (
     <div data-testid="analytics-script" data-src={src} {...props} />
@@ -14,23 +10,23 @@ vi.mock('next/script', () => ({
 }));
 
 describe('PrivacyAnalytics', () => {
-  const originalDomain = process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN;
+  const originalWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
   beforeEach(() => {
     window.localStorage.clear();
-    process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN = 'marylandbeeratlas.com';
+    process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID = '5c9b0e5c-1f4b-4a2e-9c3d-6f1a2b3c4d5e';
   });
 
   afterEach(() => {
-    if (originalDomain === undefined) {
-      delete process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN;
+    if (originalWebsiteId === undefined) {
+      delete process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
     } else {
-      process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN = originalDomain;
+      process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID = originalWebsiteId;
     }
   });
 
   it('renders no banner or script when analytics is not configured', () => {
-    delete process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN;
+    delete process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
     render(<PrivacyAnalytics />);
 
@@ -50,8 +46,12 @@ describe('PrivacyAnalytics', () => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
     expect(screen.getByTestId('analytics-script')).toHaveAttribute(
-      'data-domain',
-      'marylandbeeratlas.com'
+      'data-website-id',
+      '5c9b0e5c-1f4b-4a2e-9c3d-6f1a2b3c4d5e'
+    );
+    expect(screen.getByTestId('analytics-script')).toHaveAttribute(
+      'data-src',
+      'https://cloud.umami.is/script.js'
     );
     expect(window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY)).toBe('granted');
   });

@@ -36,10 +36,11 @@ Required for a public production deployment:
 | `NEXT_PUBLIC_SITE_URL` | The deployed HTTPS origin. Used for canonical links, sitemap, robots, Open Graph, and JSON-LD. |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Real Sanity project ID, not a placeholder. |
 | `NEXT_PUBLIC_SANITY_DATASET` | `production`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_PRIVACY_EMAIL` | Public mailboxes shown on the legal pages. Defaults use the project domain; set them to addresses you actually monitor. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_PRIVACY_EMAIL` | Public mailboxes shown on the legal pages. Empty by default (the pages then link to GitHub issues); set them to addresses you actually monitor once the domain exists. |
 | `NEXT_PUBLIC_GITHUB_URL` | Repository link shown on the contact page. |
 | `SANITY_API_WRITE_TOKEN` | Required for community report submissions. |
 | `NEXT_PUBLIC_MAP_TILE_KEY` | Production map tile provider key. |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` / `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Optional. Set the website UUID (and the script URL for a self-hosted instance) to collect Umami traffic; leave the ID blank and the site loads no analytics and shows no consent banner. |
 | `USE_MOCK_DATA` | `false`. |
 | `ALLOW_PRODUCTION_MOCK_DATA` | Unset or `false`. |
 
@@ -50,7 +51,6 @@ Optional or deployment-specific:
 | `SANITY_REVALIDATE_SECRET` | Enables the Sanity revalidation webhook. Without it the endpoint returns 503. |
 | `NEXT_PUBLIC_ENABLE_SERVICE_WORKER` | Development/E2E only. Production registers the service worker automatically. |
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Enables error reporting. |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Enables Plausible analytics after consent. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Required for shared rate limits on multiple instances. |
 | `HEALTHCHECK_URL` | GitHub repository variable. Set only after a deployed health endpoint exists. |
 | `UPTIME_ALERT_ASSIGNEE` | Optional GitHub username that owns uptime alert issues. |

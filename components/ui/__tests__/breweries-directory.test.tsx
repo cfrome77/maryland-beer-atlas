@@ -259,6 +259,18 @@ describe('BreweriesDirectoryContent pagination', () => {
     expect(screen.queryByRole('navigation', { name: 'Brewery directory pagination' })).not.toBeInTheDocument();
   });
 
+  it('links a result card title and thumbnail to the brewery page', () => {
+    const { container } = render(<BreweriesDirectoryContainer breweries={makeBreweries(2)} />);
+
+    expect(screen.getByRole('link', { name: 'Brewery 01' })).toHaveAttribute(
+      'href',
+      '/breweries/brewery-1'
+    );
+
+    const thumbnailLinks = container.querySelectorAll('a[aria-hidden="true"][href="/breweries/brewery-1"]');
+    expect(thumbnailLinks).toHaveLength(1);
+  });
+
   it('shows the next page of results and records the page in the URL', () => {
     render(<BreweriesDirectoryContainer breweries={makeBreweries(30)} />);
 

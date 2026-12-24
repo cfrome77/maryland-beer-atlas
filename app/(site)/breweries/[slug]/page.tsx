@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SafeImage } from "@/components/ui/safe-image";
+import { PageContainer } from "@/components/layout/page-container";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -262,12 +263,12 @@ export default async function BreweryDetailPage({
   };
 
   return (
-    <article className="py-8 md:py-12 bg-zinc-50 dark:bg-zinc-900 min-h-screen text-zinc-900 dark:text-zinc-100">
+    <article className="bg-zinc-50 dark:bg-zinc-900 min-h-screen text-zinc-900 dark:text-zinc-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(brewerySchema) }}
       />
-      <div className="container mx-auto px-4 max-w-5xl space-y-6">
+      <PageContainer size="article" className="space-y-6">
         {/* Navigation / Breadcrumbs */}
         <nav
           aria-label="Breadcrumb"
@@ -981,7 +982,7 @@ export default async function BreweryDetailPage({
                     Verification Badge
                   </span>
                   <span
-                    className={`font-bold px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider ${
+                    className={`inline-flex max-w-[65%] items-center justify-center rounded-full px-2.5 py-0.5 text-center text-[10px] font-bold uppercase leading-tight tracking-wider ${
                       freshness.freshnessCategory === "fresh"
                         ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
                         : freshness.freshnessCategory === "stale"
@@ -1113,7 +1114,7 @@ export default async function BreweryDetailPage({
             </section>
           </aside>
         </div>
-      </div>
+      </PageContainer>
     </article>
   );
 }

@@ -1,7 +1,8 @@
 'use client'
 
 /**
- * This configuration is used to for the Sanity Studio that’s mounted on the `/app/(site)/studio/[[...tool]]/page.tsx` route
+ * This configuration is used for the Sanity Studio mounted on the
+ * `/app/(studio)/studio/[[...tool]]/page.tsx` route
  */
 
 import {visionTool} from '@sanity/vision'

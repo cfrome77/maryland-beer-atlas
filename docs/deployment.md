@@ -152,8 +152,8 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | Variable | Scope | Notes |
 |---|---|---|
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Client & server | Defaults to `2026-03-01`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & server | Public general-contact address. Defaults to `contact@marylandbeeratlas.com`; set it to a mailbox you monitor. |
-| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & server | Public privacy-request address. Defaults to `privacy@marylandbeeratlas.com`; set it to a mailbox you monitor. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & server | Public general-contact address. Unset by default; the legal pages link to the GitHub issue tracker until you publish a mailbox you monitor. |
+| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & server | Public privacy-request address. Unset by default; the legal pages link to the GitHub issue tracker until you publish a mailbox you monitor. |
 | `NEXT_PUBLIC_GITHUB_URL` | Client & server | Repository link shown on the contact page. Defaults to `https://github.com/cfrome77/maryland-beer-atlas`. |
 | `SANITY_API_READ_TOKEN` | Server only | Required only for private datasets or draft previews. |
 | `SANITY_API_TOKEN` | Server only / CI | Alias recognized by the Sanity client and seed scripts. The release workflow uses it for audits. |
@@ -163,10 +163,30 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & server | Enables Sentry reporting. Leave blank to disable. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Uploads source maps during the build. |
 | `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` | Client & server | `0`–`1`, defaults to `0`. |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Enables Plausible analytics after visitor consent. Leave blank to disable. |
-| `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | Client | Defaults to `https://plausible.io/js/script.js`. |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Client | Website UUID from the Umami dashboard, sent as the tracker's `data-website-id`. Not a domain. Blank disables both analytics and the consent banner. |
+| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Client | Tracker location, default `https://cloud.umami.is/script.js`. Self-hosted Umami uses `https://<your-instance>/script.js`. Its origin is added to the CSP `script-src` and `connect-src`, so serve the tracker and its `/api/send` endpoint from one host. |
 | `NEXT_PUBLIC_ENABLE_SERVICE_WORKER` | Client | Optional. Production registers the service worker automatically. Set to `true` only for development or E2E runs that need offline behavior. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Server | Optional. Set both to share rate-limit counters across instances or serverless functions. Without them the limiter is per-process. |
+| `DISABLE_MOCK_FALLBACK` | Server | `true` forbids mock data as a fallback when Sanity fails. The audit CLI sets it; leave unset on the deployed site. |
+| `SEED_MODE` / `DRY_RUN` | Tooling | Seed-script only: `SEED_MODE=development|production` overrides the dataset-driven profile, `DRY_RUN=true` prints the plan without writing. |
+
+### Analytics (Umami)
+
+Both analytics values are `NEXT_PUBLIC_*`, so they are frozen into the build:
+change them, then `npm run build` and redeploy.
+
+Cloud: create a website in [Umami Cloud](https://cloud.umami.is) (the Hobby plan
+is free for up to 100k events a month), copy its UUID into
+`NEXT_PUBLIC_UMAMI_WEBSITE_ID`, leave `NEXT_PUBLIC_UMAMI_SCRIPT_URL` at its
+default, and redeploy.
+
+Self-hosted: run [Umami](https://umami.is/docs/install) with its own PostgreSQL
+database — that database belongs to Umami, not to this app — add the atlas as a
+website, then set `NEXT_PUBLIC_UMAMI_SCRIPT_URL=https://<your-instance>/script.js`
+and redeploy.
+
+[`docs/analytics.md`](analytics.md) carries the full runbook: the verification
+checklist, troubleshooting, self-hosting notes, and the privacy wording.
 
 ### CI-only staging variables
 
