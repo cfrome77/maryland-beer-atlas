@@ -163,33 +163,43 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & server | Enables Sentry reporting. Leave blank to disable. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Uploads source maps during the build. |
 | `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` | Client & server | `0`–`1`, defaults to `0`. |
-| `NEXT_PUBLIC_ANALYTICS_ENABLED` | Client | `true` renders the consent banner and counts pageviews through `/api/analytics/collect`. Anything else collects nothing. |
-| `ANALYTICS_HASH_SALT` | Server | Salt for the daily visitor hash. Set it before launch; changing it only breaks cross-day matching, which is already impossible. |
-| `ANALYTICS_DASHBOARD_PASSWORD` | Server | Password for `/admin/analytics`. Unset keeps the dashboard closed. |
-| `ANALYTICS_REPORT_TOKEN` | Server | Bearer token for `GET /api/analytics/report`. Unset returns 503. |
-| `ANALYTICS_STORAGE` | Server | `memory` keeps counters in process memory only. Leave unset in production. |
 | `NEXT_PUBLIC_ENABLE_SERVICE_WORKER` | Client | Optional. Production registers the service worker automatically. Set to `true` only for development or E2E runs that need offline behavior. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Server | Optional. Set both to share rate-limit counters across instances or serverless functions. Without them the limiter is per-process. |
 | `DISABLE_MOCK_FALLBACK` | Server | `true` forbids mock data as a fallback when Sanity fails. The audit CLI sets it; leave unset on the deployed site. |
 | `SEED_MODE` / `DRY_RUN` | Tooling | Seed-script only: `SEED_MODE=development|production` overrides the dataset-driven profile, `DRY_RUN=true` prints the plan without writing. |
 
-### Analytics (first-party)
+### Analytics (Vercel Web Analytics)
 
-Analytics is part of the app: the browser posts to `/api/analytics/collect` and
-the route writes daily counters into the Sanity dataset. Nothing needs a new
-vendor account.
+Nothing to configure beyond the dashboard.
 
-1. Set `NEXT_PUBLIC_ANALYTICS_ENABLED=true`. It is inlined at build time, so
-   redeploy.
-2. Set `ANALYTICS_HASH_SALT` to a long random value (`openssl rand -hex 32`).
-3. Set `ANALYTICS_DASHBOARD_PASSWORD` if you want the private dashboard at
-   `/admin/analytics`, and `ANALYTICS_REPORT_TOKEN` if you want the JSON report
-   endpoint.
-4. Confirm `SANITY_API_WRITE_TOKEN` is present. Without it the collector accepts
-   pageviews and then drops them; the launch readiness check warns about this.
+1. Open the Vercel project, go to **Analytics**, and click **Enable**.
+2. Deploy. `components/analytics/site-analytics.tsx` loads the script whenever
+   `VERCEL=1`, which Vercel sets automatically.
 
-`GET /api/health` and the site itself do not depend on analytics, so a Sanity
-write outage costs you counts, not visitors.
+It is cookieless, so no consent banner and no cookie policy changes are needed
+beyond naming Vercel as a provider, which the privacy page already does. Hobby
+includes 50,000 events a month with no overage billing. `docs/analytics.md` has
+the verification steps.
+
+### Google Search Console
+
+Free, no script, and it answers the question pageviews cannot: what people
+searched before they arrived.
+
+1. Add the site as a **Domain** property and verify with the DNS TXT record.
+   That covers `marylandbeeratlas.com` and `www` in one step and needs no code.
+   If you would rather use the HTML-tag method, copy the token into
+   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and redeploy; `app/layout.tsx` renders
+   it as `<meta name="google-site-verification">`.
+2. Submit `https://marylandbeeratlas.com/sitemap.xml`. `robots.txt` already
+   advertises it, and the sitemap is generated from Sanity on every build.
+3. Check three reports monthly: **Performance → Queries** (what people search),
+   **Pages → Not indexed** (routes Google declined, usually thin or duplicate
+   content), and **Experience → Core Web Vitals** (the map pages are the ones to
+   watch).
+
+Search Console data lags two to three days and covers Google only. Treat it as
+demand data, not traffic data.
 
 ### CI-only staging variables
 

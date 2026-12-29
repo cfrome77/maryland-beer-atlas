@@ -130,35 +130,26 @@ actually monitored; a preview host is not a mail domain.
 
 ## Analytics
 
-Analytics is first-party. `components/analytics/privacy-analytics.tsx` beacons
-`{ path, referrer }` to `/api/analytics/collect` only when
-`NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'` *and* the visitor opted in
-(`mba-analytics-consent` in local storage); `app/api/analytics/collect/route.ts`
-writes one counter document per UTC day into the Sanity dataset. No third-party
-tracker, no analytics origin in the CSP, and `/studio` plus `/api/*` are never
-counted.
+Analytics is Vercel Web Analytics, mounted by
+`components/analytics/site-analytics.tsx` from the public layout. It is
+cookieless and needs no consent banner, so there is no consent state to read and
+nothing to gate.
 
-Keep the beacon in one place. The component sends once on mount and once per
-pathname change; adding a second call site double counts, and adding a manual
-pageview inside a page component does the same.
+The component renders `<Analytics />` only when `VERCEL=1`. Keep that guard:
+without it, `next dev` and Playwright load a debug script from
+`va.vercel-scripts.com` and log a failed request on every page. The check runs on
+the server in `components/layout/site-shell.tsx`, so it stays out of the client
+bundle.
 
-Stored data is limited on purpose: normalized path, referring hostname, and a
-daily-salted visitor hash. Never add raw IPs, user agents, query strings, or a
-stable client id — the privacy page describes this model sentence by sentence,
-and `app/(site)/__tests__/legal-pages.test.tsx` checks that the copy matches the
-`NEXT_PUBLIC_ANALYTICS_ENABLED` flag.
+Do not move it out of `app/(site)/`: `/studio` deliberately has no analytics, so
+staff sessions never appear in the numbers. The script is same-origin
+(`/_vercel/insights/script.js`), so the CSP needs no analytics entry — do not add
+one.
 
-`ANALYTICS_HASH_SALT` keys the visitor hash, `ANALYTICS_DASHBOARD_PASSWORD`
-opens `/admin/analytics`, and `ANALYTICS_REPORT_TOKEN` opens
-`GET /api/analytics/report`. All three are server-only and unset-safe: a missing
-value closes the surface instead of opening it. `ANALYTICS_STORAGE=memory` keeps
-counters in-process for development and tests.
-
-The runbook (data model, verification, quota notes, troubleshooting) is
-`docs/analytics.md`; update it when collection changes.
-`tests/env-documentation.test.ts` fails when source reads a `process.env` key
-that README or `.env.example` does not mention, or when `.env.example` assigns a
-value README never explains.
+Pageviews, referrers, countries, and devices are available on Hobby; custom
+events need Pro. The privacy page describes this setup in prose and
+`app/(site)/__tests__/legal-pages.test.tsx` checks that the copy still matches
+reality, so update both together.
 
 ## Running Playwright locally
 

@@ -40,7 +40,7 @@ Required for a public production deployment:
 | `NEXT_PUBLIC_GITHUB_URL` | Repository link shown on the contact page. |
 | `SANITY_API_WRITE_TOKEN` | Required for community report submissions. |
 | `NEXT_PUBLIC_MAP_TILE_KEY` | Production map tile provider key. |
-| `NEXT_PUBLIC_ANALYTICS_ENABLED` / `ANALYTICS_HASH_SALT` | Optional. `true` enables the first-party collector and the consent banner; the salt keeps visitor hashes unlinkable. Leave the flag off and the site counts nothing and shows no banner. |
+| Vercel Web Analytics | Optional. Enable it in the Vercel project dashboard; no environment variables are involved. Cookieless, so no consent banner is shown. |
 | `USE_MOCK_DATA` | `false`. |
 | `ALLOW_PRODUCTION_MOCK_DATA` | Unset or `false`. |
 

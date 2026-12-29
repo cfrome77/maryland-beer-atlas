@@ -148,6 +148,7 @@ cp .env.example .env.local
 | Variable | Environment | Required? | Default | Description |
 |---|---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Client & Server | **Required in production** | `https://marylandbeeratlas.com` | Canonical public origin for the site. Set it to the deployed HTTPS origin, including a host preview URL before a domain exists. Changing it updates canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs, and JSON-LD structured data. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Client | Optional | - | Google Search Console verification token from the HTML-tag method, rendered as `<meta name="google-site-verification">`. DNS verification needs no variable. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Client & Server | Optional | unset | Public general-contact address shown on the contact and terms pages. When unset, those pages link to the GitHub issue tracker. |
 | `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & Server | Optional | unset | Public privacy-request address shown on the contact and privacy pages. When unset, those pages link to the GitHub issue tracker. |
 | `NEXT_PUBLIC_GITHUB_URL` | Client & Server | Optional | `https://github.com/cfrome77/maryland-beer-atlas` | Repository link shown on the contact page. |
@@ -172,11 +173,6 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & Server | Optional | `© Stadia Maps © OpenMapTiles © OpenStreetMap contributors` | Attribution text rendered in the MapLibre attribution control. Keep the `© OpenStreetMap contributors` credit required by the provider. |
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & Server | Optional | - | Sentry DSN for error monitoring. Reporting is disabled when blank. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Optional | - | Sentry organization, project, and auth token used to upload source maps during builds. |
-| `NEXT_PUBLIC_ANALYTICS_ENABLED` | Client | Optional | `false` | Build-time switch for first-party analytics. `true` renders the consent banner and posts pageviews to `/api/analytics/collect`; anything else collects nothing. |
-| `ANALYTICS_HASH_SALT` | Server Only | Optional | - | Salt for the daily visitor hash. Set a long random value in production so hashes cannot be recomputed from an IP address. |
-| `ANALYTICS_DASHBOARD_PASSWORD` | Server Only | Optional | - | Password for `/admin/analytics`. Unset keeps the dashboard closed. |
-| `ANALYTICS_REPORT_TOKEN` | Server Only | Optional | - | Bearer token for `GET /api/analytics/report`. Unset makes the endpoint return 503. |
-| `ANALYTICS_STORAGE` | Server Only | Optional | Sanity | `memory` keeps counters in process memory instead of Sanity. Development and tests only. |
 | `SEED_MODE` | Tooling | Optional | dataset-driven | `development` or `production`, overriding which dataset profile `scripts/seed-sanity.ts` seeds when the dataset name alone is ambiguous. |
 | `DRY_RUN` | Tooling | Optional | `false` | `true` prints the seed plan without writing. Same as passing `--dry-run`. |
 | `DISABLE_MOCK_FALLBACK` | Server Only | Optional | `false` | Forbids mock data as a fallback when Sanity fails. Set by the audit CLI so a broken CMS read can never be reported as a passing audit; leave it unset in normal deployments. |
@@ -409,20 +405,14 @@ Errors are reported to [Sentry](https://sentry.io) from `app/error.tsx`, `app/gl
 
 Sentry is configured with minimized `dataCollection` (user info, cookies, headers, bodies, and query params disabled), no session replay, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
 
-### Analytics and consent
-Analytics runs inside the app. There is no third-party tracker: `components/analytics/privacy-analytics.tsx` posts a pageview to the site's own `POST /api/analytics/collect` after a visitor accepts the consent banner, and `app/api/analytics/collect/route.ts` writes daily counters into the Sanity dataset the site already owns. No cookies are set, no script is loaded from another origin, and the Content-Security-Policy needs no analytics entry.
+### Analytics
+Analytics is Vercel Web Analytics: cookieless, no consent banner, and no environment variables. Enable it once under **Project → Analytics** in Vercel; `components/analytics/site-analytics.tsx` renders `<Analytics />` from `@vercel/analytics` only when `VERCEL=1`, so local development and tests never request `/_vercel/insights/script.js`.
 
-| Variable | Scope | What it does |
-|---|---|---|
-| `NEXT_PUBLIC_ANALYTICS_ENABLED` | Build-time client | `true` shows the consent banner and starts counting. Anything else means no banner and no collection. |
-| `ANALYTICS_HASH_SALT` | Server | Salt for the visitor hash. The hash also includes the UTC date, so it cannot link visits across days. |
-| `ANALYTICS_DASHBOARD_PASSWORD` | Server | Opens `/admin/analytics` (Basic auth, or `?key=` for a browser address bar). Unset keeps the page closed. |
-| `ANALYTICS_REPORT_TOKEN` | Server | Bearer token for `GET /api/analytics/report?days=30`, the JSON version of the dashboard. |
-| `ANALYTICS_STORAGE` | Server | `memory` keeps counters in process memory only. Leave unset in production. |
+The script is served from the site's own origin, so the Content-Security-Policy needs no analytics entry, ad blockers rarely catch it, and nothing is written to the Sanity dataset. `/studio` sits outside the public layout, so staff sessions are not counted.
 
-One document per UTC day (`analytics.day.YYYY-MM-DD`) holds the counters, so storage grows by a document a day rather than a document a visit. Each pageview is one Sanity write, which counts against the plan's API request quota.
+The free Hobby plan includes 50,000 events a month with no overage billing. Custom events (`va.track(...)`) require Pro; pageviews, referrers, countries, and device types are available on Hobby.
 
-[`docs/analytics.md`](docs/analytics.md) is the runbook: what the endpoint records, the privacy model, the verification checklist, and how to read the dashboard.
+Search demand comes from Google Search Console: verify the domain, submit `sitemap.xml`, and read the Queries report. It needs no script and no environment variable unless you choose the HTML-tag verification method, in which case set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. Steps are in [`docs/deployment.md`](docs/deployment.md#google-search-console).
 
 ### Health endpoint
 `GET /api/health` returns `200` with `{"status":"healthy"}` when the app is running and its content source is configured. A misconfigured production deployment returns `503`.

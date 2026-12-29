@@ -34,9 +34,6 @@ let lastSweep = 0;
 export const RATE_LIMITS = {
   publicGet: { limit: 60, windowMs: 60_000 },
   publicPost: { limit: 30, windowMs: 60_000 },
-  // One pageview per navigation lands well under this; the ceiling only exists
-  // to stop a scripted flood from becoming a flood of CMS writes.
-  analytics: { limit: 120, windowMs: 60_000 },
 } as const satisfies Record<string, RateLimitOptions>;
 
 export function getClientIp(req: Request): string {

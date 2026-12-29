@@ -21,7 +21,6 @@ import {
 } from '@/lib/constants/legal';
 import { ContactLink } from '@/components/layout/contact-link';
 import { SITE_HOST } from '@/lib/seo/brand';
-import { isAnalyticsEnabled } from '@/lib/analytics/consent';
 
 const LEGAL_ROUTES = ['/about', '/contact', '/privacy', '/terms'];
 
@@ -110,17 +109,13 @@ describe('Legal and trust pages', () => {
     ).toBeInTheDocument();
   });
 
-  it('describes analytics exactly as this deployment runs it', () => {
+  it('describes analytics as cookieless and free of a consent banner', () => {
     render(<PrivacyPolicyPage />);
 
-    if (isAnalyticsEnabled()) {
-      expect(screen.getByText(/Accept analytics/i)).toBeInTheDocument();
-      expect(screen.getByText(/mba-analytics-consent/i)).toBeInTheDocument();
-    } else {
-      expect(screen.getByText(/does not load any analytics service/i)).toBeInTheDocument();
-      expect(screen.queryByText(/Accept analytics/i)).not.toBeInTheDocument();
-      expect(screen.queryByText(/mba-analytics-consent/i)).not.toBeInTheDocument();
-    }
+    expect(screen.getByText(/Vercel Web Analytics/i)).toBeInTheDocument();
+    expect(screen.getByText(/there is no cookie banner/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Accept analytics/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/mba-analytics-consent/i)).not.toBeInTheDocument();
   });
 
   it('links legal copy to a mailbox when one is published and to issues otherwise', () => {

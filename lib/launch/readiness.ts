@@ -131,28 +131,6 @@ export function checkLaunchEnvironment(env: Record<string, string | undefined>):
     });
   }
 
-  if (valueOf(env, 'NEXT_PUBLIC_ANALYTICS_ENABLED') !== 'true') {
-    checks.push({
-      level: 'info',
-      key: 'NEXT_PUBLIC_ANALYTICS_ENABLED',
-      message: 'NEXT_PUBLIC_ANALYTICS_ENABLED is not "true"; visitor analytics are disabled.',
-    });
-  } else if (!valueOf(env, 'SANITY_API_WRITE_TOKEN')) {
-    checks.push({
-      level: 'warning',
-      key: 'SANITY_API_WRITE_TOKEN',
-      message: 'Analytics is enabled but SANITY_API_WRITE_TOKEN is unset; pageviews cannot be stored.',
-    });
-  }
-
-  if (!valueOf(env, 'ANALYTICS_DASHBOARD_PASSWORD')) {
-    checks.push({
-      level: 'info',
-      key: 'ANALYTICS_DASHBOARD_PASSWORD',
-      message: 'ANALYTICS_DASHBOARD_PASSWORD is unset; /admin/analytics stays closed.',
-    });
-  }
-
   const upstashUrl = valueOf(env, 'UPSTASH_REDIS_REST_URL');
   const upstashToken = valueOf(env, 'UPSTASH_REDIS_REST_TOKEN');
   if (Boolean(upstashUrl) !== Boolean(upstashToken)) {

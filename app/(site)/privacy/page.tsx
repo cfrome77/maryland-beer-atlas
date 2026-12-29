@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
 import { ContactLink } from '@/components/layout/contact-link';
-import { isAnalyticsEnabled } from '@/lib/analytics/consent';
 import { SITE_HOST, SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
@@ -23,8 +22,6 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  const analyticsEnabled = isAnalyticsEnabled();
-
   return (
     <LegalPageLayout
       title="Privacy Policy"
@@ -91,21 +88,18 @@ export default function PrivacyPolicyPage() {
       <LegalSection title="Cookies, analytics, and tracking">
         <p>
           We do not use advertising cookies, advertising pixels, or cross-site tracking
-          technologies.{' '}
-          {analyticsEnabled
-            ? 'We count pageviews ourselves, on our own server, to understand which pages are useful. No third-party analytics service is involved, no cookies are set, and no cross-site profile is built. Each visit records the page path, the referring site when your browser sends one, and a hash derived from your IP address and browser user agent. The hash is salted with a value that changes daily, so it cannot link your visits from one day to the next, and the raw IP address is never stored. Counting starts only after you choose "Accept analytics" in the consent banner. If you decline, nothing is sent and the site works normally.'
-            : 'This deployment does not load any analytics service or analytics script, so nothing is measured and there is no banner to answer.'}
+          technologies. We do not set analytics cookies, so there is no cookie banner to
+          answer.
         </p>
-        {analyticsEnabled && (
-          <p>
-            Your choice is stored in your browser&apos;s local storage under the key{' '}
-            <code className="rounded bg-zinc-200 px-1 py-0.5 text-xs dark:bg-zinc-800">
-              mba-analytics-consent
-            </code>
-            . You can change your choice at any time by clearing that value in your browser
-            settings; the consent banner will appear again on your next visit.
-          </p>
-        )}
+        <p>
+          We count pageviews with Vercel Web Analytics, which runs on the same hosting
+          platform that serves the site. It sets no cookies and stores nothing in your
+          browser. Each request is turned into a short-lived hash on Vercel&apos;s servers
+          so repeat views can be counted without identifying you, and that hash is
+          discarded within 24 hours. We see aggregate page counts, referring sites, and
+          coarse country and device information — never a profile of an individual
+          visitor.
+        </p>
       </LegalSection>
 
       <LegalSection title="How we use information">
@@ -132,6 +126,10 @@ export default function PrivacyPolicyPage() {
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Sentry</strong>{' '}
             captures error reports so we can diagnose and fix broken pages.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Vercel</strong>{' '}
+            hosts the site and provides the cookieless pageview counts described above.
           </li>
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Unsplash</strong>{' '}
@@ -185,10 +183,9 @@ export default function PrivacyPolicyPage() {
             for security, legal, or operational reasons.
           </li>
           <li>
-            Error reports follow Sentry&apos;s retention settings. Pageview counters are kept as
-            daily totals, and the daily visitor hashes that produce the visitor count are
-            kept only to answer &ldquo;how many people&rdquo; for the same period. Neither is
-            used for advertising.
+            Error reports follow Sentry&apos;s retention settings. Pageview statistics follow
+            Vercel&apos;s retention window for Web Analytics, and the short-lived visitor hash
+            behind them is discarded within 24 hours. Neither is used for advertising.
           </li>
           <li>
             Emails you send us are kept while we handle your request and for up to 12

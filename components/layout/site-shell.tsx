@@ -1,6 +1,6 @@
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
-import { PrivacyAnalytics } from '@/components/analytics/privacy-analytics';
+import { SiteAnalytics } from '@/components/analytics/site-analytics';
 import { OfflineIndicator } from '@/components/pwa/offline-indicator';
 import { ServiceWorkerRegistration } from '@/components/pwa/service-worker-registration';
 import { TripDrawer } from '@/components/trip/trip-drawer';
@@ -23,7 +23,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
-      <PrivacyAnalytics />
+      <SiteAnalytics enabled={process.env.VERCEL === '1'} />
       <ServiceWorkerRegistration />
       <TripDrawer />
     </>
