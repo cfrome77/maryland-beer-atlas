@@ -113,6 +113,7 @@ describe('Legal and trust pages', () => {
     render(<PrivacyPolicyPage />);
 
     expect(screen.getByText(/Vercel Web Analytics/i)).toBeInTheDocument();
+    expect(screen.getByText(/Those counts go to\s+Umami/i)).toBeInTheDocument();
     expect(screen.getByText(/there is no cookie banner/i)).toBeInTheDocument();
     expect(screen.queryByText(/Accept analytics/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/mba-analytics-consent/i)).not.toBeInTheDocument();

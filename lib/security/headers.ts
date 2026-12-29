@@ -49,11 +49,18 @@ const SENTRY_CONNECT_SOURCES = [
   getOrigin(process.env.SENTRY_DSN),
 ].filter((origin): origin is string => Boolean(origin));
 
+function umamiScriptOrigin(): string | undefined {
+  if (!process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID) return undefined;
+  return getOrigin(process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js');
+}
+
 export function buildContentSecurityPolicy({
   isProduction = false,
   allowEval = false,
 }: CspOptions = {}): string {
+  const umamiOrigin = umamiScriptOrigin();
   const scriptSources = ["'self'", "'unsafe-inline'", ...SANITY_SCRIPT_SOURCES];
+  if (umamiOrigin) scriptSources.push(umamiOrigin);
   if (allowEval || !isProduction) scriptSources.push("'unsafe-eval'");
 
   const mapTileOrigin = getOrigin(getMapTileConfig().tileUrl);
@@ -65,6 +72,7 @@ export function buildContentSecurityPolicy({
     ...SANITY_CONNECT_SOURCES,
     ...mapTileSources,
   ];
+  if (umamiOrigin) connectSources.push(umamiOrigin);
   if (!isProduction) connectSources.push('ws:', 'wss:');
 
   const directives: Record<string, string[]> = {

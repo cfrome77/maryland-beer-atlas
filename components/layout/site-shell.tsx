@@ -1,6 +1,7 @@
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { SiteAnalytics } from '@/components/analytics/site-analytics';
+import { UmamiEvents } from '@/components/analytics/umami-events';
 import { OfflineIndicator } from '@/components/pwa/offline-indicator';
 import { ServiceWorkerRegistration } from '@/components/pwa/service-worker-registration';
 import { TripDrawer } from '@/components/trip/trip-drawer';
@@ -24,6 +25,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </main>
       <Footer />
       <SiteAnalytics enabled={process.env.VERCEL === '1'} />
+      <UmamiEvents
+        websiteId={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+        scriptUrl={process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL}
+      />
       <ServiceWorkerRegistration />
       <TripDrawer />
     </>

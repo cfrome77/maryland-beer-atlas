@@ -149,6 +149,8 @@ cp .env.example .env.local
 |---|---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Client & Server | **Required in production** | `https://marylandbeeratlas.com` | Canonical public origin for the site. Set it to the deployed HTTPS origin, including a host preview URL before a domain exists. Changing it updates canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs, and JSON-LD structured data. |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Client | Optional | - | Google Search Console verification token from the HTML-tag method, rendered as `<meta name="google-site-verification">`. DNS verification needs no variable. |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Client | Optional | - | Umami Cloud website ID for interaction events only (outbound clicks, trail adds, filters, empty searches). Unset loads no event script and keeps the CSP closed to it. |
+| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Client | Optional | Umami Cloud | Override the Umami script URL when self-hosting. Its origin joins the CSP only when the website ID is set. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Client & Server | Optional | unset | Public general-contact address shown on the contact and terms pages. When unset, those pages link to the GitHub issue tracker. |
 | `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & Server | Optional | unset | Public privacy-request address shown on the contact and privacy pages. When unset, those pages link to the GitHub issue tracker. |
 | `NEXT_PUBLIC_GITHUB_URL` | Client & Server | Optional | `https://github.com/cfrome77/maryland-beer-atlas` | Repository link shown on the contact page. |
@@ -411,6 +413,8 @@ Analytics is Vercel Web Analytics plus Speed Insights: cookieless, no consent ba
 The script is served from the site's own origin, so the Content-Security-Policy needs no analytics entry, ad blockers rarely catch it, and nothing is written to the Sanity dataset. `/studio` sits outside the public layout, so staff sessions are not counted.
 
 The free Hobby plan includes 50,000 analytics events a month with no overage billing, and Speed Insights is free on Hobby with a smaller data allowance. Custom events (`va.track(...)`) require Pro; pageviews, referrers, countries, and device types are available on Hobby.
+
+Interaction events — which the free Vercel plan cannot count — go to Umami Cloud in events-only mode. `components/analytics/umami-events.tsx` loads the script with `data-auto-track="false"`, so Umami records `outbound`, `trail-add`, `filter`, and `search-empty` while Vercel keeps counting pageviews; there is no double counting. Leave `NEXT_PUBLIC_UMAMI_WEBSITE_ID` unset and nothing loads. The Umami origin joins the CSP only when that variable is present.
 
 Search demand comes from Google Search Console: verify the domain, submit `sitemap.xml`, and read the Queries report. It needs no script and no environment variable unless you choose the HTML-tag verification method, in which case set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. Steps are in [`docs/deployment.md`](docs/deployment.md#google-search-console).
 

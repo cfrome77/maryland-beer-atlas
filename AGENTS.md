@@ -147,6 +147,15 @@ staff sessions never appear in the numbers. The script is same-origin
 (`/_vercel/insights/script.js`), so the CSP needs no analytics entry — do not add
 one.
 
+Interaction events use Umami Cloud in events-only mode
+(`components/analytics/umami-events.tsx`, `data-auto-track="false"`), because
+Vercel's free plan cannot count custom events. Unset
+`NEXT_PUBLIC_UMAMI_WEBSITE_ID` disables the script and keeps the CSP closed to
+its origin; set it and `lib/security/headers.ts` adds that origin to
+`script-src` and `connect-src`. Four events exist — `outbound`, `trail-add`,
+`filter`, `search-empty` — and `lib/analytics/umami.ts` no-ops until the script
+loads, so call sites need no guard.
+
 Pageviews, referrers, countries, and devices are available on Hobby; custom
 events need Pro. The privacy page describes this setup in prose and
 `app/(site)/__tests__/legal-pages.test.tsx` checks that the copy still matches

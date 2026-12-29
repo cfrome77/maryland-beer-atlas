@@ -35,6 +35,7 @@ import { validatePostalCode } from '@/lib/utils/geocoding';
 import { formatCountyLabel, slugifyCounty } from '@/lib/utils/county';
 import { Pagination } from '@/components/ui/pagination';
 import { cn } from '@/lib/utils';
+import { trackEvent } from '@/lib/analytics/umami';
 
 interface BreweriesDirectoryContentProps {
   breweries: BreweryDirectoryEntry[];
@@ -306,6 +307,13 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
   );
 
   const updateFilters = (patch: Partial<FilterState>) => {
+    for (const [name, value] of Object.entries(patch)) {
+      if (name === 'page' || value === '' || value === null || value === undefined) continue;
+      trackEvent('filter', {
+        name,
+        value: Array.isArray(value) ? value.join(',') : String(value),
+      });
+    }
     pushUrl({ ...filtersRef.current, ...patch, page: 1 });
   };
 
@@ -375,6 +383,19 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
   const locationFacetBreweries = filterBreweries(breweries, locationFilters);
   const countyCounts = countByLocation(locationFacetBreweries, (brewery) => brewery.county);
   const cityCounts = countByLocation(locationFacetBreweries, (brewery) => brewery.city);
+
+  const reportedEmptySearch = useRef<string | null>(null);
+  useEffect(() => {
+    const term = filters.search.trim().toLowerCase();
+    if (term.length < 2 || filteredBreweries.length > 0) {
+      reportedEmptySearch.current = null;
+      return;
+    }
+    if (reportedEmptySearch.current === term) return;
+
+    reportedEmptySearch.current = term;
+    trackEvent('search-empty', { term: term.slice(0, 40) });
+  }, [filters.search, filteredBreweries.length]);
 
   const totalPages = Math.max(1, Math.ceil(filteredBreweries.length / DIRECTORY_PAGE_SIZE));
   const currentPage = Math.min(filters.page, totalPages);

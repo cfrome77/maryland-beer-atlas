@@ -182,6 +182,14 @@ beyond naming Vercel as a provider, which the privacy page already does. Hobby
 includes 50,000 events a month with no overage billing. `docs/analytics.md` has
 the verification steps.
 
+### Interaction events (Umami, optional)
+
+Set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` to the website ID from `cloud.umami.is` to
+count outbound clicks, trail adds, directory filters, and empty searches. Leave
+it unset and nothing loads. `NEXT_PUBLIC_UMAMI_SCRIPT_URL` overrides the script
+location for a self-hosted instance. The CSP opens for that origin
+automatically, so no header edits are needed.
+
 ### Google Search Console
 
 Free, no script, and it answers the question pageviews cannot: what people

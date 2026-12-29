@@ -75,6 +75,32 @@ describe('HTTP security headers', () => {
     expect(directives['connect-src']).toContain('https://*.ingest.us.sentry.io');
   });
 
+  it('keeps the CSP closed to analytics origins until an event endpoint is configured', () => {
+    const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
+
+    expect(directives['script-src']).not.toContain('https://cloud.umami.is');
+    expect(directives['connect-src']).not.toContain('https://cloud.umami.is');
+  });
+
+  it('opens the CSP for the Umami script only when a website ID is set', () => {
+    vi.stubEnv('NEXT_PUBLIC_UMAMI_WEBSITE_ID', 'abc-123');
+
+    const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
+
+    expect(directives['script-src']).toContain('https://cloud.umami.is');
+    expect(directives['connect-src']).toContain('https://cloud.umami.is');
+  });
+
+  it('follows a self-hosted Umami script origin', () => {
+    vi.stubEnv('NEXT_PUBLIC_UMAMI_WEBSITE_ID', 'abc-123');
+    vi.stubEnv('NEXT_PUBLIC_UMAMI_SCRIPT_URL', 'https://stats.example.com/script.js');
+
+    const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
+
+    expect(directives['script-src']).toContain('https://stats.example.com');
+    expect(directives['script-src']).not.toContain('https://cloud.umami.is');
+  });
+
   it('keeps unsafe-eval out of non-studio routes in production', () => {
     const directives = parseCsp(buildContentSecurityPolicy({ isProduction: true }));
 

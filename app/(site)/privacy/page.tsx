@@ -100,6 +100,15 @@ export default function PrivacyPolicyPage() {
           coarse country and device information — never a profile of an individual
           visitor.
         </p>
+        <p>
+          We also count a few interactions: links that take you off the site to a brewery&apos;s
+          own website or to a map app, breweries you add to a trail, filters you apply in
+          the directory, and search terms that returned no results. Those counts go to
+          Umami, which sets no cookies and stores nothing in your browser. An event records
+          only its name and a short label — the destination site, the brewery, the filter,
+          or the search term — and never your name, email address, or anything you type
+          into the brewery report form.
+        </p>
       </LegalSection>
 
       <LegalSection title="How we use information">
@@ -130,6 +139,10 @@ export default function PrivacyPolicyPage() {
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Vercel</strong>{' '}
             hosts the site and provides the cookieless pageview counts described above.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Umami</strong>{' '}
+            counts the cookieless interaction events described above.
           </li>
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Unsplash</strong>{' '}
