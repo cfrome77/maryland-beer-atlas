@@ -71,6 +71,39 @@ expected: a few hundred a month, not thousands.
 `search-empty` records what was typed, because that is the whole point — it names
 the brewery, style, or town the atlas is missing. The privacy page says so.
 
+## Development vs production
+
+Nothing is collected outside a Vercel build, by design. Both client components
+sit behind `VERCEL=1`, which Vercel sets and nothing else does.
+
+| Context | Web Analytics + Speed Insights | Umami events | Why |
+| --- | --- | --- | --- |
+| `npm run dev` | nothing | nothing | `VERCEL` and the website ID are unset |
+| `npm run dev` with `VERCEL=1` | one 404 for `/_vercel/insights/script.js` | nothing | the gate only checks `VERCEL`; don't set it locally |
+| `npx vitest run` | nothing | nothing | same gate |
+| `npx playwright test` | nothing | nothing | mock-data dev server, no gate match |
+| Local `npm run build` / `npm start` | nothing | nothing | no `VERCEL` in the local environment |
+| Vercel preview deployment | counted, filed under Preview | counted, if the ID is set for Preview | see below |
+| Vercel production deployment | counted | counted, if the ID is set for Production | the only context that matters |
+
+Two consequences worth knowing:
+
+- The Vercel dashboard's environment dropdown defaults to **Production**, so PR
+  previews do not pollute the numbers you read day to day. They are recorded
+  separately if you switch to **Preview** or **All Environments**.
+- Umami has no such split. If `NEXT_PUBLIC_UMAMI_WEBSITE_ID` is set for the
+  Preview environment, clicks on PR previews land in the same site as live
+  traffic. Either scope the variable to Production only, or create a second
+  Umami website for previews and set that ID on Preview.
+
+Keep the website ID out of `.env.local`. It is not needed for anything local —
+`trackEvent` no-ops without the script — and with it set, your own clicks and
+filters would show up in the live event list.
+
+`NEXT_PUBLIC_UMAMI_WEBSITE_ID` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` are
+inlined at build time, so changing either one needs a redeploy rather than a
+restart.
+
 ## Plans and limits
 
 The Hobby plan includes 50,000 analytics events a month and does not bill for

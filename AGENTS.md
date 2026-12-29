@@ -156,6 +156,10 @@ its origin; set it and `lib/security/headers.ts` adds that origin to
 `filter`, `search-empty` — and `lib/analytics/umami.ts` no-ops until the script
 loads, so call sites need no guard.
 
+Nothing loads outside a Vercel build: keep `VERCEL` and the Umami website ID out
+of `.env.local`, or local clicks land in the live numbers. Both `NEXT_PUBLIC_`
+values are inlined at build time, so changing one needs a redeploy.
+
 Pageviews, referrers, countries, and devices are available on Hobby; custom
 events need Pro. The privacy page describes this setup in prose and
 `app/(site)/__tests__/legal-pages.test.tsx` checks that the copy still matches

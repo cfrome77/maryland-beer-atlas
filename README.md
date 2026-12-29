@@ -416,6 +416,8 @@ The free Hobby plan includes 50,000 analytics events a month with no overage bil
 
 Interaction events — which the free Vercel plan cannot count — go to Umami Cloud in events-only mode. `components/analytics/umami-events.tsx` loads the script with `data-auto-track="false"`, so Umami records `outbound`, `trail-add`, `filter`, and `search-empty` while Vercel keeps counting pageviews; there is no double counting. Leave `NEXT_PUBLIC_UMAMI_WEBSITE_ID` unset and nothing loads. The Umami origin joins the CSP only when that variable is present.
 
+Analytics is silent outside a Vercel build, including `next dev`, unit tests, and Playwright; [`docs/analytics.md`](docs/analytics.md#development-vs-production) has the per-context table and the preview-deployment rules.
+
 Search demand comes from Google Search Console: verify the domain, submit `sitemap.xml`, and read the Queries report. It needs no script and no environment variable unless you choose the HTML-tag verification method, in which case set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. Steps are in [`docs/deployment.md`](docs/deployment.md#google-search-console).
 
 ### Health endpoint
