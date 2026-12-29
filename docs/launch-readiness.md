@@ -23,6 +23,7 @@ one exists.
 | Listing freshness | Home, directory, map, trails, and guides revalidate every 60 seconds. | `app/*/page.tsx` |
 | Offline/PWA | The manifest and offline page are present; production registers the service worker automatically. | `app/manifest.ts`, `lib/pwa/service-worker.ts` |
 | SEO assets | `robots.txt`, `sitemap.xml`, canonical URLs, JSON-LD, and dynamic OG images are generated from `NEXT_PUBLIC_SITE_URL`. | `app/robots.ts`, `app/sitemap.ts`, `lib/seo/brand.ts` |
+| Analytics | Vercel Web Analytics and Speed Insights mount only when `VERCEL=1`; Umami events load only with `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, and the CSP opens for that origin only in that case. Tests cover both gates. | `components/analytics/`, `lib/security/headers.ts` |
 | Uptime monitoring | The workflow is opt-in. With no `HEALTHCHECK_URL`, it exits successfully and does not probe a placeholder domain. | `.github/workflows/uptime.yml` |
 
 ## Production-only checklist
@@ -40,7 +41,6 @@ Required for a public production deployment:
 | `NEXT_PUBLIC_GITHUB_URL` | Repository link shown on the contact page. |
 | `SANITY_API_WRITE_TOKEN` | Required for community report submissions. |
 | `NEXT_PUBLIC_MAP_TILE_KEY` | Production map tile provider key. |
-| Vercel Web Analytics | Optional. Enable it in the Vercel project dashboard; no environment variables are involved. Cookieless, so no consent banner is shown. |
 | `USE_MOCK_DATA` | `false`. |
 | `ALLOW_PRODUCTION_MOCK_DATA` | Unset or `false`. |
 
@@ -52,6 +52,8 @@ Optional or deployment-specific:
 | `NEXT_PUBLIC_ENABLE_SERVICE_WORKER` | Development/E2E only. Production registers the service worker automatically. |
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Enables error reporting. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Required for shared rate limits on multiple instances. |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` / `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Optional. Enables cookieless interaction events (`outbound`, `trail-add`, `filter`, `search-empty`). Unset loads nothing and keeps the CSP closed to the Umami origin. |
+| Vercel Analytics and Speed Insights | Optional. Enable both in the Vercel dashboard; they need no environment variables and are cookieless, so no consent banner appears. |
 | `HEALTHCHECK_URL` | GitHub repository variable. Set only after a deployed health endpoint exists. |
 | `UPTIME_ALERT_ASSIGNEE` | Optional GitHub username that owns uptime alert issues. |
 | `UPTIME_ALERT_WEBHOOK_URL` | Optional Slack- or Discord-compatible alert webhook. |

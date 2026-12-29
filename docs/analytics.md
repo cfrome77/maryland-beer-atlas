@@ -29,7 +29,8 @@ cross-site identifier, and no profile of an individual visitor.
    in CI that variable is absent, so nothing is requested and no debug script
    loads.
 
-There are no environment variables to set.
+Web Analytics and Speed Insights need no environment variables. The optional
+Umami events below are the only analytics configuration this project has.
 
 ## Verifying it works
 
@@ -48,8 +49,8 @@ Umami Cloud instead. Both are cookieless, so the consent story does not change.
 
 Events are on when `NEXT_PUBLIC_UMAMI_WEBSITE_ID` is set and off when it is not:
 
-1. Create a website at `cloud.umami.is` for `marylandbeeratlasesay.com`'s domain
-   and copy its website ID.
+1. Create a website at `cloud.umami.is` for the site's domain and copy its
+   website ID.
 2. Set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` in Vercel for the production environment
    and redeploy. Self-hosting? Set `NEXT_PUBLIC_UMAMI_SCRIPT_URL` too.
 3. The script loads with `data-auto-track="false"`, so Umami counts events only —
@@ -76,19 +77,22 @@ The Hobby plan includes 50,000 analytics events a month and does not bill for
 overage — collection pauses after a three-day grace period. Speed Insights is
 free on Hobby with a smaller data allowance; Speed Insights Plus (all Core Web
 Vitals, detailed breakdowns, longer retention) needs Pro. Custom events through
-`va.track(...)` require Pro, as do UTM parameters. If you later need "county chip clicked" or "brewery added
-to trail", that is the upgrade trigger.
+`va.track(...)` also require Pro — which is why the interaction events above use
+Umami's free tier instead. Pro is worth it only for funnels, UTM parameters, or a
+longer history than either free tier keeps.
 
 ## Privacy
 
-Because there are no cookies and no personal data, no consent banner is shown.
-The privacy policy names Vercel as a provider and describes the hash and the
-24-hour window; `app/(site)/__tests__/legal-pages.test.tsx` fails if that copy
-drifts from what the code does.
+Both products are cookieless, so no consent banner is shown. The privacy policy
+names Vercel and Umami as providers, describes the hash and Vercel's 24-hour
+session window, and says that an empty-search event records the term; 
+`app/(site)/__tests__/legal-pages.test.tsx` fails if that copy drifts from what
+the code does.
 
 ## If you ever need more
 
 The reasons to leave this setup are funnels, campaign attribution, or a link to
-Google Ads. In that order, the next steps are Umami Cloud (cookieless, custom
-events on the free tier), Plausible (paid, polished), or GA4 (cookies, marketing
-shaped). All three would need the consent gate and privacy copy revisited.
+Google Ads. In that order, the next steps are PostHog (funnels and session
+replay, free tier), Plausible (paid, polished, cookieless), or GA4 (cookies,
+marketing shaped). PostHog and GA4 would need the consent gate and privacy copy
+revisited; Plausible would not.

@@ -410,7 +410,7 @@ Sentry is configured with minimized `dataCollection` (user info, cookies, header
 ### Analytics
 Analytics is Vercel Web Analytics plus Speed Insights: cookieless, no consent banner, and no environment variables. Enable both once under **Project → Analytics** and **Project → Speed Insights** in Vercel; `components/analytics/site-analytics.tsx` renders `<Analytics />` and `<SpeedInsights />` only when `VERCEL=1`, so local development and tests never request `/_vercel/*` scripts.
 
-The script is served from the site's own origin, so the Content-Security-Policy needs no analytics entry, ad blockers rarely catch it, and nothing is written to the Sanity dataset. `/studio` sits outside the public layout, so staff sessions are not counted.
+Vercel's scripts are served from the site's own origin, so the Content-Security-Policy needs nothing for them, ad blockers rarely catch them, and nothing is written to the Sanity dataset. `/studio` sits outside the public layout, so staff sessions are not counted.
 
 The free Hobby plan includes 50,000 analytics events a month with no overage billing, and Speed Insights is free on Hobby with a smaller data allowance. Custom events (`va.track(...)`) require Pro; pageviews, referrers, countries, and device types are available on Hobby.
 

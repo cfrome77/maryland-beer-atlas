@@ -467,7 +467,7 @@ Copy this checklist into the release notes and check every item.
 - [ ] Footer links to About, Contact, Privacy Policy, and Terms of Use work.
 - [ ] `robots.txt` and `sitemap.xml` reference the apex origin and disallow `/api/` and `/studio`.
 - [ ] Map tiles load in production with `NEXT_PUBLIC_MAP_TILE_KEY` and retain OpenStreetMap attribution.
-- [ ] Sentry is either intentionally configured or intentionally disabled, and first-party analytics is either switched on with a salt or left off.
+- [ ] Sentry is either intentionally configured or intentionally disabled, Vercel **Analytics** and **Speed Insights** are enabled in the project dashboard, and `NEXT_PUBLIC_UMAMI_WEBSITE_ID` is either set (events counted) or deliberately blank.
 - [ ] The external-link audit passes (no `target="_blank"` without `rel="noopener noreferrer"`):
 
   ```bash
