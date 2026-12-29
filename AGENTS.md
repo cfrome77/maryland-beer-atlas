@@ -130,26 +130,32 @@ actually monitored; a preview host is not a mail domain.
 
 ## Analytics
 
-`components/analytics/privacy-analytics.tsx` loads the Umami script only when
-`NEXT_PUBLIC_UMAMI_WEBSITE_ID` is set *and* the visitor has opted in
-(`mba-analytics-consent` in local storage). Without the website ID there is no
-script and no consent banner, and the privacy policy renders the "no analytics
-service" branch instead of describing a banner. `/studio` sits outside
-`app/(site)/`, so staff sessions are not tracked. The Umami dashboard itself is
-the admin view; the site publishes no analytics data.
+Analytics is first-party. `components/analytics/privacy-analytics.tsx` beacons
+`{ path, referrer }` to `/api/analytics/collect` only when
+`NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'` *and* the visitor opted in
+(`mba-analytics-consent` in local storage); `app/api/analytics/collect/route.ts`
+writes one counter document per UTC day into the Sanity dataset. No third-party
+tracker, no analytics origin in the CSP, and `/studio` plus `/api/*` are never
+counted.
 
-Umami detects App Router navigations by hooking `history.pushState` and
-`replaceState`, so do not add a pageview call on pathname changes — it would
-double count.
+Keep the beacon in one place. The component sends once on mount and once per
+pathname change; adding a second call site double counts, and adding a manual
+pageview inside a page component does the same.
 
-The operator-facing setup, verification, and maintenance steps live in
-`docs/analytics.md`; update that page when the analytics wiring changes.
+Stored data is limited on purpose: normalized path, referring hostname, and a
+daily-salted visitor hash. Never add raw IPs, user agents, query strings, or a
+stable client id — the privacy page describes this model sentence by sentence,
+and `app/(site)/__tests__/legal-pages.test.tsx` checks that the copy matches the
+`NEXT_PUBLIC_ANALYTICS_ENABLED` flag.
 
-`NEXT_PUBLIC_UMAMI_WEBSITE_ID` is the website UUID from the dashboard, not a
-domain. `NEXT_PUBLIC_UMAMI_SCRIPT_URL` points at the tracker and its origin is
-what `lib/security/headers.ts` allows in `script-src` and `connect-src`, so a
-self-hosted instance works without touching the CSP as long as the tracker and
-`/api/send` share a host. Both are `NEXT_PUBLIC_*` and inlined at build time.
+`ANALYTICS_HASH_SALT` keys the visitor hash, `ANALYTICS_DASHBOARD_PASSWORD`
+opens `/admin/analytics`, and `ANALYTICS_REPORT_TOKEN` opens
+`GET /api/analytics/report`. All three are server-only and unset-safe: a missing
+value closes the surface instead of opening it. `ANALYTICS_STORAGE=memory` keeps
+counters in-process for development and tests.
+
+The runbook (data model, verification, quota notes, troubleshooting) is
+`docs/analytics.md`; update it when collection changes.
 `tests/env-documentation.test.ts` fails when source reads a `process.env` key
 that README or `.env.example` does not mention, or when `.env.example` assigns a
 value README never explains.

@@ -9,7 +9,8 @@ const productionEnv = {
   NEXT_PUBLIC_MAP_TILE_KEY: 'map-key-123',
   SANITY_REVALIDATE_SECRET: 'a-long-revalidation-secret',
   NEXT_PUBLIC_SENTRY_DSN: 'https://key@sentry.io/1',
-  NEXT_PUBLIC_UMAMI_WEBSITE_ID: '5c9b0e5c-1f4b-4a2e-9c3d-6f1a2b3c4d5e',
+  NEXT_PUBLIC_ANALYTICS_ENABLED: 'true',
+  ANALYTICS_DASHBOARD_PASSWORD: 'secret',
 };
 
 describe('checkLaunchEnvironment', () => {
@@ -70,13 +71,13 @@ describe('checkLaunchEnvironment', () => {
       ...productionEnv,
       SANITY_REVALIDATE_SECRET: '',
       NEXT_PUBLIC_SENTRY_DSN: '',
-      NEXT_PUBLIC_UMAMI_WEBSITE_ID: '',
+      NEXT_PUBLIC_ANALYTICS_ENABLED: '',
     });
 
     expect(result.warnings.map((check) => check.key)).toEqual(
       expect.arrayContaining(['SANITY_REVALIDATE_SECRET', 'NEXT_PUBLIC_SENTRY_DSN'])
     );
-    expect(result.checks.some((check) => check.key === 'NEXT_PUBLIC_UMAMI_WEBSITE_ID' && check.level === 'info')).toBe(true);
+    expect(result.checks.some((check) => check.key === 'NEXT_PUBLIC_ANALYTICS_ENABLED' && check.level === 'info')).toBe(true);
   });
 
   it('does not warn about the service worker flag because production registers it automatically', () => {

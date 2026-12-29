@@ -42,11 +42,6 @@ function getOrigin(value: string | undefined): string | undefined {
   }
 }
 
-/** Umami sends events to the origin that served the tracker unless `data-host-url` overrides it. */
-function getAnalyticsOrigin(): string {
-  return getOrigin(process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL) ?? 'https://cloud.umami.is';
-}
-
 const SENTRY_CONNECT_SOURCES = [
   'https://*.ingest.sentry.io',
   'https://*.ingest.us.sentry.io',
@@ -58,13 +53,7 @@ export function buildContentSecurityPolicy({
   isProduction = false,
   allowEval = false,
 }: CspOptions = {}): string {
-  const analyticsOrigin = getAnalyticsOrigin();
-  const scriptSources = [
-    "'self'",
-    "'unsafe-inline'",
-    analyticsOrigin,
-    ...SANITY_SCRIPT_SOURCES,
-  ];
+  const scriptSources = ["'self'", "'unsafe-inline'", ...SANITY_SCRIPT_SOURCES];
   if (allowEval || !isProduction) scriptSources.push("'unsafe-eval'");
 
   const mapTileOrigin = getOrigin(getMapTileConfig().tileUrl);
@@ -72,7 +61,6 @@ export function buildContentSecurityPolicy({
 
   const connectSources = [
     "'self'",
-    analyticsOrigin,
     ...SENTRY_CONNECT_SOURCES,
     ...SANITY_CONNECT_SOURCES,
     ...mapTileSources,

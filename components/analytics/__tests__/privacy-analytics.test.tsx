@@ -1,80 +1,83 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { PrivacyAnalytics } from '../privacy-analytics';
 import { ANALYTICS_CONSENT_STORAGE_KEY } from '@/lib/analytics/consent';
 
-vi.mock('next/script', () => ({
-  default: ({ src, ...props }: { src: string } & Record<string, unknown>) => (
-    <div data-testid="analytics-script" data-src={src} {...props} />
-  ),
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/breweries',
 }));
 
+const sendBeacon = vi.fn(() => true);
+
 describe('PrivacyAnalytics', () => {
-  const originalWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+  const originalFlag = process.env.NEXT_PUBLIC_ANALYTICS_ENABLED;
 
   beforeEach(() => {
     window.localStorage.clear();
-    process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID = '5c9b0e5c-1f4b-4a2e-9c3d-6f1a2b3c4d5e';
+    sendBeacon.mockClear();
+    process.env.NEXT_PUBLIC_ANALYTICS_ENABLED = 'true';
+    Object.defineProperty(window.navigator, 'sendBeacon', {
+      value: sendBeacon,
+      configurable: true,
+    });
   });
 
   afterEach(() => {
-    if (originalWebsiteId === undefined) {
-      delete process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+    if (originalFlag === undefined) {
+      delete process.env.NEXT_PUBLIC_ANALYTICS_ENABLED;
     } else {
-      process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID = originalWebsiteId;
+      process.env.NEXT_PUBLIC_ANALYTICS_ENABLED = originalFlag;
     }
   });
 
-  it('renders no banner or script when analytics is not configured', () => {
-    delete process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+  it('renders nothing and sends nothing when analytics is switched off', () => {
+    delete process.env.NEXT_PUBLIC_ANALYTICS_ENABLED;
 
     render(<PrivacyAnalytics />);
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('analytics-script')).not.toBeInTheDocument();
+    expect(sendBeacon).not.toHaveBeenCalled();
   });
 
-  it('asks for consent and only loads analytics after acceptance', async () => {
+  it('asks for consent before counting anything', async () => {
     render(<PrivacyAnalytics />);
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
-    expect(screen.queryByTestId('analytics-script')).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Accept analytics' }));
-
-    await waitFor(() => {
-      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    });
-    expect(screen.getByTestId('analytics-script')).toHaveAttribute(
-      'data-website-id',
-      '5c9b0e5c-1f4b-4a2e-9c3d-6f1a2b3c4d5e'
-    );
-    expect(screen.getByTestId('analytics-script')).toHaveAttribute(
-      'data-src',
-      'https://cloud.umami.is/script.js'
-    );
-    expect(window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY)).toBe('granted');
+    expect(sendBeacon).not.toHaveBeenCalled();
   });
 
-  it('does not load analytics when consent is declined', async () => {
+  it('stays silent when the visitor declines', async () => {
     render(<PrivacyAnalytics />);
 
-    await screen.findByRole('dialog');
-    fireEvent.click(screen.getByRole('button', { name: 'Decline' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Decline' }));
 
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
-    expect(screen.queryByTestId('analytics-script')).not.toBeInTheDocument();
+    expect(sendBeacon).not.toHaveBeenCalled();
     expect(window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY)).toBe('denied');
   });
 
-  it('honors a previously stored consent decision without showing the banner', async () => {
+  it('beacons to the first-party endpoint after acceptance', async () => {
+    render(<PrivacyAnalytics />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Accept analytics' }));
+
+    await waitFor(() => {
+      expect(sendBeacon).toHaveBeenCalledTimes(1);
+    });
+    expect(sendBeacon).toHaveBeenCalledWith('/api/analytics/collect', expect.anything());
+    expect(window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY)).toBe('granted');
+  });
+
+  it('honours a stored decision without asking again', async () => {
     window.localStorage.setItem(ANALYTICS_CONSENT_STORAGE_KEY, 'granted');
 
     render(<PrivacyAnalytics />);
 
-    expect(await screen.findByTestId('analytics-script')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(sendBeacon).toHaveBeenCalledTimes(1);
+    });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

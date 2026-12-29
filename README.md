@@ -172,8 +172,11 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & Server | Optional | `© Stadia Maps © OpenMapTiles © OpenStreetMap contributors` | Attribution text rendered in the MapLibre attribution control. Keep the `© OpenStreetMap contributors` credit required by the provider. |
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & Server | Optional | - | Sentry DSN for error monitoring. Reporting is disabled when blank. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Optional | - | Sentry organization, project, and auth token used to upload source maps during builds. |
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Client | Optional | - | Website UUID from the Umami dashboard, sent as the tracker's `data-website-id`. It is not a domain. Analytics and the consent banner stay off while it is blank. |
-| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Client | Optional | `https://cloud.umami.is/script.js` | Location of the Umami tracker. Point it at `https://<your-instance>/script.js` for self-hosted Umami. Its origin is what the CSP allows for scripts and event requests, so the tracker and its `/api/send` endpoint must share one host. |
+| `NEXT_PUBLIC_ANALYTICS_ENABLED` | Client | Optional | `false` | Build-time switch for first-party analytics. `true` renders the consent banner and posts pageviews to `/api/analytics/collect`; anything else collects nothing. |
+| `ANALYTICS_HASH_SALT` | Server Only | Optional | - | Salt for the daily visitor hash. Set a long random value in production so hashes cannot be recomputed from an IP address. |
+| `ANALYTICS_DASHBOARD_PASSWORD` | Server Only | Optional | - | Password for `/admin/analytics`. Unset keeps the dashboard closed. |
+| `ANALYTICS_REPORT_TOKEN` | Server Only | Optional | - | Bearer token for `GET /api/analytics/report`. Unset makes the endpoint return 503. |
+| `ANALYTICS_STORAGE` | Server Only | Optional | Sanity | `memory` keeps counters in process memory instead of Sanity. Development and tests only. |
 | `SEED_MODE` | Tooling | Optional | dataset-driven | `development` or `production`, overriding which dataset profile `scripts/seed-sanity.ts` seeds when the dataset name alone is ambiguous. |
 | `DRY_RUN` | Tooling | Optional | `false` | `true` prints the seed plan without writing. Same as passing `--dry-run`. |
 | `DISABLE_MOCK_FALLBACK` | Server Only | Optional | `false` | Forbids mock data as a fallback when Sanity fails. Set by the audit CLI so a broken CMS read can never be reported as a passing audit; leave it unset in normal deployments. |
@@ -407,16 +410,19 @@ Errors are reported to [Sentry](https://sentry.io) from `app/error.tsx`, `app/gl
 Sentry is configured with minimized `dataCollection` (user info, cookies, headers, bodies, and query params disabled), no session replay, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
 
 ### Analytics and consent
-The site ships with [Umami](https://umami.is) wired up and switched off. Two client variables turn it on, and both are inlined at build time, so change them and redeploy:
+Analytics runs inside the app. There is no third-party tracker: `components/analytics/privacy-analytics.tsx` posts a pageview to the site's own `POST /api/analytics/collect` after a visitor accepts the consent banner, and `app/api/analytics/collect/route.ts` writes daily counters into the Sanity dataset the site already owns. No cookies are set, no script is loaded from another origin, and the Content-Security-Policy needs no analytics entry.
 
-| Variable | Umami Cloud (free Hobby plan) | Self-hosted Umami |
+| Variable | Scope | What it does |
 |---|---|---|
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | The website UUID from the dashboard | The website UUID from your instance |
-| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | `https://cloud.umami.is/script.js` (default) | `https://<your-instance>/script.js` |
+| `NEXT_PUBLIC_ANALYTICS_ENABLED` | Build-time client | `true` shows the consent banner and starts counting. Anything else means no banner and no collection. |
+| `ANALYTICS_HASH_SALT` | Server | Salt for the visitor hash. The hash also includes the UTC date, so it cannot link visits across days. |
+| `ANALYTICS_DASHBOARD_PASSWORD` | Server | Opens `/admin/analytics` (Basic auth, or `?key=` for a browser address bar). Unset keeps the page closed. |
+| `ANALYTICS_REPORT_TOKEN` | Server | Bearer token for `GET /api/analytics/report?days=30`, the JSON version of the dashboard. |
+| `ANALYTICS_STORAGE` | Server | `memory` keeps counters in process memory only. Leave unset in production. |
 
-The tracker is only fetched after a visitor chooses "Accept analytics", the choice lives in local storage under `mba-analytics-consent`, and `/studio` is never tracked. Umami counts App Router navigations itself by hooking the History API, so the component has no pageview calls of its own. `lib/security/headers.ts` derives the CSP entries from the script URL, so a self-hosted instance needs no policy edit as long as the tracker and `/api/send` share a host.
+One document per UTC day (`analytics.day.YYYY-MM-DD`) holds the counters, so storage grows by a document a day rather than a document a visit. Each pageview is one Sanity write, which counts against the plan's API request quota.
 
-[`docs/analytics.md`](docs/analytics.md) is the full runbook: what the component does, cloud versus self-hosted setup, the verification checklist, a troubleshooting table, and the privacy notes. The Umami dashboard is the admin view; nothing on the public site renders stats.
+[`docs/analytics.md`](docs/analytics.md) is the runbook: what the endpoint records, the privacy model, the verification checklist, and how to read the dashboard.
 
 ### Health endpoint
 `GET /api/health` returns `200` with `{"status":"healthy"}` when the app is running and its content source is configured. A misconfigured production deployment returns `503`.

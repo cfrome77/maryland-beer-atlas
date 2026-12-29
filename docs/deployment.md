@@ -163,30 +163,33 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & server | Enables Sentry reporting. Leave blank to disable. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Uploads source maps during the build. |
 | `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` | Client & server | `0`–`1`, defaults to `0`. |
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Client | Website UUID from the Umami dashboard, sent as the tracker's `data-website-id`. Not a domain. Blank disables both analytics and the consent banner. |
-| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Client | Tracker location, default `https://cloud.umami.is/script.js`. Self-hosted Umami uses `https://<your-instance>/script.js`. Its origin is added to the CSP `script-src` and `connect-src`, so serve the tracker and its `/api/send` endpoint from one host. |
+| `NEXT_PUBLIC_ANALYTICS_ENABLED` | Client | `true` renders the consent banner and counts pageviews through `/api/analytics/collect`. Anything else collects nothing. |
+| `ANALYTICS_HASH_SALT` | Server | Salt for the daily visitor hash. Set it before launch; changing it only breaks cross-day matching, which is already impossible. |
+| `ANALYTICS_DASHBOARD_PASSWORD` | Server | Password for `/admin/analytics`. Unset keeps the dashboard closed. |
+| `ANALYTICS_REPORT_TOKEN` | Server | Bearer token for `GET /api/analytics/report`. Unset returns 503. |
+| `ANALYTICS_STORAGE` | Server | `memory` keeps counters in process memory only. Leave unset in production. |
 | `NEXT_PUBLIC_ENABLE_SERVICE_WORKER` | Client | Optional. Production registers the service worker automatically. Set to `true` only for development or E2E runs that need offline behavior. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Server | Optional. Set both to share rate-limit counters across instances or serverless functions. Without them the limiter is per-process. |
 | `DISABLE_MOCK_FALLBACK` | Server | `true` forbids mock data as a fallback when Sanity fails. The audit CLI sets it; leave unset on the deployed site. |
 | `SEED_MODE` / `DRY_RUN` | Tooling | Seed-script only: `SEED_MODE=development|production` overrides the dataset-driven profile, `DRY_RUN=true` prints the plan without writing. |
 
-### Analytics (Umami)
+### Analytics (first-party)
 
-Both analytics values are `NEXT_PUBLIC_*`, so they are frozen into the build:
-change them, then `npm run build` and redeploy.
+Analytics is part of the app: the browser posts to `/api/analytics/collect` and
+the route writes daily counters into the Sanity dataset. Nothing needs a new
+vendor account.
 
-Cloud: create a website in [Umami Cloud](https://cloud.umami.is) (the Hobby plan
-is free for up to 100k events a month), copy its UUID into
-`NEXT_PUBLIC_UMAMI_WEBSITE_ID`, leave `NEXT_PUBLIC_UMAMI_SCRIPT_URL` at its
-default, and redeploy.
+1. Set `NEXT_PUBLIC_ANALYTICS_ENABLED=true`. It is inlined at build time, so
+   redeploy.
+2. Set `ANALYTICS_HASH_SALT` to a long random value (`openssl rand -hex 32`).
+3. Set `ANALYTICS_DASHBOARD_PASSWORD` if you want the private dashboard at
+   `/admin/analytics`, and `ANALYTICS_REPORT_TOKEN` if you want the JSON report
+   endpoint.
+4. Confirm `SANITY_API_WRITE_TOKEN` is present. Without it the collector accepts
+   pageviews and then drops them; the launch readiness check warns about this.
 
-Self-hosted: run [Umami](https://umami.is/docs/install) with its own PostgreSQL
-database — that database belongs to Umami, not to this app — add the atlas as a
-website, then set `NEXT_PUBLIC_UMAMI_SCRIPT_URL=https://<your-instance>/script.js`
-and redeploy.
-
-[`docs/analytics.md`](analytics.md) carries the full runbook: the verification
-checklist, troubleshooting, self-hosting notes, and the privacy wording.
+`GET /api/health` and the site itself do not depend on analytics, so a Sanity
+write outage costs you counts, not visitors.
 
 ### CI-only staging variables
 
@@ -445,7 +448,7 @@ Copy this checklist into the release notes and check every item.
 - [ ] Footer links to About, Contact, Privacy Policy, and Terms of Use work.
 - [ ] `robots.txt` and `sitemap.xml` reference the apex origin and disallow `/api/` and `/studio`.
 - [ ] Map tiles load in production with `NEXT_PUBLIC_MAP_TILE_KEY` and retain OpenStreetMap attribution.
-- [ ] Sentry and Plausible are either intentionally configured or intentionally disabled.
+- [ ] Sentry is either intentionally configured or intentionally disabled, and first-party analytics is either switched on with a salt or left off.
 - [ ] The external-link audit passes (no `target="_blank"` without `rel="noopener noreferrer"`):
 
   ```bash

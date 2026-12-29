@@ -43,10 +43,10 @@ describe('analytics consent', () => {
     expect(storage.values.get(ANALYTICS_CONSENT_STORAGE_KEY)).toBe('granted');
   });
 
-  it('only loads analytics when a domain is configured and consent is granted', () => {
-    expect(shouldLoadAnalytics('5c9b0e5c-1f4b-4a2e-9c3d-6f1a2b3c4d5e', 'granted')).toBe(true);
-    expect(shouldLoadAnalytics('5c9b0e5c-1f4b-4a2e-9c3d-6f1a2b3c4d5e', 'denied')).toBe(false);
-    expect(shouldLoadAnalytics('5c9b0e5c-1f4b-4a2e-9c3d-6f1a2b3c4d5e', null)).toBe(false);
-    expect(shouldLoadAnalytics(undefined, 'granted')).toBe(false);
+  it('only counts pageviews when analytics is enabled and consent is granted', () => {
+    expect(shouldLoadAnalytics(true, 'granted')).toBe(true);
+    expect(shouldLoadAnalytics(true, 'denied')).toBe(false);
+    expect(shouldLoadAnalytics(true, null)).toBe(false);
+    expect(shouldLoadAnalytics(false, 'granted')).toBe(false);
   });
 });

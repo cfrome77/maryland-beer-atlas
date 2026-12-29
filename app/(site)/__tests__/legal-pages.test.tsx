@@ -21,7 +21,7 @@ import {
 } from '@/lib/constants/legal';
 import { ContactLink } from '@/components/layout/contact-link';
 import { SITE_HOST } from '@/lib/seo/brand';
-import { getAnalyticsWebsiteId } from '@/lib/analytics/consent';
+import { isAnalyticsEnabled } from '@/lib/analytics/consent';
 
 const LEGAL_ROUTES = ['/about', '/contact', '/privacy', '/terms'];
 
@@ -113,7 +113,7 @@ describe('Legal and trust pages', () => {
   it('describes analytics exactly as this deployment runs it', () => {
     render(<PrivacyPolicyPage />);
 
-    if (getAnalyticsWebsiteId()) {
+    if (isAnalyticsEnabled()) {
       expect(screen.getByText(/Accept analytics/i)).toBeInTheDocument();
       expect(screen.getByText(/mba-analytics-consent/i)).toBeInTheDocument();
     } else {

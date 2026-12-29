@@ -28,10 +28,10 @@ export function writeAnalyticsConsent(storage: StorageLike | null | undefined, c
 }
 
 export function shouldLoadAnalytics(
-  websiteId: string | undefined,
+  enabled: boolean,
   consent: AnalyticsConsent | null
 ): boolean {
-  return Boolean(websiteId && consent === 'granted');
+  return enabled && consent === 'granted';
 }
 
 export function subscribeToAnalyticsConsent(listener: () => void): () => void {
@@ -56,10 +56,7 @@ export function setAnalyticsConsent(consent: AnalyticsConsent): void {
   consentListeners.forEach((listener) => listener());
 }
 
-export function getAnalyticsWebsiteId(): string | undefined {
-  return process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim() || undefined;
-}
-
-export function getAnalyticsScriptUrl(): string {
-  return process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL?.trim() || 'https://cloud.umami.is/script.js';
+/** Build-time switch: without it there is no banner and no collection. */
+export function isAnalyticsEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_ANALYTICS_ENABLED?.trim() === 'true';
 }
