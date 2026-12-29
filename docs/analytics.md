@@ -1,8 +1,14 @@
 # Analytics
 
-The site uses Vercel Web Analytics. It is cookieless, needs no consent banner, and
-writes nothing to the Sanity dataset, so traffic never competes with content
-writes for API quota.
+The site uses two Vercel products, both cookieless, both mounted by
+`components/analytics/site-analytics.tsx`:
+
+- **Web Analytics** counts pageviews, referrers, countries, devices, and browsers.
+- **Speed Insights** records real-user Core Web Vitals — LCP, INP, and CLS — which
+  is what tells you whether the map pages hold up on a phone.
+
+Neither needs a consent banner, and neither writes to the Sanity dataset, so
+traffic never competes with content writes for API quota.
 
 ## What it records
 
@@ -15,8 +21,9 @@ cross-site identifier, and no profile of an individual visitor.
 
 ## Turning it on
 
-1. In Vercel, open the project and go to **Analytics → Enable**. This adds the
-   `/_vercel/insights/*` routes on the next deployment.
+1. In Vercel, open the project and click **Enable** under both **Analytics** and
+   **Speed Insights**. That adds the `/_vercel/insights/*` and
+   `/_vercel/speed-insights/*` routes on the next deployment.
 2. Deploy. `components/analytics/site-analytics.tsx` renders `<Analytics />` from
    `@vercel/analytics` whenever `VERCEL=1`, which Vercel sets for you. Locally and
    in CI that variable is absent, so nothing is requested and no debug script
@@ -28,16 +35,19 @@ There are no environment variables to set.
 
 1. Open the deployed site, then the project's **Analytics** tab in Vercel. The
    first pageview should appear within a minute.
-2. In DevTools → Network, confirm a request to `/_vercel/insights/script.js` and a
-   `POST` to `/_vercel/insights/event` on navigation.
+2. In DevTools → Network, confirm requests to `/_vercel/insights/script.js` and
+   `/_vercel/speed-insights/script.js`, plus a `POST` to `/_vercel/insights/event`
+   on navigation.
 3. Locally, confirm the opposite: `npm run dev`, then check that no request goes
    to `/_vercel/insights` or `va.vercel-scripts.com`.
 
 ## Plans and limits
 
-The Hobby plan includes 50,000 events a month and does not bill for overage — the
-count simply stops. Custom events through `va.track(...)` require Pro, as does
-longer data retention. If you later need "county chip clicked" or "brewery added
+The Hobby plan includes 50,000 analytics events a month and does not bill for
+overage — collection pauses after a three-day grace period. Speed Insights is
+free on Hobby with a smaller data allowance; Speed Insights Plus (all Core Web
+Vitals, detailed breakdowns, longer retention) needs Pro. Custom events through
+`va.track(...)` require Pro, as do UTM parameters. If you later need "county chip clicked" or "brewery added
 to trail", that is the upgrade trigger.
 
 ## Privacy

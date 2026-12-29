@@ -406,11 +406,11 @@ Errors are reported to [Sentry](https://sentry.io) from `app/error.tsx`, `app/gl
 Sentry is configured with minimized `dataCollection` (user info, cookies, headers, bodies, and query params disabled), no session replay, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
 
 ### Analytics
-Analytics is Vercel Web Analytics: cookieless, no consent banner, and no environment variables. Enable it once under **Project → Analytics** in Vercel; `components/analytics/site-analytics.tsx` renders `<Analytics />` from `@vercel/analytics` only when `VERCEL=1`, so local development and tests never request `/_vercel/insights/script.js`.
+Analytics is Vercel Web Analytics plus Speed Insights: cookieless, no consent banner, and no environment variables. Enable both once under **Project → Analytics** and **Project → Speed Insights** in Vercel; `components/analytics/site-analytics.tsx` renders `<Analytics />` and `<SpeedInsights />` only when `VERCEL=1`, so local development and tests never request `/_vercel/*` scripts.
 
 The script is served from the site's own origin, so the Content-Security-Policy needs no analytics entry, ad blockers rarely catch it, and nothing is written to the Sanity dataset. `/studio` sits outside the public layout, so staff sessions are not counted.
 
-The free Hobby plan includes 50,000 events a month with no overage billing. Custom events (`va.track(...)`) require Pro; pageviews, referrers, countries, and device types are available on Hobby.
+The free Hobby plan includes 50,000 analytics events a month with no overage billing, and Speed Insights is free on Hobby with a smaller data allowance. Custom events (`va.track(...)`) require Pro; pageviews, referrers, countries, and device types are available on Hobby.
 
 Search demand comes from Google Search Console: verify the domain, submit `sitemap.xml`, and read the Queries report. It needs no script and no environment variable unless you choose the HTML-tag verification method, in which case set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. Steps are in [`docs/deployment.md`](docs/deployment.md#google-search-console).
 

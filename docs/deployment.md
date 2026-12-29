@@ -172,7 +172,8 @@ at **runtime**, but changing them still requires a restart or redeploy.
 
 Nothing to configure beyond the dashboard.
 
-1. Open the Vercel project, go to **Analytics**, and click **Enable**.
+1. Open the Vercel project and click **Enable** under **Analytics** and under
+   **Speed Insights**.
 2. Deploy. `components/analytics/site-analytics.tsx` loads the script whenever
    `VERCEL=1`, which Vercel sets automatically.
 

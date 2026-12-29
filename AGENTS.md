@@ -130,12 +130,13 @@ actually monitored; a preview host is not a mail domain.
 
 ## Analytics
 
-Analytics is Vercel Web Analytics, mounted by
+Analytics is Vercel Web Analytics and Speed Insights, both mounted by
 `components/analytics/site-analytics.tsx` from the public layout. It is
 cookieless and needs no consent banner, so there is no consent state to read and
 nothing to gate.
 
-The component renders `<Analytics />` only when `VERCEL=1`. Keep that guard:
+The component renders `<Analytics />` and `<SpeedInsights />` only when
+`VERCEL=1`. Keep that guard:
 without it, `next dev` and Playwright load a debug script from
 `va.vercel-scripts.com` and log a failed request on every page. The check runs on
 the server in `components/layout/site-shell.tsx`, so it stays out of the client
