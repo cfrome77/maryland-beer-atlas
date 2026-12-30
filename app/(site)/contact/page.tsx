@@ -8,6 +8,7 @@ import {
   SITE_CONTACT_EMAIL,
   SITE_GITHUB_LABEL,
   SITE_GITHUB_URL,
+  SITE_ISSUES_URL,
   SITE_PRIVACY_EMAIL,
 } from '@/lib/constants/legal';
 
@@ -34,37 +35,65 @@ export default function ContactPage() {
       description="Corrections, trail ideas, questions, and privacy requests are all welcome."
       showLastUpdated={false}
     >
-      <LegalSection title="Email us">
+      <LegalSection title="Get in touch">
         <div className="space-y-3">
-          <a
-            href={`mailto:${SITE_CONTACT_EMAIL}`}
-            className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 transition-colors hover:border-amber-400 dark:border-zinc-800 dark:bg-zinc-900"
-          >
-            <Mail className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
-            <span>
-              <span className="block font-semibold text-zinc-900 dark:text-zinc-50">
-                General questions and suggestions
+          {SITE_CONTACT_EMAIL && (
+            <a
+              href={`mailto:${SITE_CONTACT_EMAIL}`}
+              className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 transition-colors hover:border-amber-400 dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+              <span>
+                <span className="block font-semibold text-zinc-900 dark:text-zinc-50">
+                  General questions and suggestions
+                </span>
+                <span className="text-sm text-amber-800 dark:text-amber-400">
+                  {SITE_CONTACT_EMAIL}
+                </span>
               </span>
-              <span className="text-sm text-amber-800 dark:text-amber-400">
-                {SITE_CONTACT_EMAIL}
+            </a>
+          )}
+          {SITE_PRIVACY_EMAIL && (
+            <a
+              href={`mailto:${SITE_PRIVACY_EMAIL}`}
+              className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 transition-colors hover:border-amber-400 dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
+              <span>
+                <span className="block font-semibold text-zinc-900 dark:text-zinc-50">
+                  Privacy requests
+                </span>
+                <span className="text-sm text-amber-800 dark:text-amber-400">
+                  {SITE_PRIVACY_EMAIL}
+                </span>
               </span>
-            </span>
-          </a>
-          <a
-            href={`mailto:${SITE_PRIVACY_EMAIL}`}
-            className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 transition-colors hover:border-amber-400 dark:border-zinc-800 dark:bg-zinc-900"
-          >
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
-            <span>
-              <span className="block font-semibold text-zinc-900 dark:text-zinc-50">
-                Privacy requests
+            </a>
+          )}
+          {!SITE_CONTACT_EMAIL && !SITE_PRIVACY_EMAIL && (
+            <a
+              href={SITE_ISSUES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 transition-colors hover:border-amber-400 dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+              <span>
+                <span className="block font-semibold text-zinc-900 dark:text-zinc-50">
+                  Questions, corrections, and privacy requests
+                </span>
+                <span className="text-sm text-amber-800 dark:text-amber-400">
+                  Open an issue on GitHub
+                </span>
               </span>
-              <span className="text-sm text-amber-800 dark:text-amber-400">
-                {SITE_PRIVACY_EMAIL}
-              </span>
-            </span>
-          </a>
+            </a>
+          )}
         </div>
+        {!SITE_CONTACT_EMAIL && !SITE_PRIVACY_EMAIL && (
+          <p className="text-sm">
+            We have not published a mailbox yet. The issue tracker reaches the maintainers
+            and is the fastest route for corrections, questions, and privacy requests.
+          </p>
+        )}
       </LegalSection>
 
       <LegalSection title="Report an outdated brewery listing">

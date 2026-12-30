@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SafeImage } from '@/components/ui/safe-image';
+import { PageContainer } from '@/components/layout/page-container';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Compass, MapPin, Star, Beer as BeerIcon, Map as MapIcon, Clock, Route, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { contentService } from '@/lib/services/content.service';
@@ -288,12 +289,12 @@ export default async function TrailDetailPage({ params }: TrailDetailPageProps) 
   };
 
   return (
-    <div className="py-12 bg-zinc-50 dark:bg-zinc-900 min-h-screen">
+    <div className="bg-zinc-50 dark:bg-zinc-900 min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(trailSchema) }}
       />
-      <div className="container mx-auto px-4 max-w-5xl">
+      <PageContainer size="article">
         {/* Back Button & Offline Save */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -563,7 +564,7 @@ export default async function TrailDetailPage({ params }: TrailDetailPageProps) 
             )}
           </div>
         </div>
-      </div>
+      </PageContainer>
     </div>
   );
 }

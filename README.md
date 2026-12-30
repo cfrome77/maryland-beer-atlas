@@ -66,7 +66,7 @@ Maryland Beer Atlas is a modern, full-stack Next.js web application for discover
    - Excludes permanently closed locations, marks non-open locations, and visually distinguishes editorial picks from computed suggestions.
 
 8. **Embedded Sanity Studio (`/studio`)**:
-   - Integrated Sanity Studio accessible directly at `/studio` for visual content editing, Vision GROQ querying, and schema management.
+   - Integrated Sanity Studio accessible directly at `/studio`, rendered full screen outside the public site chrome, for visual content editing, Vision GROQ querying, and schema management.
 
 9. **Offline PWA Mode**:
    - Installable manifest with a root-scoped service worker (`public/sw.js`) that keeps brewery hours, addresses, trail itineraries, and recently viewed map tiles available without a signal.
@@ -148,8 +148,11 @@ cp .env.example .env.local
 | Variable | Environment | Required? | Default | Description |
 |---|---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Client & Server | **Required in production** | `https://marylandbeeratlas.com` | Canonical public origin for the site. Set it to the deployed HTTPS origin, including a host preview URL before a domain exists. Changing it updates canonical links, `sitemap.xml`, `robots.txt`, Open Graph URLs, and JSON-LD structured data. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & Server | Optional | `contact@marylandbeeratlas.com` | Public general-contact address shown on the contact and terms pages. |
-| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & Server | Optional | `privacy@marylandbeeratlas.com` | Public privacy-request address shown on the contact and privacy pages. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Client | Optional | - | Google Search Console verification token from the HTML-tag method, rendered as `<meta name="google-site-verification">`. DNS verification needs no variable. |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Client | Optional | - | Umami Cloud website ID for interaction events only (outbound clicks, trail adds, filters, empty searches). Unset loads no event script and keeps the CSP closed to it. |
+| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Client | Optional | Umami Cloud | Override the Umami script URL when self-hosting. Its origin joins the CSP only when the website ID is set. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & Server | Optional | unset | Public general-contact address shown on the contact and terms pages. When unset, those pages link to the GitHub issue tracker. |
+| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & Server | Optional | unset | Public privacy-request address shown on the contact and privacy pages. When unset, those pages link to the GitHub issue tracker. |
 | `NEXT_PUBLIC_GITHUB_URL` | Client & Server | Optional | `https://github.com/cfrome77/maryland-beer-atlas` | Repository link shown on the contact page. |
 | `USE_MOCK_DATA` | Shared | Optional | `false` | When set to `true`, forces the app to use local mock data (`lib/data/mock-data.ts`) instead of querying Sanity CMS. In production this also requires `ALLOW_PRODUCTION_MOCK_DATA=true`. |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Client & Server | **Required in production** | - | Your Sanity project ID (from [Sanity Manage](https://manage.sanity.io)). Placeholder values are rejected. |
@@ -158,6 +161,8 @@ cp .env.example .env.local
 | `SANITY_API_WRITE_TOKEN` | Server Only | Required in production | - | Secret Sanity write token (with Create/Update/Delete permissions) for dataset seeding and community report submissions. Without it, `/api/health` reports `degraded`. |
 | `ALLOW_PRODUCTION_MOCK_DATA` | Server Only | Optional | `false` | Escape hatch for intentional demo/staging builds. Production rejects `USE_MOCK_DATA=true` unless this is also `true`; never enable it on the public site. |
 | `SANITY_API_READ_TOKEN` | Server Only | Optional | - | Optional read token for fetching draft documents or private datasets. |
+| `SANITY_API_TOKEN` | Server Only / CI | Optional | - | Alias accepted by the Sanity client and the release workflow wherever `SANITY_API_WRITE_TOKEN` / `SANITY_API_READ_TOKEN` apply. |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Server Only | Optional | - | Shared store for API rate limiting. Set both or neither: with neither the limiter stays in memory (per process), which drifts on serverless or multi-instance deploys. |
 | `SANITY_STAGING_PROJECT_ID` | CI Secret | Optional | - | Staging Sanity project ID used by the integration smoke test. The test is skipped when this or `SANITY_STAGING_API_TOKEN` is missing. |
 | `SANITY_STAGING_DATASET` | CI Secret | Optional | `staging` | Staging dataset name queried by the integration smoke test. |
 | `SANITY_STAGING_API_TOKEN` | CI Secret | Optional | - | Read token for the staging dataset used by the integration smoke test. |
@@ -170,7 +175,9 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Client & Server | Optional | `© Stadia Maps © OpenMapTiles © OpenStreetMap contributors` | Attribution text rendered in the MapLibre attribution control. Keep the `© OpenStreetMap contributors` credit required by the provider. |
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & Server | Optional | - | Sentry DSN for error monitoring. Reporting is disabled when blank. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Optional | - | Sentry organization, project, and auth token used to upload source maps during builds. |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Optional | - | Plausible domain for cookieless analytics. Analytics and the consent banner are disabled when blank. |
+| `SEED_MODE` | Tooling | Optional | dataset-driven | `development` or `production`, overriding which dataset profile `scripts/seed-sanity.ts` seeds when the dataset name alone is ambiguous. |
+| `DRY_RUN` | Tooling | Optional | `false` | `true` prints the seed plan without writing. Same as passing `--dry-run`. |
+| `DISABLE_MOCK_FALLBACK` | Server Only | Optional | `false` | Forbids mock data as a fallback when Sanity fails. Set by the audit CLI so a broken CMS read can never be reported as a passing audit; leave it unset in normal deployments. |
 
 > **Production requirement**: With `NODE_ENV=production` and `USE_MOCK_DATA=false`, the app validates configuration at startup. If `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing or still a placeholder, startup fails and `GET /api/health` returns HTTP 503. Production also rejects `USE_MOCK_DATA=true` unless `ALLOW_PRODUCTION_MOCK_DATA=true` is set deliberately. The app will not silently serve mock breweries, trails, or guides.
 
@@ -220,7 +227,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## Sanity CMS Studio & Seeding Workflow
 
 ### Embedded Sanity Studio
-The Sanity Studio is embedded directly within the Next.js App Router at `/studio`. When running locally, open `http://localhost:3000/studio` to log in, view content structures, test GROQ queries with the Vision tool, and publish edits.
+The Sanity Studio is embedded directly within the Next.js App Router at `/studio` and takes over the whole viewport, without the public header, footer, or trip drawer. When running locally, open `http://localhost:3000/studio` to log in, view content structures, test GROQ queries with the Vision tool, and publish edits.
 
 ### Studio Access & Content Trust
 Sanity Studio access **must be restricted to trusted editors**. Portable Text is rendered to HTML and, although attribute values and legacy HTML strings are escaped and sanitized, that defense only prevents markup injection. Anyone who can publish content can still control the editorial copy and links shown on the site. Grant Studio access through Sanity project members with the least privilege required, and review new editor invitations regularly.
@@ -400,8 +407,18 @@ Errors are reported to [Sentry](https://sentry.io) from `app/error.tsx`, `app/gl
 
 Sentry is configured with minimized `dataCollection` (user info, cookies, headers, bodies, and query params disabled), no session replay, and no performance tracing by default. Set `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` to a value between `0` and `1` to sample traces.
 
-### Analytics and consent
-The site supports cookieless analytics through Plausible. Set `NEXT_PUBLIC_ANALYTICS_DOMAIN` to the production domain to enable it. The analytics script is only loaded after the visitor accepts the consent banner; the choice is stored in local storage. Declining keeps analytics off. The [Privacy Policy](/privacy) documents this behavior.
+### Analytics
+Analytics is Vercel Web Analytics plus Speed Insights: cookieless, no consent banner, and no environment variables. Enable both once under **Project → Analytics** and **Project → Speed Insights** in Vercel; `components/analytics/site-analytics.tsx` renders `<Analytics />` and `<SpeedInsights />` only when `VERCEL=1`, so local development and tests never request `/_vercel/*` scripts.
+
+Vercel's scripts are served from the site's own origin, so the Content-Security-Policy needs nothing for them, ad blockers rarely catch them, and nothing is written to the Sanity dataset. `/studio` sits outside the public layout, so staff sessions are not counted.
+
+The free Hobby plan includes 50,000 analytics events a month with no overage billing, and Speed Insights is free on Hobby with a smaller data allowance. Custom events (`va.track(...)`) require Pro; pageviews, referrers, countries, and device types are available on Hobby.
+
+Interaction events — which the free Vercel plan cannot count — go to Umami Cloud in events-only mode. `components/analytics/umami-events.tsx` loads the script with `data-auto-track="false"`, so Umami records `outbound`, `trail-add`, `filter`, and `search-empty` while Vercel keeps counting pageviews; there is no double counting. Leave `NEXT_PUBLIC_UMAMI_WEBSITE_ID` unset and nothing loads. The Umami origin joins the CSP only when that variable is present.
+
+Analytics is silent outside a Vercel build, including `next dev`, unit tests, and Playwright; [`docs/analytics.md`](docs/analytics.md#development-vs-production) has the per-context table and the preview-deployment rules.
+
+Search demand comes from Google Search Console: verify the domain, submit `sitemap.xml`, and read the Queries report. It needs no script and no environment variable unless you choose the HTML-tag verification method, in which case set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. Steps are in [`docs/deployment.md`](docs/deployment.md#google-search-console).
 
 ### Health endpoint
 `GET /api/health` returns `200` with `{"status":"healthy"}` when the app is running and its content source is configured. A misconfigured production deployment returns `503`.

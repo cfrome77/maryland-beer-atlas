@@ -30,11 +30,12 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { AmenityNeedChips } from '@/components/ui/amenity-needs';
 import { AMENITY_GROUPS, getAmenityGroupByLabel } from '@/lib/constants/amenity-groups';
 import { CATEGORY_MAP } from '@/lib/constants/categories';
-import { filterBreweries, BrewerySortOption } from '@/lib/utils/filter-breweries';
+import { filterBreweries, BreweryFilterParams, BrewerySortOption } from '@/lib/utils/filter-breweries';
 import { validatePostalCode } from '@/lib/utils/geocoding';
 import { formatCountyLabel, slugifyCounty } from '@/lib/utils/county';
 import { Pagination } from '@/components/ui/pagination';
 import { cn } from '@/lib/utils';
+import { trackEvent } from '@/lib/analytics/umami';
 
 interface BreweriesDirectoryContentProps {
   breweries: BreweryDirectoryEntry[];
@@ -65,6 +66,59 @@ const locationChipIdle =
   'border-zinc-200 bg-white text-zinc-700 hover:border-amber-400 hover:text-amber-800 dark:border-zinc-850 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-amber-500/60 dark:hover:text-amber-400';
 const locationChipActive =
   'border-amber-500 bg-amber-500 text-zinc-950 dark:border-amber-400 dark:bg-amber-500 dark:text-zinc-950';
+const locationChipEmpty =
+  'cursor-not-allowed border-dashed text-zinc-400 opacity-70 hover:border-zinc-200 hover:text-zinc-400 dark:border-zinc-850 dark:text-zinc-500 dark:hover:border-zinc-850 dark:hover:text-zinc-500';
+
+/**
+ * Location chips show the result count for the current filters, so a chip with
+ * no matches is disabled instead of sending the visitor to an empty list.
+ */
+function LocationChip({
+  label,
+  count,
+  active,
+  scope,
+  onSelect,
+}: {
+  label: string;
+  count: number;
+  active: boolean;
+  scope: 'county' | 'city';
+  onSelect: () => void;
+}) {
+  const unavailable = count === 0 && !active;
+  const action = active
+    ? `remove ${scope} filter`
+    : unavailable
+      ? 'no matches with the current filters'
+      : `filter by ${scope}`;
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      disabled={unavailable}
+      aria-pressed={active}
+      aria-label={`${label} ${count} — ${action}`}
+      title={unavailable ? 'No breweries match the current filters' : undefined}
+      className={cn(
+        locationChipBase,
+        active ? locationChipActive : locationChipIdle,
+        unavailable && locationChipEmpty
+      )}
+    >
+      <span className="truncate">{label}</span>{' '}
+      <span
+        className={cn(
+          'text-[10px] font-bold',
+          active ? 'text-zinc-900' : 'text-zinc-500 dark:text-zinc-400'
+        )}
+      >
+        {count}
+      </span>
+    </button>
+  );
+}
 
 const DEFAULT_FILTERS: FilterState = {
   search: '',
@@ -160,6 +214,36 @@ function areFiltersEqual(a: FilterState, b: FilterState): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+/** Every directory filter except the county/city location scope. */
+function locationNeutralFilters(
+  filters: FilterState,
+  trailBreweryKeys?: Iterable<string>
+): BreweryFilterParams {
+  return {
+    search: filters.search,
+    region: filters.region || undefined,
+    type: filters.type || undefined,
+    status: filters.status,
+    beerStyle: filters.beerStyle || undefined,
+    amenityGroups: filters.needs,
+    radiusPostalCode: filters.postalCode || undefined,
+    radiusMiles: filters.radius,
+    trailBreweryKeys,
+  };
+}
+
+function countByLocation(
+  entries: BreweryDirectoryEntry[],
+  keyOf: (brewery: BreweryDirectoryEntry) => string
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  entries.forEach((brewery) => {
+    const key = keyOf(brewery);
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  return counts;
+}
+
 function serializeParams(params: SearchParamsLike): string {
   return [
     'search',
@@ -223,6 +307,13 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
   );
 
   const updateFilters = (patch: Partial<FilterState>) => {
+    for (const [name, value] of Object.entries(patch)) {
+      if (name === 'page' || value === '' || value === null || value === undefined) continue;
+      trackEvent('filter', {
+        name,
+        value: Array.isArray(value) ? value.join(',') : String(value),
+      });
+    }
     pushUrl({ ...filtersRef.current, ...patch, page: 1 });
   };
 
@@ -256,21 +347,6 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
     () => Array.from(new Set(breweries.map((b) => b.city))).sort(),
     [breweries]
   );
-  const countyCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    breweries.forEach((b) => {
-      counts[b.county] = (counts[b.county] || 0) + 1;
-    });
-    return counts;
-  }, [breweries]);
-  const cityCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    breweries.forEach((b) => {
-      counts[b.city] = (counts[b.city] || 0) + 1;
-    });
-    return counts;
-  }, [breweries]);
-
   const categoryLinks = useMemo(
     () =>
       Object.entries(CATEGORY_MAP).map(([slug, category]) => ({
@@ -292,20 +368,34 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
     return trails.find((t) => t.id === filters.trail || t.slug === filters.trail)?.breweryKeys;
   }, [filters.trail, trails]);
 
+  const locationFilters = locationNeutralFilters(filters, trailBreweryKeys);
+
   const filteredBreweries = filterBreweries(breweries, {
-    search: filters.search,
-    region: filters.region || undefined,
-    type: filters.type || undefined,
+    ...locationFilters,
     county: filters.county,
     city: filters.city,
-    status: filters.status,
-    beerStyle: filters.beerStyle || undefined,
-    amenityGroups: filters.needs,
-    radiusPostalCode: filters.postalCode || undefined,
-    radiusMiles: filters.radius,
-    trailBreweryKeys,
     sort: filters.sort,
   });
+
+  // Each location chip shows how many breweries you get after choosing it, so
+  // it counts every active filter except the county/city scope (choosing one
+  // clears the other).
+  const locationFacetBreweries = filterBreweries(breweries, locationFilters);
+  const countyCounts = countByLocation(locationFacetBreweries, (brewery) => brewery.county);
+  const cityCounts = countByLocation(locationFacetBreweries, (brewery) => brewery.city);
+
+  const reportedEmptySearch = useRef<string | null>(null);
+  useEffect(() => {
+    const term = filters.search.trim().toLowerCase();
+    if (term.length < 2 || filteredBreweries.length > 0) {
+      reportedEmptySearch.current = null;
+      return;
+    }
+    if (reportedEmptySearch.current === term) return;
+
+    reportedEmptySearch.current = term;
+    trackEvent('search-empty', { term: term.slice(0, 40) });
+  }, [filters.search, filteredBreweries.length]);
 
   const totalPages = Math.max(1, Math.ceil(filteredBreweries.length / DIRECTORY_PAGE_SIZE));
   const currentPage = Math.min(filters.page, totalPages);
@@ -784,7 +874,7 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
             Browse by county or city
           </h2>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            Tap a county or city to filter the list below
+            Tap a county or city to filter the list below. Greyed entries have no matches.
           </span>
         </div>
 
@@ -798,26 +888,13 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
                 const active = filters.county === county;
                 return (
                   <li key={county}>
-                    <button
-                      type="button"
-                      onClick={() => applyLocation({ county: active ? '' : county })}
-                      aria-pressed={active}
-                      aria-label={`${county} ${countyCounts[county] || 0} — ${
-                        active ? 'remove county filter' : 'filter by county'
-                      }`}
-                      className={cn(locationChipBase, active ? locationChipActive : locationChipIdle)}
-                    >
-                      <span className="truncate">{county}</span>
-                      {' '}
-                      <span
-                        className={cn(
-                          'text-[10px] font-bold',
-                          active ? 'text-zinc-900' : 'text-zinc-500 dark:text-zinc-400'
-                        )}
-                      >
-                        {countyCounts[county] || 0}
-                      </span>
-                    </button>
+                    <LocationChip
+                      label={county}
+                      count={countyCounts[county] || 0}
+                      active={active}
+                      scope="county"
+                      onSelect={() => applyLocation({ county: active ? '' : county })}
+                    />
                   </li>
                 );
               })}
@@ -833,26 +910,13 @@ function BreweriesDirectoryContent({ breweries, trails = [] }: BreweriesDirector
                 const active = filters.city === city;
                 return (
                   <li key={city}>
-                    <button
-                      type="button"
-                      onClick={() => applyLocation({ city: active ? '' : city })}
-                      aria-pressed={active}
-                      aria-label={`${city} ${cityCounts[city] || 0} — ${
-                        active ? 'remove city filter' : 'filter by city'
-                      }`}
-                      className={cn(locationChipBase, active ? locationChipActive : locationChipIdle)}
-                    >
-                      <span className="truncate">{city}</span>
-                      {' '}
-                      <span
-                        className={cn(
-                          'text-[10px] font-bold',
-                          active ? 'text-zinc-900' : 'text-zinc-500 dark:text-zinc-400'
-                        )}
-                      >
-                        {cityCounts[city] || 0}
-                      </span>
-                    </button>
+                    <LocationChip
+                      label={city}
+                      count={cityCounts[city] || 0}
+                      active={active}
+                      scope="city"
+                      onSelect={() => applyLocation({ city: active ? '' : city })}
+                    />
                   </li>
                 );
               })}

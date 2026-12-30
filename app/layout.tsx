@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CONNECTION_STATE_SCRIPT } from "@/lib/pwa/connection";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, THEME_COLOR } from "@/lib/seo/brand";
+import { googleSiteVerification } from "@/lib/seo/verification";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: googleSiteVerification(),
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

@@ -20,14 +20,21 @@ export function BreweryCard({ brewery }: BreweryCardProps) {
   return (
     <Card className="group overflow-hidden rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-850 hover:shadow-lg transition-all flex flex-col h-full">
       <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
-        <SafeImage
-          src={brewery.image}
-          alt={brewery.imageAlt ?? brewery.name}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
+        <Link
+          href={`/breweries/${brewery.slug}`}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="absolute inset-0 block"
+        >
+          <SafeImage
+            src={brewery.image}
+            alt={brewery.imageAlt ?? brewery.name}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+          />
+        </Link>
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
           <Badge variant="secondary" className="bg-zinc-900/85 hover:bg-zinc-900/85 text-white backdrop-blur-sm border-none text-[11px] font-semibold py-0.5 px-2.5">
             {brewery.type}
@@ -44,7 +51,12 @@ export function BreweryCard({ brewery }: BreweryCardProps) {
         <div className="space-y-2.5">
           <div className="flex items-start justify-between gap-2">
             <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50 group-hover:text-amber-500 transition-colors leading-snug">
-              {brewery.name}
+              <Link
+                href={`/breweries/${brewery.slug}`}
+                className="rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+              >
+                {brewery.name}
+              </Link>
             </h3>
             <BreweryStatusBadge brewery={brewery} size="sm" />
           </div>

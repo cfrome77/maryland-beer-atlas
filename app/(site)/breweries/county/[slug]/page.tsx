@@ -130,7 +130,7 @@ export default async function CountyLandingPage({ params }: CountyPageProps) {
   };
 
   return (
-    <div className="py-12 bg-zinc-50 dark:bg-zinc-900 min-h-screen">
+    <div className="bg-zinc-50 dark:bg-zinc-900 min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }}
