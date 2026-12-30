@@ -9,6 +9,7 @@ import {
   subscribeToTrip,
   toggleWaypoint,
 } from '@/lib/trip/store';
+import { trackEvent } from '@/lib/analytics/umami';
 import { cn } from '@/lib/utils';
 
 export type AddToTripVariant = 'default' | 'compact';
@@ -50,7 +51,10 @@ export function AddToTripButton({
           : actionLabel
       }
       disabled={full}
-      onClick={() => toggleWaypoint(waypoint)}
+      onClick={() => {
+        if (!selected) trackEvent('trail-add', { brewery: waypoint.name });
+        toggleWaypoint(waypoint);
+      }}
       className={cn(
         'inline-flex min-h-[32px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:cursor-not-allowed disabled:opacity-50',
         variant === 'compact'

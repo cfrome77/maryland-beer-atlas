@@ -17,14 +17,21 @@ export function TrailCard({ trail }: TrailCardProps) {
     <Card className="group rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-850 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col justify-between h-full">
       {/* Thumbnail */}
       <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
-        <SafeImage
-          src={trail.image}
-          alt={trail.name}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
+        <Link
+          href={`/trails/${trail.slug}`}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="absolute inset-0 block"
+        >
+          <SafeImage
+            src={trail.image}
+            alt={trail.name}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+          />
+        </Link>
         <div className="absolute top-4 left-4 z-10 flex flex-wrap gap-2">
           <Badge className="bg-zinc-950/85 hover:bg-zinc-950/85 text-white backdrop-blur-sm border-none text-[11px] font-semibold py-1 px-3">
             {trail.region} Region
@@ -64,7 +71,12 @@ export function TrailCard({ trail }: TrailCardProps) {
           </div>
 
           <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50 group-hover:text-amber-500 transition-colors leading-tight">
-            {trail.name}
+            <Link
+              href={`/trails/${trail.slug}`}
+              className="rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+            >
+              {trail.name}
+            </Link>
           </h3>
 
           <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed line-clamp-2">

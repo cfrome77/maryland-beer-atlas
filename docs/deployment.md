@@ -152,8 +152,8 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | Variable | Scope | Notes |
 |---|---|---|
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Client & server | Defaults to `2026-03-01`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & server | Public general-contact address. Defaults to `contact@marylandbeeratlas.com`; set it to a mailbox you monitor. |
-| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & server | Public privacy-request address. Defaults to `privacy@marylandbeeratlas.com`; set it to a mailbox you monitor. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Client & server | Public general-contact address. Unset by default; the legal pages link to the GitHub issue tracker until you publish a mailbox you monitor. |
+| `NEXT_PUBLIC_PRIVACY_EMAIL` | Client & server | Public privacy-request address. Unset by default; the legal pages link to the GitHub issue tracker until you publish a mailbox you monitor. |
 | `NEXT_PUBLIC_GITHUB_URL` | Client & server | Repository link shown on the contact page. Defaults to `https://github.com/cfrome77/maryland-beer-atlas`. |
 | `SANITY_API_READ_TOKEN` | Server only | Required only for private datasets or draft previews. |
 | `SANITY_API_TOKEN` | Server only / CI | Alias recognized by the Sanity client and seed scripts. The release workflow uses it for audits. |
@@ -163,10 +163,52 @@ at **runtime**, but changing them still requires a restart or redeploy.
 | `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Client & server | Enables Sentry reporting. Leave blank to disable. |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Build | Uploads source maps during the build. |
 | `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` | Client & server | `0`–`1`, defaults to `0`. |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Client | Enables Plausible analytics after visitor consent. Leave blank to disable. |
-| `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | Client | Defaults to `https://plausible.io/js/script.js`. |
 | `NEXT_PUBLIC_ENABLE_SERVICE_WORKER` | Client | Optional. Production registers the service worker automatically. Set to `true` only for development or E2E runs that need offline behavior. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Server | Optional. Set both to share rate-limit counters across instances or serverless functions. Without them the limiter is per-process. |
+| `DISABLE_MOCK_FALLBACK` | Server | `true` forbids mock data as a fallback when Sanity fails. The audit CLI sets it; leave unset on the deployed site. |
+| `SEED_MODE` / `DRY_RUN` | Tooling | Seed-script only: `SEED_MODE=development|production` overrides the dataset-driven profile, `DRY_RUN=true` prints the plan without writing. |
+
+### Analytics (Vercel Web Analytics)
+
+Nothing to configure beyond the dashboard.
+
+1. Open the Vercel project and click **Enable** under **Analytics** and under
+   **Speed Insights**.
+2. Deploy. `components/analytics/site-analytics.tsx` loads the script whenever
+   `VERCEL=1`, which Vercel sets automatically.
+
+It is cookieless, so no consent banner and no cookie policy changes are needed
+beyond naming Vercel as a provider, which the privacy page already does. Hobby
+includes 50,000 events a month with no overage billing. `docs/analytics.md` has
+the verification steps.
+
+### Interaction events (Umami, optional)
+
+Set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` to the website ID from `cloud.umami.is` to
+count outbound clicks, trail adds, directory filters, and empty searches. Leave
+it unset and nothing loads. `NEXT_PUBLIC_UMAMI_SCRIPT_URL` overrides the script
+location for a self-hosted instance. The CSP opens for that origin
+automatically, so no header edits are needed.
+
+### Google Search Console
+
+Free, no script, and it answers the question pageviews cannot: what people
+searched before they arrived.
+
+1. Add the site as a **Domain** property and verify with the DNS TXT record.
+   That covers `marylandbeeratlas.com` and `www` in one step and needs no code.
+   If you would rather use the HTML-tag method, copy the token into
+   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and redeploy; `app/layout.tsx` renders
+   it as `<meta name="google-site-verification">`.
+2. Submit `https://marylandbeeratlas.com/sitemap.xml`. `robots.txt` already
+   advertises it, and the sitemap is generated from Sanity on every build.
+3. Check three reports monthly: **Performance → Queries** (what people search),
+   **Pages → Not indexed** (routes Google declined, usually thin or duplicate
+   content), and **Experience → Core Web Vitals** (the map pages are the ones to
+   watch).
+
+Search Console data lags two to three days and covers Google only. Treat it as
+demand data, not traffic data.
 
 ### CI-only staging variables
 
@@ -425,7 +467,7 @@ Copy this checklist into the release notes and check every item.
 - [ ] Footer links to About, Contact, Privacy Policy, and Terms of Use work.
 - [ ] `robots.txt` and `sitemap.xml` reference the apex origin and disallow `/api/` and `/studio`.
 - [ ] Map tiles load in production with `NEXT_PUBLIC_MAP_TILE_KEY` and retain OpenStreetMap attribution.
-- [ ] Sentry and Plausible are either intentionally configured or intentionally disabled.
+- [ ] Sentry is either intentionally configured or intentionally disabled, Vercel **Analytics** and **Speed Insights** are enabled in the project dashboard, and `NEXT_PUBLIC_UMAMI_WEBSITE_ID` is either set (events counted) or deliberately blank.
 - [ ] The external-link audit passes (no `target="_blank"` without `rel="noopener noreferrer"`):
 
   ```bash

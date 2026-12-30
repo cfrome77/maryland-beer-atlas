@@ -37,10 +37,17 @@ for (const { name, path } of KEY_PAGES) {
 
 test('@a11y skip link is the first focusable element and moves focus to main content', async ({ page }) => {
   await page.goto('/');
+  await page.waitForLoadState('load');
 
-  await page.keyboard.press('Tab');
   const skipLink = page.getByRole('link', { name: /skip to main content/i });
-  await expect(skipLink).toBeFocused();
+  // A Tab pressed before the fresh tab owns focus is swallowed and leaves focus
+  // on <body>, so retry only in that case; any other element means the skip
+  // link is no longer first.
+  await expect(async () => {
+    const focusOnBody = await page.evaluate(() => document.activeElement === document.body);
+    if (focusOnBody) await page.keyboard.press('Tab');
+    await expect(skipLink).toBeFocused({ timeout: 250 });
+  }).toPass({ timeout: 10_000 });
 
   await page.keyboard.press('Enter');
   await expect(page.locator('#main-content')).toBeFocused();

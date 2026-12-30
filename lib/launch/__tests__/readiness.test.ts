@@ -9,7 +9,6 @@ const productionEnv = {
   NEXT_PUBLIC_MAP_TILE_KEY: 'map-key-123',
   SANITY_REVALIDATE_SECRET: 'a-long-revalidation-secret',
   NEXT_PUBLIC_SENTRY_DSN: 'https://key@sentry.io/1',
-  NEXT_PUBLIC_ANALYTICS_DOMAIN: 'marylandbeeratlas.com',
 };
 
 describe('checkLaunchEnvironment', () => {
@@ -70,13 +69,11 @@ describe('checkLaunchEnvironment', () => {
       ...productionEnv,
       SANITY_REVALIDATE_SECRET: '',
       NEXT_PUBLIC_SENTRY_DSN: '',
-      NEXT_PUBLIC_ANALYTICS_DOMAIN: '',
     });
 
     expect(result.warnings.map((check) => check.key)).toEqual(
       expect.arrayContaining(['SANITY_REVALIDATE_SECRET', 'NEXT_PUBLIC_SENTRY_DSN'])
     );
-    expect(result.checks.some((check) => check.key === 'NEXT_PUBLIC_ANALYTICS_DOMAIN' && check.level === 'info')).toBe(true);
   });
 
   it('does not warn about the service worker flag because production registers it automatically', () => {

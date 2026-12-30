@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPageLayout, LegalSection } from '@/components/layout/legal-page-layout';
-import { SITE_PRIVACY_EMAIL } from '@/lib/constants/legal';
+import { ContactLink } from '@/components/layout/contact-link';
 import { SITE_HOST, SITE_URL } from '@/lib/seo/brand';
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
     >
       <LegalSection title="Overview">
         <p>
-          Maryland Beer Atlas (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates
+          Maryland Beer Atlas (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates{' '}
           {SITE_HOST}. This policy explains what information we collect, why we
           collect it, who we share it with, how long we keep it, and the rights you have
           under the Maryland Online Data Privacy Act (MODPA) and other applicable law.
@@ -88,19 +88,26 @@ export default function PrivacyPolicyPage() {
       <LegalSection title="Cookies, analytics, and tracking">
         <p>
           We do not use advertising cookies, advertising pixels, or cross-site tracking
-          technologies. We use Plausible, a privacy-friendly analytics service, to
-          understand which pages are useful. Plausible does not use cookies, does not build
-          cross-site profiles, and does not collect personal information. Analytics loads
-          only after you choose &quot;Accept analytics&quot; in the consent banner. If you
-          decline, analytics stays off and the site works normally.
+          technologies. We do not set analytics cookies, so there is no cookie banner to
+          answer.
         </p>
         <p>
-          Your choice is stored in your browser&apos;s local storage under the key{' '}
-          <code className="rounded bg-zinc-200 px-1 py-0.5 text-xs dark:bg-zinc-800">
-            mba-analytics-consent
-          </code>
-          . You can change your choice at any time by clearing that value in your browser
-          settings; the consent banner will appear again on your next visit.
+          We count pageviews with Vercel Web Analytics, which runs on the same hosting
+          platform that serves the site. It sets no cookies and stores nothing in your
+          browser. Each request is turned into a short-lived hash on Vercel&apos;s servers
+          so repeat views can be counted without identifying you, and that hash is
+          discarded within 24 hours. We see aggregate page counts, referring sites, and
+          coarse country and device information — never a profile of an individual
+          visitor.
+        </p>
+        <p>
+          We also count a few interactions: links that take you off the site to a brewery&apos;s
+          own website or to a map app, breweries you add to a trail, filters you apply in
+          the directory, and search terms that returned no results. Those counts go to
+          Umami, which sets no cookies and stores nothing in your browser. An event records
+          only its name and a short label — the destination site, the brewery, the filter,
+          or the search term — and never your name, email address, or anything you type
+          into the brewery report form.
         </p>
       </LegalSection>
 
@@ -130,10 +137,12 @@ export default function PrivacyPolicyPage() {
             captures error reports so we can diagnose and fix broken pages.
           </li>
           <li>
-            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
-              Plausible
-            </strong>{' '}
-            provides cookieless, aggregate analytics after you grant consent.
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Vercel</strong>{' '}
+            hosts the site and provides the cookieless pageview counts described above.
+          </li>
+          <li>
+            <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Umami</strong>{' '}
+            counts the cookieless interaction events described above.
           </li>
           <li>
             <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Unsplash</strong>{' '}
@@ -187,8 +196,9 @@ export default function PrivacyPolicyPage() {
             for security, legal, or operational reasons.
           </li>
           <li>
-            Error reports and aggregate analytics are retained according to Sentry&apos;s and
-            Plausible&apos;s standard retention periods and are not used for advertising.
+            Error reports follow Sentry&apos;s retention settings. Pageview statistics follow
+            Vercel&apos;s retention window for Web Analytics, and the short-lived visitor hash
+            behind them is discarded within 24 hours. Neither is used for advertising.
           </li>
           <li>
             Emails you send us are kept while we handle your request and for up to 12
@@ -215,16 +225,10 @@ export default function PrivacyPolicyPage() {
         <p>
           We do not sell personal data and do not conduct targeted advertising or profiling
           as defined by MODPA, so there is currently nothing to opt out of. To exercise any
-          other right, email{' '}
-          <a
-            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
-            href={`mailto:${SITE_PRIVACY_EMAIL}`}
-          >
-            {SITE_PRIVACY_EMAIL}
-          </a>
-          . We may ask for information needed to verify your identity before acting on a
-          request. You may use an authorized agent where Maryland law allows. If we deny a
-          request, you may appeal by replying to our decision.
+          other right, contact us at <ContactLink channel="privacy" />. We may ask for
+          information needed to verify your identity before acting on a request. You may
+          use an authorized agent where Maryland law allows. If we deny a request, you may
+          appeal by replying to our decision.
         </p>
       </LegalSection>
 
@@ -255,14 +259,8 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection title="Contact us">
         <p>
-          Questions about this policy or your personal information? Email{' '}
-          <a
-            className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
-            href={`mailto:${SITE_PRIVACY_EMAIL}`}
-          >
-            {SITE_PRIVACY_EMAIL}
-          </a>{' '}
-          or visit our{' '}
+          Questions about this policy or your personal information? Reach us at{' '}
+          <ContactLink channel="privacy" /> or visit our{' '}
           <Link
             className="font-semibold text-amber-800 hover:underline dark:text-amber-400"
             href="/contact"

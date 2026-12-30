@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SafeImage } from '@/components/ui/safe-image';
+import { PageContainer } from '@/components/layout/page-container';
 import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
@@ -146,12 +147,12 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
   };
 
   return (
-    <div className="py-12 bg-zinc-50 dark:bg-zinc-900 min-h-screen">
+    <div className="bg-zinc-50 dark:bg-zinc-900 min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(guideSchema) }}
       />
-      <div className="container mx-auto px-4 max-w-5xl">
+      <PageContainer size="article">
         {/* Back Navigation */}
         <Link
           href="/guides"
@@ -483,7 +484,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
             />
           </section>
         )}
-      </div>
+      </PageContainer>
     </div>
   );
 }

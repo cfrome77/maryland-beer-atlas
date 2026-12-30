@@ -131,14 +131,6 @@ export function checkLaunchEnvironment(env: Record<string, string | undefined>):
     });
   }
 
-  if (!valueOf(env, 'NEXT_PUBLIC_ANALYTICS_DOMAIN')) {
-    checks.push({
-      level: 'info',
-      key: 'NEXT_PUBLIC_ANALYTICS_DOMAIN',
-      message: 'NEXT_PUBLIC_ANALYTICS_DOMAIN is unset; visitor analytics are disabled.',
-    });
-  }
-
   const upstashUrl = valueOf(env, 'UPSTASH_REDIS_REST_URL');
   const upstashToken = valueOf(env, 'UPSTASH_REDIS_REST_TOKEN');
   if (Boolean(upstashUrl) !== Boolean(upstashToken)) {

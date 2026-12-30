@@ -176,7 +176,7 @@ export default async function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.18),transparent_45%)]" aria-hidden="true" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.10),transparent_42%)]" aria-hidden="true" />
 
-        <div className="container relative z-10 mx-auto max-w-6xl px-4 py-16 md:py-24">
+        <div className="container site-container relative z-10 max-w-6xl py-16 md:py-24">
           <div className="mx-auto max-w-3xl space-y-6 text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
               <Beer className="h-3.5 w-3.5 fill-current" aria-hidden="true" />

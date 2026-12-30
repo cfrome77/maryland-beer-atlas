@@ -143,6 +143,10 @@ describe('Beer Trail Planning & Map Experience', () => {
     render(<TrailCard trail={sampleTrail} />);
 
     expect(screen.getByText(/Test Trail with Closed Stop/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Test Trail with Closed Stop' })).toHaveAttribute(
+      'href',
+      '/trails/test-closed-trail'
+    );
     expect(screen.getByRole('link', { name: /Explore Itinerary for Test Trail with Closed Stop/i })).toHaveAttribute(
       'href',
       '/trails/test-closed-trail'

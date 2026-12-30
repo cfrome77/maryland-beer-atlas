@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { BookOpen } from 'lucide-react';
+import { PageContainer } from '@/components/layout/page-container';
 import { contentService } from '@/lib/services/content.service';
 import { GuidesDirectoryContent } from '@/components/ui/guides-directory-content';
 import { SITE_URL } from '@/lib/seo/brand';
@@ -27,8 +28,8 @@ export default async function TravelGuidesDirectoryPage() {
   const guides = await contentService.guides.getAll();
 
   return (
-    <div className="py-12 bg-zinc-50 dark:bg-zinc-900 min-h-screen">
-      <div className="container mx-auto px-4 max-w-6xl">
+    <div className="bg-zinc-50 dark:bg-zinc-900 min-h-screen">
+      <PageContainer size="default">
         {/* Page Title & Header */}
         <div className="text-left mb-10">
           <h1 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-3">
@@ -42,7 +43,7 @@ export default async function TravelGuidesDirectoryPage() {
 
         {/* Interactive Guides Directory Container */}
         <GuidesDirectoryContent initialGuides={guides} />
-      </div>
+      </PageContainer>
     </div>
   );
 }

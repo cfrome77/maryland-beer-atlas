@@ -1,22 +1,21 @@
-function publicValue(value: string | undefined, fallback: string): string {
-  return value?.trim() || fallback;
+function publicValue(value: string | undefined): string | undefined {
+  return value?.trim() || undefined;
 }
 
-export const SITE_CONTACT_EMAIL = publicValue(
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL,
-  'contact@marylandbeeratlas.com'
-);
-export const SITE_PRIVACY_EMAIL = publicValue(
-  process.env.NEXT_PUBLIC_PRIVACY_EMAIL,
-  'privacy@marylandbeeratlas.com'
-);
-export const SITE_GITHUB_URL = publicValue(
-  process.env.NEXT_PUBLIC_GITHUB_URL,
-  'https://github.com/cfrome77/maryland-beer-atlas'
-).replace(/\/$/, '');
-export const SITE_GITHUB_LABEL = SITE_GITHUB_URL.replace(/^https?:\/\//, '');
+/**
+ * Public inboxes stay unset until the project owns a domain and a monitored
+ * mailbox; the legal pages fall back to the repository issue tracker.
+ */
+export const SITE_CONTACT_EMAIL = publicValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
+export const SITE_PRIVACY_EMAIL = publicValue(process.env.NEXT_PUBLIC_PRIVACY_EMAIL);
 
-export const LEGAL_LAST_UPDATED = 'December 11, 2026';
+export const SITE_GITHUB_URL =
+  publicValue(process.env.NEXT_PUBLIC_GITHUB_URL)?.replace(/\/$/, '') ||
+  'https://github.com/cfrome77/maryland-beer-atlas';
+export const SITE_GITHUB_LABEL = SITE_GITHUB_URL.replace(/^https?:\/\//, '');
+export const SITE_ISSUES_URL = `${SITE_GITHUB_URL}/issues`;
+
+export const LEGAL_LAST_UPDATED = 'December 24, 2026';
 
 export const RESPONSIBLE_DRINKING_NOTICE =
   'Please drink responsibly. You must be 21 or older to drink alcohol in Maryland. Never drink and drive. Use a designated driver, rideshare, or public transit between trail stops.';

@@ -42,9 +42,6 @@ function getOrigin(value: string | undefined): string | undefined {
   }
 }
 
-const ANALYTICS_ORIGIN =
-  getOrigin(process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL) ?? 'https://plausible.io';
-
 const SENTRY_CONNECT_SOURCES = [
   'https://*.ingest.sentry.io',
   'https://*.ingest.us.sentry.io',
@@ -52,16 +49,18 @@ const SENTRY_CONNECT_SOURCES = [
   getOrigin(process.env.SENTRY_DSN),
 ].filter((origin): origin is string => Boolean(origin));
 
+function umamiScriptOrigin(): string | undefined {
+  if (!process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID) return undefined;
+  return getOrigin(process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js');
+}
+
 export function buildContentSecurityPolicy({
   isProduction = false,
   allowEval = false,
 }: CspOptions = {}): string {
-  const scriptSources = [
-    "'self'",
-    "'unsafe-inline'",
-    ANALYTICS_ORIGIN,
-    ...SANITY_SCRIPT_SOURCES,
-  ];
+  const umamiOrigin = umamiScriptOrigin();
+  const scriptSources = ["'self'", "'unsafe-inline'", ...SANITY_SCRIPT_SOURCES];
+  if (umamiOrigin) scriptSources.push(umamiOrigin);
   if (allowEval || !isProduction) scriptSources.push("'unsafe-eval'");
 
   const mapTileOrigin = getOrigin(getMapTileConfig().tileUrl);
@@ -69,11 +68,11 @@ export function buildContentSecurityPolicy({
 
   const connectSources = [
     "'self'",
-    ANALYTICS_ORIGIN,
     ...SENTRY_CONNECT_SOURCES,
     ...SANITY_CONNECT_SOURCES,
     ...mapTileSources,
   ];
+  if (umamiOrigin) connectSources.push(umamiOrigin);
   if (!isProduction) connectSources.push('ws:', 'wss:');
 
   const directives: Record<string, string[]> = {

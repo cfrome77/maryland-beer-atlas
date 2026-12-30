@@ -133,12 +133,10 @@
 /*
  * Shared container for the public chrome (header, footer, page columns).
  *
- * Tailwind utilities live in the `utilities` cascade layer, so unlayered CSS
- * always wins over them. The Studio at /studio ships Sanity's own unlayered
- * reset (`margin: 0; padding: 0` on everything under a `sui-` element), which
- * strips the centering and padding off the header and footer and collapses the
- * page to the left. Keeping the chrome's inline geometry in an unlayered,
- * class-scoped rule makes it survive embedded apps and user stylesheets.
+ * Tailwind utilities live in the `utilities` cascade layer, so any unlayered
+ * reset (embedded apps, browser extensions, user stylesheets) outranks them and
+ * strips the centering and padding off the chrome. Keeping the geometry in an
+ * unlayered, class-scoped rule makes it survive.
  */
 .site-container {
   margin-inline: auto;
@@ -153,9 +151,9 @@
 
 /*
  * Sanity's static CSS paints `:where(body)` from `prefers-color-scheme`, but this
- * theme switches on a `.dark` class, so an OS in dark mode turned the page body
- * near-black on /studio only. Re-assert the layout's body background unlayered;
- * keep these in sync with the `bg-zinc-50 dark:bg-zinc-900` utilities in app/layout.tsx.
+ * theme switches on a `.dark` class. Re-assert the layout's body background in an
+ * unlayered rule so it wins regardless of load order; keep these in sync with the
+ * `bg-zinc-50 dark:bg-zinc-900` utilities in app/layout.tsx.
  */
 body {
   background-color: var(--color-zinc-50);

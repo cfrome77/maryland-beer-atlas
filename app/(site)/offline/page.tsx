@@ -36,7 +36,7 @@ const OFFLINE_LINKS = [
 
 export default function OfflinePage() {
   return (
-    <div className="flex min-h-[75vh] flex-col justify-center bg-zinc-50 py-20 dark:bg-zinc-900">
+    <div className="flex min-h-[75vh] flex-col justify-center bg-zinc-50 dark:bg-zinc-900">
       <PageContainer size="default" className="flex max-w-2xl flex-col items-center text-center">
         <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-amber-500/20 bg-amber-500/10 text-amber-800 shadow-sm dark:text-amber-400">
           <WifiOff className="h-10 w-10" aria-hidden="true" />
