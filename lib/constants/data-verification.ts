@@ -104,11 +104,16 @@ export function isVerificationDue(
   const dueDate = getVerificationDueDate(lastVerified, field);
   if (!dueDate) return true;
 
-  const targetMidnight = new Date(
+  const targetDay = Date.UTC(
     targetDate.getFullYear(),
     targetDate.getMonth(),
     targetDate.getDate()
   );
+  const dueDay = Date.UTC(
+    dueDate.getFullYear(),
+    dueDate.getMonth(),
+    dueDate.getDate()
+  );
 
-  return targetMidnight.getTime() >= dueDate.getTime();
+  return targetDay >= dueDay;
 }
