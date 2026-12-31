@@ -49,9 +49,9 @@ describe('Verification cadence', () => {
   });
 
   it('reports a field as due on or after its cadence boundary', () => {
-    expect(isVerificationDue('2026-12-14', 'status', new Date('2027-01-12'))).toBe(false);
-    expect(isVerificationDue('2026-12-14', 'status', new Date('2027-01-13'))).toBe(true);
-    expect(isVerificationDue('2026-12-14', 'hours', new Date('2027-03-14'))).toBe(true);
+    expect(isVerificationDue('2026-12-14', 'status', new Date(2027, 0, 12))).toBe(false);
+    expect(isVerificationDue('2026-12-14', 'status', new Date(2027, 0, 13))).toBe(true);
+    expect(isVerificationDue('2026-12-14', 'hours', new Date(2027, 2, 14))).toBe(true);
   });
 
   it('treats missing or malformed dates as due', () => {

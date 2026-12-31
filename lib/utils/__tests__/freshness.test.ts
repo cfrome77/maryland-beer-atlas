@@ -10,7 +10,7 @@ import {
 import { Brewery } from '../../types';
 
 describe('Data Freshness Utility', () => {
-  const referenceDate = new Date('2025-07-01T00:00:00.000Z');
+  const referenceDate = new Date(2025, 6, 1); // 2025-07-01 local midnight
 
   it('categorizes brewery verified within 90 days as fresh', () => {
     const brewery: Partial<Brewery> = {

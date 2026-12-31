@@ -200,19 +200,31 @@ function parseDateString(dateStr?: string | null): Date | null {
   return new Date(year, month, day);
 }
 
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+/**
+ * Day number for a calendar date, normalised to UTC so daylight-saving
+ * transitions cannot shorten or lengthen a day and skew the difference.
+ */
+function dayNumber(year: number, month: number, day: number): number {
+  return Date.UTC(year, month, day) / MS_PER_DAY;
+}
+
 function getDaysSince(dateStr: string | null, targetDate: Date): number | null {
   const parsedDate = parseDateString(dateStr);
   if (!parsedDate) return null;
 
-  const targetMidnight = new Date(
+  const targetDay = dayNumber(
     targetDate.getFullYear(),
     targetDate.getMonth(),
     targetDate.getDate()
   );
-  return Math.max(
-    0,
-    Math.floor((targetMidnight.getTime() - parsedDate.getTime()) / (1000 * 60 * 60 * 24))
+  const verifiedDay = dayNumber(
+    parsedDate.getFullYear(),
+    parsedDate.getMonth(),
+    parsedDate.getDate()
   );
+  return Math.max(0, targetDay - verifiedDay);
 }
 
 function evaluateField(
@@ -283,21 +295,9 @@ export function getDataFreshnessInfo(
   brewery: Partial<Brewery>,
   targetDate: Date = new Date()
 ): DataFreshnessInfo {
-  const verifiedDate = parseDateString(brewery.lastVerified);
   const status: VerificationStatus = brewery.verificationStatus || 'Community Submitted';
   const verificationScope = getVerificationScopeInfo(brewery, targetDate);
-
-  let daysSinceVerified: number | null = null;
-
-  if (verifiedDate) {
-    const targetMidnight = new Date(
-      targetDate.getFullYear(),
-      targetDate.getMonth(),
-      targetDate.getDate()
-    );
-    const diffTime = targetMidnight.getTime() - verifiedDate.getTime();
-    daysSinceVerified = Math.max(0, Math.floor(diffTime / (1000 * 60 * 60 * 24)));
-  }
+  const daysSinceVerified = getDaysSince(brewery.lastVerified ?? null, targetDate);
 
   // 1. Check for 'Needs Review' status
   if (status === 'Needs Review') {
